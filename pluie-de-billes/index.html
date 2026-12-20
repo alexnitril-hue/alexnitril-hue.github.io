@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Pluie de Billes</title>
+<meta name="description" content="Pluie de Billes : visez, lâchez une rafale de billes qui rebondissent et cassez toutes les briques. Campagne, une seule rafale, sans fin et contre la montre.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1426">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fredoka;font-style:normal;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format('woff2')}
+:root{--bg:#0f1426;--card:#1b2342;--ink:#eef2ff;--mut:#9aa6d6;--acc:#ffc93c;--ok:#3ddc84;--blue:#4f7cff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:600 16px/1.3 Fredoka,system-ui,sans-serif;overflow:hidden;height:100vh;height:100dvh;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{position:relative;height:100%;display:flex;justify-content:center;align-items:center;overflow:hidden}
+#cv{display:block;touch-action:none}
+.ico{position:absolute;z-index:2;height:40px;min-width:40px;border-radius:12px;display:grid;place-items:center;padding:0 10px;font-size:15px;color:#fff}
+#pause{background:#2a3566;box-shadow:0 3px 0 #18204a}
+#fast{background:#e8434b;box-shadow:0 3px 0 #9e2229;min-width:58px}
+#recall{background:#4f7cff;box-shadow:0 3px 0 #2c4fb8}
+#fast.pulse{animation:pu .8s ease-in-out infinite alternate}@keyframes pu{to{transform:scale(1.14);filter:brightness(1.25)}}
+.ico:active{transform:translateY(2px);box-shadow:none}
+.ico[hidden]{display:none}
+#toast{position:absolute;z-index:3;left:50%;top:44%;transform:translate(-50%,-50%);background:rgba(255,255,255,.96);color:#24306e;padding:12px 18px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:84%;width:max-content;text-align:center;font-size:17px;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+#M{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(6,9,22,.72);padding:12px}
+#M[hidden]{display:none}
+.card{background:var(--card);border-radius:22px;padding:18px 16px;width:min(400px,100%);max-height:100%;overflow:auto;box-shadow:0 14px 40px rgba(0,0,0,.5);text-align:center}
+h1{margin:2px 0 2px;font-size:34px;letter-spacing:.5px;color:#fff}
+h1 .d{color:var(--acc)}
+h2{margin:4px 0 10px;font-size:26px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+.modes{display:grid;gap:8px;margin:4px 0 10px}
+.btn.sm{font-size:15px;padding:9px 12px;min-width:0}
+.mode{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;text-align:left;background:#26305a;border-radius:16px;padding:8px 12px;box-shadow:0 3px 0 #161d3c}
+.mode:active{transform:translateY(2px);box-shadow:none}
+.mode .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:24px}
+.mode b{display:block;font-size:18px}
+.mode small{color:var(--mut);font-size:13px;line-height:1.2;display:block}
+.mode .rec{font-size:13px;color:var(--acc);text-align:right;white-space:nowrap}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.btn{background:var(--ok);color:#06301a;border-radius:14px;padding:12px 18px;font-size:18px;box-shadow:0 3px 0 #1f8a52;min-width:120px}
+.btn.alt{background:#3a4680;color:#fff;box-shadow:0 3px 0 #222b5c}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.chips{display:flex;gap:8px;justify-content:center;margin:4px 0 2px}
+.chip{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 2px #3a4680}
+.chip[aria-pressed="true"]{box-shadow:0 0 0 3px #fff}
+.lab{color:var(--mut);font-size:13px;margin:10px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 14px}
+.lv{background:#2c3768;border-radius:12px;padding:8px 0 6px;font-size:17px;box-shadow:0 3px 0 #1a2250}
+.lv small{display:block;font-size:11px;color:var(--acc);letter-spacing:1px;min-height:13px}
+.lv[disabled]{opacity:.35}
+.stars{font-size:40px;letter-spacing:6px;color:var(--acc);margin:0 0 6px}
+.stars .off{color:#3a4680}
+.big{font-size:30px;color:var(--acc);margin:2px 0 12px}
+</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="cv" aria-label="Terrain de jeu : glissez pour viser, relâchez pour tirer"></canvas>
+  <button class="ico" id="pause" aria-label="Pause">II</button>
+  <button class="ico" id="recall" aria-label="Rappeler les billes" hidden>Rappel</button>
+  <button class="ico" id="fast" aria-label="Vitesse" hidden>×1</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="M" role="dialog" aria-modal="true"><div class="card" id="MC"></div></div>
+</main>
+<script>
+/*ENGINE*/
+/* ---------- moteur : terrain, billes, briques, modes (sans affichage) ---------- */
+const W=420,H=810,C=56,COLS=7,ROWS=11,FX=14,FY=64,FW=C*COLS,FB=FY+ROWS*C+60,BR=5.5,V=720,GAP=2,FIRE_DT=.045;
+function rng(seed){let a=seed>>>0||1;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const clampN=(v,a,b)=>v<a?a:v>b?b:v;
+
+/* gabarits des niveaux (9 rangées x 7 colonnes) : b brique, B brique solide, x explosive, o anneau + billes, . vide */
+const TPL=[
+ {n:'Escalier',m:['o..o..o','bbbbb..','bbbb..b','bbb..bb','bb..bbb','b..bbbb','.......','.......','.......']},
+ {n:'Coupe',m:['.......','.b...b.','.b.o.b.','.b...b.','.bbbbb.','.......','.......','.......','.......']},
+ {n:'Rangées',m:['.......','bbbbbb.','...o...','.bbbbbb','.......','bbbbbb.','...o...','.bbbbbb','.......']},
+ {n:'Spirale',m:['bbbbbbb','b.....b','b.bbb.b','b.bob.b','b.b...b','b.bbbbb','b.bbbbb','.......','.......']},
+ {n:'Forteresse',m:['o.....o','.bbbbb.','.b...b.','.b.o.b.','.b...b.','.bb.bb.','.......','.......','.......']},
+ {n:'Losange',m:['...o...','...b...','..bbb..','.bbbbb.','bbbbbbb','.bbbbb.','..bbb..','...b...','.......']},
+ {n:'Arche',m:['bbbbbbb','b.o.o.b','b.....b','bb...bb','.......','.......','.......','.......','.......']},
+ {n:'Colonnes',m:['.o.o.o.','b.b.b.b','b.b.b.b','b.b.b.b','b.b.b.b','b.b.b.b','.......','.......','.......']},
+ {n:'Damier',m:['.o...o.','b.b.b.b','.b.b.b.','b.b.b.b','.b.b.b.','b.b.b.b','.......','.......','.......']},
+ {n:'Pyramide',m:['o.....o','...b...','..bbb..','.bbbbb.','bbbbbbb','.......','.......','.......','.......']},
+ {n:'Créneaux',m:['.o.o.o.','b.b.b.b','bbbbbbb','bbbbbbb','.bbbbb.','.......','.......','.......','.......']},
+ {n:'Tunnel',m:['o.....o','bbb.bbb','bb...bb','bb.o.bb','bb...bb','bbb.bbb','.......','.......','.......']}
+];
+/* construit un niveau : grille + paramètres, à partir d'un gabarit, d'une graine et d'un niveau de PV */
+function buildGrid(tplIdx,seed,hp,opt){const r=rng(seed),t=TPL[tplIdx%TPL.length].m,mir=opt&&opt.mirror,G=[];
+  for(let i=0;i<ROWS;i++){G.push(new Array(COLS).fill(null))}
+  const cells=[];
+  for(let i=0;i<t.length;i++)for(let j=0;j<COLS;j++){const ch=t[i][mir?COLS-1-j:j];
+    if(ch==='b'||ch==='B'||ch==='x'){const k=ch==='B'?1.5:1;cells.push([i,j]);G[i][j]={t:ch==='x'?'x':'b',hp:0,mx:0,k,f:0}}
+    else if(ch==='o')G[i][j]={t:'o',v:opt&&opt.ring||1,f:0}}
+  /* briques explosives et solides ajoutées par la graine */
+  const nb=opt&&opt.bombs||0,ns=opt&&opt.strong||0;
+  for(let q=0;q<nb&&cells.length;q++){const [i,j]=cells[r()*cells.length|0];G[i][j].t='x';G[i][j].k=1}
+  for(let q=0;q<ns&&cells.length;q++){const [i,j]=cells[r()*cells.length|0];if(G[i][j].t==='b')G[i][j].k=1.6}
+  for(const [i,j] of cells){const o=G[i][j];const v=Math.max(1,Math.round(hp*o.k*(o.t==='x'?.8:1)*(.92+r()*.16)));o.hp=o.mx=v}
+  return G}
+
+/* ---- état d'une partie ---- */
+function newState(mode,G,balls,extra){return Object.assign({mode,G,balls,shots:Infinity,turn:1,score:0,dmg:0,lx:FX+FW/2,nlx:null,phase:'aim',toFire:0,fireT:0,act:[],ret:0,gain:0,ang:0,spd:1,tShot:0,simT:0,boom:[],ev:[],hpRef:1,over:0},extra||{})}
+function bricksLeft(S){let n=0;for(const row of S.G)for(const o of row)if(o&&o.t!=='o')n++;return n}
+function maxHp(S){let m=1;for(const row of S.G)for(const o of row)if(o&&o.t!=='o'&&o.hp>m)m=o.hp;return m}
+
+function fire(S,ang){if(S.phase!=='aim')return;S.ang=ang;S.phase='fire';S.toFire=S.balls;S.fdt=clampN(2.2/S.balls,.012,FIRE_DT);S.fireT=0;S.ret=0;S.gain=0;S.nlx=null;S.tShot=0;S.act.length=0}
+function hitBrick(S,o,i,j,d){o.hp-=d;o.f=1;S.dmg+=d;if(o.hp<=0)destroy(S,i,j)}
+function destroy(S,i,j){const o=S.G[i][j];if(!o)return;S.G[i][j]=null;S.score+=o.mx;S.ev.push({k:'die',i,j,t:o.t,mx:o.mx});
+  if(o.t==='x')S.boom.push({i,j,p:Math.max(o.mx*1.6,S.hpRef*1.2),t:.07})}
+function explode(S,e){S.ev.push({k:'boom',i:e.i,j:e.j});
+  for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){if(!di&&!dj)continue;const i=e.i+di,j=e.j+dj;if(i<0||j<0||i>=ROWS||j>=COLS)continue;const o=S.G[i][j];if(!o)continue;
+    if(o.t==='o'){S.G[i][j]=null;S.gain+=o.v;S.ev.push({k:'ring',i,j,v:o.v});continue}
+    hitBrick(S,o,i,j,Math.min(o.hp,Math.ceil(e.p)))}}
+/* déplace une bille d'un petit pas ; live=false pour la visée (aucun dégât) */
+function moveBall(S,b,h,live){
+  b.x+=b.vx*h;b.y+=b.vy*h;let bounce=0;
+  if(b.x<FX+BR){b.x=FX+BR;b.vx=Math.abs(b.vx);bounce=1}else if(b.x>FX+FW-BR){b.x=FX+FW-BR;b.vx=-Math.abs(b.vx);bounce=1}
+  if(b.y<FY+BR){b.y=FY+BR;b.vy=Math.abs(b.vy);bounce=1}
+  const ci=Math.floor((b.y-FY)/C),cj=Math.floor((b.x-FX)/C),G=S.G;
+  for(let i=ci-1;i<=ci+1;i++){if(i<0||i>=ROWS)continue;const row=G[i];
+    for(let j=cj-1;j<=cj+1;j++){if(j<0||j>=COLS)continue;const o=row[j];if(!o)continue;
+      if(o.t==='o'){if(live){const dx=b.x-(FX+j*C+C/2),dy=b.y-(FY+i*C+C/2);if(dx*dx+dy*dy<(BR+13)*(BR+13)){row[j]=null;S.gain+=o.v;S.ev.push({k:'ring',i,j,v:o.v})}}continue}
+      const x0=FX+j*C+GAP,y0=FY+i*C+GAP,x1=x0+C-2*GAP,y1=y0+C-2*GAP;
+      const px=b.x<x0?x0:b.x>x1?x1:b.x,py=b.y<y0?y0:b.y>y1?y1:b.y,dx=b.x-px,dy=b.y-py,d2=dx*dx+dy*dy;
+      if(d2>=BR*BR)continue;
+      let nx,ny;
+      if(d2<1e-9){const l=b.x-x0,r=x1-b.x,t=b.y-y0,bt=y1-b.y,m=Math.min(l,r,t,bt);
+        if(m===l){nx=-1;ny=0;b.x=x0-BR}else if(m===r){nx=1;ny=0;b.x=x1+BR}else if(m===t){nx=0;ny=-1;b.y=y0-BR}else{nx=0;ny=1;b.y=y1+BR}}
+      else{const d=Math.sqrt(d2);nx=dx/d;ny=dy/d;b.x=px+nx*BR;b.y=py+ny*BR}
+      const dot=b.vx*nx+b.vy*ny;if(dot<0){b.vx-=2*dot*nx;b.vy-=2*dot*ny}
+      bounce=2;if(live)hitBrick(S,o,i,j,1)}}
+  /* jamais de trajectoire presque horizontale (évite les allers-retours sans fin) */
+  if(b.vy>-V*.09&&b.vy<V*.09){b.vy=(b.vy<0?-1:1)*V*.09;const k=Math.sqrt(V*V-b.vy*b.vy);b.vx=(b.vx<0?-1:1)*k}
+  return bounce}
+
+/* avance la simulation de dt secondes (temps de jeu) */
+function step(S,dt){if(S.phase!=='fire')return;
+  const n=Math.max(1,Math.ceil(V*dt/4.5)),h=dt/n;
+  for(let s=0;s<n;s++){
+    S.simT+=h;S.tShot+=h;
+    if(S.toFire>0){S.fireT-=h;while(S.toFire>0&&S.fireT<=0){S.act.push({x:S.lx,y:FB-BR,vx:Math.cos(S.ang)*V,vy:Math.sin(S.ang)*V});S.toFire--;S.fireT+=S.fdt}}
+    const A=S.act;
+    for(let k=A.length-1;k>=0;k--){const b=A[k];moveBall(S,b,h,true);
+      if(b.y>=FB-BR&&b.vy>0){if(S.nlx===null)S.nlx=clampN(b.x,FX+BR*2,FX+FW-BR*2);S.ret++;A[k]=A[A.length-1];A.pop()}}
+    if(S.boom.length)for(let k=S.boom.length-1;k>=0;k--){const e=S.boom[k];e.t-=h;if(e.t<=0){S.boom.splice(k,1);explode(S,e)}}
+    if(!A.length&&!S.toFire&&!S.boom.length){endTurn(S);return}}}
+function recall(S){if(S.phase!=='fire')return;S.ret+=S.act.length+S.toFire;S.act.length=0;S.toFire=0;
+  while(S.boom.length)explode(S,S.boom.shift());endTurn(S)}
+function endTurn(S){S.phase='aim';if(S.nlx!==null)S.lx=S.nlx;S.balls+=S.gain;S.ev.push({k:'turn',gain:S.gain});MODES[S.mode].after(S)}
+
+/* ---- modes ---- */
+/* campagne : 3 tirs pour tout casser ; PV calibrés par le robot (table CAMP_HP) */
+const CAMP_N=100;
+function campLevel(L){const t=L<=TPL.length?L-1:(L*7+3)%TPL.length,seed=L*9973+17,balls=Math.min(320,20+L*6),
+  n=CAMP_K.length,Lc=L<=n?L:n-11+((L-n+11)%12),hp=Math.max(1,Math.round(balls*CAMP_K[Math.min(n,Lc)-1]*(L>n?Math.min(1.25,1+(L-n)*.002):1)));
+  return{t,seed,balls,hp,opt:{mirror:L>TPL.length&&L%2===0,bombs:L<3?0:Math.min(4,1+(L>>3)),strong:L<6?0:Math.min(6,L>>2),ring:Math.max(1,Math.round(balls/12))}}}
+/* une seule rafale : 1 tir pour tout casser */
+function pzLevel(L){const t=(L*5+1)%TPL.length,seed=L*7919+3,balls=Math.min(360,40+L*8),
+  n=PZ_K.length,Lc=L<=n?L:n-11+((L-n+11)%12),hp=Math.max(1,Math.round(balls*PZ_K[Math.min(n,Lc)-1]*(L>n?.8:1)));
+  return{t,seed,balls,hp,opt:{mirror:L%2===1,bombs:Math.min(6,2+(L>>2)),strong:0,ring:Math.max(1,Math.round(balls/10))}}}
+const CAMP_K=[0.159,0.415,0.392,0.179,0.64,0.167,0.169,0.4,0.164,0.242,0.211,0.223,0.155,0.272,0.274,0.349,0.495,0.487,0.624,0.357,0.23,0.93,0.243,0.254,0.204,0.381,0.4,0.293,0.324,0.5,0.785,0.429,0.461,0.769,0.406,0.374,0.395,0.279,0.477,0.588,0.489,0.446,0.749,0.453,0.217,0.682,0.327,0.319,0.26,0.433,0.313,0.49,0.742,0.437,0.797,0.431,0.301,0.968,0.407,0.377];
+const PZ_K=[0.034,0.127,0.124,0.075,0.103,0.051,0.071,0.063,0.141,0.043,0.114,0.267,0.015,0.132,0.315,0.255,0.127,0.086,0.151,0.214,0.117,0.034,0.165,0.426,0.087,0.122,0.297,0.094,0.191,0.126,0.089,0.163,0.151,0.038,0.177,0.54,0.153,0.141,0.353,0.481,0.211,0.023,0.057,0.232,0.236,0.067,0.19,0.181,0.234,0.211,0.308,0.2,0.182,0.108,0.075,0.066,0.127,0.014,0.083,0.264];
+/* sans fin : une rangée descend à chaque tour */
+function infRow(S){const r=S.rng,t=S.turn,row=new Array(COLS).fill(null),slots=[...Array(COLS).keys()].sort(()=>r()-.5);
+  const nb=Math.min(6,2+Math.floor(r()*Math.min(4.6,1.6+t/7)));
+  for(let q=0;q<nb;q++){const j=slots[q],u=r(),hp=t*(t>25&&u<.12?3:u<.38?2:1);row[j]={t:r()<.06&&t>3?'x':'b',hp,mx:hp,k:1,f:0}}
+  row[slots[nb]]={t:'o',v:1,f:0};
+  return row}
+function descend(S,fn){const G=S.G;G.pop();G.unshift((fn||infRow)(S));
+  /* une brique qui atteint la rangée du bas termine la partie ; un anneau qui l'atteint est perdu */
+  const last=G[ROWS-1];let dead=0;for(let j=0;j<COLS;j++){const o=last[j];if(!o)continue;if(o.t==='o')last[j]=null;else dead=1}return dead}
+const MODES={
+  camp:{after(S){if(!bricksLeft(S)){S.over='win';return}S.shots--;if(S.shots<=0)S.over='lose'}},
+  pz:{after(S){S.over=bricksLeft(S)?'lose':'win'}},
+  inf:{after(S){S.turn++;S.hpRef=S.turn;if(descend(S))S.over='lose'}},
+  chr:{after(S){S.turn++;S.hpRef=Math.max(1,Math.round(S.balls*.9));if(descend(S,chrRow))S.over='lose'}}
+};
+function startCamp(L){const d=campLevel(L),G=buildGrid(d.t,d.seed,d.hp,d.opt);return newState('camp',G,d.balls,{L,shots:3,shots0:3,hpRef:d.hp})}
+function startPz(L){const d=pzLevel(L),G=buildGrid(d.t,d.seed,d.hp,d.opt);return newState('pz',G,d.balls,{L,shots:1,shots0:1,hpRef:d.hp})}
+function startInf(seed){const G=[];for(let i=0;i<ROWS;i++)G.push(new Array(COLS).fill(null));const S=newState('inf',G,5,{rng:rng(seed||Date.now()),hpRef:1});
+  S.G[1]=infRow(S);S.turn=1;return S}
+/* contre la montre : 60 s, des rangées plus robustes, des billes en nombre */
+function chrRow(S){const r=S.rng,row=new Array(COLS).fill(null),slots=[...Array(COLS).keys()].sort(()=>r()-.5),nb=3+Math.floor(r()*3);
+  for(let q=0;q<nb;q++){const j=slots[q],hp=Math.round(S.balls*(.6+r()*.9));row[j]={t:r()<.12?'x':'b',hp,mx:hp,k:1,f:0}}
+  row[slots[nb]]={t:'o',v:Math.max(2,Math.round(S.balls/12)),f:0};return row}
+function startChr(seed){const G=[];for(let i=0;i<ROWS;i++)G.push(new Array(COLS).fill(null));const S=newState('chr',G,40,{rng:rng(seed||Date.now()),time:60,hpRef:30});
+  for(let i=4;i>=1;i--)S.G[i]=chrRow(S);return S}
+/*ENDENGINE*/
+
+/* ---------- interface ---------- */
+const VER='1';
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),M=$('M'),MC=$('MC');
+const KEY='pluie-de-billes';
+let save;try{save=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){save={}}
+save=Object.assign({camp:{lv:1,st:{}},pz:{lv:1,ok:{}},inf:0,chr:0,ball:'blanc',hint:0},save);
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+const BALLS={blanc:'#f4f8ff',or:'#ffc93c',cyan:'#5ee7ff',rose:'#ff6fae',vert:'#7dff8a',arc:'arc'};
+const MODE_N={camp:'Campagne',pz:'Une seule rafale',inf:'Sans fin',chr:'Contre la montre'};
+let S=null,sc=1,dpr=1,aim=null,parts=[],pops=[],waves=[],shake=0,overT=0,paused=false,toastT=0,hueRef=1;
+
+/* ---- mise à l'échelle ---- */
+function fit(){const r=$('stage').getBoundingClientRect();sc=Math.min(r.width/W,r.height/H);dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*sc*dpr);cv.height=Math.round(H*sc*dpr);cv.style.width=W*sc+'px';cv.style.height=H*sc+'px';
+  const ox=(r.width-W*sc)/2,oy=(r.height-H*sc)/2,px=(x,y,el)=>{el.style.left=(ox+x*sc)+'px';el.style.top=(oy+y*sc)+'px'};
+  px(10,12,$('pause'));px(FX,FB+14,$('recall'));px(FX+FW-64,FB+14,$('fast'))}
+new ResizeObserver(fit).observe($('stage'));
+
+/* ---- couleurs des briques : du bleu (faible) au rouge (fort) ---- */
+const PAL=[];for(let i=0;i<=32;i++){const t=i/32,h=200-215*t;PAL.push({m:`hsl(${(h+360)%360},78%,56%)`,l:`hsl(${(h+360)%360},85%,70%)`,d:`hsl(${(h+360)%360},70%,40%)`})}
+const colOf=o=>PAL[Math.max(0,Math.min(32,Math.round(32*Math.min(1,o.hp/hueRef))))];
+const fmt=n=>n<10000?String(n):n<1e6?(Math.floor(n/100)/10).toString().replace('.',',')+'k':(Math.floor(n/1e5)/10).toString().replace('.',',')+'M';
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function txt(s,x,y,size,col,st){ctx.font=`700 ${size}px Fredoka,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';if(st){ctx.lineWidth=Math.max(2,size/5);ctx.lineJoin='round';ctx.strokeStyle=st;ctx.strokeText(s,x,y)}ctx.fillStyle=col;ctx.fillText(s,x,y)}
+
+/* ---- dessin ---- */
+function draw(){ctx.setTransform(sc*dpr,0,0,sc*dpr,0,0);
+  ctx.fillStyle='#0f1426';ctx.fillRect(0,0,W,H);
+  let sx=0,sy=0;if(shake>0){sx=(Math.random()-.5)*shake*10;sy=(Math.random()-.5)*shake*10}
+  ctx.save();ctx.translate(sx,sy);
+  /* terrain */
+  ctx.fillStyle='#151c37';rr(FX-4,FY-4,FW+8,FB-FY+8,14);ctx.fill();
+  ctx.strokeStyle='rgba(120,140,220,.07)';ctx.lineWidth=1;ctx.beginPath();
+  for(let j=1;j<COLS;j++){ctx.moveTo(FX+j*C,FY);ctx.lineTo(FX+j*C,FY+ROWS*C)}for(let i=1;i<=ROWS;i++){ctx.moveTo(FX,FY+i*C);ctx.lineTo(FX+FW,FY+i*C)}ctx.stroke();
+  if(S&&(S.mode==='inf'||S.mode==='chr')){ctx.fillStyle='rgba(255,70,90,.08)';ctx.fillRect(FX,FY+(ROWS-1)*C,FW,C)}
+  ctx.strokeStyle='rgba(140,160,255,.25)';ctx.setLineDash([6,8]);ctx.beginPath();ctx.moveTo(FX,FB);ctx.lineTo(FX+FW,FB);ctx.stroke();ctx.setLineDash([]);
+  if(!S){ctx.restore();return}
+  const t=performance.now()/1000;
+  /* briques et anneaux */
+  for(let i=0;i<ROWS;i++)for(let j=0;j<COLS;j++){const o=S.G[i][j];if(!o)continue;const x=FX+j*C,y=FY+i*C;
+    if(o.t==='o'){const cx=x+C/2,cy=y+C/2,p=1+Math.sin(t*5+i+j)*.08;ctx.strokeStyle='#7dffb2';ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,14*p,0,7);ctx.stroke();
+      ctx.fillStyle='rgba(125,255,178,.16)';ctx.beginPath();ctx.arc(cx,cy,20*p,0,7);ctx.fill();txt('+'+o.v,cx,cy+1,o.v>99?10:13,'#d9ffe9');continue}
+    const s=C-2*GAP,bx=x+GAP,by=y+GAP;
+    if(o.t==='x'){ctx.fillStyle='#2b1d18';rr(bx,by,s,s,9);ctx.fill();ctx.save();rr(bx,by,s,s,9);ctx.clip();ctx.fillStyle='#ff8a2a';
+        for(let k=-2;k<4;k++){ctx.beginPath();ctx.moveTo(bx+k*16,by+s);ctx.lineTo(bx+k*16+8,by+s);ctx.lineTo(bx+k*16+8+s,by);ctx.lineTo(bx+k*16+s,by);ctx.fill()}
+        ctx.restore();ctx.fillStyle='rgba(30,18,10,.78)';rr(bx+6,by+12,s-12,s-24,8);ctx.fill();
+        ctx.strokeStyle=`rgba(255,${150+Math.sin(t*8)*60|0},60,.95)`;ctx.lineWidth=2.5;rr(bx+1,by+1,s-2,s-2,8);ctx.stroke()}
+    else{const c=colOf(o);ctx.fillStyle=c.d;rr(bx,by,s,s,9);ctx.fill();ctx.fillStyle=c.m;rr(bx,by,s,s-4,9);ctx.fill();ctx.fillStyle=c.l;rr(bx+4,by+3,s-8,7,4);ctx.fill();
+      if(o.k>1.2){ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=2;rr(bx+3,by+3,s-6,s-10,7);ctx.stroke()}}
+    if(o.f>0){ctx.fillStyle=`rgba(255,255,255,${o.f*.55})`;rr(bx,by,s,s,9);ctx.fill();o.f=Math.max(0,o.f-.12)}
+    const v=fmt(Math.max(0,o.hp));txt(v,x+C/2,y+C/2+1,v.length>4?14:v.length>3?16:19,'#fff','rgba(10,14,40,.55)')}
+  /* ondes d'explosion */
+  for(const w of waves){ctx.strokeStyle=`rgba(255,160,60,${1-w.t})`;ctx.lineWidth=6*(1-w.t)+1;ctx.beginPath();ctx.arc(w.x,w.y,10+w.t*C*1.6,0,7);ctx.stroke()}
+  /* billes */
+  const bc=BALLS[save.ball]||BALLS.blanc,A=S.act;
+  if(bc==='arc'){for(let q=0;q<6;q++){ctx.fillStyle=`hsl(${q*60},95%,65%)`;ctx.beginPath();for(let k=q;k<A.length;k+=6){const b=A[k];ctx.moveTo(b.x+BR,b.y);ctx.arc(b.x,b.y,BR,0,7)}ctx.fill()}}
+  else{ctx.fillStyle=bc;ctx.beginPath();for(const b of A){ctx.moveTo(b.x+BR,b.y);ctx.arc(b.x,b.y,BR,0,7)}ctx.fill()}
+  /* éclats */
+  for(const p of parts){ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle=p.c;ctx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}ctx.globalAlpha=1;
+  /* visée */
+  if(aim&&S.phase==='aim'){const pts=aimPath();for(let k=0;k<pts.length;k++){const a=1-k/pts.length;ctx.fillStyle=`rgba(255,255,255,${.85*a})`;ctx.beginPath();ctx.arc(pts[k][0],pts[k][1],3.2*a+1,0,7);ctx.fill()}}
+  /* lanceur */
+  const lb=bc==='arc'?'#fff':bc;
+  if(S.phase==='aim'){ctx.fillStyle=lb;ctx.beginPath();ctx.arc(S.lx,FB-BR,BR+1.5,0,7);ctx.fill();txt('×'+S.balls,clampN(S.lx,FX+30,FX+FW-30),FB+16,16,'#fff')}
+  else{if(S.toFire>0){ctx.fillStyle=lb;ctx.beginPath();ctx.arc(S.lx,FB-BR,BR+1.5,0,7);ctx.fill();txt('×'+S.toFire,clampN(S.lx,FX+30,FX+FW-30),FB+16,16,'#fff')}
+    if(S.nlx!==null){ctx.fillStyle=lb;ctx.globalAlpha=.6;ctx.beginPath();ctx.arc(S.nlx,FB-BR,BR+1.5,0,7);ctx.fill();ctx.globalAlpha=1}}
+  /* textes flottants */
+  for(const p of pops){ctx.globalAlpha=Math.min(1,p.l*2);txt(p.s,p.x,p.y,p.z||16,p.c,'rgba(0,0,0,.5)')}ctx.globalAlpha=1;
+  ctx.restore();
+  /* bandeau du haut */
+  const lab=S.mode==='camp'?'Niveau '+S.L:S.mode==='pz'?'Rafale '+S.L:S.mode==='inf'?'Tour '+S.turn:Math.ceil(Math.max(0,S.time))+' s';
+  txt(lab,128,32,20,'#fff');
+  if(S.mode==='camp'||S.mode==='pz'){for(let k=0;k<S.shots0;k++){const x=244+(k-(S.shots0-1)/2)*22;ctx.fillStyle=k<S.shots?'#ffc93c':'#2e3a6e';ctx.beginPath();ctx.arc(x,32,7,0,7);ctx.fill()}}
+  else txt(fmt(S.score)+' pts',244,32,16,'#ffc93c');
+  ctx.fillStyle=lb;ctx.beginPath();ctx.arc(W-96,32,6,0,7);ctx.fill();ctx.font='700 18px Fredoka,sans-serif';ctx.textAlign='left';ctx.fillStyle='#fff';ctx.fillText(fmt(S.balls),W-84,33)}
+
+/* trajectoire de visée : une bille fantôme, sans dégâts */
+function aimPath(){const a=aimAng();if(a===null)return[];const b={x:S.lx,y:FB-BR,vx:Math.cos(a)*V,vy:Math.sin(a)*V},pts=[];let nb=0,len=0;
+  for(let k=0;k<900&&len<760;k++){const px=b.x,py=b.y,r=moveBall(S,b,1/240,false);len+=Math.hypot(b.x-px,b.y-py);if(r)nb++;if(nb>=2||b.y>FB-BR)break;if(k%4===0)pts.push([b.x,b.y])}return pts}
+function aimAng(){if(!aim)return null;const dy=aim.y-(FB-BR),dx=aim.x-S.lx;if(aim.y>FB-20)return null;let a=Math.atan2(dy,dx);const lo=-Math.PI+.14,hi=-.14;if(a>0)a=a>Math.PI/2?lo:hi;return clampN(a,lo,hi)}
+
+/* ---- boucle ---- */
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
+  if(S&&!paused&&M.hidden){
+    if(S.mode==='chr'&&!S.over){S.time-=dt;if(S.time<=0){S.time=0;if(S.phase==='fire')recall(S);S.over='time'}}
+    if(S.phase==='fire'){for(let k=0;k<S.spd;k++)step(S,dt);
+      $('recall').hidden=!(S.tShot>2.5&&S.phase==='fire');$('fast').hidden=S.phase!=='fire';$('fast').classList.toggle('pulse',S.spd===1&&S.tShot>5)}
+    else{$('recall').hidden=true;$('fast').hidden=true}
+    events();
+    if(S.over&&!overT)overT=.9;if(overT){overT-=dt;if(overT<=0){overT=0;finish()}}}
+  for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=600*dt;p.l-=dt*1.6}parts=parts.filter(p=>p.l>0);
+  for(const p of pops){p.y-=40*dt;p.l-=dt}pops=pops.filter(p=>p.l>0);
+  for(const w of waves)w.t+=dt*2.2;waves=waves.filter(w=>w.t<1);
+  shake=Math.max(0,shake-dt*2);
+  if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').classList.remove('on')}
+  draw();requestAnimationFrame(frame)}
+function events(){for(const e of S.ev){const x=FX+e.j*C+C/2,y=FY+e.i*C+C/2;
+    if(e.k==='die'){const c=e.t==='x'?'#ff8a2a':colOf({hp:e.mx}).m;if(parts.length<500)for(let q=0;q<10;q++)parts.push({x,y,vx:(Math.random()-.5)*360,vy:(Math.random()-.8)*320,l:.6+Math.random()*.4,c,s:4+Math.random()*4})}
+    else if(e.k==='boom'){waves.push({x,y,t:0});shake=Math.min(1,shake+.45);if(navigator.vibrate)try{navigator.vibrate(18)}catch(_){}}
+    else if(e.k==='ring')pops.push({s:'+'+e.v,x,y,l:1,c:'#7dffb2',z:20});
+    else if(e.k==='turn'){hueRef=Math.max(1,S.mode==='inf'?S.turn*2:S.mode==='chr'?S.balls*1.5:hueRef);if(e.gain)pops.push({s:'+'+e.gain+' billes',x:clampN(S.lx,FX+60,FX+FW-60),y:FB-26,l:1.2,c:'#7dffb2',z:18})}}
+  S.ev.length=0}
+
+/* ---- entrées ---- */
+function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/sc,y:(e.clientY-r.top)/sc}}
+cv.addEventListener('pointerdown',e=>{if(toastT>0){toastT=0;$('toast').classList.remove('on')}if(!S||S.phase!=='aim'||S.over||!M.hidden||paused)return;cv.setPointerCapture(e.pointerId);aim=pos(e)});
+cv.addEventListener('pointermove',e=>{if(aim)aim=pos(e)});
+cv.addEventListener('pointerup',e=>{if(!aim)return;aim=pos(e);const a=aimAng();aim=null;if(a!==null&&S.phase==='aim'){fire(S,a);S.spd=save.spd||1;spdLab()}});
+cv.addEventListener('pointercancel',()=>{aim=null});
+$('fast').onclick=()=>{S.spd=S.spd===1?2:S.spd===2?4:1;save.spd=S.spd;persist();spdLab()};
+function spdLab(){$('fast').textContent='×'+S.spd}
+$('recall').onclick=()=>{if(S&&S.phase==='fire')recall(S)};
+$('pause').onclick=()=>{if(!S||!M.hidden)return;paused=true;modal(`<h2>Pause</h2><p class="sub">${MODE_N[S.mode]}${S.L?' · niveau '+S.L:''}</p><div class="row"><button class="btn" data-a="resume">Reprendre</button><button class="btn alt" data-a="retry">Recommencer</button><button class="btn alt" data-a="menu">Menu</button></div>`)};
+
+function toast(s,d){const t=$('toast');t.textContent=s;t.classList.add('on');toastT=d||2.4}
+function modal(h){MC.innerHTML=h;M.hidden=false;const b=MC.querySelector('button');if(b)b.focus()}
+function closeM(){M.hidden=true;paused=false}
+MC.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='camp')start('camp',+b.dataset.l||save.camp.lv);else if(a==='pz')start('pz',+b.dataset.l||save.pz.lv);else if(a==='inf')start('inf');else if(a==='chr')start('chr');
+  else if(a==='menu')menu();else if(a==='resume')closeM();else if(a==='retry')start(S.mode,S.L);else if(a==='next')start(S.mode,S.L+1);
+  else if(a==='lvls')levels(b.dataset.m);else if(a==='ball'){save.ball=b.dataset.b;persist();menu()}});
+
+function start(mode,L){closeM();aim=null;toastT=0;$('toast').classList.remove('on');parts=[];pops=[];waves=[];overT=0;
+  S=mode==='camp'?startCamp(L):mode==='pz'?startPz(L):mode==='inf'?startInf():startChr();
+  hueRef=mode==='inf'?2:mode==='chr'?S.balls*1.5:Math.max(1,S.hpRef*1.6);spdLab();
+  if(!save.hint){save.hint=1;persist();toast('Glissez le doigt pour viser, relâchez pour lâcher la rafale !',3.2)}
+  else if(mode==='pz')toast('Un seul tir pour tout casser : visez juste !',2.2);
+  else if(mode==='chr')toast('60 secondes : cassez un maximum de briques !',2.2)}
+function stars(n){let s='';for(let k=1;k<=3;k++)s+=k<=n?'★':'<span class="off">★</span>';return s}
+function finish(){const m=S.mode;
+  if(m==='camp'){if(S.over==='win'){const used=S.shots0-S.shots+1,st=used<=1?3:used===2?2:1;save.camp.st[S.L]=Math.max(save.camp.st[S.L]||0,st);save.camp.lv=Math.max(save.camp.lv,S.L+1);persist();
+      modal(`<h2>Niveau ${S.L} réussi !</h2><div class="stars">${stars(st)}</div><p class="sub">${used} tir${used>1?'s':''} sur 3</p><div class="row"><button class="btn" data-a="next">Suivant</button><button class="btn alt" data-a="menu">Menu</button></div>`)}
+    else modal(`<h2>Plus de tirs…</h2><p class="sub">Il reste ${bricksLeft(S)} brique${bricksLeft(S)>1?'s':''}. Visez les passages vers le haut : les billes coincées au-dessus font des ravages.</p><div class="row"><button class="btn" data-a="retry">Réessayer</button><button class="btn alt" data-a="menu">Menu</button></div>`)}
+  else if(m==='pz'){if(S.over==='win'){save.pz.ok[S.L]=1;save.pz.lv=Math.max(save.pz.lv,S.L+1);persist();
+      modal(`<h2>Rafale parfaite !</h2><div class="stars">★</div><p class="sub">Tout est tombé en un seul tir.</p><div class="row"><button class="btn" data-a="next">Suivant</button><button class="btn alt" data-a="menu">Menu</button></div>`)}
+    else modal(`<h2>Presque !</h2><p class="sub">Il reste ${bricksLeft(S)} brique${bricksLeft(S)>1?'s':''}. Les briques explosives abîment leurs voisines : visez-les.</p><div class="row"><button class="btn" data-a="retry">Réessayer</button><button class="btn alt" data-a="menu">Menu</button></div>`)}
+  else if(m==='inf'){const n=S.turn,rec=n>save.inf;if(rec){save.inf=n;persist()}
+    modal(`<h2>Les briques ont touché le sol</h2><div class="big">Tour ${n}</div><p class="sub">${rec?'Nouveau record !':'Record : tour '+save.inf}</p><div class="row"><button class="btn" data-a="retry">Rejouer</button><button class="btn alt" data-a="menu">Menu</button></div>`)}
+  else{const n=S.score,rec=n>save.chr;if(rec){save.chr=n;persist()}
+    modal(`<h2>${S.over==='time'?'Temps écoulé !':'Les briques ont touché le sol'}</h2><div class="big">${fmt(n)} points</div><p class="sub">${rec?'Nouveau record !':'Record : '+fmt(save.chr)+' points'}</p><div class="row"><button class="btn" data-a="retry">Rejouer</button><button class="btn alt" data-a="menu">Menu</button></div>`)}}
+function menu(){S=null;paused=false;$('recall').hidden=$('fast').hidden=true;
+  const tot=Object.values(save.camp.st).reduce((a,b)=>a+b,0),chips=Object.entries(BALLS).map(([k,c])=>`<button class="chip" data-a="ball" data-b="${k}" aria-label="Billes ${k}" aria-pressed="${save.ball===k}" style="background:${c==='arc'?'conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)':c}"></button>`).join('');
+  modal(`<h1>Pluie <span class="d">de</span> Billes</h1><p class="sub">Visez, lâchez la rafale, cassez tout.</p>
+  <div class="modes">
+   <button class="mode" data-a="camp"><span class="ic" style="background:#4f7cff">▦</span><span><b>Campagne</b><small>Des formes variées, 3 tirs pour tout casser</small></span><span class="rec">Niv. ${save.camp.lv}<br>★ ${tot}</span></button>
+   <button class="mode" data-a="pz"><span class="ic" style="background:#e8434b">◎</span><span><b>Une seule rafale</b><small>Un seul tir : trouvez l'angle parfait</small></span><span class="rec">N° ${save.pz.lv}</span></button>
+   <button class="mode" data-a="inf"><span class="ic" style="background:#3ddc84">↓</span><span><b>Sans fin</b><small>Une rangée descend à chaque tour</small></span><span class="rec">Record<br>tour ${save.inf}</span></button>
+   <button class="mode" data-a="chr"><span class="ic" style="background:#ffc93c;color:#3a2a00">⏱</span><span><b>Contre la montre</b><small>60 secondes pour marquer un max de points</small></span><span class="rec">Record<br>${fmt(save.chr)}</span></button>
+  </div>
+  <div class="row"><button class="btn alt sm" data-a="lvls" data-m="camp">Niveaux de campagne</button><button class="btn alt sm" data-a="lvls" data-m="pz">Choisir une rafale</button></div>
+  <p class="lab">Couleur des billes</p><div class="chips">${chips}</div>`)}
+function levels(m){const lv=m==='camp'?save.camp.lv:save.pz.lv,n=Math.max(25,Math.ceil((lv+4)/5)*5);let h='';
+  for(let L=1;L<=n;L++){const lock=L>lv,st=m==='camp'?save.camp.st[L]||0:(save.pz.ok[L]?1:0);h+=`<button class="lv" data-a="${m}" data-l="${L}" ${lock?'disabled':''}>${L}<small>${m==='camp'?'★'.repeat(st):st?'✓':''}</small></button>`}
+  modal(`<h2>${m==='camp'?'Campagne':'Une seule rafale'}</h2><div class="grid">${h}</div><div class="row"><button class="btn alt" data-a="menu">Retour</button></div>`)}
+
+/* outils de test */
+window.__pb={get S(){return S},set S(v){S=v},start,fire,step,recall,menu,save,bricksLeft,FB,W,H,VER};
+fit();menu();requestAnimationFrame(frame);
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>

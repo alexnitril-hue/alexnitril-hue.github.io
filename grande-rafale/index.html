@@ -84,7 +84,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='10.1';
+const VER='11';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -163,11 +163,11 @@ function genLevel(L,fails){
       for(let i=0;i<3;i++)obj.push({t:'card',k:ks[i],x:wx+(i-1)*.29,zw:z+1.8,w:.15,hp:0,st:0,ft:0,gid:id,v:Math.round(2+Math.min(L,40)/8+p*3)});
       wave(z+5,wx>0?-.5:.5,3+R()*3|0,p);z+=11;continue}
     /* dernière ligne droite : obstacles et vagues jusqu'au boss */
-    if(rushes.length&&z>=rushes[0]){rushes.shift();const sd=R()<.5?-1:1,ne=Math.round(8+Math.min(L,40)*.4);obst(z+2,sd*.5,p);wave(z+4,-sd*.45,ne,p);obst(z+9,-sd*.4,p);wave(z+11,sd*.4,ne,p);obst(z+16,sd*.1,p);wave(z+18,-sd*.3,ne,p);wave(z+23,sd*.3,ne,p);z+=26;continue}
+    if(rushes.length&&z>=rushes[0]){rushes.shift();const sd=R()<.5?-1:1,ne=Math.round(10+Math.min(L,40)*.6);for(let k=0;k<5;k++){obst(z+2+k*7,(k%2?-sd:sd)*(.15+R()*.4),p,3);wave(z+4+k*7,(k%2?sd:-sd)*.4,ne,p)}z+=36;continue}
     /* foule compacte : un bloc serré d'ennemis plus faibles qui avance d'un seul tenant */
-    if(packs.length&&z>=packs[0]){packs.shift();const n=Math.round(Math.min(150,28+Math.min(L,40)*4.8)),cx=R()*.44-.22,cols=8;
+    if(packs.length&&z>=packs[0]){packs.shift();const n=Math.round(Math.min(260,56+Math.min(L,40)*9.6)),cx=R()*.3-.15,cols=10;
       for(let i=0;i<n;i++){const r=R(),t=r<.15&&L>=2?'brute':r<.3&&L>=2?'runner':'grunt',e=EN[t],h=3*e.hp*hm*.21*Math.min(1,.55+.045*L),c=i%cols,rw=Math.floor(i/cols);
-        obj.push({t:'en',ty:t,x:clamp(cx+(c-(cols-1)/2)*.095+(rw%2)*.047+(R()-.5)*.03,-.9,.9),zw:z+rw*.62+R()*.15,w:e.w,hp:h,mx:h,sp:1.1,kill:e.kill,c:e.c*.2,st:.12,ph:R()*7,vr:R()*8|0})}
+        obj.push({t:'en',ty:t,x:clamp(cx+(c-(cols-1)/2)*.088+(rw%2)*.044+(R()-.5)*.03,-.9,.9),zw:z+rw*.62+R()*.15,w:e.w,hp:h,mx:h,sp:1.1,kill:e.kill,c:e.c*.2,st:.12,ph:R()*7,vr:R()*8|0})}
       if(R()<.75){const sd=cx>0?-1:1;obj.push({t:'mcard',hp:0,x:sd*.76,zw:z+Math.ceil(n/cols)*.31,w:.26,op:R()<.3?'×':'+',v:0});const m=obj[obj.length-1];m.v=m.op==='×'?1.5:Math.round(3+Math.min(L,40)/8+p*3)}
       z+=Math.ceil(n/cols)*.62+8;continue}
     /* carte multiplicatrice de tireurs sur un côté, une vague arrive de l'autre */
@@ -182,12 +182,12 @@ function genLevel(L,fails){
     {const cx=R()*1.5-.75;if(R()<.45){const r=R(),ty=r<.45?'rock':r<.8||L<2?'car':'truck',B=BLK[ty],x=clamp(cx+(cx>0?-.55:.55),-.75,.75),hp=Math.round(B.hp*hm*(.8+R()*.4));obj.push({t:ty,x,zw:z-2,w:B.w,hp,mx:hp,cv:R()<B.pc?B.cv+(R()*3|0):0,vr:R()*2|0})}
     wave(z,cx,Math.round(3+R()*4+p*7+Math.min(L,40)/5),p)}z+=7+R()*4;
   }
-  function obst(z,x,p){const hm=G*(.5+5*p+6*p*p),r=R(),ty=r<.42?'rock':r<.8||L<2?'car':'truck',B=BLK[ty],hp=Math.round(B.hp*hm*(.8+R()*.4));obj.push({t:ty,x:clamp(x,-.75,.75),zw:z,w:B.w,hp,mx:hp,cv:R()<B.pc?B.cv+(R()*3|0):0,vr:R()*2|0})}
+  function obst(z,x,p,m){const hm=G*(.5+5*p+6*p*p)*(m||1),r=R(),ty=r<.42?'rock':r<.8||L<2?'car':'truck',B=BLK[ty],hp=Math.round(B.hp*hm*(.8+R()*.4));obj.push({t:ty,x:clamp(x,-.75,.75),zw:z,w:B.w,hp,mx:hp,cv:R()<B.pc?B.cv+(R()*3|0):0,vr:R()*2|0})}
   function wave(z,cx,n,p){const hm=G*(.5+5*p+6*p*p);
     for(let i=0;i<n;i++){const t=pickT(),e=EN[t],a=i*2.4,r=.09*Math.sqrt(i);
       obj.push({t:'en',ty:t,x:clamp(cx+Math.cos(a)*r,-.9,.9),zw:z+Math.sin(a)*r*3+R()*.6,w:e.w,hp:3*e.hp*hm,mx:3*e.hp*hm,sp:e.sp*(.9+R()*.2),kill:e.kill,c:e.c,st:e.st,ph:R()*7,vr:R()*8|0})}}
   for(const o of obj)if(o.t==='en')o.zw*=1+o.sp/VS;
-  obj.sort((a,b)=>a.zw-b.zw);const len=zEnd+8;
+  obj.sort((a,b)=>a.zw-b.zw);const len=zEnd-12;
   /* décor des bords */
   const props=[];for(let z=-4;z<len+60;z+=2.2+R()*2.6)props.push({s:R()<.5?-1:1,x:1.3+R()*1.1,zw:z,v:R()});
   return{L,th,len,obj,props,boss:{hp:2400*G*Math.min(1,.6+.1*L),c:60}};
@@ -201,7 +201,7 @@ function mkGate(R,L,p,z){
   const bad=()=>R()<.35?{op:'÷',v:2}:{op:'−',v:2+(R()*big*.8|0)};
   let o=R()<.6?[good(),bad()]:[good(),good()];if(R()<.5)o.reverse();
   if(L>=2&&R()<.35){const i=o[0].op==='+'?0:o[1].op==='+'?1:-1;if(i>=0)o[i]={op:'+',v:Math.round(big*1.8),tr:1}}
-  return{t:'gate',zw:z,o,acc:[0,0],th:Math.max(3,Math.round(5*hpG(L)*(1+4*p))),used:false};
+  return{t:'gate',zw:z,o,acc:[0,0],th:Math.max(3,Math.round(3.5*hpG(L)*(1+4*p))),used:false};
 }
 
 /* ---------- état de la partie ---------- */
@@ -253,7 +253,7 @@ function update(dt){
       if(b.w.ex){boom(b.x,hz,.8);for(const o of tg)if(o!==hit&&o.hp>0&&Math.abs(o.x-b.x)<b.w.ex+o.w/2&&Math.abs(o.zw-S.dist-hz)<2.4)damage(o,b.d*.6,o.x,o.zw-S.dist)}
       if(b.w.pr){(b.h=b.h||[]).push(hit);if(b.h.length<6)continue}
       S.bul.splice(i,1);continue}
-    if(b.z>(b.w.rg||ZF)||Math.abs(b.x)>1.3)S.bul.splice(i,1);
+    if(b.z>(b.w.rg||36)||Math.abs(b.x)>1.3)S.bul.splice(i,1);
   }
   /* ennemis */
   for(const o of S.obj){
@@ -1293,8 +1293,8 @@ const ROOT=new T3.Matrix4(),_sc=new T3.Vector3(),_up=new T3.Vector3(0,1,0);
 function rootAt(X,Y,Z,yaw,s){_q.setFromAxisAngle(_up,yaw);_sc.set(s,s,s);_v2.set(X,Y,Z);return ROOT.compose(_v2,_q,_sc)}
 GB.sphQ=new T3.SphereGeometry(1,6,4);GB.hsphQ=new T3.SphereGeometry(1,6,2,0,Math.PI*2,0,Math.PI/2);GB.capQ=new T3.CapsuleGeometry(.5,1,1,5);GB.torQ=new T3.TorusGeometry(1,.22,3,6);GB.ringQ=new T3.TorusGeometry(1,.035,3,8);GB.cylQ=new T3.CylinderGeometry(1,1,1,6);GB.coneQ=new T3.ConeGeometry(1,1,6);
 const LODM={sph:'sphQ',sphH:'sphQ',sphM:'sphQ',sphL:'sphQ',sphX:'sphQ',hsph:'hsphQ',hsphM:'hsphQ',hsphL:'hsphQ',hsphX:'hsphQ',cap:'capQ',capM:'capQ',capL:'capQ',capX:'capQ',tor:'torQ',torM:'torQ',torL:'torQ',torX:'torQ',ring:'ringQ',ringX:'ringQ',cyl:'cylQ',cylM:'cylQ',cylL:'cylQ',cone:'coneQ',coneM:'coneQ',tap:'tapL',tapM:'tapL',rbx:'box',rbxL:'box'};
-function enKindLo(th,ty){return kind(th.n+'|'+ty+'_lo',()=>{const [p0,r]=enemyParts(th,ty),_s=new T3.Vector3(),p=p0.filter(q=>{_s.setFromMatrixScale(q.M);return Math.max(_s.x,_s.y,_s.z)>.075});for(const q of p)if(LODM[q.g]&&GB[LODM[q.g]])q.g=LODM[q.g];return[p,r]},ty==='giant'?20:ty==='grunt'?300:ty==='runner'?170:ty==='crawler'||ty==='brute'?120:64)}
-function enKind(th,ty,bi){return ty==='mb'?kind(th.n+'|mb'+bi,()=>bossParts(TH[bi]),3):kind(th.n+'|'+ty,()=>enemyParts(th,ty),ty==='giant'?20:ty==='grunt'?260:ty==='runner'?170:ty==='crawler'||ty==='brute'?110:64)}
+function enKindLo(th,ty,far){return kind(th.n+'|'+ty+(far?'_lo2':'_lo'),()=>{const [p0,r]=enemyParts(th,ty),_s=new T3.Vector3(),p=p0.filter(q=>{_s.setFromMatrixScale(q.M);return Math.max(_s.x,_s.y,_s.z)>(far?.13:.075)});for(const q of p)if(LODM[q.g]&&GB[LODM[q.g]])q.g=LODM[q.g];return[p,r]},ty==='giant'?20:ty==='grunt'?480:ty==='runner'?260:ty==='crawler'||ty==='brute'?200:96)}
+function enKind(th,ty,bi){return ty==='mb'?kind(th.n+'|mb'+bi,()=>bossParts(TH[bi]),3):kind(th.n+'|'+ty,()=>enemyParts(th,ty),ty==='giant'?20:ty==='grunt'?300:ty==='runner'?200:ty==='crawler'||ty==='brute'?110:64)}
 const ENSC={giant:2.28,runner:1.43,tank:1.57,flyer:1.34,mb:2.88,brute:1.66,shield:1.5,crawler:1.94,grunt:1.5};
 /* ART:HOOKS (pose et variante d'apparence par ennemi) */
 function enPose(ty,P,o){const t=S.t,ph=o.ph||0;
@@ -1364,7 +1364,7 @@ function draw(){
   /* ennemis et boss */
   const flash=o=>{const w=o.fl>0;if(o.fl!==undefined)o.fl-=1/60;return w?2.4:1};
   for(const o of S.obj){const z=o.zw-S.dist;if(z>ZF||z<-4)continue;
-    if(o.t==='en'){if(o.hp<=0)continue;const ty=o.ty,k=z>16&&ty!=='mb'?enKindLo(th,ty):enKind(th,ty,o.bi),X=o.x*XW,Z=-z*ZS,fly=ty==='flyer',Y=fly?2.3+Math.sin(S.t*5+o.ph)*.3:0;
+    if(o.t==='en'){if(o.hp<=0)continue;const ty=o.ty,k=z>16&&ty!=='mb'?enKindLo(th,ty,z>28):enKind(th,ty,o.bi),X=o.x*XW,Z=-z*ZS,fly=ty==='flyer',Y=fly?2.3+Math.sin(S.t*5+o.ph)*.3:0;
       const P=walk(S.t*(ty==='runner'?13:8)+o.ph,ty==='runner'?.75:ty==='giant'?.4:.5);if(fly){P[4][0]=P[5][0]=.25;P[6][0]=P[7][0]=.5;const f=Math.sin(S.t*16+o.ph)*.75;P[13][2]=f;P[14][2]=-f;P[13][1]=P[14][1]=0}
       enPose(ty,P,o);
       if(ty==='mb'&&k.r.lean){P[2][0]+=k.r.lean;P[3][0]-=k.r.lean*.85}

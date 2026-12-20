@@ -93,7 +93,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='14.2';
+const VER='14.3';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -198,6 +198,10 @@ function genLevel(L,fails){
   function wave(z,cx,n,p){const hm=G*(.5+5*p+6*p*p);
     for(let i=0;i<n;i++){const t=pickT(),e=EN[t],a=R()*6.283,r=.09*Math.sqrt(i)*(.45+R()*.9);
       obj.push({t:'en',ty:t,x:clamp(cx+Math.cos(a)*r,-.9,.9),zw:z+Math.sin(a)*r*3+R()*1.1,w:e.w,hp:3*e.hp*hm,mx:3*e.hp*hm,sp:e.sp*(.85+R()*.3),kill:e.kill,c:e.c,st:e.st,ph:R()*7,vr:R()*8|0})}}
+  /* charges : de petits groupes voisins se détacheront de la foule pour foncer sur l'escouade */
+  {const CH={grunt:1,runner:1,brute:1,dog:1},es=obj.filter(o=>o.t==='en'&&CH[o.ty]&&o.zw>40),fr=Math.min(.09,.035+L*.004);let cg=0;
+   for(const s of es){if(s.cg||R()>fr)continue;const id=++cg,td=8+R()*9,cb=2.2+R()*.9,m=3+(R()*4|0),d=o=>Math.abs(o.zw-s.zw)+Math.abs(o.x-s.x)*4;
+     for(const o of es.filter(o=>!o.cg&&Math.abs(o.zw-s.zw)<2.2&&Math.abs(o.x-s.x)<.28).sort((a,b)=>d(a)-d(b)).slice(0,m)){o.cg=id;o.ctd=td;o.cb=cb}}}
   for(const o of obj)if(o.t==='en')o.zw*=1+o.sp/VS;
   obj.sort((a,b)=>a.zw-b.zw);const len=zEnd-12;
   /* décor des bords */
@@ -274,6 +278,8 @@ function update(dt){
   for(const o of S.obj){
     if(o.t!=='en'||o.hp<=0)continue;
     o.zw-=o.sp*dt;const oz=o.zw-S.dist;
+    if(o.cg){const C=S.chOn||(S.chOn={});if(!C[o.cg]&&oz<o.ctd&&oz>2)C[o.cg]=1;if(C[o.cg]&&!o.chg){o.chg=1;burst(o.x,oz,'#a89a86',4,.6)}
+      if(o.chg){o.zw-=o.sp*(o.cb-1)*dt;o.x+=clamp(S.cx-o.x,-1,1)*.45*dt}}
     if(oz<24){o.x+=clamp(S.cx-o.x,-1,1)*o.st*dt;if(o.ty==='flyer')o.x+=Math.sin(S.t*2.4+o.ph)*.35*dt;else if(o.ty!=='mb')o.x+=Math.sin(S.t*(.9+(o.ph*.37)%1.3)+o.ph)*(.03+(o.ph*.61)%.09)*dt;o.x=clamp(o.x,-.93,.93)}
     if(o.ty==='mb'&&!o.ann&&oz<42){o.ann=1;toast('Mini-boss : '+TH[o.bi].boss+' !',1800)}
     if(oz<=S.front+.25&&oz>-1&&Math.abs(o.x-S.cx)<S.r+o.w/2){o.hp=0;o.dead=1;lose(o.kp?Math.max(o.kill,Math.ceil(S.N*o.kp)):o.kill,o.x,oz);if(o.kp){boom(o.x,oz,2);S.shake=.4}}
@@ -1701,7 +1707,7 @@ function draw(){
   for(const o of S.obj){const z=o.zw-S.dist;if(z>ZF||z<-4)continue;
     if(o.t==='en'){if(o.hp<=0)continue;const ty=o.ty,k=z>16&&ty!=='mb'?enKindLo(th,ty,z>28):enKind(th,ty,o.bi),X=o.x*XW,Z=-z*ZS,fly=ty==='flyer',Y=fly?2.3+Math.sin(S.t*5+o.ph)*.3:0;
       const P=walk(S.t*(ty==='runner'?13:8)+o.ph,ty==='runner'?.75:ty==='giant'?.4:.5);if(fly){P[4][0]=P[5][0]=.25;P[6][0]=P[7][0]=.5;const f=Math.sin(S.t*16+o.ph)*.75;P[13][2]=f;P[14][2]=-f;P[13][1]=P[14][1]=0}
-      enPose(ty,P,o,k);
+      enPose(o.chg&&ty!=='dog'?'runner':ty,P,o,k);
       if(ty==='mb'&&k.r.lean){P[2][0]+=k.r.lean;P[3][0]-=k.r.lean*.85}
       if(o.fl>0){P[2][0]-=.3;P[3][0]-=.25;P[8][0]-=.3;P[9][0]-=.3}
       const yaw=Math.atan2((S.cx-o.x)*XW,Math.max(1,z*ZS))*.6;enAdd(k,o,rootAt(X,Y,Z,yaw,ENSC[ty]||1),P,flash(o));const sw=ty==='mb'?3.2:ty==='giant'?1.6:1;shadow(X,Z,sw,sw)}

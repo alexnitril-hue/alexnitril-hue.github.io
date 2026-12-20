@@ -84,7 +84,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='10';
+const VER='10.1';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -133,14 +133,14 @@ function genLevel(L,fails){
   const gates=[],crates=[];
   const lanes=[],walls=[];let gid=0;const mcs=[],packs=[];
   /* déroulé du niveau : chaque séquence arrive à son tour, le boss juste après */
-  const EV=L>=6?['gate','lane','crate','pack','wall','gate','mini','pack','crate']:['gate','lane','gate','crate','pack','wall','mcard','gate'];
-  const QS={gate:gates,crate:crates,mini:minis,lane:lanes,wall:walls,pack:packs,mcard:mcs};let ei=0,zEnd=44;
+  const EV=L>=6?['gate','lane','crate','pack','wall','gate','mini','pack','crate','rush']:['gate','lane','gate','crate','pack','wall','mcard','gate','rush'];if(L>=2&&L<6)EV.splice(7,0,'pack');
+  const rushes=[];const QS={gate:gates,crate:crates,mini:minis,lane:lanes,wall:walls,pack:packs,mcard:mcs,rush:rushes};let ei=0,zEnd=44;
   let tier=Math.min(5,1+Math.floor(L/6));
   /* départ en douceur : trois barils faciles avant la première vague */
   const s0=R()<.5?-1:1;obj.push({t:'bar',x:s0*.35,zw:12,w:.43,hp:Math.round(4*G),mx:Math.round(4*G),rew:3},{t:'bar',x:-s0*.3,zw:20,w:.43,hp:Math.round(6*G),mx:Math.round(6*G),rew:4},{t:'bar',x:s0*.2,zw:28,w:.43,hp:Math.round(9*G),mx:Math.round(9*G),rew:5});
   wave(36,R()*1.2-.6,2+Math.min(3,L>>1),.03);
   for(let z=44;;){
-    if(!(gates.length||crates.length||minis.length||lanes.length||walls.length||packs.length||mcs.length)){if(ei>=EV.length){zEnd=z;break}QS[EV[ei++]].push(z)}
+    if(!(gates.length||crates.length||minis.length||lanes.length||walls.length||packs.length||mcs.length||rushes.length)){if(ei>=EV.length){zEnd=z;break}QS[EV[ei++]].push(z)}
     const p=Math.min(1,z/lenE),hm=G*(.5+5*p+6*p*p);
     if(gates.length&&z>=gates[0]){gates.shift();if(R()<.5)obst(z-5,R()*1.2-.6,p);obj.push(mkGate(R,L,p,z));z+=9;continue}
     if(crates.length&&z>=crates[0]){crates.shift();const x=(R()*1.3-.65);obj.push({t:'crate',x,zw:z,w:.46,hp:Math.round(22*hm*(1+tier*.6)),tier:Math.min(WP.length-1,tier++)});obj[obj.length-1].mx=obj[obj.length-1].hp;
@@ -162,6 +162,8 @@ function genLevel(L,fails){
       const ks=['men','wp','coin','rf'];for(let i=3;i>0;i--){const j=R()*(i+1)|0,t=ks[i];ks[i]=ks[j];ks[j]=t}
       for(let i=0;i<3;i++)obj.push({t:'card',k:ks[i],x:wx+(i-1)*.29,zw:z+1.8,w:.15,hp:0,st:0,ft:0,gid:id,v:Math.round(2+Math.min(L,40)/8+p*3)});
       wave(z+5,wx>0?-.5:.5,3+R()*3|0,p);z+=11;continue}
+    /* dernière ligne droite : obstacles et vagues jusqu'au boss */
+    if(rushes.length&&z>=rushes[0]){rushes.shift();const sd=R()<.5?-1:1,ne=Math.round(8+Math.min(L,40)*.4);obst(z+2,sd*.5,p);wave(z+4,-sd*.45,ne,p);obst(z+9,-sd*.4,p);wave(z+11,sd*.4,ne,p);obst(z+16,sd*.1,p);wave(z+18,-sd*.3,ne,p);wave(z+23,sd*.3,ne,p);z+=26;continue}
     /* foule compacte : un bloc serré d'ennemis plus faibles qui avance d'un seul tenant */
     if(packs.length&&z>=packs[0]){packs.shift();const n=Math.round(Math.min(150,28+Math.min(L,40)*4.8)),cx=R()*.44-.22,cols=8;
       for(let i=0;i<n;i++){const r=R(),t=r<.15&&L>=2?'brute':r<.3&&L>=2?'runner':'grunt',e=EN[t],h=3*e.hp*hm*.21*Math.min(1,.55+.045*L),c=i%cols,rw=Math.floor(i/cols);
@@ -184,6 +186,7 @@ function genLevel(L,fails){
   function wave(z,cx,n,p){const hm=G*(.5+5*p+6*p*p);
     for(let i=0;i<n;i++){const t=pickT(),e=EN[t],a=i*2.4,r=.09*Math.sqrt(i);
       obj.push({t:'en',ty:t,x:clamp(cx+Math.cos(a)*r,-.9,.9),zw:z+Math.sin(a)*r*3+R()*.6,w:e.w,hp:3*e.hp*hm,mx:3*e.hp*hm,sp:e.sp*(.9+R()*.2),kill:e.kill,c:e.c,st:e.st,ph:R()*7,vr:R()*8|0})}}
+  for(const o of obj)if(o.t==='en')o.zw*=1+o.sp/VS;
   obj.sort((a,b)=>a.zw-b.zw);const len=zEnd+8;
   /* décor des bords */
   const props=[];for(let z=-4;z<len+60;z+=2.2+R()*2.6)props.push({s:R()<.5?-1:1,x:1.3+R()*1.1,zw:z,v:R()});

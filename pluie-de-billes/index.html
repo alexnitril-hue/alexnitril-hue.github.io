@@ -197,7 +197,7 @@ function startChr(seed){const G=[];for(let i=0;i<ROWS;i++)G.push(new Array(COLS)
 /*ENDENGINE*/
 
 /* ---------- interface ---------- */
-const VER='1';
+const VER='2';
 const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),M=$('M'),MC=$('MC');
 const KEY='pluie-de-billes';
 let save;try{save=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){save={}}
@@ -256,7 +256,8 @@ function draw(){ctx.setTransform(sc*dpr,0,0,sc*dpr,0,0);
   /* éclats */
   for(const p of parts){ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle=p.c;ctx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}ctx.globalAlpha=1;
   /* visée */
-  if(aim&&S.phase==='aim'){const pts=aimPath();for(let k=0;k<pts.length;k++){const a=1-k/pts.length;ctx.fillStyle=`rgba(255,255,255,${.85*a})`;ctx.beginPath();ctx.arc(pts[k][0],pts[k][1],3.2*a+1,0,7);ctx.fill()}}
+  if(aim&&S.phase==='aim'){const pts=aimPath(),n=pts.length;for(let k=0;k<n;k++){const a=1-.6*k/n;ctx.fillStyle=`rgba(255,255,255,${.9*a})`;ctx.beginPath();ctx.arc(pts[k][0],pts[k][1],1.6+1.8*a,0,7);ctx.fill()}
+    if(pts.end){ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(pts.end[0],pts.end[1],BR+3,0,7);ctx.stroke()}}
   /* lanceur */
   const lb=bc==='arc'?'#fff':bc;
   if(S.phase==='aim'){ctx.fillStyle=lb;ctx.beginPath();ctx.arc(S.lx,FB-BR,BR+1.5,0,7);ctx.fill();txt('×'+S.balls,clampN(S.lx,FX+30,FX+FW-30),FB+16,16,'#fff')}
@@ -274,7 +275,8 @@ function draw(){ctx.setTransform(sc*dpr,0,0,sc*dpr,0,0);
 
 /* trajectoire de visée : une bille fantôme, sans dégâts */
 function aimPath(){const a=aimAng();if(a===null)return[];const b={x:S.lx,y:FB-BR,vx:Math.cos(a)*V,vy:Math.sin(a)*V},pts=[];let nb=0,len=0;
-  for(let k=0;k<900&&len<760;k++){const px=b.x,py=b.y,r=moveBall(S,b,1/240,false);len+=Math.hypot(b.x-px,b.y-py);if(r)nb++;if(nb>=2||b.y>FB-BR)break;if(k%4===0)pts.push([b.x,b.y])}return pts}
+  /* trajectoire complète : jusqu'au retour de la bille au sol (bornée pour éviter les boucles infinies) */
+  for(let k=0;k<6000&&len<5200;k++){const px=b.x,py=b.y;moveBall(S,b,1/240,false);len+=Math.hypot(b.x-px,b.y-py);if(b.vy>0&&b.y>=FB-BR-.5){pts.end=[b.x,FB-BR];break}if(k%4===0)pts.push([b.x,b.y])}return pts}
 function aimAng(){if(!aim)return null;const dy=aim.y-(FB-BR),dx=aim.x-S.lx;if(aim.y>FB-20)return null;let a=Math.atan2(dy,dx);const lo=-Math.PI+.14,hi=-.14;if(a>0)a=a>Math.PI/2?lo:hi;return clampN(a,lo,hi)}
 
 /* ---- boucle ---- */

@@ -93,7 +93,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='20';
+const VER='21';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -327,7 +327,7 @@ function update(dt){
       if(b.w.ex){boom(b.x,hz,.8);for(const o of tg)if(o!==hit&&o.hp>0&&Math.abs(o.x-b.x)<b.w.ex+o.w/2&&Math.abs(o.zw-S.dist-hz)<2.4)damage(o,b.d*.6,o.x,o.zw-S.dist)}
       if(b.w.pr){(b.h=b.h||[]).push(hit);if(b.h.length<6)continue}
       S.bul.splice(i,1);continue}
-    if(b.z>(b.w.rg||15)||Math.abs(b.x)>1.3)S.bul.splice(i,1);
+    if(b.z>(b.w.rg||18)||Math.abs(b.x)>1.3)S.bul.splice(i,1);
   }
   /* ennemis */
   for(const o of S.obj){

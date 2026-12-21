@@ -93,7 +93,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='18';
+const VER='19';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -493,7 +493,7 @@ R3.shadowMap.type=T3.PCFSoftShadowMap;sun.position.set(-14,30,8);sun.target.posi
 let SHON=false;function setShadows(on){on=!!on;if(on===SHON&&R3.shadowMap.enabled===on)return;SHON=on;R3.shadowMap.enabled=on;sun.castShadow=on;scene.traverse(o=>{if(o.material)for(const m of[].concat(o.material))m.needsUpdate=true})}
 scene.fog=new T3.Fog('#ffffff',GFAR*.5,GFAR-6);
 const _v=new T3.Vector3(),_v2=new T3.Vector3(),_q=new T3.Quaternion(),_e=new T3.Euler(),_one=new T3.Vector3(1,1,1),_m=new T3.Matrix4(),_L=new T3.Matrix4(),_R=new T3.Matrix4(),_c=new T3.Color();
-const CAMP={y:7,z:6.5,lz:14,fov:52,ly:0},CAMS={haut:{y:7,z:6.5,lz:14,fov:52,ly:0},sol:{y:4,z:9,lz:24,fov:54,ly:.6}};
+const CAMP={y:9.5,z:11,lz:11,fov:46,ly:0},CAMS={haut:{y:9.5,z:11,lz:11,fov:46,ly:0},sol:{y:4,z:9,lz:24,fov:54,ly:.6}};
 function camSet(){const a=W/H;cam.aspect=a;cam.fov=CAMP.fov*(a<.5?1:.92);cam.position.set(0,CAMP.y,CAMP.z);cam.lookAt(0,CAMP.ly||0,-CAMP.lz);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
 /* ---------- projection d'un point de la piste vers l'écran (pour les chiffres et le HUD) ---------- */
 let CAMD0=1;
@@ -1861,7 +1861,7 @@ function enAdd(k,o,root,P,tint){const v=o.vr,vp=k.r.vp;
     if(P&&!on){P[2][0]-=.22*q;P[3][0]-=.2*q;P[8][0]-=.35*q;P[9][0]-=.35*q;P[10][0]-=.3*q;P[11][0]-=.3*q}}
   if(v===undefined||!vp){k.add(root,P,tint);return}
   /* lisibilité : ennemis plus grands (un peu moins dans les foules serrées), mini-géants ×1,35, légère surbrillance ; geste d'arme des mini-géants */
-  if((o.ty||o.en)!=='mb'){const g=(o.pk?1.07:1.13)*(o.mg?1.35:1);_evs.set(g,g,g);root.scale(_evs);tint=(tint||1)*1.08}
+  if((o.ty||o.en)!=='mb'){const g=(o.pk?1.42:1.55)*(o.mg?1.35:1);_evs.set(g,g,g);root.scale(_evs);tint=(tint||1)*1.08}
   if(o.mg&&o.t==='en'&&P){const s=Math.sin(S.t*3.1+(o.ph||0)),c=Math.max(0,s),wi=k.r.zb?v%3:(v&1?3:0);
     if(wi===2){P[8][0]=P[9][0]=-1.15+.06*Math.sin(S.t*40);P[10][0]=P[11][0]=-.75;P[8][2]=.4;P[9][2]=-.4}
     else if(wi===3){P[8][0]=-1;P[10][0]=-1.2;P[8][2]=.3;P[9][0]=-.25+.15*s;P[11][0]=-.3}
@@ -1934,14 +1934,14 @@ function draw(){
   /* escouade */
   const SK=[kind('sold',()=>soldierParts(0),100),kind('sold2',()=>soldierParts(1),100)],mv=run&&!S.boss;
   let aX=null,aZ=0;{let bz=1e9;for(const o of S.obj){if(o.t==='gate'||o.hp<=0)continue;const z=o.zw-S.dist;if(z>1&&z<22&&z<bz){bz=z;aX=o.x;aZ=z}}const b=S.boss;if(b&&b.hp>0&&b.zw-S.dist<bz){aX=b.x;aZ=b.zw-S.dist}}
-  for(const s of S.soldiers){const X=(S.cx+s.ox)*XW,Z=-s.oz*ZS,sc=(1+Math.max(0,s.born)*.6)*(s.hs||1)*1.1,ph=S.t*9*(s.sf||1)+s.ph;const P=gait(POSE,mv?ph/(2*PI):0,mv?.42+((s.sf||1)-.9)*.4:0,{r:SK[0].r,crouch:mv?.14:.06,lean:mv?.08:.02,tw:.035,arm:0,ph:s.ph});
+  for(const s of S.soldiers){const X=(S.cx+s.ox)*XW,Z=-s.oz*ZS,sc=(1+Math.max(0,s.born)*.6)*(s.hs||1)*0.85,ph=S.t*9*(s.sf||1)+s.ph;const P=gait(POSE,mv?ph/(2*PI):0,mv?.42+((s.sf||1)-.9)*.4:0,{r:SK[0].r,crouch:mv?.14:.06,lean:mv?.08:.02,tw:.035,arm:0,ph:s.ph});
     P[8][0]=-1.25;P[8][2]=.35;P[10][0]=-.5;P[9][0]=-1.05;P[9][2]=-.15;P[11][0]=-.85;P[2][0]+=mv?.06:.03;
     if(!mv){P[4][2]=-.07;P[5][2]=.07;P[13][2]=.07;P[14][2]=-.07;P[1][2]=.03*Math.sin(S.t*.4+s.ph);P[2][2]=-P[1][2]}
     if(aX!==null)P[2][1]=-clamp(Math.atan2((aX-S.cx-s.ox)*XW,Math.max(.5,(aZ-s.oz)*ZS)),-.6,.6);
     P[3][1]=Math.sin(S.t*.6+s.ph*2)*.4*Math.max(0,Math.sin(S.t*.27+s.ph))-P[2][1]*.3;P[3][0]=-.04;
     if(s.mf>0){P[2][0]-=.06;P[8][0]+=.1;P[9][0]+=.1}
     SK[s.v||0].add(rootAt(X,0,Z,Math.PI,sc),P,1,SKT[s.sk||0]);shadow(X,Z,.9,.9);
-    if(s.mf>0){s.mf-=1/60;const f=.6+Math.random()*.5;FLASH.add(X-.11-Math.sin(P[2][1])*1.05,1.4,Z-1.05,f,1,1,1,1)}}
+    if(s.mf>0){s.mf-=1/60;const f=.6+Math.random()*.5;FLASH.add(X-(.11+Math.sin(P[2][1])*1.05)*sc/1.1,1.4*sc/1.1,Z-1.05*sc/1.1,f*.62,1,1,1,1)}}
   /* ennemis et boss */
   const flash=o=>{const w=o.fl>0;if(o.fl!==undefined)o.fl-=1/60;return w?2.4:1};
   for(const o of S.obj){const z=o.zw-S.dist;if(z>ZF||z<-4)continue;
@@ -2054,7 +2054,7 @@ function draw(){
     else if(o.t==='crate'&&o.hp>0){const q=PJ(o.x,z,1.27),k=q.k;label(fmt(Math.ceil(o.hp)),q.x,q.y,Math.max(9,21*k),'#fff');const b=PJ(o.x,z,3.42),x=b.x,y=b.y;ctx.fillStyle='#2a2d36';rr(x-12*k,y-4*k,24*k,7*k,2*k);ctx.fill();rr(x-12*k,y-1*k,7*k,10*k,2*k);ctx.fill();ctx.fillStyle=WP[Math.min(WP.length-1,Math.max(S.wp+1,o.tier))].c;ctx.fillRect(x+12*k,y-2*k,6*k,3*k)}
     else if(o.t==='gate'&&z>-1){for(let i=0;i<2;i++){const g=o.o[i];if(o.used&&o.pick!==i)continue;const q=PJ(i?.515:-.515,z,1.6),fs=Math.max(14,54*q.k)*(g.fl>0?1.35:1);label(g.op+g.v,q.x,q.y,fs,'#fff');if(g.tr){const tx=q.x-fs*(.45+.25*String(g.v).length),a=fs*.28;ctx.fillStyle='#ffd21f';ctx.strokeStyle='rgba(0,0,0,.75)';ctx.lineWidth=Math.max(2,a*.35);ctx.beginPath();ctx.moveTo(tx-a,q.y-a*.6);ctx.lineTo(tx+a,q.y-a*.6);ctx.lineTo(tx,q.y+a);ctx.closePath();ctx.stroke();ctx.fill()}}}
     else if(o.t==='en'&&o.hp>0){const big=o.ty==='mb'||o.ty==='giant'||o.mg,dm=o.hp<o.mx;if(!dm&&!big)continue;const fr=R3.info.render.frame;if(HBF!==fr){HBF=fr;HBN=0}
-      const hgt=(o.ty==='crawler'?.78:(ENSC[o.ty]||1)*(o.ty==='mb'?1:(o.pk?1.07:1.13)*(o.mg?1.35:1)))*1.98+(o.ty==='flyer'?2.3:0),q=PJ(o.x,z,hgt+.25),k=q.k;if(!big&&(k<.3||HBN>=25))continue;if(!big)HBN++;
+      const hgt=(o.ty==='crawler'?.78:(ENSC[o.ty]||1)*(o.ty==='mb'?1:(o.pk?1.42:1.55)*(o.mg?1.35:1)))*1.98+(o.ty==='flyer'?2.3:0),q=PJ(o.x,z,hgt+.25),k=q.k;if(!big&&(k<.3||HBN>=25))continue;if(!big)HBN++;
       /* jauge de vie lisible : cadre sombre, couleur du vert au rouge, PV chiffrés pour géants, mini-géants et chefs */
       const w=Math.max(22,34*k)*(o.ty==='mb'?2.6:o.ty==='giant'?1.6:o.mg?1.4:1),h=Math.max(4,6*k)*(big?1.25:1),r=clamp(o.hp/o.mx,0,1),x=q.x-w/2,y=q.y;
       if(o.ty==='mb')label(TH[o.bi].boss,q.x,y-h-11*k,Math.max(9,15*k),'#ffd0d0');
@@ -2127,12 +2127,12 @@ function ui(){const vb=$('vue');vb.textContent=save.view==='sol'?'Sol':'Haut';vb
 spdB.onclick=()=>{save.speed=save.speed===1?2:1;persist();ui();toast('Vitesse ×'+save.speed,800)};
 
 /* ---------- taille de l'écran ---------- */
-function fit(){const r=stage.getBoundingClientRect();if(!r.width)return;
+function fit(){const vv=window.visualViewport,vh=Math.round(vv?vv.height:innerHeight);if(vh>200)stage.style.height=vh+'px';const r=stage.getBoundingClientRect();if(!r.width)return;
   H=Math.round(clamp(W*r.height/r.width,700,1000));sc=Math.min(r.width/W,r.height/H);dpr=Math.min(window.devicePixelRatio||1,2);PXR=dpr*sc;resetGfx();
   camSet();R3.setPixelRatio(Math.min(dpr,Q3));R3.setSize(Math.round(W*sc),Math.round(H*sc));cv3.style.left=((r.width-W*sc)/2)+'px';cv3.style.top=((r.height-H*sc)/2)+'px';
   _v.set(0,0,-GFAR+2).project(cam);HY=Math.round((-_v.y*.5+.5)*H);CAMD0=cam.position.distanceTo(_v.set(0,1,0));curTh=null;
   cv.width=Math.round(W*sc*dpr);cv.height=Math.round(H*sc*dpr);cv.style.width=W*sc+'px';cv.style.height=H*sc+'px'}
-new ResizeObserver(fit).observe(stage);
+new ResizeObserver(fit).observe(stage);addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 
 let last=performance.now(),Q3=2,qT=0,qN=0;
 function frame(t){const rd=(t-last)/1000,dt=Math.min(.05,Math.max(0,rd));last=t;

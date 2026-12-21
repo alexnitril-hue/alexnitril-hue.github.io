@@ -93,7 +93,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='17';
+const VER='18';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -493,7 +493,7 @@ R3.shadowMap.type=T3.PCFSoftShadowMap;sun.position.set(-14,30,8);sun.target.posi
 let SHON=false;function setShadows(on){on=!!on;if(on===SHON&&R3.shadowMap.enabled===on)return;SHON=on;R3.shadowMap.enabled=on;sun.castShadow=on;scene.traverse(o=>{if(o.material)for(const m of[].concat(o.material))m.needsUpdate=true})}
 scene.fog=new T3.Fog('#ffffff',GFAR*.5,GFAR-6);
 const _v=new T3.Vector3(),_v2=new T3.Vector3(),_q=new T3.Quaternion(),_e=new T3.Euler(),_one=new T3.Vector3(1,1,1),_m=new T3.Matrix4(),_L=new T3.Matrix4(),_R=new T3.Matrix4(),_c=new T3.Color();
-const CAMP={y:9.5,z:11.5,lz:10,fov:48,ly:0},CAMS={haut:{y:9.5,z:11.5,lz:10,fov:48,ly:0},sol:{y:4,z:9,lz:24,fov:54,ly:.6}};
+const CAMP={y:7,z:6.5,lz:14,fov:52,ly:0},CAMS={haut:{y:7,z:6.5,lz:14,fov:52,ly:0},sol:{y:4,z:9,lz:24,fov:54,ly:.6}};
 function camSet(){const a=W/H;cam.aspect=a;cam.fov=CAMP.fov*(a<.5?1:.92);cam.position.set(0,CAMP.y,CAMP.z);cam.lookAt(0,CAMP.ly||0,-CAMP.lz);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
 /* ---------- projection d'un point de la piste vers l'écran (pour les chiffres et le HUD) ---------- */
 let CAMD0=1;
@@ -2072,7 +2072,7 @@ function draw(){
     if(a<c.d){x=c.x+c.vx*a;y=c.y+c.vy*a+520*a*a}else{if(c.hx===undefined){c.hx=c.x+c.vx*c.d;c.hy=c.y+c.vy*c.d+520*c.d*c.d}const u=Math.min(1,(a-c.d)/.42),e=u*u*(3-2*u);x=c.hx+(330-c.hx)*e;y=c.hy+(24-c.hy)*e;r=8-2.5*e;if(u>=1){S.cn.splice(i,1);S.cp=.16;continue}}
     ctx.save();ctx.translate(x,y);ctx.scale(Math.max(.2,Math.abs(Math.cos(a*9+c.p))),1);coinAt(0,0,r);ctx.restore()}
   if(S.cp>0)S.cp-=1/60;
-  if(S.N>0){const q=PJ(S.cx,-S.front,2.6);ctx.fillStyle='rgba(20,22,30,.72)';rr(q.x-22,q.y-12,44,22,11);ctx.fill();label(fmt(S.N),q.x,q.y-.5,15,'#fff')}
+  if(S.N>0){const q=PJ(S.cx,-S.front,2.6);q.y=Math.min(q.y,H-62);ctx.fillStyle='rgba(20,22,30,.72)';rr(q.x-22,q.y-12,44,22,11);ctx.fill();label(fmt(S.N),q.x,q.y-.5,15,'#fff')}
   if(B&&B.hp>0){const q=PJ(B.x,B.zw-S.dist,6.9);label(fmt(Math.ceil(B.hp)),q.x,q.y,Math.max(12,22*q.k),'#ff6b6b')}
   if(!VIG||VIG.h!==H){VIG=mk(W*PXR,H*PXR);const g=VIG.getContext('2d');g.scale(PXR,PXR);g.fillStyle=RG(g,W/2,H*.55,H*.3,W/2,H*.55,H*.8,['rgba(0,0,0,0)','rgba(0,0,0,.28)']);g.fillRect(0,0,W,H);VIG.h=H}
   ctx.drawImage(VIG,0,0,W,H);

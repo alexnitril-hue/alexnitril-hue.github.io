@@ -252,7 +252,7 @@ function moveBall(S,b,h,live){
         if(b.s){b.s=0;if(S.spl>0){S.spl--;const c=Math.cos(.42),s=Math.sin(.42);S.act.push({x:b.x,y:b.y,vx:b.vx*c-b.vy*s,vy:b.vx*s+b.vy*c,s:0})}}
         hitBrick(S,o,i,j,S.dm,1)}}}
   /* jamais de trajectoire presque horizontale (évite les allers-retours sans fin) */
-  if(b.vy>-V*.09&&b.vy<V*.09){b.vy=(b.vy<0?-1:1)*V*.09;const k=Math.sqrt(V*V-b.vy*b.vy);b.vx=(b.vx<0?-1:1)*k}
+  if(b.vy>-V*.055&&b.vy<V*.055){b.vy=(b.vy<0?-1:1)*V*.055;const k=Math.sqrt(V*V-b.vy*b.vy);b.vx=(b.vx<0?-1:1)*k}
   return bounce}
 
 /* avance la simulation de dt secondes (temps de jeu) */
@@ -333,7 +333,7 @@ function startChr(seed,bonus){const G=[];for(let i=0;i<ROWS;i++)G.push(new Array
 /*ENDENGINE*/
 
 /* ---------- interface ---------- */
-const VER='3';
+const VER='4';
 const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),M=$('M'),MC=$('MC');
 const KEY='pluie-de-billes';
 let save;try{save=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){save={}}
@@ -487,7 +487,7 @@ function draw(){ctx.setTransform(sc*dpr,0,0,sc*dpr,0,0);
 function aimPath(){const a=aimAng();if(a===null)return[];const b={x:S.lx,y:FB-BR,vx:Math.cos(a)*V,vy:Math.sin(a)*V},pts=[];let nb=0,len=0;
   /* trajectoire complète : jusqu'au retour de la bille au sol (bornée pour éviter les boucles infinies) */
   for(let k=0;k<6000&&len<5200;k++){const px=b.x,py=b.y;moveBall(S,b,1/240,false);len+=Math.hypot(b.x-px,b.y-py);if(b.vy>0&&b.y>=FB-BR-.5){pts.end=[b.x,FB-BR];break}if(k%4===0)pts.push([b.x,b.y])}return pts}
-function aimAng(){if(!aim)return null;const dy=aim.y-(FB-BR),dx=aim.x-S.lx;if(aim.y>FB-20)return null;let a=Math.atan2(dy,dx);const lo=-Math.PI+.14,hi=-.14;if(a>0)a=a>Math.PI/2?lo:hi;return clampN(a,lo,hi)}
+function aimAng(){if(!aim)return null;const dy=aim.y-(FB-BR),dx=aim.x-S.lx;if(aim.y>FB+34)return null;let a=Math.atan2(dy,dx);const lo=-Math.PI+.06,hi=-.06;if(a>0)a=a>Math.PI/2?lo:hi;return clampN(a,lo,hi)}
 
 /* ---- boucle ---- */
 let last=performance.now();

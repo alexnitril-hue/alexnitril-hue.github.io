@@ -93,7 +93,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='23';
+const VER='24';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -310,7 +310,7 @@ function update(dt){
   /* tirs : une rafale répartie sur les tireurs, la puissance totale ne dépend pas du nombre de balles affichées */
   if(S.rf>0)S.rf-=dt;
   const w=WP[S.wp],per=3*rateM()*(S.rf>0?1.6:1),E=Math.min(S.N*per,28+Math.min(S.N,SMAX)*.45),dmg=S.N*per*powM()*w.m*S.fm/E;
-  S.fa+=dt*E;
+  S.fa+=dt*E;if(S.fa>=1&&S.soldiers.length)SFX.shot(S.wp);
   while(S.fa>=1){S.fa--;const s=S.soldiers[Math.random()*S.soldiers.length|0];if(!s)break;s.mf=.06;
     S.bul.push({x:S.cx+s.ox,z:s.oz+.3,vx:w.sp?(Math.random()-.5)*w.sp*2:0,d:dmg,c:w.c,l:w.l,w})}
   const tg=S.obj.filter(o=>o.hp>0&&o.t!=='gate');if(S.boss&&S.boss.hp>0)tg.push(S.boss);
@@ -388,9 +388,63 @@ function updFx(dt){
   for(let i=S.jmp.length-1;i>=0;i--){const j=S.jmp[i];j.t+=dt;if(j.t>=j.T)S.jmp.splice(i,1)}
   for(let i=S.fly.length-1;i>=0;i--){const f=S.fly[i];f.t+=dt;if(f.t>=f.T&&!f.done){f.done=1;if(f.fn)f.fn()}if(f.t>=f.T+.35)S.fly.splice(i,1)}
 }
+/* ---------- sons : synthèse Web Audio (aucun fichier), activables dans Réglages ---------- */
+const SFX=(()=>{let A=null,M=null,NB=null,act=0,fG=null,seed=987654321;const last={};
+  const R=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
+  const on=()=>save.snd!==false;
+  function init(){if(A)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{A=new C()}catch(e){A=null;return}
+    const cp=A.createDynamicsCompressor();cp.threshold.value=-16;cp.knee.value=12;cp.ratio.value=6;cp.attack.value=.003;cp.release.value=.15;cp.connect(A.destination);
+    M=A.createGain();M.gain.value=.6;M.connect(cp);
+    const n=A.sampleRate*1.5|0;NB=A.createBuffer(1,n,A.sampleRate);const d=NB.getChannelData(0);let s=12345;for(let i=0;i<n;i++){s=(s*1103515245+12345)&0x7fffffff;d[i]=s/0x3fffffff-1}}
+  function unlock(){if(!on())return;init();if(A&&A.state==='suspended')A.resume().catch(()=>{})}
+  function set(v){if(v)unlock();else if(A&&A.state==='running')A.suspend().catch(()=>{})}
+  function vis(v){if(!A)return;if(v&&on())A.resume().catch(()=>{});else if(!v)A.suspend().catch(()=>{})}
+  const ok=(k,dt)=>{if(!A||!on()||A.state!=='running'||act>26)return false;const t=A.currentTime;if(last[k]!==undefined&&t-last[k]<dt)return false;last[k]=t;return true};
+  function env(g,t,a,v,d){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d)}
+  function go(src,t,d){act++;src.onended=()=>{act--};src.start(t);src.stop(t+d+.05)}
+  /* bruit filtré : type de filtre, fréquence de départ et d'arrivée */
+  function nz(t,d,ft,f0,f1,q,v,a){const s=A.createBufferSource();s.buffer=NB;const f=A.createBiquadFilter(),g=A.createGain();f.type=ft;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+d);
+    env(g,t,a||.003,v,d);s.connect(f);f.connect(g);g.connect(M);act++;s.onended=()=>{act--};s.start(t,R()*(NB.duration-d-.1));s.stop(t+d+.05)}
+  /* oscillateur glissant, filtre passe-bas facultatif */
+  function tn(t,d,w,f0,f1,v,a,lp){const o=A.createOscillator(),g=A.createGain();o.type=w;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+d);env(g,t,a||.004,v,d);
+    if(lp){const f=A.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;o.connect(f);f.connect(g)}else o.connect(g);g.connect(M);go(o,t,d)}
+  /* armes : Pistolet, Mitraillette, Fusil à pompe, Lance-flammes, Laser, Lance-grenades, Plasma, Canon à rail */
+  const GAP=[.085,.06,.2,0,.1,.24,.11,.28];
+  function shot(i){if(i===3){flame();return}if(!ok('w',GAP[i]||.1))return;const t=A.currentTime+.005,p=.92+R()*.16;
+    if(i===0){nz(t,.09,'bandpass',2600*p,900,.8,.5);tn(t,.06,'square',260*p,90,.1,.002,1800)}
+    else if(i===1){nz(t,.055,'bandpass',3200*p,1400,.9,.38);tn(t,.04,'square',330*p,130,.07,.002,2200)}
+    else if(i===2){nz(t,.28,'lowpass',3400*p,280,.7,.8);tn(t,.18,'sine',130*p,42,.55)}
+    else if(i===4){tn(t,.13,'sawtooth',1900*p,340,.15,.002,4200);tn(t,.13,'sine',2500*p,700,.08)}
+    else if(i===5){tn(t,.17,'sine',270*p,68,.6);nz(t,.11,'lowpass',1000*p,220,.7,.3)}
+    else if(i===6){tn(t,.17,'sawtooth',950*p,150,.15,.002,2400);tn(t,.17,'square',470*p,80,.05,.002,1600)}
+    else{tn(t,.22,'sine',420*p,3300,.13,.01);nz(t+.02,.2,'bandpass',4200*p,700,.8,.6)}}
+  /* lance-flammes : souffle continu qui s'éteint seul dès qu'on ne tire plus */
+  function flame(){if(!A||!on()||A.state!=='running')return;const t=A.currentTime;
+    if(!fG){const s=A.createBufferSource();s.buffer=NB;s.loop=true;const f=A.createBiquadFilter(),h=A.createBiquadFilter();f.type='lowpass';f.frequency.value=1300;h.type='highpass';h.frequency.value=180;fG=A.createGain();fG.gain.value=0;s.connect(h);h.connect(f);f.connect(fG);fG.connect(M);s.start()}
+    fG.gain.cancelScheduledValues(t);fG.gain.setTargetAtTime(.42,t,.03);fG.gain.setTargetAtTime(0,t+.14,.06)}
+  function boom(sz){if(!ok('b',.07))return;const t=A.currentTime+.005,p=.9+R()*.2,k=Math.min(2.6,sz);
+    nz(t,.35+.25*k,'lowpass',2600*p,140,.7,.42+.17*k,.004);tn(t,.28+.18*k,'sine',95*p,32,.35+.2*k,.004)}
+  function crack(){if(!ok('c',.06))return;const t=A.currentTime+.005,p=.9+R()*.2;nz(t,.12,'bandpass',1900*p,650,1.2,.55);nz(t+.035,.05,'highpass',3000,2500,.7,.3);nz(t+.07,.04,'highpass',2600,2200,.7,.22)}
+  function coin(){if(!ok('$',.08))return;const t=A.currentTime+.01;tn(t,.09,'sine',1320,1320,.13);tn(t+.07,.14,'sine',1760,1760,.13)}
+  function die(o){if(!A||!on())return;const t0=o.t;
+    if(t0==='en'){const big=o.ty==='giant'||o.ty==='mb'||o.ty==='tank'||o.ty==='brute'||o.mg;
+      if(big){if(!ok('E',.1))return;const t=A.currentTime+.005,p=.9+R()*.2;tn(t,.38,'sawtooth',120*p,38,.22,.01,700);nz(t,.32,'lowpass',700*p,120,.7,.45)}
+      else{if(!ok('e',.045))return;const t=A.currentTime+.005,p=.85+R()*.3;nz(t,.13,'lowpass',950*p,240,.9,.32);tn(t,.15,'sawtooth',190*p,75,.1,.006,800)}return}
+    if(o.boss){boom(2.6);return}
+    if(t0==='xb'||t0==='truck'){boom(2.2);return}
+    if(t0==='car'||t0==='wall'||t0==='tox'){boom(1.6);if(t0==='tox'&&ok('g',.3)){nz(A.currentTime+.05,.6,'highpass',3200,2400,.6,.16,.05)}return}
+    if(t0==='rock'||t0==='bar'||t0==='rb'||t0==='cage'||t0==='rot'||t0==='gr'){boom(1.1);return}
+    if(t0==='crate'||t0==='pnl'){crack();return}
+    if(t0==='keg'||t0==='lk'||t0==='chest'){crack();coin();return}
+    if(t0==='pin'||t0==='gold'){coin();boom(.7);return}
+    boom(.8)}
+  return{unlock,set,vis,shot,die}})();
+
+
 function damage(o,d,x,oz){
   o.hp-=d;if(o.fl===undefined||o.fl<-.2)o.fl=.07;if(o.t==='cage'){const nb=Math.ceil(5*Math.max(0,o.hp)/o.mx);if(nb<(o.nb===undefined?5:o.nb)){o.nb=nb;burst(o.x,oz,'#c0c6d0',8,1.1)}}if(Math.random()<.35)burst(x,oz,'#fff6c0',2,.6);
   if(o.hp>0)return;
+  SFX.die(o);
   if(o.t==='en'){const c=Math.max(1,Math.round(o.c*coinG(S.L)*lootM()*S.cm*dif().c));gain(c);coinBurst(o.x,oz,o.ty==='mb'?10:1);S.kills++;save.stats.kills++;burst(o.x,oz,S.th.skin,7,1.1);boom(o.x,oz,.7);if(S.dead.length<40)S.dead.push({en:o.ty,bi:o.bi,vr:o.vr,x:o.x,zw:o.zw,t:0,ph:o.ph,yw:(Math.random()-.5)*.8,pk:o.pk,mg:o.mg});if(o.ty==='mb'){boom(o.x-.15,oz+.6,2.2);boom(o.x+.15,oz-.3,1.8);burst(o.x,oz,'#ffffff',20,1.8);S.shake=.45}pop(o.x,oz,'+'+fmt(c),'#ffe14d')}
   else if(o.t==='bar'){burst(o.x,oz,'#ff9b2e',12,1.3);boom(o.x,oz,1.5);flyB(o.x,oz,'+'+o.rew,'#7dff7a',()=>{S.N+=o.rew;syncSoldiers();glow()})}
   else if(o.t==='pnl'){burst(o.x,oz,'#ffd23f',14,1.3);burst(o.x,oz,'#a8742a',8,1.1);boom(o.x,oz,.9);flyB(o.x,oz,o.op+(o.v===1.5?'1,5':o.v),'#7dff7a',()=>{S.N=o.op==='×'?Math.ceil(S.N*o.v):S.N+o.v;syncSoldiers();glow()})}
@@ -2231,8 +2285,8 @@ function settings(){
   <li>Bouton bleu « Haut / Sol » : change l'angle de vue (vue haute ou vue au sol derrière l'escouade).</li>
   <li>Au drapeau, le boss arrive. Il lance des projectiles : sortez vite du cercle rouge ! Abattez-le pour gagner le niveau. Plus aucun tireur = défaite, mais les pièces sont gardées.</li>
   <li>Boutique entre les niveaux : puissance, cadence, renforts au départ, butin, arsenal (meilleure arme dès le départ). Univers différent à chaque niveau.</li></ul></details>
-  <div class="acts">${S&&S.state!=='done'?'<button class="big" data-a="x">Reprendre</button><button class="big alt" data-a="rs">Recommencer le niveau</button>':'<button class="big" data-a="x">Fermer</button>'}<button class="big gray" data-a="sh">Ombres réalistes : ${save.shadows?'oui':'non'}</button><button class="big red" data-a="rz">Réinitialiser la partie</button></div><p class="ver">Version ${VER}</p>`,
-  {x(){closeM()},rs(){lobby()},sh(){save.shadows=!save.shadows;persist();setShadows(save.shadows);settings()},
+  <div class="acts">${S&&S.state!=='done'?'<button class="big" data-a="x">Reprendre</button><button class="big alt" data-a="rs">Recommencer le niveau</button>':'<button class="big" data-a="x">Fermer</button>'}<button class="big gray" data-a="sh">Ombres réalistes : ${save.shadows?'oui':'non'}</button><button class="big gray" data-a="snd">Sons : ${save.snd!==false?'oui':'non'}</button><button class="big red" data-a="rz">Réinitialiser la partie</button></div><p class="ver">Version ${VER}</p>`,
+  {x(){closeM()},rs(){lobby()},sh(){save.shadows=!save.shadows;persist();setShadows(save.shadows);settings()},snd(){save.snd=save.snd===false;persist();SFX.set(save.snd);settings()},
    rz(){modal('<h2>Réinitialiser ?</h2><p>Niveau, pièces, améliorations et statistiques reviennent à zéro.</p><div class="acts"><button class="big red" data-a="y">Oui, tout effacer</button><button class="big gray" data-a="n">Annuler</button></div>',{y(){save=JSON.parse(JSON.stringify(DEF));save.tut=true;persist();lobby()},n(){settings()}})}});
 }
 
@@ -2260,8 +2314,9 @@ function frame(t){const rd=(t-last)/1000,dt=Math.min(.05,Math.max(0,rd));last=t;
   if(S){if(M.hidden){for(let i=0;i<save.speed;i++)update(dt)}draw()}
   requestAnimationFrame(frame)}
 Object.assign(CAMP,CAMS[save.view]||CAMS.haut);$('vue').onclick=()=>{save.view=save.view==='sol'?'haut':'sol';persist();Object.assign(CAMP,CAMS[save.view]);fit();ui()};
+addEventListener('pointerdown',SFX.unlock,true);addEventListener('keydown',SFX.unlock,true);document.addEventListener('visibilitychange',()=>SFX.vis(!document.hidden));
 setShadows(save.shadows);fit();ui();lobby();requestAnimationFrame(frame);
-window.__rf={HZM,GB,setShadows,KINDS,CAMP,fit,get info(){return R3.info.render},get S(){return S},get save(){return save},update,lobby,startLevel,genLevel,dps,UP,cost,closeM};
+window.__rf={SFX,HZM,GB,setShadows,KINDS,CAMP,fit,get info(){return R3.info.render},get S(){return S},get save(){return save},update,lobby,startLevel,genLevel,dps,UP,cost,closeM};
 })();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>

@@ -93,7 +93,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='28';
+const VER='29';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -2269,19 +2269,8 @@ function draw(){
 function modal(html,acts){M.innerHTML='<div class="card" role="dialog" aria-modal="true">'+html+'</div>';M.hidden=false;M.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>acts[b.dataset.a](b))}
 function closeM(){M.hidden=true;M.innerHTML=''}
 function shopHTML(){return'<div class="shop">'+UP.map(u=>{const c=cost(u),mx=u.mx&&save.up[u.k]>=u.mx;return`<button class="up" data-a="buy" data-u="${u.k}"${mx||save.coins<c?' disabled':''}><b>${u.n}</b><small>niveau ${save.up[u.k]}<br>${typeof u.d==='function'?u.d(u):u.d}</small><span class="pr">${mx?'max':`<i class="coin s"></i>${fmt(c)}`}</span></button>`}).join('')+'</div>'}
-/* préchargement (v28) : pendant l'écran du niveau, prépare d'un coup les modèles 3D et les shaders de tout ce que le niveau contient,
-   au lieu de les créer à leur première apparition en pleine partie (à-coups au démarrage, surtout en Expert) */
-function prewarm(){const s=S;if(!s||s.state!=='ready'||s.pw)return;s.pw=1;const th=s.th,seen=new Set(),tmp=[],ens=new Set(['runner']),mbs=new Set();
-  for(const o of s.obj){if(o.t==='en'){if(o.ty==='mb')mbs.add(o.bi);else ens.add(o.ty);continue}const k=o.t+'|'+(o.vr||0)+'|'+(o.op||'')+'|'+(o.k||'');if(seen.has(k))continue;seen.add(k);
-    tmp.push(Object.assign({},o,{o:o.o&&o.o.map(x=>Object.assign({},x)),zw:s.dist+8+tmp.length%6*3,used:false}))}
-  for(const ty of ens){enKind(th,ty);enKindMid(th,ty,1);enKindMid(th,ty,2);enKindMid(th,ty,3);enKindLo(th,ty,1)}
-  for(const bi of mbs)enKind(th,'mb',bi);kind(th.n+'|boss',()=>bossParts(th),1);
-  const sv=s.obj;s.obj=tmp;try{draw()}finally{s.obj=sv}
-  const cold=[];for(const k of KINDS.values()){if(k.warm)continue;k.warm=1;for(const m of k.ms){if(!m.im.visible){m.im.count=1;m.im.visible=true;cold.push(m.im)}}}
-  if(cold.length){R3.render(scene,cam);for(const im of cold){im.count=0;im.visible=false}}
-  draw()}
 function lobby(){
-  startLevel();const th=S.th;setTimeout(prewarm,40);
+  startLevel();const th=S.th;
   modal(`<h2>Niveau ${save.level}</h2><p class="sub">${th.n} · ${th.e} · boss : ${th.boss}</p><div class="dif" role="group" aria-label="Difficulté">${DIF.map((d,i)=>`<button data-a="dif" data-d="${i}" aria-pressed="${(save.diff??1)===i}">${d.n}</button>`).join('')}</div><div class="wallet"><i class="coin"></i>${fmt(save.coins)}</div>${shopHTML()}<div class="acts"><button class="big" data-a="go">Jouer</button></div>`,
   {dif(b){save.diff=+b.dataset.d;persist();lobby()},
    buy(b){const u=UP.find(x=>x.k===b.dataset.u),c=cost(u);if(save.coins<c)return;save.coins-=c;save.up[u.k]++;persist();lobby()},
@@ -2340,7 +2329,7 @@ function frame(t){const rd=(t-last)/1000,dt=Math.min(.05,Math.max(0,rd));last=t;
 Object.assign(CAMP,CAMS[save.view]||CAMS.haut);$('vue').onclick=()=>{save.view=save.view==='sol'?'haut':'sol';persist();Object.assign(CAMP,CAMS[save.view]);fit();ui()};
 addEventListener('pointerdown',SFX.unlock,true);addEventListener('keydown',SFX.unlock,true);document.addEventListener('visibilitychange',()=>SFX.vis(!document.hidden));
 setShadows(save.shadows);fit();ui();lobby();requestAnimationFrame(frame);
-window.__rf={prewarm,SFX,HZM,GB,setShadows,KINDS,CAMP,fit,get info(){return R3.info.render},get S(){return S},get save(){return save},update,lobby,startLevel,genLevel,dps,UP,cost,closeM};
+window.__rf={SFX,HZM,GB,setShadows,KINDS,CAMP,fit,get info(){return R3.info.render},get S(){return S},get save(){return save},update,lobby,startLevel,genLevel,dps,UP,cost,closeM};
 })();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>

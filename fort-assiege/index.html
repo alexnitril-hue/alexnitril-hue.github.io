@@ -81,7 +81,7 @@ details li{margin:6px 0}
 (()=>{'use strict';
 /* ---------- écran : largeur logique 384, hauteur selon le téléphone ---------- */
 const W=384;let H=832,sc=1,dpr=1;
-const VER='1';
+const VER='2';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='fort-assiege-v1';
@@ -2043,7 +2043,7 @@ function modal(html,acts){M.innerHTML='<div class="card" role="dialog" aria-moda
 function closeM(){M.hidden=true;M.innerHTML=''}
 function shopHTML(){return'<div class="shop">'+UP.map(u=>{const c=cost(u),mx=u.mx&&save.up[u.k]>=u.mx;return`<button class="up" data-a="buy" data-u="${u.k}"${mx||save.coins<c?' disabled':''}><b>${u.n}</b><small>niveau ${save.up[u.k]}<br>${typeof u.d==='function'?u.d(u):u.d}</small><span class="pr">${mx?'max':`<i class="coin s"></i>${fmt(c)}`}</span></button>`}).join('')+'</div>'}
 function lobby(){
-  startLevel();prewarm();const th=S.th,nn=S.nests.length;
+  startLevel();setTheme(S.th);const th=S.th,nn=S.nests.length;
   modal(`<h2>Niveau ${save.level}</h2><p class="sub">${th.n} · ${th.e} · ${nn} nid${nn>1?'s':''} · boss : ${th.boss}</p>${save.level===1&&!save.stats.played?'<ul class="tips"><li>Glissez le doigt : l\'escouade se déplace et tire toute seule.</li><li>Ramassez les pièces, posez-vous sur les plaques pour bâtir tourelles et palissades.</li><li>Détruisez les nids, puis abattez le colosse.</li></ul>':''}<div class="wallet"><i class="coin"></i>${fmt(save.coins)}</div>${shopHTML()}<div class="acts"><button class="big" data-a="go">Jouer</button></div>`,
   {buy(b){const u=UP.find(x=>x.k===b.dataset.u),c=cost(u);if(save.coins<c)return;save.coins-=c;save.up[u.k]++;persist();lobby()},
    go(){closeM();S.state='run';SFX.unlock()}});

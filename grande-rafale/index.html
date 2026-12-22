@@ -93,7 +93,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='26';
+const VER='27';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -132,9 +132,9 @@ const MGH=3;const EN={};for(const k in EN0)EN[k]=Object.assign({},EN0[k],{w:EN0[
 
 /* difficulté : résistance des ennemis et gains selon le niveau */
 /* résistance : +22 %/niveau jusqu'au niveau 46, puis +12 % (la boutique plafonne Cadence/Renforts) ; pièces +25 %/niveau : le jeu reste sans fin */
-/* difficulté : h = résistance des ennemis, obstacles et boss · c = pièces gagnées · q = nombre d'ennemis · s = vitesse des ennemis · b = générosité des bonus */
+/* difficulté : h = résistance des ennemis, obstacles et boss · c = pièces gagnées · q = nombre d'ennemis · s = vitesse des ennemis · b = générosité des bonus · r = portée de tir (m) */
 /* RW : demi-largeur de la piste en unités de jeu (piste élargie de 40 % en v25) */
-const RW=1.4,DIF=[{n:'Facile',h:.5,c:.75},{n:'Moyen',h:1,c:1},{n:'Difficile',h:2.4,c:1.25},{n:'Expert',h:3.6,c:1.25,q:1.25,s:1.15,b:.7}],dif=()=>DIF[save.diff??1]||DIF[1];
+const RW=1.4,DIF=[{n:'Facile',h:.5,c:.75},{n:'Moyen',h:1,c:1},{n:'Difficile',h:2.4,c:1.25},{n:'Expert',h:3.6,c:1.25,q:1.25,s:1.15,b:.7,r:25}],dif=()=>DIF[save.diff??1]||DIF[1];
 const hpG=L=>Math.pow(1.22,Math.min(L,46)-1)*Math.pow(1.12,Math.max(0,L-46))*Math.min(1,.62+.075*(L-1)),coinG=L=>Math.pow(1.25,L-1);
 /* ---------- génération d'un niveau (toujours la même pour un numéro donné) ---------- */
 /* v20 : foules compactes en rangs serrés sur toute la largeur de la piste (comme un bloc qui déferle).
@@ -336,7 +336,7 @@ function update(dt){
       if(b.w.ex){boom(b.x,hz,.8);for(const o of tg)if(o!==hit&&o.hp>0&&Math.abs(o.x-b.x)<b.w.ex+o.w/2&&Math.abs(o.zw-S.dist-hz)<2.4)damage(o,b.d*.6,o.x,o.zw-S.dist)}
       if(b.w.pr){(b.h=b.h||[]).push(hit);if(b.h.length<6)continue}
       S.bul.splice(i,1);continue}
-    if(b.z>(b.w.rg||22)||Math.abs(b.x)>RW+.3)S.bul.splice(i,1);
+    if(b.z>(dif().r||b.w.rg||22)||Math.abs(b.x)>RW+.3)S.bul.splice(i,1);
   }
   /* ennemis */
   for(const o of S.obj){
@@ -2114,7 +2114,7 @@ function draw(){
   for(const e of S.edges){const z=e.zw-S.dist;if(z<-6||z>ZF)continue;const vi=e.v*4|0;kind(th.n+'|b'+vi,()=>dcMute(edgeParts(th,vi),th),70).add(rootAt2(e.s*((e.x+RW-1)*XW+.45),0,-z*ZS,vi===0&&(th.prop==='building'||th.prop==='pine')||vi===1&&th.prop==='cactus'?(e.s>0?0:Math.PI):e.r*20,0,(e.k+e.r*.35)*1.35))}
   /* escouade (v20) : soldiers ×2 ; the drawn cluster keeps the gameplay radius S.r : the first M formation slots, spread by SQK (shoulder to shoulder, no blob) */
   const SK=[kind('sold',()=>soldierParts(0),100),kind('sold2',()=>soldierParts(1),100)],mv=run&&!S.boss,SL=S.soldiers,nS=SL.length,M=Math.min(nS,Math.max(7,Math.round((Math.sqrt(nS)*.95+.75)**2/(SQK*SQK)))),ap=SK[0].r.ap,mz=SK[0].r.mz;
-  let aX=null,aZ=0;{let bz=1e9;for(const o of S.obj){if(o.t==='gate'||o.hp<=0)continue;const z=o.zw-S.dist;if(z>1&&z<22&&z<bz){bz=z;aX=o.x;aZ=z}}const b=S.boss;if(b&&b.hp>0&&b.zw-S.dist<bz){aX=b.x;aZ=b.zw-S.dist}}
+  let aX=null,aZ=0;{let bz=1e9;for(const o of S.obj){if(o.t==='gate'||o.hp<=0)continue;const z=o.zw-S.dist;if(z>1&&z<(dif().r||22)&&z<bz){bz=z;aX=o.x;aZ=z}}const b=S.boss;if(b&&b.hp>0&&b.zw-S.dist<bz){aX=b.x;aZ=b.zw-S.dist}}
   for(let i=0;i<nS;i++){const s=SL[i];if(s.mf>0){const j=i<M?i:i%M;if(s.mf>SQF[j])SQF[j]=s.mf;s.mf-=1/60}}
   for(let i=M;i<SQM;i++)SQF[i]=0;for(let i=SQM;i<M;i++)SQB[i]=.35;SQM=M;
   for(let i=0;i<M;i++){const s=SL[i],ox=s.ox*SQK,oz=s.oz*SQK,X=(S.cx+ox)*XW,Z=-oz*ZS,bn=Math.max(s.born,SQB[i]),sc=(1+Math.max(0,bn)*.6)*(s.hs||1)*SSC,ph=S.t*9*(s.sf||1)+s.ph;if(SQB[i]>0)SQB[i]-=1/60;
@@ -2194,7 +2194,7 @@ function draw(){
   GPOST.count=gpN;GRAIL.count=grN;GPOST.instanceMatrix.needsUpdate=GRAIL.instanceMatrix.needsUpdate=GPOST.instanceColor.needsUpdate=GRAIL.instanceColor.needsUpdate=true;
   for(;gi<GATES.length;gi++)GATES[gi].grp.visible=false;
   /* balles */
-  let bn=0;for(const b of S.bul){if(bn>=220)break;if(b.w.fl){const k=b.z/22,f=.85*Math.max(0,1-k*.75);FIRE.add(b.x*XW+(Math.random()-.5)*k*.6,1.3+k*.5,-b.z*ZS,.5+k*2.4,f,f,f,1);continue}const x0=b.x*XW,z0=-b.z*ZS,x1=(b.x-b.vx*b.l*3)*XW,z1=-(b.z-b.l)*ZS,L=Math.hypot(x1-x0,z1-z0)||1,dx=(x0-x1)/L,dz=(z0-z1)/L,Ls=Math.min(L,1.5)*.85;_q.setFromAxisAngle(_up,Math.atan2(x0-x1,z0-z1));
+  let bn=0;for(const b of S.bul){if(bn>=220)break;if(b.w.fl){const k=b.z/(dif().r||22),f=.85*Math.max(0,1-k*.75);FIRE.add(b.x*XW+(Math.random()-.5)*k*.6,1.3+k*.5,-b.z*ZS,.5+k*2.4,f,f,f,1);continue}const x0=b.x*XW,z0=-b.z*ZS,x1=(b.x-b.vx*b.l*3)*XW,z1=-(b.z-b.l)*ZS,L=Math.hypot(x1-x0,z1-z0)||1,dx=(x0-x1)/L,dz=(z0-z1)/L,Ls=Math.min(L,1.5)*.85;_q.setFromAxisAngle(_up,Math.atan2(x0-x1,z0-z1));
     let bc=BULC.get(b.c);if(!bc){bc=[new T3.Color(b.c).offsetHSL(0,.35,-.1),new T3.Color(b.c).lerp(_bW,.8)];BULC.set(b.c,bc)}
     _v2.set(x0-dx*Ls*.5,1.4,z0-dz*Ls*.5);_v.set(.23,.23,Ls);_L.compose(_v2,_q,_v);BUL[0].setMatrixAt(bn,_L);BUL[0].setColorAt(bn,bc[0]);
     _v2.set(x0-dx*.03,1.4,z0-dz*.03);_v.set(.12,.12,.17);_L.compose(_v2,_q,_v);BUL[1].setMatrixAt(bn,_L);BUL[1].setColorAt(bn,bc[1]);bn++}

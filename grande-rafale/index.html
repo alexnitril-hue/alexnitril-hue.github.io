@@ -59,10 +59,10 @@ canvas{display:block;touch-action:none}
 .big.alt{background:var(--blue);box-shadow:0 4px 0 #24479a}
 .big.gray{background:#8a8f99;box-shadow:0 4px 0 #626670}
 .big.red{background:#e8434b;box-shadow:0 4px 0 #9e2229}
-.dif{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 8px}
-.dif button{min-height:34px;border:2px solid #d5d8de;border-radius:12px;background:#f3f4f7;color:#3a3f4b;font-size:16px;font-weight:700}
+.dif{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 8px}
+.dif button{min-height:34px;border:2px solid #d5d8de;border-radius:12px;background:#f3f4f7;color:#3a3f4b;font-size:15px;font-weight:700;padding:0 2px}
 .dif button[aria-pressed=true]{color:#fff;border-color:transparent}
-.dif button[data-d='0'][aria-pressed=true]{background:#2fae62}.dif button[data-d='1'][aria-pressed=true]{background:#e8a21c}.dif button[data-d='2'][aria-pressed=true]{background:#e8434b}
+.dif button[data-d='0'][aria-pressed=true]{background:#2fae62}.dif button[data-d='1'][aria-pressed=true]{background:#e8a21c}.dif button[data-d='2'][aria-pressed=true]{background:#e8434b}.dif button[data-d='3'][aria-pressed=true]{background:#7a2bd0}
 .big:active{transform:translateY(2px);box-shadow:none}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;background:#eef1f6;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;text-align:left}
 .info b{color:#b06a00}
@@ -93,7 +93,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='24';
+const VER='25';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -118,7 +118,7 @@ const themeOf=L=>TH[(L-1)%TH.length];
 /* ---------- armes ramassées pendant le niveau (caisses) ---------- */
 /* rg : portée courte · ex : explosion en zone · pr : traverse les cibles · vs : vitesse du projectile */
 const WP=[{n:'Pistolet',m:1,c:'#fff36b',l:.7,sp:0},{n:'Mitraillette',m:1.45,c:'#ffb02e',l:.9,sp:0},{n:'Fusil à pompe',m:2,c:'#ff6b3d',l:.55,sp:.016},
-  {n:'Lance-flammes',m:2.4,c:'#ff8a1e',l:.5,sp:.03,rg:18,fl:1},{n:'Laser',m:2.7,c:'#4ff0ff',l:1.7,sp:0},{n:'Lance-grenades',m:3.1,c:'#b6ff5a',l:.3,sp:0,vs:30,ex:.22},
+  {n:'Lance-flammes',m:2.4,c:'#ff8a1e',l:.5,sp:.03,rg:22,fl:1},{n:'Laser',m:2.7,c:'#4ff0ff',l:1.7,sp:0},{n:'Lance-grenades',m:3.1,c:'#b6ff5a',l:.3,sp:0,vs:30,ex:.22},
   {n:'Plasma',m:3.6,c:'#d07bff',l:1.1,sp:.006},{n:'Canon à rail',m:4.2,c:'#9fe8ff',l:3,sp:0,pr:1}];
 /* ---------- boutique : améliorations permanentes ---------- */
 const pcU=m=>m>=10?'×'+(m<100?m.toFixed(1).replace('.',','):fmt(m)):'+'+Math.round((m-1)*100)+'\u00a0%',nxU=(u,a,b)=>'<b class="bn">'+(u.mx&&save.up[u.k]>=u.mx?a:a+'\u00a0→ '+b)+'</b>';
@@ -132,8 +132,9 @@ const MGH=3;const EN={};for(const k in EN0)EN[k]=Object.assign({},EN0[k],{w:EN0[
 
 /* difficulté : résistance des ennemis et gains selon le niveau */
 /* résistance : +22 %/niveau jusqu'au niveau 46, puis +12 % (la boutique plafonne Cadence/Renforts) ; pièces +25 %/niveau : le jeu reste sans fin */
-/* difficulté : h = résistance des ennemis, obstacles et boss · c = pièces gagnées */
-const DIF=[{n:'Facile',h:.5,c:.75},{n:'Moyen',h:1,c:1},{n:'Difficile',h:2.4,c:1.25}],dif=()=>DIF[save.diff??1]||DIF[1];
+/* difficulté : h = résistance des ennemis, obstacles et boss · c = pièces gagnées · q = nombre d'ennemis · s = vitesse des ennemis · b = générosité des bonus */
+/* RW : demi-largeur de la piste en unités de jeu (piste élargie de 40 % en v25) */
+const RW=1.4,DIF=[{n:'Facile',h:.5,c:.75},{n:'Moyen',h:1,c:1},{n:'Difficile',h:2.4,c:1.25},{n:'Expert',h:3.2,c:1.25,q:1.25,s:1.15,b:.7}],dif=()=>DIF[save.diff??1]||DIF[1];
 const hpG=L=>Math.pow(1.22,Math.min(L,46)-1)*Math.pow(1.12,Math.max(0,L-46))*Math.min(1,.62+.075*(L-1)),coinG=L=>Math.pow(1.25,L-1);
 /* ---------- génération d'un niveau (toujours la même pour un numéro donné) ---------- */
 /* v20 : foules compactes en rangs serrés sur toute la largeur de la piste (comme un bloc qui déferle).
@@ -152,7 +153,7 @@ function pkForm(F,obj){for(const P of F){const M=obj.slice(P.i0,P.i0+P.n),n=M.le
   for(const [id,g] of G){g.s.cg=id;g.s.ctd=g.td;g.s.cb=g.cb;const C=M.filter(o=>!o.cg).sort((a,b)=>dd(a,g.s)-dd(b,g.s));
     for(let i=0;i<g.n-1&&i<C.length;i++){C[i].cg=id;C[i].ctd=g.td;C[i].cb=g.cb}}}}
 function genLevel(L,fails){
-  const R=rng(L*9973+7),th=themeOf(L),lenE=44+12*(L>=6?9:8),G=hpG(L)*Math.max(.55,Math.pow(.88,fails||0))*dif().h,obj=[];
+  const R=rng(L*9973+7),th=themeOf(L),DF=dif(),DN=DF.q||1,lenE=44+12*(L>=6?9:8),G=hpG(L)*Math.max(.55,Math.pow(.88,fails||0))*dif().h,obj=[];
   const unlock=[['grunt',10],['brute',2],['runner',L>=2?4:0],['crawler',L>=3?3:0],['tank',L>=4?3:0],['shield',L>=5?3:0],['flyer',L>=6?3:0],['giant',L>=9?1:0]];
   const pickT=()=>{let s=0;for(const u of unlock)s+=u[1];let r=R()*s;for(const u of unlock){r-=u[1];if(r<0)return u[0]}return 'grunt'};
   const hordes=[],minis=[],ti=TH.indexOf(th);
@@ -195,7 +196,7 @@ function genLevel(L,fails){
     if(crates.length&&z>=crates[0]){crates.shift();const x=(R()*1.3-.65);obj.push({t:'crate',x,zw:z,w:.46,hp:Math.round(22*hm*(1+tier*.6)),tier:Math.min(WP.length-1,tier++)});obj[obj.length-1].mx=obj[obj.length-1].hp;
       if(R()<.6)obst(z+1,x>0?-.5:.5,p);wave(z+3,x>0?-.5:.5,3+R()*3|0,p);z+=10;continue}
     /* horde : une foule d'ennemis plus faibles sur toute la largeur */
-    if(hordes.length&&z>=hordes[0]){hordes.shift();obst(z-3,-.5+R()*.3,p);if(R()<.6)obst(z-1,.35+R()*.3,p);const n=Math.round(20+Math.min(L,40)*.55);
+    if(hordes.length&&z>=hordes[0]){hordes.shift();obst(z-3,-.5+R()*.3,p);if(R()<.6)obst(z-1,.35+R()*.3,p);const n=Math.round((20+Math.min(L,40)*.55)*DN);
       for(let i=0;i<n;i++){const t=R()<.3&&L>=2?'runner':'grunt',e=EN[t],h=3*e.hp*hm*.5;obj.push({t:'en',ty:t,x:clamp(-.85+R()*1.7+gs()*.08,-.9,.9),zw:z+i/n*Math.ceil(n/7)*1.1+gs()*1.4+.7,w:e.w,hp:h,mx:h,sp:e.sp*(.82+R()*.4),kill:e.kill,c:e.c*.4,st:e.st,ph:R()*7,vr:R()*8|0})}
       if(L>=3){const hp=Math.round(4*hm);obj.push({t:'xb',x:R()*1.2-.6,zw:z+Math.ceil(n/7)*.35,w:.22,hp,mx:hp})}
       z+=Math.ceil(n/7)*1.1+8;continue}
@@ -215,7 +216,7 @@ function genLevel(L,fails){
     /* dernière ligne droite : obstacles et vagues jusqu'au boss */
     if(rushes.length&&z>=rushes[0]){rushes.shift();const sd=R()<.5?-1:1,ne=Math.round(10+Math.min(L,40)*.6);for(let k=0;k<5;k++){obst(z+2+k*7,(k%2?-sd:sd)*(.15+R()*.4),p,3);wave(z+4+k*7,(k%2?sd:-sd)*.4,ne,p)}z+=36;continue}
     /* foule compacte : un bloc serré d'ennemis plus faibles qui avance d'un seul tenant */
-    if(packs.length&&z>=packs[0]){packs.shift();const n=Math.round(Math.min(260,56+Math.min(L,40)*9.6)),cx=R()*.3-.15,cols=10,D=Math.ceil(n/cols)*.62*1.25,nc=4+(R()*4|0),cl=[];for(let j=0;j<nc;j++)cl.push([cx+(R()-.5)*.8,R()*D]);
+    if(packs.length&&z>=packs[0]){packs.shift();const n=Math.round(Math.min(DN>1?300:260,(56+Math.min(L,40)*9.6)*DN)),cx=R()*.3-.15,cols=10,D=Math.ceil(n/cols)*.62*1.25,nc=4+(R()*4|0),cl=[];for(let j=0;j<nc;j++)cl.push([cx+(R()-.5)*.8,R()*D]);
       for(let i=0;i<n;i++){const r=R(),t=r<.15&&L>=2?'brute':r<.3&&L>=2?'runner':'grunt',e=EN[t],h=3*e.hp*hm*.21*Math.min(1,.55+.045*L),u=R(),g=cl[R()*nc|0],px=u<.65?g[0]+gs()*.2:cx+gs()*.62,pz=u<.65?g[1]+gs()*D*.3:R()*D*1.15-D*.08;
         obj.push({t:'en',ty:t,x:clamp(px,-.9,.9),zw:z+clamp(pz,-D*.08,D*1.07)+R()*.3,w:e.w,hp:h,mx:h,sp:1.1*(.8+R()*.45),pk:1,kill:e.kill,c:e.c*.2,st:.12,ph:R()*7,vr:R()*8|0})}
       PKF.push({i0:obj.length-n,n,z,cx});
@@ -245,14 +246,22 @@ function genLevel(L,fails){
     else if(ty==='tox'){const hp=Math.round(3.5*hm*(.8+R()*.4));obj.push({t:'tox',x,zw:z,w:.42,hp,mx:hp})}
     else{const hp=Math.round(7*hm*(.8+R()*.4));obj.push({t:'rot',x:(x>0?1:-1)*(.45+R()*.15),zw:z,w:.5,hp,mx:hp,big:Math.round(3+Math.min(L,40)/8+hm/G*.35),hard:L>=8,ph:R()*6})}}
   function obst(z,x,p,m){const hm=G*(.5+5*p+6*p*p)*(m||1),r=R(),ty=r<.42?'rock':r<.8||L<2?'car':'truck',B=BLK[ty],hp=Math.round(B.hp*hm*(.8+R()*.4));obj.push({t:ty,x:clamp(x,-.75,.75),zw:z,w:B.w,hp,mx:hp,cv:R()<B.pc?B.cv+(R()*3|0):0,vr:R()*2|0})}
-  function wave(z,cx,n,p){const hm=G*(.5+5*p+6*p*p);
+  function wave(z,cx,n,p){const hm=G*(.5+5*p+6*p*p);n=Math.round(n*DN);
     for(let i=0;i<n;i++){const t=pickT(),e=EN[t],a=R()*6.283,r=.09*Math.sqrt(i)*(.45+R()*.9);
       obj.push({t:'en',ty:t,x:clamp(cx+Math.cos(a)*r,-.9,.9),zw:z+Math.sin(a)*r*3+R()*1.1,w:e.w,hp:3*e.hp*hm,mx:3*e.hp*hm,sp:e.sp*(.85+R()*.3),kill:e.kill,c:e.c,st:e.st,ph:R()*7,vr:R()*8|0})}}
   /* charges : de petits groupes voisins se détacheront de la foule pour foncer sur l'escouade */
   {const CH={grunt:1,runner:1,brute:1,dog:1},es=obj.filter(o=>o.t==='en'&&CH[o.ty]&&o.zw>40),fr=Math.min(.09,.035+L*.004);let cg=0;
    for(const s of es){if(s.cg||R()>fr)continue;const id=++cg,td=8+R()*9,cb=2.2+R()*.9,m=3+(R()*4|0),d=o=>Math.abs(o.zw-s.zw)+Math.abs(o.x-s.x)*4;
      for(const o of es.filter(o=>!o.cg&&Math.abs(o.zw-s.zw)<2.2&&Math.abs(o.x-s.x)<.28).sort((a,b)=>d(a)-d(b)).slice(0,m)){o.cg=id;o.ctd=td;o.cb=cb}}}
+  if(DF.s)for(const o of obj)if(o.t==='en')o.sp*=DF.s;
   for(const o of obj)if(o.t==='en'||o.mv)o.zw*=1+o.sp/VS;pkForm(PKF,obj);
+  /* piste élargie : tout s'écarte de RW, les cartes restent groupées derrière leur mur */
+  {const WX=new Map();for(const o of obj)if(o.t==='wall')WX.set(o.gid,o.x);for(const o of obj)if(typeof o.x==='number')o.x=o.t==='card'?o.x+WX.get(o.gid)*(RW-1):o.x*RW}
+  /* Expert : bonus moins généreux, pièges plus forts */
+  if(DF.b){const b=DF.b,lo=v=>Math.max(1,Math.round(v*b));for(const o of obj){
+    if(o.t==='bar')o.rew=lo(o.rew);else if(o.t==='cage'||o.t==='rb')o.n=lo(o.n);else if(o.t==='card')o.v=lo(o.v);else if(o.t==='gr')o.big=lo(o.big);
+    else if(o.t==='mcard'||o.t==='pnl'){if(o.op==='+')o.v=lo(o.v);else if(o.v>1.5)o.v=1.5}
+    else if(o.t==='gate')for(const q of o.o){if(q.op==='+')q.v=lo(q.v);else if(q.op==='×'&&q.v>1.5)q.v=1.5;else if(q.op==='−')q.v=Math.round(q.v/b)}}}
   obj.sort((a,b)=>a.zw-b.zw);const len=zEnd-12;
   /* décor des bords */
   const props=[];for(let z=-4;z<len+60;z+=2.2+R()*2.6)props.push({s:R()<.5?-1:1,x:1.3+R()*1.1,zw:z,v:R()});
@@ -327,7 +336,7 @@ function update(dt){
       if(b.w.ex){boom(b.x,hz,.8);for(const o of tg)if(o!==hit&&o.hp>0&&Math.abs(o.x-b.x)<b.w.ex+o.w/2&&Math.abs(o.zw-S.dist-hz)<2.4)damage(o,b.d*.6,o.x,o.zw-S.dist)}
       if(b.w.pr){(b.h=b.h||[]).push(hit);if(b.h.length<6)continue}
       S.bul.splice(i,1);continue}
-    if(b.z>(b.w.rg||18)||Math.abs(b.x)>1.3)S.bul.splice(i,1);
+    if(b.z>(b.w.rg||22)||Math.abs(b.x)>RW+.3)S.bul.splice(i,1);
   }
   /* ennemis */
   for(const o of S.obj){
@@ -336,7 +345,7 @@ function update(dt){
     o.zw-=o.sp*dt;const oz=o.zw-S.dist;
     if(o.cg){const C=S.chOn||(S.chOn={});if(!C[o.cg]&&oz<o.ctd&&oz>2)C[o.cg]=1;if(C[o.cg]&&!o.chg){o.chg=1;burst(o.x,oz,'#a89a86',4,.6)}
       if(o.chg){o.zw-=o.sp*(o.cb-1)*dt;o.x+=clamp(S.cx-o.x,-1,1)*.45*dt}}
-    if(oz<24){o.x+=clamp(S.cx-o.x,-1,1)*o.st*dt;if(o.ty==='flyer')o.x+=Math.sin(S.t*2.4+o.ph)*.35*dt;else if(o.ty!=='mb')o.x+=Math.sin(S.t*(.9+(o.ph*.37)%1.3)+o.ph)*(.03+(o.ph*.61)%.09)*dt;o.x=clamp(o.x,-.93,.93)}
+    if(oz<24){o.x+=clamp(S.cx-o.x,-1,1)*o.st*dt;if(o.ty==='flyer')o.x+=Math.sin(S.t*2.4+o.ph)*.35*dt;else if(o.ty!=='mb')o.x+=Math.sin(S.t*(.9+(o.ph*.37)%1.3)+o.ph)*(.03+(o.ph*.61)%.09)*dt;o.x=clamp(o.x,-.93*RW,.93*RW)}
     if(o.ty==='mb'&&!o.ann&&oz<42){o.ann=1;toast('Mini-boss : '+TH[o.bi].boss+' !',1800)}
     if(oz<=S.front+.25&&oz>-1&&Math.abs(o.x-S.cx)<S.r+o.w/2){o.hp=0;o.dead=1;lose(o.kp?Math.max(o.kill,Math.ceil(S.N*o.kp)):o.kill,o.x,oz);if(o.kp){boom(o.x,oz,2);S.shake=.4}}
   }
@@ -357,7 +366,7 @@ function update(dt){
     else if(o.t==='rot'&&o.hp>0&&o.zw-S.dist<26){if(!hint('rot'))toast('Panneau tournant : la face visible au moment où il casse s\'applique. Visez le bon moment !',3000)}
     else if(o.t==='tox'&&o.hp>0){const oz=o.zw-S.dist;if(oz<26&&!hint('tox'))toast('Tonneau toxique : cassez-le de LOIN, son gaz tue vos tireurs de près !',3000);if(oz<=S.front+.2){o.hp=0;toxBoom(o,oz)}}
     else if(o.t==='gr'&&o.hp>0){const oz=o.zw-S.dist;if(!o.run&&oz<20){o.run=1;if(!hint('gr'))toast('Ennemi doré : abattez-le avant qu\'il s\'enfuie, il lâche un coffre !',2800)}
-      if(o.run){o.rt+=dt;o.zw+=VS*(o.rt<5?.5:1.6)*dt;o.x=clamp(Math.sin(S.t*2.1+o.ph)*.55,-.8,.8);if(o.rt>8.5){o.hp=0;o.esc=1;pop(o.x,oz,'Enfui !','#c8ccd4',true)}}}
+      if(o.run){o.rt+=dt;o.zw+=VS*(o.rt<5?.5:1.6)*dt;o.x=clamp(Math.sin(S.t*2.1+o.ph)*.55*RW,-.8*RW,.8*RW);if(o.rt>8.5){o.hp=0;o.esc=1;pop(o.x,oz,'Enfui !','#c8ccd4',true)}}}
     else if(o.t==='xb'&&o.hp>0&&o.zw-S.dist<26){if(!hint('xb'))toast('Baril rouge : faites-le exploser au milieu des ennemis !',2400)}
     else if(o.t==='gate'&&!o.used&&(o.o[0].tr||o.o[1].tr)&&o.zw-S.dist<34&&!hint('piege'))toast('Porte à flèche jaune = piège : chaque tir sur elle vous fait PERDRE des tireurs !',3000)}
   /* portes : on passe dans celle du côté de l'escouade */
@@ -365,10 +374,10 @@ function update(dt){
   for(const g of gx){if(g.zw-S.dist<=0){g.used=true;if(g.t==='dg'){const s=DGS[g.st];applyGate({op:s[0],v:s[1]})}else if(g.t==='fw')applyGate(g.o[0]);else{S.fm=clamp(S.fm*g.m,.6,2.2);pop(S.cx,1,'Puissance ×'+g.m.toFixed(2).replace('.',','),g.m>=1?'#ffe14d':'#ff6b6b',true);if(g.m>=1)glow()}}}
   /* boss */
   const B=S.boss;
-  if(B&&B.hp>0){const oz=B.zw-S.dist;B.x+=clamp(S.cx-B.x,-1,1)*.35*dt;B.x=clamp(B.x,-.7,.7);
+  if(B&&B.hp>0){const oz=B.zw-S.dist;B.x+=clamp(S.cx-B.x,-1,1)*.35*dt;B.x=clamp(B.x,-.7*RW,.7*RW);
     /* attaque propre au boss : projectiles lancés là où se tient l'escouade, il faut s'écarter */
     if(oz<28){B.atk-=dt;if(B.atk<=0){const a=BA[S.th.prop]||BA.crystal;B.atk=2.6+Math.random()*1.4;B.thr=.55;
-      for(let i=0;i<a.n;i++)S.hz.push({x0:B.x+.12,z0:oz-.4,tx:clamp(S.cx+(a.n>1?(i-(a.n-1)/2)*.45:0)+(Math.random()-.5)*.08,-.85,.85),tz:0,t:-i*.28,T:1.4,r:a.r,a})}}
+      for(let i=0;i<a.n;i++)S.hz.push({x0:B.x+.12,z0:oz-.4,tx:clamp(S.cx+(a.n>1?(i-(a.n-1)/2)*.45:0)+(Math.random()-.5)*.08,-.85*RW,.85*RW),tz:0,t:-i*.28,T:1.4,r:a.r,a})}}
     if(B.thr>0)B.thr-=dt;
     if(oz>S.front+.5){B.zw-=(oz>S.front+2.5?14:B.sp*2)*dt;B.hitT=0}else{B.hitT-=dt;if(B.hitT<=0){B.hitT=.6;B.smash=.3;S.shake=.25;lose(Math.max(1,Math.ceil(S.N*.08)),S.cx,S.front)}}
     if(B.smash>0)B.smash-=dt}
@@ -552,7 +561,7 @@ function drawHUD(){
 function coinAt(x,y,r){ctx.fillStyle='#a87a00';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.arc(x,y,r-2,0,7);ctx.fill();ctx.fillStyle='#fff3b0';ctx.beginPath();ctx.arc(x-r*.3,y-r*.3,r*.3,0,7);ctx.fill()}
 /* ===================== RENDU 3D (Three.js) ===================== */
 /* piste : x de -1 à 1 = XW mètres de chaque côté ; 1 unité de profondeur = ZS mètres ; l'escouade est en z = 0 */
-const T3=THREE,XW=5,ZS=XW/2.4,GBACK=14,GFAR=ZF*ZS+12;
+const T3=THREE,XW=5,ZS=XW/2.4,GBACK=24,GFAR=ZF*ZS+12;
 const cv3=document.createElement('canvas');cv3.id='cv3';stage.insertBefore(cv3,cv);
 const R3=new T3.WebGLRenderer({canvas:cv3,antialias:true,powerPreference:'high-performance'});
 R3.toneMapping=T3.NeutralToneMapping;R3.toneMappingExposure=1.0;
@@ -565,7 +574,7 @@ R3.shadowMap.type=T3.PCFSoftShadowMap;sun.position.set(-10,34,10);sun.target.pos
 let SHON=false;function setShadows(on){on=!!on;if(on===SHON&&R3.shadowMap.enabled===on)return;SHON=on;R3.shadowMap.enabled=on;sun.castShadow=on;scene.traverse(o=>{if(o.material)for(const m of[].concat(o.material))m.needsUpdate=true})}
 scene.fog=new T3.Fog('#ffffff',GFAR*.5,GFAR-6);
 const _v=new T3.Vector3(),_v2=new T3.Vector3(),_q=new T3.Quaternion(),_e=new T3.Euler(),_one=new T3.Vector3(1,1,1),_m=new T3.Matrix4(),_L=new T3.Matrix4(),_R=new T3.Matrix4(),_c=new T3.Color();
-const CAMP={y:8,z:17,lz:0,fov:64,ly:0},CAMS={haut:{y:8,z:17,lz:0,fov:64,ly:0},sol:{y:4,z:9,lz:24,fov:54,ly:.6}};
+const CAMP={y:10.6,z:22.5,lz:0,fov:64,ly:0},CAMS={haut:{y:10.6,z:22.5,lz:0,fov:64,ly:0},sol:{y:4.8,z:11.5,lz:24,fov:58,ly:.6}};
 function camSet(){const a=W/H;cam.aspect=a;cam.fov=CAMP.fov*(a<.5?1:.92);cam.position.set(0,CAMP.y,CAMP.z);cam.lookAt(0,CAMP.ly||0,-CAMP.lz);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
 /* ---------- projection d'un point de la piste vers l'écran (pour les chiffres et le HUD) ---------- */
 let CAMD0=1;
@@ -989,7 +998,7 @@ noRnd(()=>{const g=new T3.BoxGeometry(1,1,1,1,2,1),P=g.attributes.position,col=n
   g.setAttribute('color',new T3.BufferAttribute(col,3));CURB.geometry=g});
 CURB.frustumCulled=false;CURB.castShadow=false;CURB.receiveShadow=true;CURB.instanceMatrix.setUsage(T3.DynamicDrawUsage);scene.add(CURB);
 function curbDraw(){const off=((S.dist*ZS)%CURBL+CURBL)%CURBL;let n=0;_q.identity();
-  _v.set(.5,.4,CURBL-.14);for(let z=GBACK+off;z>-GFAR-CURBL&&n<CURBN-1;z-=CURBL)for(let s=-1;s<2;s+=2){_v2.set(s*(XW+.24),.2,z);_L.compose(_v2,_q,_v);CURB.setMatrixAt(n++,_L)}
+  _v.set(.5,.4,CURBL-.14);for(let z=GBACK+off;z>-GFAR-CURBL&&n<CURBN-1;z-=CURBL)for(let s=-1;s<2;s+=2){_v2.set(s*(XW*RW+.24),.2,z);_L.compose(_v2,_q,_v);CURB.setMatrixAt(n++,_L)}
   CURB.count=n;CURB.instanceMatrix.needsUpdate=true}
 /* ---------- ciel et lointain « dessin animé » : dégradé franc, nuages ronds, reliefs lisses en aplats à deux tons ---------- */
 function dcMD(Q,n,rough){const a=new Array(n+1).fill(0);a[0]=Q();a[n]=Q();let st=n,amp=1;while(st>1){const h=st/2;for(let i=h;i<n;i+=st)a[i]=(a[i-h]+a[i+h])/2+(Q()-.5)*amp;amp*=rough;st=h}
@@ -1818,7 +1827,7 @@ const truckK=()=>kind('truck',()=>{const c='#ffc21f',k='#5a9ae8',w='#2a2d36',p=[
 const GLW=new PS(40,radTex(['rgba(255,255,255,0)','rgba(255,255,255,.05)','rgba(230,255,235,.9)','rgba(255,255,255,0)']),true);
 /* ---------- fond (ciel) et sol, refaits à chaque changement d'univers ---------- */
 let curTh=null,gTex=null;
-const ground=new T3.Mesh(new T3.PlaneGeometry(5.6*XW,GBACK+GFAR),new T3.MeshStandardMaterial({roughness:.95,transparent:true,depthWrite:false}));ground.rotation.x=-Math.PI/2;ground.position.z=-(GFAR-GBACK)/2;ground.renderOrder=-2;scene.add(ground);
+const ground=new T3.Mesh(new T3.PlaneGeometry(5.6*XW*RW,GBACK+GFAR),new T3.MeshStandardMaterial({roughness:.95,transparent:true,depthWrite:false}));ground.rotation.x=-Math.PI/2;ground.position.z=-(GFAR-GBACK)/2;ground.renderOrder=-2;scene.add(ground);
 const outer=new T3.Mesh(new T3.PlaneGeometry(700,GBACK+GFAR+60),new T3.MeshStandardMaterial({roughness:1}));outer.rotation.x=-Math.PI/2;outer.position.set(0,-.05,-(GFAR-GBACK)/2);scene.add(outer);
 function setBg(th){const c=mk(W*PXR,H*PXR),g=c.getContext('2d'),E=envOf(th);g.fillStyle=E.hz;g.fillRect(0,0,c.width,c.height);g.filter='saturate(.55) contrast(.9)';g.drawImage(bgOf(th),0,0,W*PXR,(HY+2)*PXR);g.filter='none';
   g.fillStyle=LG(g,0,0,0,(HY+2)*PXR,[rgba(E.sky,.35),rgba(E.hz,.18),rgba(E.hz,.55),rgba(E.hz,.95)]);g.fillRect(0,0,c.width,(HY+2)*PXR);
@@ -2101,8 +2110,8 @@ function draw(){
   const run=S.state==='run';
   /* décor */
   for(const p of S.props){const z=p.zw-S.dist;if(z<-7||z>ZF+2)continue;const vi=Math.min(2,p.v*3|0),bld=th.prop==='building',k=kind(th.n+'|p'+vi,()=>dcMute(propParts(th,vi),th),bld?40:30);
-    const X=p.s*(p.x*XW+(bld?5.2:1.7)),Z=-z*ZS,s=bld?1.12:(.8+p.v*.5)*1.5,sw=th.prop==='pine'||th.prop==='palm'?Math.sin(S.t*1.3+p.v*40)*(th.prop==='palm'?.05:.028):0;k.add(rootAt2(X,0,Z,p.v*20,sw,s));shadow(X+.6,Z,(bld?9:3.2)*s,(bld?9:3.2)*s)}
-  for(const e of S.edges){const z=e.zw-S.dist;if(z<-6||z>ZF)continue;const vi=e.v*4|0;kind(th.n+'|b'+vi,()=>dcMute(edgeParts(th,vi),th),70).add(rootAt2(e.s*(e.x*XW+.45),0,-z*ZS,vi===0&&(th.prop==='building'||th.prop==='pine')||vi===1&&th.prop==='cactus'?(e.s>0?0:Math.PI):e.r*20,0,(e.k+e.r*.35)*1.35))}
+    const X=p.s*((p.x+RW-1)*XW+(bld?5.2:1.7)),Z=-z*ZS,s=bld?1.12:(.8+p.v*.5)*1.5,sw=th.prop==='pine'||th.prop==='palm'?Math.sin(S.t*1.3+p.v*40)*(th.prop==='palm'?.05:.028):0;k.add(rootAt2(X,0,Z,p.v*20,sw,s));shadow(X+.6,Z,(bld?9:3.2)*s,(bld?9:3.2)*s)}
+  for(const e of S.edges){const z=e.zw-S.dist;if(z<-6||z>ZF)continue;const vi=e.v*4|0;kind(th.n+'|b'+vi,()=>dcMute(edgeParts(th,vi),th),70).add(rootAt2(e.s*((e.x+RW-1)*XW+.45),0,-z*ZS,vi===0&&(th.prop==='building'||th.prop==='pine')||vi===1&&th.prop==='cactus'?(e.s>0?0:Math.PI):e.r*20,0,(e.k+e.r*.35)*1.35))}
   /* escouade (v20) : soldiers ×2 ; the drawn cluster keeps the gameplay radius S.r : the first M formation slots, spread by SQK (shoulder to shoulder, no blob) */
   const SK=[kind('sold',()=>soldierParts(0),100),kind('sold2',()=>soldierParts(1),100)],mv=run&&!S.boss,SL=S.soldiers,nS=SL.length,M=Math.min(nS,Math.max(7,Math.round((Math.sqrt(nS)*.95+.75)**2/(SQK*SQK)))),ap=SK[0].r.ap,mz=SK[0].r.mz;
   let aX=null,aZ=0;{let bz=1e9;for(const o of S.obj){if(o.t==='gate'||o.hp<=0)continue;const z=o.zw-S.dist;if(z>1&&z<22&&z<bz){bz=z;aX=o.x;aZ=z}}const b=S.boss;if(b&&b.hp>0&&b.zw-S.dist<bz){aX=b.x;aZ=b.zw-S.dist}}
@@ -2176,16 +2185,16 @@ function draw(){
   /* portes */
   gpN=grN=0;let gi=0;for(const g of S.obj){if(g.t!=='gate')continue;const z=g.zw-S.dist;if(z<-1||z>ZF)continue;const G=gateObj(gi++);G.grp.visible=true;G.grp.position.set(0,0,0);const Z=-z*ZS;
     for(let i=0;i<2;i++){const o=g.o[i],good=o.op==='+'||o.op==='×',x0=i?.03:-1,x1=i?1:-.03,fl=o.fl>0;if(fl)o.fl-=1/60;
-      gLane(G,i,Z,x0*XW,x1*XW,2.55,good?'g':'r',fl,g.used,o.tr)}}
+      gLane(G,i,Z,x0*XW*RW,x1*XW*RW,2.55,good?'g':'r',fl,g.used,o.tr)}}
   for(const g of S.obj){if(g.t!=='fw'&&g.t!=='mul'&&g.t!=='dg')continue;const z=g.zw-S.dist;if(z<-1||z>ZF)continue;const G=gateObj(gi++);G.grp.visible=true;G.grp.position.set(0,0,0);const Z=-z*ZS;
     G.pan[1].visible=false;const fl=g.fl>0;if(fl)g.fl-=1/60;
-    if(g.t==='dg'){const s=DGS[g.st],good=s[0]==='×'&&s[1]>1;gLane(G,0,Z,-XW,XW,2.55,good?'g':'s',fl,g.used,false)}
-    else if(g.t==='fw'){const good=g.o[0].op==='+';gLane(G,0,Z,-XW,XW,2.55,good?'g':'r',fl,g.used,false)}
-    else{const good=g.m>=1;gLane(G,0,Z,-XW,XW,2.1,good?'y':'r',fl,g.used,false,true)}}
+    if(g.t==='dg'){const s=DGS[g.st],good=s[0]==='×'&&s[1]>1;gLane(G,0,Z,-XW*RW,XW*RW,2.55,good?'g':'s',fl,g.used,false)}
+    else if(g.t==='fw'){const good=g.o[0].op==='+';gLane(G,0,Z,-XW*RW,XW*RW,2.55,good?'g':'r',fl,g.used,false)}
+    else{const good=g.m>=1;gLane(G,0,Z,-XW*RW,XW*RW,2.1,good?'y':'r',fl,g.used,false,true)}}
   GPOST.count=gpN;GRAIL.count=grN;GPOST.instanceMatrix.needsUpdate=GRAIL.instanceMatrix.needsUpdate=GPOST.instanceColor.needsUpdate=GRAIL.instanceColor.needsUpdate=true;
   for(;gi<GATES.length;gi++)GATES[gi].grp.visible=false;
   /* balles */
-  let bn=0;for(const b of S.bul){if(bn>=220)break;if(b.w.fl){const k=b.z/18,f=.85*Math.max(0,1-k*.75);FIRE.add(b.x*XW+(Math.random()-.5)*k*.6,1.3+k*.5,-b.z*ZS,.5+k*2.4,f,f,f,1);continue}const x0=b.x*XW,z0=-b.z*ZS,x1=(b.x-b.vx*b.l*3)*XW,z1=-(b.z-b.l)*ZS,L=Math.hypot(x1-x0,z1-z0)||1,dx=(x0-x1)/L,dz=(z0-z1)/L,Ls=Math.min(L,1.5)*.85;_q.setFromAxisAngle(_up,Math.atan2(x0-x1,z0-z1));
+  let bn=0;for(const b of S.bul){if(bn>=220)break;if(b.w.fl){const k=b.z/22,f=.85*Math.max(0,1-k*.75);FIRE.add(b.x*XW+(Math.random()-.5)*k*.6,1.3+k*.5,-b.z*ZS,.5+k*2.4,f,f,f,1);continue}const x0=b.x*XW,z0=-b.z*ZS,x1=(b.x-b.vx*b.l*3)*XW,z1=-(b.z-b.l)*ZS,L=Math.hypot(x1-x0,z1-z0)||1,dx=(x0-x1)/L,dz=(z0-z1)/L,Ls=Math.min(L,1.5)*.85;_q.setFromAxisAngle(_up,Math.atan2(x0-x1,z0-z1));
     let bc=BULC.get(b.c);if(!bc){bc=[new T3.Color(b.c).offsetHSL(0,.35,-.1),new T3.Color(b.c).lerp(_bW,.8)];BULC.set(b.c,bc)}
     _v2.set(x0-dx*Ls*.5,1.4,z0-dz*Ls*.5);_v.set(.23,.23,Ls);_L.compose(_v2,_q,_v);BUL[0].setMatrixAt(bn,_L);BUL[0].setColorAt(bn,bc[0]);
     _v2.set(x0-dx*.03,1.4,z0-dz*.03);_v.set(.12,.12,.17);_L.compose(_v2,_q,_v);BUL[1].setMatrixAt(bn,_L);BUL[1].setColorAt(bn,bc[1]);bn++}
@@ -2293,7 +2302,7 @@ function settings(){
 /* ---------- commandes ---------- */
 let drag=null;
 cv.addEventListener('pointerdown',e=>{if(!S)return;if(S.state==='ready'){if(!S.arm||!M.hidden)return;S.arm=0;S.state='run';$('tap').classList.remove('on');if(!save.tut){save.tut=true;persist();toast('Glissez le doigt à gauche ou à droite pour déplacer votre escouade.',3500)}}if(S.state!=='run')return;cv.setPointerCapture(e.pointerId);drag={x:e.clientX,cx:S.tx}});
-cv.addEventListener('pointermove',e=>{if(!drag||!S)return;S.tx=clamp(drag.cx+(e.clientX-drag.x)/sc/(XS*.95),-1+S.r,1-S.r)});
+cv.addEventListener('pointermove',e=>{if(!drag||!S)return;S.tx=clamp(drag.cx+(e.clientX-drag.x)/sc/(XS*.95)*RW,-RW+S.r,RW-S.r)});
 const endDrag=()=>{drag=null};cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
 $('gear').onclick=settings;
 const spdB=$('spd');

@@ -93,7 +93,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='27';
+const VER='28';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -571,7 +571,11 @@ sun.position.set(-9,18,14);sun.target.position.set(0,0,-10);scene.add(hemi,sun,s
 /* ombres portées réelles (désactivables dans Réglages, coupées automatiquement si le téléphone peine) */
 R3.shadowMap.type=T3.PCFSoftShadowMap;sun.position.set(-10,34,10);sun.target.position.set(0,0,-16);
 {const c=sun.shadow.camera;c.left=-24;c.right=24;c.top=36;c.bottom=-36;c.near=1;c.far=110;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0006;sun.shadow.normalBias=.04}
-let SHON=false;function setShadows(on){on=!!on;if(on===SHON&&R3.shadowMap.enabled===on)return;SHON=on;R3.shadowMap.enabled=on;sun.castShadow=on;scene.traverse(o=>{if(o.material)for(const m of[].concat(o.material))m.needsUpdate=true})}
+let SHON=false;
+/* coupure « douce » des ombres (v28) : on ne recalcule plus la carte d'ombres et plus rien ne la projette, sans toucher aux shaders (pas de recompilation, donc pas de gel) */
+function shSoft(on){R3.shadowMap.autoUpdate=on;R3.shadowMap.needsUpdate=true;scene.traverse(o=>{if(!o.isMesh)return;if(on){if(o.userData.cs!==undefined){o.castShadow=o.userData.cs;delete o.userData.cs}}else if(o.userData.cs===undefined){o.userData.cs=o.castShadow;o.castShadow=false}})}
+function setShadows(on,soft){on=!!on;if(soft&&!on&&R3.shadowMap.enabled){SHON=false;shSoft(false);return}
+  if(!R3.shadowMap.autoUpdate)shSoft(true);if(on&&R3.shadowMap.enabled&&sun.castShadow){SHON=true;return}if(on===SHON&&R3.shadowMap.enabled===on)return;SHON=on;R3.shadowMap.enabled=on;sun.castShadow=on;scene.traverse(o=>{if(o.material)for(const m of[].concat(o.material))m.needsUpdate=true})}
 scene.fog=new T3.Fog('#ffffff',GFAR*.5,GFAR-6);
 const _v=new T3.Vector3(),_v2=new T3.Vector3(),_q=new T3.Quaternion(),_e=new T3.Euler(),_one=new T3.Vector3(1,1,1),_m=new T3.Matrix4(),_L=new T3.Matrix4(),_R=new T3.Matrix4(),_c=new T3.Color();
 const CAMP={y:10.6,z:22.5,lz:0,fov:64,ly:0},CAMS={haut:{y:10.6,z:22.5,lz:0,fov:64,ly:0},sol:{y:4.8,z:11.5,lz:24,fov:58,ly:.6}};
@@ -2265,8 +2269,19 @@ function draw(){
 function modal(html,acts){M.innerHTML='<div class="card" role="dialog" aria-modal="true">'+html+'</div>';M.hidden=false;M.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>acts[b.dataset.a](b))}
 function closeM(){M.hidden=true;M.innerHTML=''}
 function shopHTML(){return'<div class="shop">'+UP.map(u=>{const c=cost(u),mx=u.mx&&save.up[u.k]>=u.mx;return`<button class="up" data-a="buy" data-u="${u.k}"${mx||save.coins<c?' disabled':''}><b>${u.n}</b><small>niveau ${save.up[u.k]}<br>${typeof u.d==='function'?u.d(u):u.d}</small><span class="pr">${mx?'max':`<i class="coin s"></i>${fmt(c)}`}</span></button>`}).join('')+'</div>'}
+/* préchargement (v28) : pendant l'écran du niveau, prépare d'un coup les modèles 3D et les shaders de tout ce que le niveau contient,
+   au lieu de les créer à leur première apparition en pleine partie (à-coups au démarrage, surtout en Expert) */
+function prewarm(){const s=S;if(!s||s.state!=='ready'||s.pw)return;s.pw=1;const th=s.th,seen=new Set(),tmp=[],ens=new Set(['runner']),mbs=new Set();
+  for(const o of s.obj){if(o.t==='en'){if(o.ty==='mb')mbs.add(o.bi);else ens.add(o.ty);continue}const k=o.t+'|'+(o.vr||0)+'|'+(o.op||'')+'|'+(o.k||'');if(seen.has(k))continue;seen.add(k);
+    tmp.push(Object.assign({},o,{o:o.o&&o.o.map(x=>Object.assign({},x)),zw:s.dist+8+tmp.length%6*3,used:false}))}
+  for(const ty of ens){enKind(th,ty);enKindMid(th,ty,1);enKindMid(th,ty,2);enKindMid(th,ty,3);enKindLo(th,ty,1)}
+  for(const bi of mbs)enKind(th,'mb',bi);kind(th.n+'|boss',()=>bossParts(th),1);
+  const sv=s.obj;s.obj=tmp;try{draw()}finally{s.obj=sv}
+  const cold=[];for(const k of KINDS.values()){if(k.warm)continue;k.warm=1;for(const m of k.ms){if(!m.im.visible){m.im.count=1;m.im.visible=true;cold.push(m.im)}}}
+  if(cold.length){R3.render(scene,cam);for(const im of cold){im.count=0;im.visible=false}}
+  draw()}
 function lobby(){
-  startLevel();const th=S.th;
+  startLevel();const th=S.th;setTimeout(prewarm,40);
   modal(`<h2>Niveau ${save.level}</h2><p class="sub">${th.n} · ${th.e} · boss : ${th.boss}</p><div class="dif" role="group" aria-label="Difficulté">${DIF.map((d,i)=>`<button data-a="dif" data-d="${i}" aria-pressed="${(save.diff??1)===i}">${d.n}</button>`).join('')}</div><div class="wallet"><i class="coin"></i>${fmt(save.coins)}</div>${shopHTML()}<div class="acts"><button class="big" data-a="go">Jouer</button></div>`,
   {dif(b){save.diff=+b.dataset.d;persist();lobby()},
    buy(b){const u=UP.find(x=>x.k===b.dataset.u),c=cost(u);if(save.coins<c)return;save.coins-=c;save.up[u.k]++;persist();lobby()},
@@ -2319,13 +2334,13 @@ new ResizeObserver(fit).observe(stage);addEventListener('resize',fit);if(window.
 
 let last=performance.now(),Q3=2,qT=0,qN=0;
 function frame(t){const rd=(t-last)/1000,dt=Math.min(.05,Math.max(0,rd));last=t;
-  if(S&&S.state==='run'&&M.hidden&&rd<.5&&(Q3>1||SHON)){qT+=rd;qN++;if(qT>3){if(qN/qT<42&&SHON)setShadows(false);else if(qN/qT<42){Q3=Q3>1.5?1.5:1;R3.setPixelRatio(Math.min(dpr,Q3));R3.setSize(Math.round(W*sc),Math.round(H*sc))}qT=qN=0}}
+  if(S&&S.state==='run'&&M.hidden&&rd<.5&&(Q3>1||SHON)){qT+=rd;qN++;if(qT>3){if(qN/qT<42&&SHON)setShadows(false,1);else if(qN/qT<42){Q3=Q3>1.5?1.5:1;R3.setPixelRatio(Math.min(dpr,Q3));R3.setSize(Math.round(W*sc),Math.round(H*sc))}qT=qN=0}}
   if(S){if(M.hidden){for(let i=0;i<save.speed;i++)update(dt)}draw()}
   requestAnimationFrame(frame)}
 Object.assign(CAMP,CAMS[save.view]||CAMS.haut);$('vue').onclick=()=>{save.view=save.view==='sol'?'haut':'sol';persist();Object.assign(CAMP,CAMS[save.view]);fit();ui()};
 addEventListener('pointerdown',SFX.unlock,true);addEventListener('keydown',SFX.unlock,true);document.addEventListener('visibilitychange',()=>SFX.vis(!document.hidden));
 setShadows(save.shadows);fit();ui();lobby();requestAnimationFrame(frame);
-window.__rf={SFX,HZM,GB,setShadows,KINDS,CAMP,fit,get info(){return R3.info.render},get S(){return S},get save(){return save},update,lobby,startLevel,genLevel,dps,UP,cost,closeM};
+window.__rf={prewarm,SFX,HZM,GB,setShadows,KINDS,CAMP,fit,get info(){return R3.info.render},get S(){return S},get save(){return save},update,lobby,startLevel,genLevel,dps,UP,cost,closeM};
 })();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>

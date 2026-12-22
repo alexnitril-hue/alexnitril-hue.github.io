@@ -54,15 +54,15 @@ canvas{display:block;touch-action:none}
 .up:disabled{opacity:.5;cursor:default}
 .up:disabled .pr{background:#8a8f99}
 .up:not(:disabled):active{transform:translateY(2px);box-shadow:none}
-.acts{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.acts{display:flex;flex-direction:column;gap:10px;margin-top:6px;position:sticky;bottom:-14px;background:#fff;padding:6px 0 14px;margin-bottom:-14px;z-index:1}
 .big{min-height:52px;border:0;border-radius:14px;font-size:20px;color:#fff;background:var(--green);box-shadow:0 4px 0 #22834a}
 .big.alt{background:var(--blue);box-shadow:0 4px 0 #24479a}
 .big.gray{background:#8a8f99;box-shadow:0 4px 0 #626670}
 .big.red{background:#e8434b;box-shadow:0 4px 0 #9e2229}
-.dif{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 8px}
-.dif button{min-height:34px;border:2px solid #d5d8de;border-radius:12px;background:#f3f4f7;color:#3a3f4b;font-size:15px;font-weight:700;padding:0 2px}
+.dif{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 8px}
+.dif button{min-height:34px;border:2px solid #d5d8de;border-radius:12px;background:#f3f4f7;color:#3a3f4b;font-size:13.5px;font-weight:700;padding:0 1px;letter-spacing:-.3px}
 .dif button[aria-pressed=true]{color:#fff;border-color:transparent}
-.dif button[data-d='0'][aria-pressed=true]{background:#2fae62}.dif button[data-d='1'][aria-pressed=true]{background:#e8a21c}.dif button[data-d='2'][aria-pressed=true]{background:#e8434b}.dif button[data-d='3'][aria-pressed=true]{background:#7a2bd0}
+.dif button[data-d='0'][aria-pressed=true]{background:#2fae62}.dif button[data-d='1'][aria-pressed=true]{background:#e8a21c}.dif button[data-d='2'][aria-pressed=true]{background:#e8434b}.dif button[data-d='3'][aria-pressed=true]{background:#7a2bd0}.dif button[data-d='4'][aria-pressed=true]{background:#2f3a24}.rgs{margin:0 0 8px;padding:6px 10px 2px;background:#f3f4f7;border-radius:12px}.rgh{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:#3a3f4b}.rgh b{color:#e8434b}#rgI{width:100%;margin:6px 0 0;accent-color:#e8434b;height:26px}.rgt{display:flex;justify-content:space-between;padding:0 7px}.rgt i{font-style:normal;position:relative;width:0;font-size:11px;color:#6b7180;padding-top:7px;text-indent:-7px;white-space:nowrap}.rgt i::before{content:'';position:absolute;top:0;left:0;width:1.5px;height:4px;background:#9aa0ab}.rgt i.l::before{height:7px;background:#6b7180}
 .big:active{transform:translateY(2px);box-shadow:none}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;background:#eef1f6;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;text-align:left}
 .info b{color:#b06a00}
@@ -93,7 +93,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='30';
+const VER='31';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -132,9 +132,11 @@ const MGH=3;const EN={};for(const k in EN0)EN[k]=Object.assign({},EN0[k],{w:EN0[
 
 /* difficulté : résistance des ennemis et gains selon le niveau */
 /* résistance : +22 %/niveau jusqu'au niveau 46, puis +12 % (la boutique plafonne Cadence/Renforts) ; pièces +25 %/niveau : le jeu reste sans fin */
-/* difficulté : h = résistance des ennemis, obstacles et boss · c = pièces gagnées · q = nombre d'ennemis · s = vitesse des ennemis · b = générosité des bonus · r = portée de tir (m) */
+/* difficulté : h = résistance des ennemis, obstacles et boss · c = pièces gagnées · q = nombre d'ennemis · s = vitesse des ennemis · b = générosité des bonus · off = mode retiré (Facile, v31 : une ancienne sauvegarde passe en Moyen) */
 /* RW : demi-largeur de la piste en unités de jeu (piste élargie de 40 % en v25) */
-const RW=1.4,DIF=[{n:'Facile',h:.5,c:.75},{n:'Moyen',h:1,c:1},{n:'Difficile',h:2.4,c:1.25},{n:'Expert',h:3.6,c:1.25,q:1.25,s:1.15,b:.7,r:25}],dif=()=>DIF[save.diff??1]||DIF[1];
+const RW=1.4,DIF=[{n:'Facile',h:.5,c:.75,off:1},{n:'Moyen',h:1,c:1},{n:'Difficile',h:2.4,c:1.25},{n:'Expert',h:3.6,c:1.25,q:1.25,s:1.15,b:.7},{n:'Commando',h:4.2,c:1.25,q:1.28,s:1.18,b:0.62}],dif=()=>{const d=DIF[save.diff??1];return d&&!d.off?d:DIF[1]};
+/* portée de tir choisie au curseur de l'écran du niveau : 20 à 30 m (22 m par défaut) */
+const rgM=()=>Math.min(30,Math.max(20,+save.rg||22));
 const hpG=L=>Math.pow(1.22,Math.min(L,46)-1)*Math.pow(1.12,Math.max(0,L-46))*Math.min(1,.62+.075*(L-1)),coinG=L=>Math.pow(1.25,L-1);
 /* ---------- génération d'un niveau (toujours la même pour un numéro donné) ---------- */
 /* v20 : foules compactes en rangs serrés sur toute la largeur de la piste (comme un bloc qui déferle).
@@ -336,7 +338,7 @@ function update(dt){
       if(b.w.ex){boom(b.x,hz,.8);for(const o of tg)if(o!==hit&&o.hp>0&&Math.abs(o.x-b.x)<b.w.ex+o.w/2&&Math.abs(o.zw-S.dist-hz)<2.4)damage(o,b.d*.6,o.x,o.zw-S.dist)}
       if(b.w.pr){(b.h=b.h||[]).push(hit);if(b.h.length<6)continue}
       S.bul.splice(i,1);continue}
-    if(b.z>(dif().r||b.w.rg||22)||Math.abs(b.x)>RW+.3)S.bul.splice(i,1);
+    if(b.z>rgM()||Math.abs(b.x)>RW+.3)S.bul.splice(i,1);
   }
   /* ennemis */
   for(const o of S.obj){
@@ -2119,7 +2121,7 @@ function draw(){
   for(const e of S.edges){const z=e.zw-S.dist;if(z<-6||z>ZF)continue;const vi=e.v*4|0;kind(th.n+'|b'+vi,()=>dcMute(edgeParts(th,vi),th),70).add(rootAt2(e.s*((e.x+RW-1)*XW+.45),0,-z*ZS,vi===0&&(th.prop==='building'||th.prop==='pine')||vi===1&&th.prop==='cactus'?(e.s>0?0:Math.PI):e.r*20,0,(e.k+e.r*.35)*1.35))}
   /* escouade (v20) : soldiers ×2 ; the drawn cluster keeps the gameplay radius S.r : the first M formation slots, spread by SQK (shoulder to shoulder, no blob) */
   const SK=[kind('sold',()=>soldierParts(0),100),kind('sold2',()=>soldierParts(1),100)],mv=run&&!S.boss,SL=S.soldiers,nS=SL.length,M=Math.min(nS,Math.max(7,Math.round((Math.sqrt(nS)*.95+.75)**2/(SQK*SQK)))),ap=SK[0].r.ap,mz=SK[0].r.mz;
-  let aX=null,aZ=0;{let bz=1e9;for(const o of S.obj){if(o.t==='gate'||o.hp<=0)continue;const z=o.zw-S.dist;if(z>1&&z<(dif().r||22)&&z<bz){bz=z;aX=o.x;aZ=z}}const b=S.boss;if(b&&b.hp>0&&b.zw-S.dist<bz){aX=b.x;aZ=b.zw-S.dist}}
+  let aX=null,aZ=0;{let bz=1e9;for(const o of S.obj){if(o.t==='gate'||o.hp<=0)continue;const z=o.zw-S.dist;if(z>1&&z<rgM()&&z<bz){bz=z;aX=o.x;aZ=z}}const b=S.boss;if(b&&b.hp>0&&b.zw-S.dist<bz){aX=b.x;aZ=b.zw-S.dist}}
   for(let i=0;i<nS;i++){const s=SL[i];if(s.mf>0){const j=i<M?i:i%M;if(s.mf>SQF[j])SQF[j]=s.mf;s.mf-=1/60}}
   for(let i=M;i<SQM;i++)SQF[i]=0;for(let i=SQM;i<M;i++)SQB[i]=.35;SQM=M;
   for(let i=0;i<M;i++){const s=SL[i],ox=s.ox*SQK,oz=s.oz*SQK,X=(S.cx+ox)*XW,Z=-oz*ZS,bn=Math.max(s.born,SQB[i]),sc=(1+Math.max(0,bn)*.6)*(s.hs||1)*SSC,ph=S.t*9*(s.sf||1)+s.ph;if(SQB[i]>0)SQB[i]-=1/60;
@@ -2199,7 +2201,7 @@ function draw(){
   GPOST.count=gpN;GRAIL.count=grN;GPOST.instanceMatrix.needsUpdate=GRAIL.instanceMatrix.needsUpdate=GPOST.instanceColor.needsUpdate=GRAIL.instanceColor.needsUpdate=true;
   for(;gi<GATES.length;gi++)GATES[gi].grp.visible=false;
   /* balles */
-  let bn=0;for(const b of S.bul){if(bn>=220)break;if(b.w.fl){const k=b.z/(dif().r||22),f=.85*Math.max(0,1-k*.75);FIRE.add(b.x*XW+(Math.random()-.5)*k*.6,1.3+k*.5,-b.z*ZS,.5+k*2.4,f,f,f,1);continue}const x0=b.x*XW,z0=-b.z*ZS,x1=(b.x-b.vx*b.l*3)*XW,z1=-(b.z-b.l)*ZS,L=Math.hypot(x1-x0,z1-z0)||1,dx=(x0-x1)/L,dz=(z0-z1)/L,Ls=Math.min(L*2,4)*.9;_q.setFromAxisAngle(_up,Math.atan2(x0-x1,z0-z1));
+  let bn=0;for(const b of S.bul){if(bn>=220)break;if(b.w.fl){const k=b.z/rgM(),f=.85*Math.max(0,1-k*.75);FIRE.add(b.x*XW+(Math.random()-.5)*k*.6,1.3+k*.5,-b.z*ZS,.5+k*2.4,f,f,f,1);continue}const x0=b.x*XW,z0=-b.z*ZS,x1=(b.x-b.vx*b.l*3)*XW,z1=-(b.z-b.l)*ZS,L=Math.hypot(x1-x0,z1-z0)||1,dx=(x0-x1)/L,dz=(z0-z1)/L,Ls=Math.min(L*2,4)*.9;_q.setFromAxisAngle(_up,Math.atan2(x0-x1,z0-z1));
     let bc=BULC.get(b.c);if(!bc){bc=[new T3.Color(b.c).offsetHSL(0,.35,-.1),new T3.Color(b.c).lerp(_bW,.8)];BULC.set(b.c,bc)}
     _v2.set(x0-dx*Ls*.5,1.4,z0-dz*Ls*.5);_v.set(.3,.3,Ls);_L.compose(_v2,_q,_v);BUL[0].setMatrixAt(bn,_L);BUL[0].setColorAt(bn,bc[0]);_v.set(.62,.62,Ls*1.1);_L.compose(_v2,_q,_v);BUL[2].setMatrixAt(bn,_L);BUL[2].setColorAt(bn,bc[0]);
     _v2.set(x0-dx*.03,1.4,z0-dz*.03);_v.set(.2,.2,.26);_L.compose(_v2,_q,_v);BUL[1].setMatrixAt(bn,_L);BUL[1].setColorAt(bn,bc[1]);bn++}
@@ -2272,10 +2274,11 @@ function closeM(){M.hidden=true;M.innerHTML=''}
 function shopHTML(){return'<div class="shop">'+UP.map(u=>{const c=cost(u),mx=u.mx&&save.up[u.k]>=u.mx;return`<button class="up" data-a="buy" data-u="${u.k}"${mx||save.coins<c?' disabled':''}><b>${u.n}</b><small>niveau ${save.up[u.k]}<br>${typeof u.d==='function'?u.d(u):u.d}</small><span class="pr">${mx?'max':`<i class="coin s"></i>${fmt(c)}`}</span></button>`}).join('')+'</div>'}
 function lobby(){
   startLevel();const th=S.th;
-  modal(`<h2>Niveau ${save.level}</h2><p class="sub">${th.n} · ${th.e} · boss : ${th.boss}</p><div class="dif" role="group" aria-label="Difficulté">${DIF.map((d,i)=>`<button data-a="dif" data-d="${i}" aria-pressed="${(save.diff??1)===i}">${d.n}</button>`).join('')}</div><div class="wallet"><i class="coin"></i>${fmt(save.coins)}</div>${shopHTML()}<div class="acts"><button class="big" data-a="go">Jouer</button></div>`,
+  modal(`<h2>Niveau ${save.level}</h2><p class="sub">${th.n} · ${th.e} · boss : ${th.boss}</p><div class="dif" role="group" aria-label="Difficulté">${DIF.map((d,i)=>d.off?'':`<button data-a="dif" data-d="${i}" aria-pressed="${DIF.indexOf(dif())===i}">${d.n}</button>`).join('')}</div><div class="rgs"><div class="rgh">Portée de tir <b id="rgV">${rgM()} m</b></div><input id="rgI" type="range" min="20" max="30" step="1" value="${rgM()}" aria-label="Portée de tir en mètres"><div class="rgt">${[20,21,22,23,24,25,26,27,28,29,30].map(v=>`<i${v%2?'':' class="l"'}>${v%2?'':v}</i>`).join('')}</div></div><div class="wallet"><i class="coin"></i>${fmt(save.coins)}</div>${shopHTML()}<div class="acts"><button class="big" data-a="go">Jouer</button></div>`,
   {dif(b){save.diff=+b.dataset.d;persist();lobby()},
    buy(b){const u=UP.find(x=>x.k===b.dataset.u),c=cost(u);if(save.coins<c)return;save.coins-=c;save.up[u.k]++;persist();lobby()},
    go(){closeM();S.arm=1;$('tap').classList.add('on')}});
+  {const rI=$('rgI');rI.oninput=()=>{save.rg=+rI.value;$('rgV').textContent=save.rg+' m'};rI.onchange=persist}
 }
 function winModal(){S.state='done';
   modal(`<h2>Victoire !</h2><p class="sub">${S.th.boss} est vaincu.</p><div class="gain"><i class="coin"></i> +${fmt(S.run)}</div><p>${S.kills} ennemis abattus · ${fmt(S.N)} tireurs à l'arrivée</p><div class="acts"><button class="big" data-a="ok">Continuer</button></div>`,{ok(){lobby()}})}

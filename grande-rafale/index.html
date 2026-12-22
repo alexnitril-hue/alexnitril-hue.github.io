@@ -63,7 +63,7 @@ canvas{display:block;touch-action:none}
 .dif{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 8px}
 .dif button{min-height:34px;border:2px solid #d5d8de;border-radius:12px;background:#f3f4f7;color:#3a3f4b;font-size:13.5px;font-weight:700;padding:0 1px;letter-spacing:-.3px}
 .dif button[aria-pressed=true]{color:#fff;border-color:transparent}
-.dif button[data-d='0'][aria-pressed=true]{background:#2fae62}.dif button[data-d='1'][aria-pressed=true]{background:#e8a21c}.dif button[data-d='2'][aria-pressed=true]{background:#e8434b}.dif button[data-d='3'][aria-pressed=true]{background:#7a2bd0}.dif button[data-d='4'][aria-pressed=true]{background:#2f3a24}.rgs{margin:0 0 8px;padding:6px 10px 2px;background:#f3f4f7;border-radius:12px}.rgh{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:#3a3f4b}.rgh b{color:#e8434b}#rgI{width:100%;margin:6px 0 0;accent-color:#e8434b;height:26px}.rgt{display:flex;justify-content:space-between;padding:0 7px}.rgt i{font-style:normal;position:relative;width:0;font-size:11px;color:#6b7180;padding-top:7px;text-indent:-7px;white-space:nowrap}.rgt i::before{content:'';position:absolute;top:0;left:0;width:1.5px;height:4px;background:#9aa0ab}.rgt i.l::before{height:7px;background:#6b7180}
+.dif button[data-d='0'][aria-pressed=true]{background:#2fae62}.dif button[data-d='1'][aria-pressed=true]{background:#e8a21c}.dif button[data-d='2'][aria-pressed=true]{background:#e8434b}.dif button[data-d='3'][aria-pressed=true]{background:#7a2bd0}.dif button[data-d='4'][aria-pressed=true]{background:#2f3a24}.rgh{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:#3a3f4b}.rgh b{color:#e8434b}.rgt{display:flex;justify-content:space-between;padding:0 7px}.rgt i{font-style:normal;position:relative;width:0;font-size:11px;color:#6b7180;padding-top:7px;text-indent:-7px;white-space:nowrap}.rgt i::before{content:'';position:absolute;top:0;left:0;width:1.5px;height:4px;background:#9aa0ab}.rgt i.l::before{height:7px;background:#6b7180}
 .big:active{transform:translateY(2px);box-shadow:none}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;background:#eef1f6;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;text-align:left}
 .info b{color:#b06a00}
@@ -95,7 +95,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='32';
+const VER='33';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -137,9 +137,9 @@ const MGH=3;const EN={};for(const k in EN0)EN[k]=Object.assign({},EN0[k],{w:EN0[
 /* difficulté : h = résistance des ennemis, obstacles et boss · c = pièces gagnées · q = nombre d'ennemis · s = vitesse des ennemis · b = générosité des bonus · off = mode retiré (Facile, v31 : une ancienne sauvegarde passe en Moyen) */
 /* RW : demi-largeur de la piste en unités de jeu (piste élargie de 40 % en v25) */
 const RW=1.4,DIF=[{n:'Facile',h:.5,c:.75,off:1},{n:'Moyen',h:1,c:1},{n:'Difficile',h:2.4,c:1.25},{n:'Expert',h:3.6,c:1.25,q:1.25,s:1.15,b:.7},{n:'Commando',h:5.6,c:1.25,q:1.28,s:1.2,b:.55}],dif=()=>{const d=DIF[save.diff??1];return d&&!d.off?d:DIF[1]};
-/* portée de tir choisie au curseur de l'écran du niveau : 20 à 30 m (22 m par défaut) */
+/* portée de tir choisie au curseur de l'écran de combat : 20 à 30 m (22 m par défaut) */
 const rgM=()=>Math.min(30,Math.max(20,+save.rg||22));
-function rgSet(v){save.rg=Math.min(30,Math.max(20,Math.round(+v)||22));for(const [i,t] of[['rgI','rgV'],['rgbI','rgbV']]){const I=document.getElementById(i),T=document.getElementById(t);if(I&&+I.value!==save.rg)I.value=save.rg;if(T)T.textContent=save.rg+' m'}}
+function rgSet(v){save.rg=Math.min(30,Math.max(20,Math.round(+v)||22));const I=document.getElementById('rgbI'),T=document.getElementById('rgbV');if(I&&+I.value!==save.rg)I.value=save.rg;if(T)T.textContent=save.rg+' m'}
 const hpG=L=>Math.pow(1.22,Math.min(L,46)-1)*Math.pow(1.12,Math.max(0,L-46))*Math.min(1,.62+.075*(L-1)),coinG=L=>Math.pow(1.25,L-1);
 /* ---------- génération d'un niveau (toujours la même pour un numéro donné) ---------- */
 /* v20 : foules compactes en rangs serrés sur toute la largeur de la piste (comme un bloc qui déferle).
@@ -2277,11 +2277,10 @@ function closeM(){M.hidden=true;M.innerHTML=''}
 function shopHTML(){return'<div class="shop">'+UP.map(u=>{const c=cost(u),mx=u.mx&&save.up[u.k]>=u.mx;return`<button class="up" data-a="buy" data-u="${u.k}"${mx||save.coins<c?' disabled':''}><b>${u.n}</b><small>niveau ${save.up[u.k]}<br>${typeof u.d==='function'?u.d(u):u.d}</small><span class="pr">${mx?'max':`<i class="coin s"></i>${fmt(c)}`}</span></button>`}).join('')+'</div>'}
 function lobby(){
   startLevel();const th=S.th;
-  modal(`<h2>Niveau ${save.level}</h2><p class="sub">${th.n} · ${th.e} · boss : ${th.boss}</p><div class="dif" role="group" aria-label="Difficulté">${DIF.map((d,i)=>d.off?'':`<button data-a="dif" data-d="${i}" aria-pressed="${DIF.indexOf(dif())===i}">${d.n}</button>`).join('')}</div><div class="rgs"><div class="rgh">Portée de tir <b id="rgV">${rgM()} m</b></div><input id="rgI" type="range" min="20" max="30" step="1" value="${rgM()}" aria-label="Portée de tir en mètres"><div class="rgt">${[20,21,22,23,24,25,26,27,28,29,30].map(v=>`<i${v%2?'':' class="l"'}>${v%2?'':v}</i>`).join('')}</div></div><div class="wallet"><i class="coin"></i>${fmt(save.coins)}</div>${shopHTML()}<div class="acts"><button class="big" data-a="go">Jouer</button></div>`,
+  modal(`<h2>Niveau ${save.level}</h2><p class="sub">${th.n} · ${th.e} · boss : ${th.boss}</p><div class="dif" role="group" aria-label="Difficulté">${DIF.map((d,i)=>d.off?'':`<button data-a="dif" data-d="${i}" aria-pressed="${DIF.indexOf(dif())===i}">${d.n}</button>`).join('')}</div><div class="wallet"><i class="coin"></i>${fmt(save.coins)}</div>${shopHTML()}<div class="acts"><button class="big" data-a="go">Jouer</button></div>`,
   {dif(b){save.diff=+b.dataset.d;persist();lobby()},
    buy(b){const u=UP.find(x=>x.k===b.dataset.u),c=cost(u);if(save.coins<c)return;save.coins-=c;save.up[u.k]++;persist();lobby()},
    go(){closeM();S.arm=1;$('tap').classList.add('on')}});
-  {const rI=$('rgI');rI.oninput=()=>rgSet(rI.value);rI.onchange=persist;rgSet(rgM())}
 }
 function winModal(){S.state='done';
   modal(`<h2>Victoire !</h2><p class="sub">${S.th.boss} est vaincu.</p><div class="gain"><i class="coin"></i> +${fmt(S.run)}</div><p>${S.kills} ennemis abattus · ${fmt(S.N)} tireurs à l'arrivée</p><div class="acts"><button class="big" data-a="ok">Continuer</button></div>`,{ok(){lobby()}})}

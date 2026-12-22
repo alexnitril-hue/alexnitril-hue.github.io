@@ -87,7 +87,7 @@ details li{margin:6px 0}
 (()=>{'use strict';
 /* ---------- écran : largeur logique 384, hauteur selon le téléphone ---------- */
 const W=384;let H=832,sc=1,dpr=1;
-const VER='4';
+const VER='5';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='fort-assiege-v1';
@@ -113,20 +113,20 @@ const WP=[{n:'Pistolet',m:1,r:1,rg:13,c:'#fff36b',s:0},{n:'Mitraillette',m:.85,r
 /* ---------- boutique : améliorations permanentes ---------- */
 const pcU=m=>m>=10?'×'+(m<100?m.toFixed(1).replace('.',','):fmt(m)):'+'+Math.round((m-1)*100)+'\u00a0%',nxU=(u,a,b)=>'<b class="bn">'+(u.mx&&save.up[u.k]>=u.mx?a:a+'\u00a0→ '+b)+'</b>';
 const UP=[{k:'pow',n:'Puissance',d:u=>'dégâts '+nxU(u,pcU(powM()),pcU(powM()*1.15)),b:60,g:1.3},{k:'rate',n:'Cadence',d:u=>'tirs '+nxU(u,pcU(rateM()),pcU(rateM()*1.08)),b:80,g:1.34,mx:30},
-  {k:'men',n:'Renforts',d:u=>'soldats au départ '+nxU(u,3+save.up.men,4+save.up.men),b:100,g:1.42,mx:40},{k:'loot',n:'Butin',d:u=>'pièces '+nxU(u,pcU(lootM()),pcU(lootM()+.1)),b:120,g:1.36,mx:50},
+  {k:'men',n:'Renforts',d:u=>'soldats au départ '+nxU(u,6+save.up.men,7+save.up.men),b:100,g:1.42,mx:40},{k:'loot',n:'Butin',d:u=>'pièces '+nxU(u,pcU(lootM()),pcU(lootM()+.1)),b:120,g:1.36,mx:50},
   {k:'arm',n:'Arsenal',d:()=>save.up.arm>=3?'départ : '+WP[3].n.toLowerCase():'départ avec : '+WP[save.up.arm+1].n.toLowerCase(),b:400,g:3.2,mx:3}];
 const cost=u=>Math.round(u.b*Math.pow(u.g,save.up[u.k]));
 const powM=()=>Math.pow(1.15,save.up.pow),rateM=()=>Math.pow(1.08,save.up.rate),lootM=()=>1+.1*save.up.loot;
 /* ---------- zombies : points de vie (× niveau), vitesse de charge (m/s), rayon (m), soldats tués au contact, pièces ---------- */
-const EN={grunt:{hp:1,sp:1.5,r:.5,kill:1,c:1},runner:{hp:.55,sp:3.3,r:.45,kill:1,c:1},crawler:{hp:.5,sp:2.6,r:.5,kill:1,c:1},brute:{hp:3,sp:1.2,r:.65,kill:2,c:3},tank:{hp:6,sp:1,r:.75,kill:3,c:5},giant:{hp:16,sp:.9,r:1.1,kill:5,c:12}};
-const HPZ=1.6,AG=12,VMAX=5.5,FS=.5,SMAX=60,ZCAP=350,TR=15,TRATE=6,MAGR=3.5;
+const EN={grunt:{hp:1,sp:1.2,r:.5,kill:1,c:1},runner:{hp:.55,sp:2.6,r:.45,kill:1,c:1},crawler:{hp:.5,sp:2.1,r:.5,kill:1,c:1},brute:{hp:3,sp:1,r:.65,kill:2,c:3},tank:{hp:6,sp:1,r:.75,kill:3,c:5},giant:{hp:16,sp:.9,r:1.1,kill:5,c:12}};
+const HPZ=1.6,AG=10,VMAX=5.5,FS=.5,SMAX=60,ZCAP=350,TR=15,TRATE=6,MAGR=3.5;
 /* résistance : +22 %/niveau (atténuée aux premiers niveaux) ; pièces +25 %/niveau */
 const hpG=L=>Math.pow(1.22,Math.min(L,46)-1)*Math.pow(1.12,Math.max(0,L-46))*Math.min(1,.62+.075*(L-1)),coinG=L=>Math.pow(1.25,L-1);
 
 /* ---------- génération d'un niveau (toujours le même pour un numéro donné) ----------
    champ de FW×2 m de large sur FL m de long (nord = haut de l'écran) ; camp au sud, nids au nord, horde au fond */
 function genLevel(L,fails){
-  const R=rng(L*7919+13),th=themeOf(L),G=hpG(L)*Math.max(.55,Math.pow(.88,fails||0)),Lc=Math.min(L,40),FW=34,FL=Math.round(108+Math.min(L,12)*1.5);
+  const R=rng(L*7919+13),th=themeOf(L),G=.75*hpG(L)*Math.max(.4,Math.pow(.8,fails||0)),Lc=Math.min(L,40),FW=34,FL=Math.round(108+Math.min(L,12)*1.5);
   const nN=L<2?1:L<5?2:L<9?3:4;
   const unlock=[['grunt',10],['brute',L>=2?2:1],['runner',L>=2?2.5:0],['crawler',L>=3?2:0],['tank',L>=4?1.6:0],['giant',L>=7?.3:0]];
   const pickT=()=>{let s=0;for(const u of unlock)s+=u[1];let r=R()*s;for(const u of unlock){r-=u[1];if(r<0)return u[0]}return 'grunt'};
@@ -134,12 +134,12 @@ function genLevel(L,fails){
   /* nids : du sud au nord, écartés les uns des autres */
   const nests=[];for(let i=0;i<nN;i++){let x=0,z=0,k=0;
     do{z=FL*(nN>1?.48+.4*i/(nN-1):.72)+(R()-.5)*8;x=nN===1?(R()-.5)*16:(i%2?1:-1)*(7+R()*14)}while(!far(x,z,nests,22)&&++k<40);
-    const hp=Math.round(60*G*(1+.2*(L-1))*(1+.12*i));nests.push({t:'nest',x,z,r:3.2,hp,mx:hp,sp:Math.max(1,3.6-.22*L),st:1+R()*2,ph:R()*7,cap:Math.round(18+Lc*3.4),cnt:0,i})}
+    const hp=Math.round(60*G*(1+.2*(L-1))*(1+.12*i));nests.push({t:'nest',x,z,r:3.2,hp,mx:hp,sp:Math.max(1.2,5.2-.3*L),st:1+R()*2,ph:R()*7,cap:Math.round(18+Lc*3.4),cnt:0,i})}
   /* foules : autour de chaque nid, au fond du champ, et quelques groupes en chemin */
   const zs=[],Z=(ty,x,z,ni)=>{x=clamp(x,-FW+1.5,FW-1.5);z=clamp(z,4,FL-1.5);for(const n of nests){const dx=x-n.x,dz=z-n.z,d=Math.hypot(dx,dz);if(d<n.r+1){x=n.x+dx/(d||1)*(n.r+1.2);z=n.z+dz/(d||1)*(n.r+1.2)}}
       const e=EN[ty],h=HPZ*e.hp*G;zs.push({t:'en',ty,x,z,hx:x,hz:z,gx:x,gz:z,hp:h,mx:h,sp:e.sp*(.85+R()*.3),r:e.r,kill:e.kill,c:e.c,ph:R()*7,vr:R()*8|0,st:0,wt:R()*4,pend:0,yaw:R()*6.28,ni:ni===undefined?-1:ni,mvv:0})},
     mob=(x,z,n,r0,r1,ni)=>{for(let i=0;i<n;i++){const a=R()*6.283,r=r0+(r1-r0)*Math.sqrt(R());Z(pickT(),x+Math.cos(a)*r,z+Math.sin(a)*r*.9,ni)}};
-  const ng=3+Math.min(3,L>>1),gs=Math.round(6+Lc*1.2);let nc=Math.round(28+Lc*5.5),nf=Math.round(24+Lc*6);
+  const ng=3+Math.min(3,L>>1),gs=Math.round((6+Lc*1.2)*Math.min(1,.55+.045*(L-1)));const dn=Math.min(1,.55+.045*(L-1));let nc=Math.round((28+Lc*5.5)*dn),nf=Math.round((24+Lc*6)*dn);
   {const tot=nc*nN+nf+ng*gs,k=Math.min(1,ZCAP*.92/tot);nc=Math.round(nc*k);nf=Math.round(nf*k)}
   nests.forEach((n,i)=>{mob(n.x,n.z,nc,n.r+1,n.r+10,i);n.cnt=nc;n.cap=Math.round(nc*1.15)});for(let i=0;i<nf;i++)Z(pickT(),(R()*2-1)*(FW-3),FL-3-R()*12);
   const grp=[];for(let k=0;k<ng;k++){let x=0,z=0,t=0;do{x=(R()*2-1)*(FW-8);z=30+R()*(FL*.42)}while((!far(x,z,nests,15)||!far(x,z,grp,12))&&++t<30);grp.push({x,z});mob(x,z,gs,0,3.6)}
@@ -160,7 +160,7 @@ function genLevel(L,fails){
   const trees=[];for(const s of[-1,1])for(let z=-16;z<FL+16;z+=4+R()*4)trees.push({x:s*(FW+4+R()*12),z,v:R(),s:.8+R()*.5});
   for(let x=-FW-10;x<FW+10;x+=5+R()*4){trees.push({x,z:FL+4+R()*10,v:R(),s:.8+R()*.5});trees.push({x,z:-5-R()*10,v:R(),s:.8+R()*.5})}
   const deco=[];for(let i=0,t=0;i<46&&t<400;t++){const x=(R()*2-1)*(FW-1),z=1+R()*(FL-2);if(!far(x,z,nests,6)||!far(x,z,pads,3)||!far(x,z,obs,4))continue;i++;deco.push({x,z,v:R(),r:R()})}
-  return{L,th,G,FW,FL,nests,zs,pads,panels,obs,paths,trees,deco,boss:{hp:Math.round(420*G*(1+.18*(L-1))),c:40}};
+  return{L,th,G,FW,FL,nests,zs,pads,panels,obs,paths,trees,deco,boss:{hp:Math.round(200*G*(1+.18*(L-1))),c:40}};
 }
 
 /* ---------- état de la partie ---------- */
@@ -168,7 +168,7 @@ let S=null,toastT=0,lv=null;
 function startLevel(){
   lv=genLevel(save.level,save.fails||0);const C=o=>Object.assign({},o);
   S={L:save.level,th:lv.th,FW:lv.FW,FL:lv.FL,t:0,dist:0,state:'ready',cx:0,cz:6,vx:0,vz:0,ix:0,iz:0,mv:0,myaw:Math.PI,camx:0,camz:6,
-     N:3+save.up.men,wp:Math.min(3,save.up.arm||0),soldiers:[],en:lv.zs.map(C),nests:lv.nests.map(C),pads:lv.pads.map(C),panels:lv.panels.map(C),obs:lv.obs,
+     N:6+save.up.men,wp:Math.min(3,save.up.arm||0),soldiers:[],en:lv.zs.map(C),nests:lv.nests.map(C),pads:lv.pads.map(C),panels:lv.panels.map(C),obs:lv.obs,
      turrets:[],pals:[],coins:[],bul:[],fx:[],pops:[],dead:[],cn:[],hz:[],jmp:[],boss:null,bossT:-1,run:0,spent:0,kills:0,nd:0,shake:0,endT:0,cp:0,col:[],colD:1,onPad:null,rf:0};
   S.cols=[];for(const o of S.obs){if(o.t==='rock')S.cols.push({x:o.x,z:o.z,r:2});else{const c=Math.cos(o.yaw),s=Math.sin(o.yaw);for(const k of[-1.1,1.1])S.cols.push({x:o.x+s*k,z:o.z-c*k,r:1.3})}}
   syncSoldiers();if(typeof dirtSet==='function')dirtSet(lv);
@@ -290,20 +290,20 @@ function update(dt){
   /* boss */
   if(B&&B.hp>0){if(B.em>0)B.em-=dt;else{const dx=sx-B.x,dz=sz-B.z,d=Math.hypot(dx,dz)||1;B.yaw=Math.atan2(dx,-dz);
     B.atk-=dt;if(B.wind>0){B.wind-=dt;B.thr=Math.max(B.thr,.3)}else{const v=B.sp*dt*(d>S.r+B.r?1:0);B.x+=dx/d*v;B.z+=dz/d*v;B.mvv=v>0?B.sp:0}
-    if(B.atk<=0&&B.wind<=0){if(d<13){const k=Math.min(d,7)/d;S.hz.push({k:'slam',tx:B.x+dx*k,tz:B.z+dz*k,t:0,T:1.15,r:4.4});B.wind=1.15;B.atk=3.6+Math.random()*1.2;SFX.roar(.6)}
-      else if(d<30){S.hz.push({k:'thr',x0:B.x,z0:B.z,tx:sx+S.vx*.9,tz:sz+S.vz*.9,t:0,T:1.4,r:2.8});B.thr=.55;B.atk=3+Math.random()*1.2}}
+    if(B.atk<=0&&B.wind<=0){if(d<13){const k=Math.min(d,7)/d;S.hz.push({k:'slam',tx:B.x+dx*k,tz:B.z+dz*k,t:0,T:1.4,r:4.4});B.wind=1.4;B.atk=4.6+Math.random()*1.4;SFX.roar(.6)}
+      else if(d<30){S.hz.push({k:'thr',x0:B.x,z0:B.z,tx:sx+S.vx*.9,tz:sz+S.vz*.9,t:0,T:1.6,r:2.8});B.thr=.55;B.atk=4+Math.random()*1.4}}
     if(B.thr>0)B.thr-=dt;if(B.smash>0)B.smash-=dt;
-    if(d<S.r+B.r+.3){B.hitT-=dt;if(B.hitT<=0){B.hitT=.7;B.smash=.3;S.shake=.25;lose(Math.max(1,Math.ceil(S.N*.08)),sx,sz)}}else B.hitT=Math.min(B.hitT,.2)
+    if(d<S.r+B.r+.3){B.hitT-=dt;if(B.hitT<=0){B.hitT=1.1;B.smash=.3;S.shake=.25;lose(Math.max(1,Math.ceil(S.N*.08)),sx,sz)}}else B.hitT=Math.min(B.hitT,.2)
     _po.x=B.x;_po.z=B.z;pushOut(_po,B.r*.8);B.x=clamp(_po.x,-FW+2,FW-2);B.z=clamp(_po.z,2,FL-2)}}
   for(let i=S.hz.length-1;i>=0;i--){const h=S.hz[i];h.t+=dt;if(h.t<h.T)continue;let n=0;for(const q of S.soldiers){const dx=sx+q.ox-h.tx,dz=sz+q.oz-h.tz;if(dx*dx+dz*dz<h.r*h.r)n++}
-    if(n)lose(Math.max(1,Math.round(n*.6)),h.tx,h.tz);boom(h.tx,h.tz,h.k==='slam'?2.2:1.6);burst(h.tx,h.tz,h.k==='slam'?'#8a7a5a':'#6a5a4a',14,1.4);S.shake=Math.max(S.shake,.35);if(h.k==='slam'&&B)B.smash=.35;SFX.boom(1.8);
+    if(n)lose(Math.max(1,Math.round(n*.35)),h.tx,h.tz);boom(h.tx,h.tz,h.k==='slam'?2.2:1.6);burst(h.tx,h.tz,h.k==='slam'?'#8a7a5a':'#6a5a4a',14,1.4);S.shake=Math.max(S.shake,.35);if(h.k==='slam'&&B)B.smash=.35;SFX.boom(1.8);
     for(const p of S.pals)if(p.hp>0&&Math.abs(p.x-h.tx)<h.r+p.hw&&Math.abs(p.z-h.tz)<h.r){p.hp-=p.mx*.5;if(p.hp<=0)breakPal(p)}
     S.hz.splice(i,1)}
   updCoins(dt);
   /* nettoyage */
   if(S.en.length>nAl+40){let j=0;for(let i=0;i<S.en.length;i++){const o=S.en[i];if(o.hp>0)S.en[j++]=o}S.en.length=j}
   updFx(dt);if(S.shake>0)S.shake-=dt;
-  if(S.t>1.2&&!hint('move'))toast('Glissez le doigt pour déplacer l\'escouade : elle tire toute seule.',3600);
+  if(S.t>1.2&&!hint('move'))toast('Posez le doigt là où vous voulez aller : l\'escouade y marche et tire toute seule.',3600);
   else if(S.t>9&&!hint('nids'))toast('Détruisez les nids ! Suivez les flèches rouges.',3200);
   if(S.onPad&&!hint('plaque'))toast('Restez sur une plaque pour y verser vos pièces et construire.',3200);
   if(S.N<=0){S.state='lost';S.endT=1.3;save.stats.played++;save.fails=(save.fails||0)+1;persist()}
@@ -329,9 +329,9 @@ function build(p){p.done=1;S.onPad=null;SFX.build();ring(p.x,p.z,2);burst(p.x,p.
   else if(p.t==='pal'){const hp=Math.round(140*(1+.05*S.L));S.pals.push({x:p.x,z:p.z+3,hw:3.8,hd:.55,hp,mx:hp,born:0});pop(p.x,p.z,'Palissade !','#ffe14d',true);if(!hint('pal'))toast('Palissade : elle retient les zombies un moment.',2400)}
   else{S.wp=Math.min(WP.length-1,S.wp+1);pop(p.x,p.z,WP[S.wp].n+' !','#7fe6ff',true);S.rf=0}}
 function spawnBoss(){const B=lv.boss,x=clamp(S.cx*.5,-S.FW+6,S.FW-6),z=Math.min(S.FL-6,S.cz+26);
-  S.boss={boss:1,t:'boss',x,z,r:2.2,hp:B.hp,mx:B.hp,sp:2.1,atk:2.5,hitT:0,smash:0,thr:0,wind:0,fl:0,yaw:Math.PI,em:1.4,mvv:0};SFX.roar(1);toast(S.th.boss+' surgit !',1800);S.shake=.6;
+  S.boss={boss:1,t:'boss',x,z,r:2.2,hp:B.hp,mx:B.hp,sp:1.7,atk:2.5,hitT:0,smash:0,thr:0,wind:0,fl:0,yaw:Math.PI,em:1.4,mvv:0};SFX.roar(1);toast(S.th.boss+' surgit ! Reculez en tirant !',2600);S.shake=.6;
   boom(x,z,2.4);burst(x,z,'#6a5a4a',30,2);
-  const R=Math.random,n=Math.min(ZCAP-S.en.length,Math.round(10+Math.min(S.L,40)*2.5));
+  const R=Math.random,n=Math.min(ZCAP-S.en.length,Math.round(4+Math.min(S.L,40)*2));
   for(let i=0;i<n;i++){const a=R()*6.283,r=3+R()*8,ty=R()<.2&&S.L>=2?'runner':'grunt',e=EN[ty],h=HPZ*e.hp*lv.G,zx=clamp(x+Math.cos(a)*r,-S.FW+1,S.FW-1),zz=clamp(z+Math.sin(a)*r,2,S.FL-1);
     S.en.push({t:'en',ty,x:zx,z:zz,hx:zx,hz:zz,gx:zx,gz:zz,hp:h,mx:h,sp:e.sp*(.85+R()*.3),r:e.r,kill:e.kill,c:e.c,ph:R()*7,vr:R()*8|0,st:1,sd:.6+R()*1.2,wt:0,pend:0,yaw:0,ni:-1,mvv:0,em:.6})}}
 /* pièces au sol : elles rebondissent puis filent vers l'escouade quand elle passe près */
@@ -2016,9 +2016,9 @@ function draw2D(){
   /* nombre de soldats sous l'escouade */
   if(S.N>0){const q=PJ(S.cx,S.cz-S.r-.6,0);q.y=Math.min(q.y+10,H-60);ctx.fillStyle='rgba(20,22,30,.72)';rr(q.x-21,q.y-11,42,22,11);ctx.fill();
     ctx.fillStyle='#8fc85a';ctx.beginPath();ctx.arc(q.x-9,q.y-3,3.4,0,7);ctx.fill();rr(q.x-13.5,q.y+.5,9,6,2.5);ctx.fill();label(fmt(S.N),q.x+6,q.y,14,'#fff')}
-  /* joystick */
-  const J=S.joy;if(J){ctx.globalAlpha=.9;ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=3;ctx.fillStyle='rgba(20,24,40,.22)';ctx.beginPath();ctx.arc(J.ox,J.oy,JR,0,7);ctx.fill();ctx.stroke();
-    let dx=J.x-J.ox,dy=J.y-J.oy;const l=Math.hypot(dx,dy);if(l>JR){dx*=JR/l;dy*=JR/l}ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.arc(J.ox+dx,J.oy+dy,21,0,7);ctx.fill();ctx.globalAlpha=1}
+  /* point visé par le doigt : cercle pulsant au sol */
+  const J=S.joy;if(J&&J.tx!==undefined){const q=PJ(J.tx,J.tz,0),r=(15+3*Math.sin(S.t*8))*q.k;ctx.save();ctx.translate(q.x,q.y);ctx.scale(1,.55);ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.fillStyle='rgba(255,255,255,.2)';
+    ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,r*.3,0,7);ctx.fill();ctx.restore()}
   if(!VIG||VIG.h!==H){VIG=mk(W*PXR,H*PXR);const g=VIG.getContext('2d');g.scale(PXR,PXR);g.fillStyle=RG(g,W/2,H*.55,H*.3,W/2,H*.55,H*.8,['rgba(0,0,0,0)','rgba(0,0,0,.18)']);g.fillRect(0,0,W,H);VIG.h=H}
   ctx.drawImage(VIG,0,0,W,H);
   drawHUD();
@@ -2050,7 +2050,7 @@ function closeM(){M.hidden=true;M.innerHTML=''}
 function shopHTML(){return'<div class="shop">'+UP.map(u=>{const c=cost(u),mx=u.mx&&save.up[u.k]>=u.mx;return`<button class="up" data-a="buy" data-u="${u.k}"${mx||save.coins<c?' disabled':''}><b>${u.n}</b><small>niveau ${save.up[u.k]}<br>${typeof u.d==='function'?u.d(u):u.d}</small><span class="pr">${mx?'max':`<i class="coin s"></i>${fmt(c)}`}</span></button>`}).join('')+'</div>'}
 function lobby(){
   startLevel();setTheme(S.th);const th=S.th,nn=S.nests.length;
-  modal(`<h2>Niveau ${save.level}</h2><p class="sub">${th.n} · ${th.e} · ${nn} nid${nn>1?'s':''} · boss : ${th.boss}</p>${save.level===1&&!save.stats.played?'<ul class="tips"><li>Glissez le doigt : l\'escouade se déplace et tire toute seule.</li><li>Ramassez les pièces, posez-vous sur les plaques pour bâtir tourelles et palissades.</li><li>Détruisez les nids, puis abattez le colosse.</li></ul>':''}<div class="wallet"><i class="coin"></i>${fmt(save.coins)}</div>${shopHTML()}<div class="acts"><button class="big" data-a="go">Jouer</button><button class="big alt sm" data-a="how">Comment jouer</button></div>`,
+  modal(`<h2>Niveau ${save.level}</h2><p class="sub">${th.n} · ${th.e} · ${nn} nid${nn>1?'s':''} · boss : ${th.boss}</p>${save.level===1&&!save.stats.played?'<ul class="tips"><li>Posez le doigt là où vous voulez aller : l\'escouade y marche et tire toute seule.</li><li>Ramassez les pièces, posez-vous sur les plaques pour bâtir tourelles et palissades.</li><li>Détruisez les nids, puis abattez le colosse.</li></ul>':''}<div class="wallet"><i class="coin"></i>${fmt(save.coins)}</div>${shopHTML()}<div class="acts"><button class="big" data-a="go">Jouer</button><button class="big alt sm" data-a="how">Comment jouer</button></div>`,
   {buy(b){const u=UP.find(x=>x.k===b.dataset.u),c=cost(u);if(save.coins<c)return;save.coins-=c;save.up[u.k]++;persist();lobby()},
    go(){closeM();S.state='run';SFX.unlock()},how(){rules(lobby)}});
 }
@@ -2058,7 +2058,7 @@ function winModal(){S.state='done';
   modal(`<h2>Victoire !</h2><p class="sub">${S.th.boss} est vaincu, le fort tient bon.</p><div class="gain"><i class="coin"></i> +${fmt(S.run)}</div><p>${fmt(S.kills)} zombies abattus · ${S.nd} nid${S.nd>1?'s':''} détruit${S.nd>1?'s':''} · ${fmt(S.N)} soldats debout</p><div class="acts"><button class="big" data-a="ok">Continuer</button></div>`,{ok(){lobby()}})}
 function loseModal(){S.state='done';
   modal(`<h2>Escouade éliminée</h2><p class="sub">Niveau ${S.L} · nids détruits : ${S.nd}/${S.nests.length}</p><div class="gain"><i class="coin"></i> +${fmt(S.run)}</div><p>Les pièces ramassées sont gardées. Améliorez votre escouade dans la boutique avant de réessayer${save.fails>1?' : les zombies seront un peu moins résistants':''}.</p><div class="acts"><button class="big" data-a="ok">Essayer à nouveau</button></div>`,{ok(){lobby()}})}
-function rules(back){(save.h||(save.h={})).rules=1;persist();modal('<h2>Comment jouer</h2><div class="howto"><h3>🎯 Le but</h3><div class="r"><svg viewBox="0 0 42 42"><ellipse cx="21" cy="34" rx="19" ry="6" fill="#7ad83a" opacity=".55"/><path d="M4 33Q4 8 21 7Q38 8 38 33Z" fill="#5e2a4c"/><circle cx="14" cy="20" r="3.2" fill="#9dff4a"/><circle cx="26" cy="15" r="2.6" fill="#9dff4a"/><circle cx="29" cy="26" r="3" fill="#9dff4a"/><rect x="5" y="1" width="32" height="4" rx="2" fill="#333"/><rect x="5" y="1" width="21" height="4" rx="2" fill="#ff4a4a"/></svg><span><b>Détruisez tous les nids</b> (dômes violets). Tant qu\'un nid est debout, il fait naître des zombies. Les <b>flèches rouges</b> au sol mènent au plus proche ; le compteur « Nids » en haut dit combien il en reste.</span></div><div class="r"><svg viewBox="0 0 42 42"><circle cx="21" cy="10" r="7" fill="#8fbf7a"/><rect x="14" y="7" width="14" height="3" fill="#d9302c"/><path d="M8 40L10 19Q21 14 32 19L34 40Z" fill="#7fae6a"/><circle cx="18" cy="10" r="1.4" fill="#222"/><circle cx="24" cy="10" r="1.4" fill="#222"/></svg><span>Quand le dernier nid tombe, <b>le colosse arrive</b>. Abattez-le pour <b>gagner le niveau</b>.</span></div><h3>👆 Les commandes</h3><div class="r"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="none" stroke="#9aa3b5" stroke-width="3"/><circle cx="29" cy="13" r="8" fill="#4a7bd8"/><path d="M14 28L24 18" stroke="#4a7bd8" stroke-width="3" stroke-linecap="round"/></svg><span><b>Posez le doigt n\'importe où et glissez</b> : l\'escouade avance dans cette direction. Lâchez pour vous arrêter.</span></div><div class="r"><svg viewBox="0 0 42 42"><circle cx="11" cy="29" r="7" fill="#5f8a3a"/><circle cx="11" cy="22" r="5" fill="#7aa64a"/><path d="M16 25L38 9" stroke="#ffb02e" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="9" r="3" fill="#fff36b"/></svg><span><b>Le tir est automatique</b> : vos soldats visent seuls la cible la plus proche.</span></div><h3>🧭 Sur le terrain</h3><div class="r"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15" fill="#ffc21f" stroke="#c98a00" stroke-width="3"/><circle cx="21" cy="21" r="8" fill="none" stroke="#fff0a0" stroke-width="2"/></svg><span>Les zombies abattus lâchent des <b>pièces</b> : passez près d\'elles pour les ramasser.</span></div><div class="r"><svg viewBox="0 0 42 42"><rect x="5" y="8" width="32" height="22" rx="5" fill="#ffb22e" stroke="#7a3a08" stroke-width="2"/><text x="21" y="25" font-size="15" text-anchor="middle" fill="#fff" font-weight="700" stroke="#7a3a08" stroke-width=".8">+1</text><rect x="8" y="30" width="4" height="9" fill="#8a5a2a"/><rect x="30" y="30" width="4" height="9" fill="#8a5a2a"/></svg><span>Traversez un panneau <b>« +1 »</b> pour <b>recruter un soldat</b>.</span></div><div class="r"><svg viewBox="0 0 42 42"><defs><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#222"/><rect x="4" width="4" height="8" fill="#ffd21f"/></pattern></defs><rect x="3" y="3" width="36" height="36" rx="4" fill="url(#hz)"/><rect x="9" y="9" width="24" height="24" rx="3" fill="#5d6b3a"/><text x="21" y="26" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">45</text></svg><span><b>Restez sur une plaque à rayures</b> : vos pièces s\'y versent. Une fois le prix payé, elle construit :</span></div><div class="r"><svg viewBox="0 0 42 42"><ellipse cx="21" cy="30" rx="17" ry="8" fill="#c8b483"/><ellipse cx="21" cy="28" rx="10" ry="5" fill="#9b8a5e"/><rect x="17" y="16" width="8" height="10" rx="2" fill="#4f5a32"/><rect x="23" y="18" width="16" height="4" rx="2" fill="#3a4224"/></svg><span>une <b>tourelle</b> qui tire seule sur les zombies proches ;</span></div><div class="r"><svg viewBox="0 0 42 42"><path d="M5 38V14L9 8L13 14V38ZM15 38V12L19 6L23 12V38ZM25 38V14L29 8L33 14V38Z" fill="#a8743e" stroke="#5a3517" stroke-width="1.5"/><rect x="3" y="20" width="34" height="4" fill="#6b4220"/></svg><span>une <b>palissade</b> qui retient les zombies un moment ;</span></div><div class="r"><svg viewBox="0 0 42 42"><rect x="5" y="17" width="26" height="7" rx="2" fill="#3a3f4a"/><rect x="31" y="19" width="8" height="3" fill="#3a3f4a"/><path d="M11 24L9 34H15L17 24Z" fill="#6b4a2a"/><path d="M28 5L31 11L37 11L32 15L34 21" fill="#ffd21f" opacity=".0"/><text x="30" y="14" font-size="13" text-anchor="middle" fill="#2fa84f" font-weight="700">▲</text></svg><span>ou une <b>meilleure arme</b> pour toute l\'escouade.</span></div><h3>⚠️ Attention</h3><div class="r"><svg viewBox="0 0 42 42"><circle cx="13" cy="24" r="8" fill="#5f8a3a"/><circle cx="31" cy="20" r="8" fill="#8fbf7a"/><path d="M19 10L23 15L19 20" fill="none" stroke="#ff4a4a" stroke-width="3"/><text x="21" y="40" font-size="10" text-anchor="middle" fill="#d9302c" font-weight="700">−1</text></svg><span>Chaque zombie qui <b>touche l\'escouade tue un soldat</b> (les gros en tuent plusieurs). À <b>0 soldat</b>, le niveau est perdu.</span></div><div class="r"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="#ff4a4a" opacity=".25" stroke="#ff4a4a" stroke-width="3"/><path d="M21 12V24M21 29V30" stroke="#d9302c" stroke-width="4" stroke-linecap="round"/></svg><span><b>Sortez du cercle rouge</b> avant que le colosse frappe !</span></div><h3>🛒 Entre les niveaux</h3><div class="r"><svg viewBox="0 0 42 42"><rect x="4" y="12" width="34" height="24" rx="4" fill="#2fa84f"/><path d="M14 12V8Q21 2 28 8V12" fill="none" stroke="#2fa84f" stroke-width="3"/><text x="21" y="30" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">+%</text></svg><span>Dépensez vos pièces dans la boutique : <b>Puissance</b> (dégâts), <b>Cadence</b> (tirs plus rapides), <b>Renforts</b> (soldats au départ), <b>Butin</b> (plus de pièces), <b>Arsenal</b> (meilleure arme au départ).</span></div><p style="margin:12px 0 4px"><b>Conseil :</b> ne foncez pas dans la foule. Attaquez par le bord, reculez en tirant, et bâtissez une tourelle près d\'un nid avant de l\'attaquer.</p></div><div class="acts"><button class="big" data-a="ok">J\'ai compris</button></div>',{ok(){back()}})}
+function rules(back){(save.h||(save.h={})).rules=1;persist();modal('<h2>Comment jouer</h2><div class="howto"><h3>🎯 Le but</h3><div class="r"><svg viewBox="0 0 42 42"><ellipse cx="21" cy="34" rx="19" ry="6" fill="#7ad83a" opacity=".55"/><path d="M4 33Q4 8 21 7Q38 8 38 33Z" fill="#5e2a4c"/><circle cx="14" cy="20" r="3.2" fill="#9dff4a"/><circle cx="26" cy="15" r="2.6" fill="#9dff4a"/><circle cx="29" cy="26" r="3" fill="#9dff4a"/><rect x="5" y="1" width="32" height="4" rx="2" fill="#333"/><rect x="5" y="1" width="21" height="4" rx="2" fill="#ff4a4a"/></svg><span><b>Détruisez tous les nids</b> (dômes violets). Tant qu\'un nid est debout, il fait naître des zombies. Les <b>flèches rouges</b> au sol mènent au plus proche ; le compteur « Nids » en haut dit combien il en reste.</span></div><div class="r"><svg viewBox="0 0 42 42"><circle cx="21" cy="10" r="7" fill="#8fbf7a"/><rect x="14" y="7" width="14" height="3" fill="#d9302c"/><path d="M8 40L10 19Q21 14 32 19L34 40Z" fill="#7fae6a"/><circle cx="18" cy="10" r="1.4" fill="#222"/><circle cx="24" cy="10" r="1.4" fill="#222"/></svg><span>Quand le dernier nid tombe, <b>le colosse arrive</b>. Abattez-le pour <b>gagner le niveau</b>.</span></div><h3>👆 Les commandes</h3><div class="r"><svg viewBox="0 0 42 42"><ellipse cx="29" cy="31" rx="11" ry="6" fill="rgba(74,123,216,.2)" stroke="#4a7bd8" stroke-width="3"/><circle cx="29" cy="31" r="2.6" fill="#4a7bd8"/><path d="M14 17L25 27" stroke="#4a7bd8" stroke-width="2.5" stroke-dasharray="3 3"/><circle cx="10" cy="15" r="6" fill="#5f8a3a"/><circle cx="10" cy="10" r="4" fill="#7aa64a"/></svg><span><b>Posez le doigt là où vous voulez aller</b> : l\'escouade y marche et suit votre doigt quand vous le glissez. Lâchez pour l\'arrêter.</span></div><div class="r"><svg viewBox="0 0 42 42"><circle cx="11" cy="29" r="7" fill="#5f8a3a"/><circle cx="11" cy="22" r="5" fill="#7aa64a"/><path d="M16 25L38 9" stroke="#ffb02e" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="9" r="3" fill="#fff36b"/></svg><span><b>Le tir est automatique</b> : vos soldats visent seuls la cible la plus proche.</span></div><h3>🧭 Sur le terrain</h3><div class="r"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15" fill="#ffc21f" stroke="#c98a00" stroke-width="3"/><circle cx="21" cy="21" r="8" fill="none" stroke="#fff0a0" stroke-width="2"/></svg><span>Les zombies abattus lâchent des <b>pièces</b> : passez près d\'elles pour les ramasser.</span></div><div class="r"><svg viewBox="0 0 42 42"><rect x="5" y="8" width="32" height="22" rx="5" fill="#ffb22e" stroke="#7a3a08" stroke-width="2"/><text x="21" y="25" font-size="15" text-anchor="middle" fill="#fff" font-weight="700" stroke="#7a3a08" stroke-width=".8">+1</text><rect x="8" y="30" width="4" height="9" fill="#8a5a2a"/><rect x="30" y="30" width="4" height="9" fill="#8a5a2a"/></svg><span>Traversez un panneau <b>« +1 »</b> pour <b>recruter un soldat</b>.</span></div><div class="r"><svg viewBox="0 0 42 42"><defs><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#222"/><rect x="4" width="4" height="8" fill="#ffd21f"/></pattern></defs><rect x="3" y="3" width="36" height="36" rx="4" fill="url(#hz)"/><rect x="9" y="9" width="24" height="24" rx="3" fill="#5d6b3a"/><text x="21" y="26" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">45</text></svg><span><b>Restez sur une plaque à rayures</b> : vos pièces s\'y versent. Une fois le prix payé, elle construit :</span></div><div class="r"><svg viewBox="0 0 42 42"><ellipse cx="21" cy="30" rx="17" ry="8" fill="#c8b483"/><ellipse cx="21" cy="28" rx="10" ry="5" fill="#9b8a5e"/><rect x="17" y="16" width="8" height="10" rx="2" fill="#4f5a32"/><rect x="23" y="18" width="16" height="4" rx="2" fill="#3a4224"/></svg><span>une <b>tourelle</b> qui tire seule sur les zombies proches ;</span></div><div class="r"><svg viewBox="0 0 42 42"><path d="M5 38V14L9 8L13 14V38ZM15 38V12L19 6L23 12V38ZM25 38V14L29 8L33 14V38Z" fill="#a8743e" stroke="#5a3517" stroke-width="1.5"/><rect x="3" y="20" width="34" height="4" fill="#6b4220"/></svg><span>une <b>palissade</b> qui retient les zombies un moment ;</span></div><div class="r"><svg viewBox="0 0 42 42"><rect x="5" y="17" width="26" height="7" rx="2" fill="#3a3f4a"/><rect x="31" y="19" width="8" height="3" fill="#3a3f4a"/><path d="M11 24L9 34H15L17 24Z" fill="#6b4a2a"/><path d="M28 5L31 11L37 11L32 15L34 21" fill="#ffd21f" opacity=".0"/><text x="30" y="14" font-size="13" text-anchor="middle" fill="#2fa84f" font-weight="700">▲</text></svg><span>ou une <b>meilleure arme</b> pour toute l\'escouade.</span></div><h3>⚠️ Attention</h3><div class="r"><svg viewBox="0 0 42 42"><circle cx="13" cy="24" r="8" fill="#5f8a3a"/><circle cx="31" cy="20" r="8" fill="#8fbf7a"/><path d="M19 10L23 15L19 20" fill="none" stroke="#ff4a4a" stroke-width="3"/><text x="21" y="40" font-size="10" text-anchor="middle" fill="#d9302c" font-weight="700">−1</text></svg><span>Chaque zombie qui <b>touche l\'escouade tue un soldat</b> (les gros en tuent plusieurs). À <b>0 soldat</b>, le niveau est perdu.</span></div><div class="r"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="#ff4a4a" opacity=".25" stroke="#ff4a4a" stroke-width="3"/><path d="M21 12V24M21 29V30" stroke="#d9302c" stroke-width="4" stroke-linecap="round"/></svg><span><b>Le colosse est lent</b> : reculez en tirant et <b>sortez du cercle rouge</b> avant qu\'il frappe !</span></div><h3>🛒 Entre les niveaux</h3><div class="r"><svg viewBox="0 0 42 42"><rect x="4" y="12" width="34" height="24" rx="4" fill="#2fa84f"/><path d="M14 12V8Q21 2 28 8V12" fill="none" stroke="#2fa84f" stroke-width="3"/><text x="21" y="30" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">+%</text></svg><span>Dépensez vos pièces dans la boutique : <b>Puissance</b> (dégâts), <b>Cadence</b> (tirs plus rapides), <b>Renforts</b> (soldats au départ), <b>Butin</b> (plus de pièces), <b>Arsenal</b> (meilleure arme au départ).</span></div><p style="margin:12px 0 4px"><b>Conseil :</b> ne foncez pas dans la foule. Attaquez par le bord, reculez en tirant, et bâtissez une tourelle près d\'un nid avant de l\'attaquer.</p></div><div class="acts"><button class="big" data-a="ok">J\'ai compris</button></div>',{ok(){back()}})}
 function settings(){
   const st=save.stats;
   modal(`<h2>Pause</h2><div class="info"><span>Niveau <b>${save.level}</b></span><span>Record <b>${save.best}</b></span><span>Pièces <b>${fmt(save.coins)}</b></span><span>Gagnées <b>${fmt(st.earned)}</b></span><span>Zombies <b>${fmt(st.kills)}</b></span><span>Nids <b>${fmt(st.nests)}</b></span><span>Victoires <b>${st.won}/${st.played}</b></span></div>
@@ -2072,17 +2072,18 @@ function settings(){
 const KEYS=new Set();
 const lpos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/sc,(e.clientY-r.top)/sc]};
 cv.addEventListener('pointerdown',e=>{if(!S||S.state!=='run'||!M.hidden||S.joy)return;cv.setPointerCapture(e.pointerId);const [x,y]=lpos(e);S.joy={id:e.pointerId,ox:x,oy:y,x,y}});
-cv.addEventListener('pointermove',e=>{const J=S&&S.joy;if(!J||J.id!==e.pointerId)return;const [x,y]=lpos(e);J.x=x;J.y=y;
-  /* l'origine suit le doigt s'il dépasse le cercle (joystick flottant) */
-  const dx=x-J.ox,dy=y-J.oy,l=Math.hypot(dx,dy),m=JR*1.25;if(l>m){J.ox=x-dx/l*m;J.oy=y-dy/l*m}});
+cv.addEventListener('pointermove',e=>{const J=S&&S.joy;if(!J||J.id!==e.pointerId)return;const [x,y]=lpos(e);J.x=x;J.y=y});
 const endJoy=e=>{if(S&&S.joy&&S.joy.id===e.pointerId)S.joy=null};cv.addEventListener('pointerup',endJoy);cv.addEventListener('pointercancel',endJoy);
 const KM={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1],a:[-1,0],q:[-1,0],d:[1,0],w:[0,1],z:[0,1],s:[0,-1]};
 addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(KM[k]){KEYS.add(k);e.preventDefault()}});
 addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;KEYS.delete(k)});
 addEventListener('blur',()=>KEYS.clear());
 /* consigne de déplacement (x vers l'est, z vers le nord), longueur ≤ 1 ; un pilote de test peut l'imposer (S.auto) */
+/* point du terrain sous le doigt : rayon caméra → sol (y = 0) */
+const _gv=new THREE.Vector3(),_gd=new THREE.Vector3();
+function gAt(sx,sy){_gv.set(sx/W*2-1,1-sy/H*2,.5).unproject(cam);_gd.copy(_gv).sub(cam.position);if(_gd.y>-1e-4)return null;const t=-cam.position.y/_gd.y;return[(cam.position.x+_gd.x*t)/XW,-(cam.position.z+_gd.z*t)/ZS]}
 function readInput(){if(!S||S.auto)return;let ix=0,iz=0;const J=S.joy;
-  if(J){const dx=(J.x-J.ox)/JR,dy=(J.y-J.oy)/JR,l=Math.hypot(dx,dy);if(l>.12){const k=Math.min(1,l)/l;ix=dx*k;iz=-dy*k}}
+  if(J){const g=gAt(J.x,J.y);if(g){J.tx=g[0];J.tz=g[1];const dx=g[0]-S.cx,dz=g[1]-S.cz,l=Math.hypot(dx,dz);if(l>.8){const k=Math.min(1,l/2.5)/l;ix=dx*k;iz=dz*k}}}
   for(const k of KEYS){ix+=KM[k][0];iz+=KM[k][1]}S.ix=ix;S.iz=iz}
 $('gear').onclick=()=>{if(S)S.joy=null;settings()};
 const spdB=$('spd');

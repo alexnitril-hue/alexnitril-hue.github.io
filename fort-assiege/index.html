@@ -81,7 +81,7 @@ details li{margin:6px 0}
 (()=>{'use strict';
 /* ---------- écran : largeur logique 384, hauteur selon le téléphone ---------- */
 const W=384;let H=832,sc=1,dpr=1;
-const VER='2';
+const VER='3';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='fort-assiege-v1';
@@ -362,7 +362,7 @@ const SFX=(()=>{let A=null,M=null,NB=null,act=0,fG=null,seed=987654321;const las
   function go(src,t,d){act++;src.onended=()=>{act--};src.start(t);src.stop(t+d+.05)}
   /* bruit filtré : type de filtre, fréquence de départ et d'arrivée */
   function nz(t,d,ft,f0,f1,q,v,a){const s=A.createBufferSource();s.buffer=NB;const f=A.createBiquadFilter(),g=A.createGain();f.type=ft;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+d);
-    env(g,t,a||.003,v,d);s.connect(f);f.connect(g);g.connect(M);act++;s.onended=()=>{act--};s.start(t,R()*(NB.duration-d-.1));s.stop(t+d+.05)}
+    env(g,t,a||.003,v,d);s.connect(f);f.connect(g);g.connect(M);act++;s.onended=()=>{act--};s.start(t,Math.max(0,R()*(NB.duration-d-.1)));s.stop(t+d+.05)}
   /* oscillateur glissant, filtre passe-bas facultatif */
   function tn(t,d,w,f0,f1,v,a,lp){const o=A.createOscillator(),g=A.createGain();o.type=w;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+d);env(g,t,a||.004,v,d);
     if(lp){const f=A.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;o.connect(f);f.connect(g)}else o.connect(g);g.connect(M);go(o,t,d)}
@@ -2099,10 +2099,9 @@ new ResizeObserver(fit).observe(stage);addEventListener('resize',fit);if(window.
 
 /* ---------- boucle : qualité automatique (ombres puis résolution) si le téléphone peine ---------- */
 let last=performance.now(),Q3=2,qT=0,qN=0;
-function frame(t){const rd=(t-last)/1000,dt=Math.min(.05,Math.max(0,rd));last=t;
+function frame(t){if(!window.__noRAF)requestAnimationFrame(frame);const rd=(t-last)/1000,dt=Math.min(.05,Math.max(0,rd));last=t;
   if(S&&S.state==='run'&&M.hidden&&rd<.5&&(Q3>1||SHON)){qT+=rd;qN++;if(qT>3){if(qN/qT<42&&SHON)setShadows(false,1);else if(qN/qT<42){Q3=Q3>1.5?1.5:1;R3.setPixelRatio(Math.min(dpr,Q3));R3.setSize(Math.round(W*sc),Math.round(H*sc))}qT=qN=0}}
-  if(S){readInput();if(M.hidden){for(let i=0;i<save.speed;i++)update(dt)}draw()}
-  if(!window.__noRAF)requestAnimationFrame(frame)}
+  if(S){readInput();if(M.hidden){for(let i=0;i<save.speed;i++)update(dt)}draw()}}
 addEventListener('pointerdown',SFX.unlock,true);addEventListener('keydown',SFX.unlock,true);document.addEventListener('visibilitychange',()=>SFX.vis(!document.hidden));
 setShadows(save.shadows);fit();ui();lobby();requestAnimationFrame(frame);
 window.__fa={get S(){return S},get save(){return save},set save(v){save=v},persist,update,draw,lobby,closeM,fit,setShadows,KINDS,startLevel,genLevel,UP,cost,WP,EN,hpG,coinG,dps,frame,

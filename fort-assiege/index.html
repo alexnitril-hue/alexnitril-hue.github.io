@@ -87,7 +87,7 @@ details li{margin:6px 0}
 (()=>{'use strict';
 /* ---------- écran : largeur logique 384, hauteur selon le téléphone ---------- */
 const W=384;let H=832,sc=1,dpr=1;
-const VER='7';
+const VER='8';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='fort-assiege-v1';
@@ -224,7 +224,7 @@ function update(dt){
   const FW=S.FW,FL=S.FL;if(S.colD)colsBuild();
   /* escouade : vitesse lissée vers la consigne du joystick */
   let ix=S.ix||0,iz=S.iz||0;const il=Math.hypot(ix,iz);if(il>1){ix/=il;iz/=il}
-  const ka=Math.min(1,dt*10);const vM=VMAX*(S.vm||1);S.vx+=(ix*vM-S.vx)*ka;S.vz+=(iz*vM-S.vz)*ka;
+  const ka=Math.min(1,dt*(S.vm>1?18:10));const vM=VMAX*(S.vm||1);S.vx+=(ix*vM-S.vx)*ka;S.vz+=(iz*vM-S.vz)*ka;
   _po.x=S.cx+S.vx*dt;_po.z=S.cz+S.vz*dt;const rad=Math.min(S.r*.7,2.4)+.3;pushOut(_po,rad,1);
   _po.x=clamp(_po.x,-FW+rad,FW-rad);_po.z=clamp(_po.z,rad*.6,FL-rad);
   S.vx=(_po.x-S.cx)/dt;S.vz=(_po.z-S.cz)/dt;S.cx=_po.x;S.cz=_po.z;S.mv=Math.hypot(S.vx,S.vz);if(S.mv>.6)S.myaw=Math.atan2(S.vx,-S.vz);
@@ -1899,7 +1899,8 @@ const SSC=1.95;
 function draw(){
   const th=S.th;setTheme(th);shN=0;const T=S.t;
   /* caméra : suit l'escouade en douceur */
-  S.camx+=(clamp(S.cx,-S.FW+8,S.FW-8)-S.camx)*.08;S.camz+=(S.cz-S.camz)*.08;camSet();
+  if(S.joy){const ox=S.cx-S.camx,oz=S.cz-S.camz;if(Math.abs(ox)>5)S.camx+=ox-Math.sign(ox)*5;if(oz>9)S.camz+=oz-9;else if(oz<-4)S.camz+=oz+4;S.camx=clamp(S.camx,-S.FW+8,S.FW-8)}
+  else{S.camx+=(clamp(S.cx,-S.FW+8,S.FW-8)-S.camx)*.08;S.camz+=(S.cz-S.camz)*.08}camSet();
   /* enceinte : palissade de pieux tout autour du champ */
   {const k=wallK(),FW=S.FW,FL=S.FL;for(let z=0;z<FL;z+=4){for(const s of[-1,1]){const x=s*(FW+.7);if(vis(x,z+2,3))k.add(rootAt(x,0,-(z+2),Math.PI/2,1))}}
     for(let x=-FW;x<FW;x+=4){if(vis(x+2,FL+.7,3))k.add(rootAt(x+2,0,-(FL+.7),0,1));if(vis(x+2,-.7,3))k.add(rootAt(x+2,0,.7,Math.PI,1))}}
@@ -2070,16 +2071,13 @@ function settings(){
 /* ---------- commandes : joystick au doigt, clavier ---------- */
 const KEYS=new Set();
 const lpos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/sc,(e.clientY-r.top)/sc]};
-/* glisser comme dans La Grande Rafale : l'escouade copie le mouvement du doigt sur le terrain (n'importe où sur l'écran) ;
-   la caméra ne fait que glisser, donc l'écart entre deux points du sol sous le doigt ne dépend pas d'elle */
-const LEAD=4;
+/* glisser comme dans La Grande Rafale : l'escouade se déplace À L'ÉCRAN exactement comme le doigt (n'importe où sur l'écran) ;
+   la caméra reste immobile pendant le glisser (sauf près des bords), donc les soldats restent avec le doigt */
 cv.addEventListener('pointerdown',e=>{if(!S||S.state!=='run'||!M.hidden)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}const [x,y]=lpos(e);
   S.joy={id:e.pointerId,sx:x,sy:y,x,y,px:S.cx,pz:S.cz};S.tgt=null});
-cv.addEventListener('pointermove',e=>{const J=S&&S.joy;if(!J||J.id!==e.pointerId)return;const [x,y]=lpos(e);J.x=x;J.y=y;const g0=gAt(J.sx,J.sy),g1=gAt(x,y);if(!g0||!g1)return;
-  let tx=J.px+g1[0]-g0[0],tz=J.pz+g1[1]-g0[1];const dx=tx-S.cx,dz=tz-S.cz,l=Math.hypot(dx,dz);
-  /* laisse : la cible ne s'écarte pas de plus de LEAD m, pour que l'escouade s'arrête presque en même temps que le doigt */
-  if(l>LEAD){const k=LEAD/l;tx=S.cx+dx*k;tz=S.cz+dz*k;J.px+=tx-(J.px+g1[0]-g0[0]);J.pz+=tz-(J.pz+g1[1]-g0[1])}
-  S.tgt={x:clamp(tx,-S.FW+1,S.FW-1),z:clamp(tz,1,S.FL-1)};S.tgB=1e9;S.tgW=S.t});
+cv.addEventListener('pointermove',e=>{const J=S&&S.joy;if(!J||J.id!==e.pointerId)return;const [x,y]=lpos(e);J.x=x;J.y=y;
+  const q=PJ(J.px,J.pz,0),g=gAt(q.x+x-J.sx,q.y+y-J.sy);if(!g)return;
+  S.tgt={x:clamp(g[0],-S.FW+1,S.FW-1),z:clamp(g[1],1,S.FL-1)};S.tgB=1e9;S.tgW=S.t});
 const endJoy=e=>{if(S&&S.joy&&S.joy.id===e.pointerId)S.joy=null};cv.addEventListener('pointerup',endJoy);cv.addEventListener('pointercancel',endJoy);cv.addEventListener('lostpointercapture',endJoy);
 const KM={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1],a:[-1,0],q:[-1,0],d:[1,0],w:[0,1],z:[0,1],s:[0,-1]};
 addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(KM[k]){KEYS.add(k);e.preventDefault()}});
@@ -2094,7 +2092,7 @@ function readInput(){if(!S||S.auto)return;let ix=0,iz=0;const T=S.tgt;S.vm=1;
   else if(T){const dx=T.x-S.cx,dz=T.z-S.cz,l=Math.hypot(dx,dz);
     /* arrivé ; ou bloqué par un obstacle (plus de progrès pendant 1 s) */
     if(l<.3)S.tgt=null;else{if(l<S.tgB-.2){S.tgB=l;S.tgW=S.t}else if(S.t-S.tgW>1)S.tgt=null;
-      if(S.tgt){const k=Math.min(1,l/1.2)/l;ix=dx*k;iz=dz*k;S.vm=1.6}}}
+      if(S.tgt){ix=dx/l;iz=dz/l;S.vm=Math.min(4,Math.max(.25,l*10/VMAX))}}}
   S.ix=ix;S.iz=iz}
 $('gear').onclick=()=>{if(S){S.joy=null;S.tgt=null}settings()};
 const spdB=$('spd');

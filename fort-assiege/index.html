@@ -55,6 +55,7 @@ canvas{display:block;touch-action:none}
 .acts{display:flex;flex-direction:column;gap:10px;margin-top:6px;position:sticky;bottom:-14px;background:#fff;padding:6px 0 14px;margin-bottom:-14px;z-index:1}
 .big{min-height:52px;border:0;border-radius:14px;font-size:20px;color:#fff;background:var(--green);box-shadow:0 4px 0 #22834a}
 .big.alt{background:var(--blue);box-shadow:0 4px 0 #24479a}
+.big.wait{background:#8a8f99;box-shadow:0 4px 0 #626670;animation:spl .8s ease-in-out infinite alternate}
 .big.gray{background:#8a8f99;box-shadow:0 4px 0 #626670}
 .big.red{background:#e8434b;box-shadow:0 4px 0 #9e2229}
 .big:active{transform:translateY(2px);box-shadow:none}
@@ -91,7 +92,7 @@ details li{margin:6px 0}
 (()=>{'use strict';
 /* ---------- écran : largeur logique 384, hauteur selon le téléphone ---------- */
 const W=384;let H=832,sc=1,dpr=1;
-const VER='10';
+const VER='11';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='fort-assiege-v1';
@@ -2055,11 +2056,15 @@ function prewarm(){const th=S.th;setTheme(th);const tys=new Set(S.en.map(o=>o.ty
 function modal(html,acts){M.innerHTML='<div class="card" role="dialog" aria-modal="true">'+html+'</div>';M.hidden=false;M.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>acts[b.dataset.a](b))}
 function closeM(){M.hidden=true;M.innerHTML=''}
 function shopHTML(){return'<div class="shop">'+UP.map(u=>{const c=cost(u),mx=u.mx&&save.up[u.k]>=u.mx;return`<button class="up" data-a="buy" data-u="${u.k}"${mx||save.coins<c?' disabled':''}><b>${u.n}</b><small>niveau ${save.up[u.k]}<br>${typeof u.d==='function'?u.d(u):u.d}</small><span class="pr">${mx?'max':`<i class="coin s"></i>${fmt(c)}`}</span></button>`}).join('')+'</div>'}
+/* prêt à jouer : premier dessin du terrain fait ; un toucher sur Jouer pendant la préparation lance la partie dès que c'est prêt */
+let READY=false,AUTO=false;
+function startRun(){AUTO=false;closeM();S.state='run';SFX.unlock()}
+function readyUI(){READY=true;const b=M.querySelector('[data-a=go]');if(b){b.classList.remove('wait');b.textContent='Jouer'}if(AUTO&&b)startRun()}
 function lobby(){
   startLevel();setTheme(S.th);const th=S.th,nn=S.nests.length;
-  modal(`<h2>Niveau ${save.level}</h2><p class="sub">${th.n} · ${th.e} · ${nn} nid${nn>1?'s':''} · boss : ${th.boss}</p>${save.level===1&&!save.stats.played?'<ul class="tips"><li>Posez le doigt : l\'escouade vient sous votre doigt et le suit. Elle tire toute seule.</li><li>Ramassez les pièces, posez-vous sur les plaques pour bâtir tourelles et palissades.</li><li>Détruisez les nids, puis abattez le colosse.</li></ul>':''}<div class="wallet"><i class="coin"></i>${fmt(save.coins)}</div>${shopHTML()}<div class="acts"><button class="big" data-a="go">Jouer</button><button class="big alt sm" data-a="how">Comment jouer</button></div>`,
+  modal(`<h2>Niveau ${save.level}</h2><p class="sub">${th.n} · ${th.e} · ${nn} nid${nn>1?'s':''} · boss : ${th.boss}</p>${save.level===1&&!save.stats.played?'<ul class="tips"><li>Posez le doigt : l\'escouade vient sous votre doigt et le suit. Elle tire toute seule.</li><li>Ramassez les pièces, posez-vous sur les plaques pour bâtir tourelles et palissades.</li><li>Détruisez les nids, puis abattez le colosse.</li></ul>':''}<div class="wallet"><i class="coin"></i>${fmt(save.coins)}</div>${shopHTML()}<div class="acts"><button class="big${READY?'':' wait'}" data-a="go">${READY?'Jouer':AUTO?'Lancement dès que prêt…':'Préparation…'}</button><button class="big alt sm" data-a="how">Comment jouer</button></div>`,
   {buy(b){const u=UP.find(x=>x.k===b.dataset.u),c=cost(u);if(save.coins<c)return;save.coins-=c;save.up[u.k]++;persist();lobby()},
-   go(){closeM();S.state='run';SFX.unlock()},how(){rules(lobby)}});
+   go(b){if(!READY){AUTO=true;b.textContent='Lancement dès que prêt…';return}startRun()},how(){rules(lobby)}});
 }
 function winModal(){S.state='done';
   modal(`<h2>Victoire !</h2><p class="sub">${S.th.boss} est vaincu, le fort tient bon.</p><div class="gain"><i class="coin"></i> +${fmt(S.run)}</div><p>${fmt(S.kills)} zombies abattus · ${S.nd} nid${S.nd>1?'s':''} détruit${S.nd>1?'s':''} · ${fmt(S.N)} soldats debout</p><div class="acts"><button class="big" data-a="ok">Continuer</button></div>`,{ok(){lobby()}})}
@@ -2117,14 +2122,17 @@ new ResizeObserver(fit).observe(stage);addEventListener('resize',fit);if(window.
 /* crans : 0 normal · 1 sans ombres · 2 résolution 1,25 · 3 résolution 1 · 4 résolution 0,85 · 5 zombies simplifiés ; le cran trouvé est gardé pour la partie suivante */
 const QRES=[1.5,1.5,1.25,1,.85,.85];let QL=Math.min(5,Math.max(0,save.ql|0)),Q3=QRES[QL];
 function applyQ(){Q3=QRES[QL];if(QL>=1&&SHON)setShadows(false,1);if(QL>=5){ENB=2;ENAB=6;ENMB=24;LODZ=18}else{ENB=6;ENAB=16;ENMB=60;LODZ=28}fit()}
-let last=performance.now(),qT=0,qN=0;
+let last=performance.now(),qT=0,qN=0,lastD=-1e9;
 function frame(t){if(!window.__noRAF)requestAnimationFrame(frame);const rd=(t-last)/1000,dt=Math.min(.2,Math.max(0,rd));last=t;
   if(S&&S.state==='run'&&M.hidden&&rd<.5&&QL<5){qT+=rd;qN++;if(qT>2){if(qN/qT<40){QL++;save.ql=QL;persist();applyQ()}qT=qN=0}}
   /* le jeu avance au temps réel, en petits pas, même quand le téléphone affiche peu d'images */
-  if(S){readInput();if(M.hidden&&dt>0){const n=Math.min(6,Math.ceil(dt/.034)),h=dt/n;for(let i=0;i<save.speed;i++)for(let k=0;k<n;k++)update(h)}draw()}}
+  if(S){readInput();if(M.hidden&&dt>0){const n=Math.min(6,Math.ceil(dt/.034)),h=dt/n;for(let i=0;i<save.speed;i++)for(let k=0;k<n;k++)update(h)}
+    /* fenêtre ouverte (niveau, pause…) : le terrain, immobile derrière, n'est redessiné qu'une fois par seconde, pour laisser le téléphone libre de répondre aux touchers */
+    if(M.hidden||t-lastD>1000){lastD=t;draw()}}}
 addEventListener('pointerdown',SFX.unlock,true);addEventListener('keydown',SFX.unlock,true);document.addEventListener('visibilitychange',()=>SFX.vis(!document.hidden));
 setShadows(save.shadows);applyQ();ui();lobby();if(!(save.h&&save.h.rules))rules(lobby);{const sp=document.getElementById('splash');if(sp)sp.remove()}
-requestAnimationFrame(()=>setTimeout(()=>{last=performance.now();requestAnimationFrame(frame)},40));
+/* premier dessin 3D seulement quand les corps calculés en tâche de fond sont prêts (9 s au plus) : le téléphone n'est pas bloqué pendant l'accueil */
+{const t0=performance.now();(function w(){if(HBQ.size&&performance.now()-t0<9000)return setTimeout(w,120);requestAnimationFrame(()=>{last=performance.now();requestAnimationFrame(t=>{frame(t);setTimeout(readyUI,0)})})})()}
 window.__fa={get S(){return S},get save(){return save},set save(v){save=v},persist,update,draw,lobby,closeM,fit,setShadows,KINDS,startLevel,genLevel,UP,cost,WP,EN,hpG,coinG,dps,frame,
   info:()=>({calls:R3.info.render.calls,tris:R3.info.render.triangles,geos:R3.info.memory.geometries,tex:R3.info.memory.textures}),R3,cam,PJ};
 })();

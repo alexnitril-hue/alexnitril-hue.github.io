@@ -16,6 +16,8 @@
 :root{--ink:#22252c;--y:#ffd23f;--blue:#3d6fd8;--green:#34b56a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+/* #land contient tout le jeu ; si le téléphone reste en vertical (rotation automatique coupée ou appli bloquée), on le tourne d'un quart de tour pour jouer à l'horizontale */
+#land{position:fixed;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
 body{margin:0;background:#1b1e27;color:var(--ink);font:600 16px/1.3 Fredoka,system-ui,sans-serif;overflow:hidden;height:100dvh;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--y);outline-offset:2px}
@@ -158,7 +160,7 @@ details li{margin:6px 0}
 </style>
 </head>
 <body>
-<main id="stage">
+<div id="land"><main id="stage">
   <canvas id="cv" aria-label="Champ de bataille : touchez un emplacement pour construire une défense"></canvas>
   <div id="ui">
     <button class="ico" id="gear" aria-label="Réglages et pause"><svg viewBox="0 0 24 24" fill="none" stroke="#fff"><circle cx="12" cy="12" r="8" stroke-width="4" stroke-dasharray="3.2 3.08"/><circle cx="12" cy="12" r="5.2" stroke-width="2.6"/></svg></button>
@@ -169,7 +171,7 @@ details li{margin:6px 0}
   <div id="toast" role="status"></div>
   <div id="splash"><b>Fort Assiégé</b><span>Chargement…</span></div>
 </main>
-<div class="modal" id="modal" hidden></div>
+<div class="modal" id="modal" hidden></div></div>
 <div id="rot" hidden role="alert"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="38" y="14" width="44" height="92" rx="9" fill="#ffd23f" stroke="#fff" stroke-width="4"/><rect x="44" y="24" width="32" height="68" rx="3" fill="#3d6fd8"/><circle cx="60" cy="99" r="3.2" fill="#22252c"/><path d="M96 34A44 44 0 0 1 100 70" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M92 66L100 74L106 64" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Tournez votre téléphone</b><span>Fort Assiégé se joue à l’horizontale. La partie est en pause.</span></div>
 
 <script src="three.min.js"></script>
@@ -177,7 +179,7 @@ details li{margin:6px 0}
 (()=>{'use strict';
 /* ---------- écran (à l'horizontale) : hauteur logique 384, largeur selon le téléphone (560 à 1000) ---------- */
 const H=384;let W=853,sc=1,dpr=1,ROT=false;
-const VER='15';
+const VER='16';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage'),UI=$('ui'),SHEET=$('sheet'),NEXTW=$('nextw');
 const KEY='fort-assiege-td1';
@@ -2362,7 +2364,7 @@ function closeNext(){NEXTW.hidden=true;nwSig=''}
 NEXTW.addEventListener('click',e=>{if(e.target.closest('button')&&S&&S.ph==='build'){S.cd=0;startWave()}});
 
 /* ---------- toucher : choisir un emplacement ---------- */
-const lpos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/sc,(e.clientY-r.top)/sc]};
+const lpos=e=>{if(RTD)return[(e.clientY-FL)/sc,(RTD-e.clientX-FT)/sc];const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/sc,(e.clientY-r.top)/sc]};
 function gAt(sx,sy){_gv.set(sx/W*2-1,1-sy/H*2,.5).unproject(cam);_gd.copy(_gv).sub(cam.position);if(_gd.y>-1e-4)return null;const t=-cam.position.y/_gd.y;return[(cam.position.x+_gd.x*t)/XW,-(cam.position.z+_gd.z*t)/ZS]}
 function slotAt(x,y){camSet();const g=gAt(x,y);let b=-1,bd=40*40;
   for(const s of S.slots){const sl=s.sl;if(sl.s==='c'&&g&&Math.abs(g[0]-sl.x)<sl.hw+.15&&Math.abs(g[1]-sl.z)<sl.hd+.3)return sl.i;
@@ -2383,9 +2385,14 @@ function rotChk(r){const por=r.height>r.width;if(por===ROT)return;ROT=por;ROTE.h
 /* application installée : on essaie de bloquer l'écran à l'horizontale (refusé sans erreur par les navigateurs qui ne le permettent pas) */
 function lockLand(){try{const st=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;
   if(st&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
-function fit(){const vv=window.visualViewport,vh=Math.round(vv?vv.height:innerHeight);if(vh>150)stage.style.height=vh+'px';const r=stage.getBoundingClientRect();if(!r.width)return;rotChk(r);
+/* écran vertical : le jeu est dessiné tourné d'un quart de tour (haut du jeu vers le bord droit) ; il suffit de coucher le téléphone vers la gauche */
+const LAND=$('land');let RTD=0,FL=0,FT=0;
+function fit(){const vv=window.visualViewport,vw=Math.round(vv?vv.width:innerWidth),vh=Math.round(vv?vv.height:innerHeight);
+  if(vh>vw&&vw>150){RTD=vw;LAND.style.width=vh+'px';LAND.style.height=vw+'px';LAND.style.transform='translate('+vw+'px,0) rotate(90deg)';stage.style.height=vw+'px';lockLand()}
+  else{RTD=0;LAND.style.width=LAND.style.height=LAND.style.transform='';if(vh>150)stage.style.height=vh+'px'}
+  const r={width:stage.offsetWidth,height:stage.offsetHeight};if(!r.width)return;rotChk(r);
   W=Math.round(clamp(H*r.width/r.height,560,1000));sc=Math.min(r.width/W,r.height/H);dpr=Math.min(window.devicePixelRatio||1,2);const d2=QL>=3?Math.min(dpr,1.5):dpr;PXR=d2*sc;resetGfx();
-  camSet();R3.setPixelRatio(Math.min(dpr,Q3));R3.setSize(Math.round(W*sc),Math.round(H*sc));const L=((r.width-W*sc)/2)+'px',Tp=((r.height-H*sc)/2)+'px';cv3.style.left=L;cv3.style.top=Tp;
+  camSet();R3.setPixelRatio(Math.min(dpr,Q3));R3.setSize(Math.round(W*sc),Math.round(H*sc));FL=(r.width-W*sc)/2;FT=(r.height-H*sc)/2;const L=FL+'px',Tp=FT+'px';cv3.style.left=L;cv3.style.top=Tp;
   cv.width=Math.round(W*sc*d2);cv.height=Math.round(H*sc*d2);cv.style.width=W*sc+'px';cv.style.height=H*sc+'px';
   UI.style.left=L;UI.style.top=Tp;UI.style.width=W+'px';UI.style.height=H+'px';UI.style.transform='scale('+sc+')'}
 new ResizeObserver(fit).observe(stage);addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);

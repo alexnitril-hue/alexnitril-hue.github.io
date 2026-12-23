@@ -102,6 +102,14 @@ details li{margin:6px 0}
 .opt small{font-size:11px;line-height:1.15;color:#5a6070;font-weight:500}
 .opt:disabled{opacity:.5}
 .opt:disabled .pr{background:#8a8f99}
+.supc{display:flex;align-items:center;gap:8px;text-align:left;background:linear-gradient(#fff8de,#ffe6a0);border-radius:14px;padding:7px 8px;box-shadow:0 3px 0 #dcb54a;margin:0 0 8px}
+.supc svg{width:48px;height:48px;flex:none}
+.supc b{font-size:15px;line-height:1.25;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.supc small{font-size:12px;line-height:1.2;color:#6a5a30;font-weight:600;display:block;margin-top:2px}
+.supc.no{filter:saturate(.35)}
+.supc.no .pr{background:#8a8f99}
+.act.bx{width:100%}
+.need{margin:6px 0 0;text-align:center;font-size:13px;color:#8a5a00;font-weight:600}
 .opt:not(:disabled):active,.act:not(:disabled):active{transform:translateY(2px);box-shadow:none}
 #sheet .pr{display:inline-flex;align-items:center;gap:3px;background:var(--green);color:#fff;border-radius:999px;padding:1px 8px 1px 2px;font-size:14px}
 .sts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:14px;color:#4b505c;font-weight:500;margin:0 0 8px}
@@ -179,7 +187,7 @@ details li{margin:6px 0}
 (()=>{'use strict';
 /* ---------- écran (à l'horizontale) : hauteur logique 384, largeur selon le téléphone (560 à 1000) ---------- */
 const H=384;let W=853,sc=1,dpr=1,ROT=false;
-const VER='16';
+const VER='17';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage'),UI=$('ui'),SHEET=$('sheet'),NEXTW=$('nextw');
 const KEY='fort-assiege-td1';
@@ -236,11 +244,13 @@ const DF={
   tur:{s:'t',n:'Tourelle',p:80,rg:24,dm:9,cd:.6,tn:6,e:'Équilibrée, longue portée'},
   can:{s:'t',n:'Canon',p:110,rg:21,dm:24,cd:2.1,tn:3.5,sp:3,e:'Boulets explosifs : dégâts de zone'},
   fl:{s:'t',n:'Lance-flammes',p:95,rg:8.5,dm:15,cd:.1,tn:7,e:'Cône de feu, brûle la foule'},
+  /* x : plateformes d'extrémité du fort (une à gauche, une à droite), réservées à la super mitrailleuse : chère (récompense tardive), environ 5 fois la puissance d'une mitrailleuse et longue portée ; prix réglé au simulateur pour que le mode 1, où elle est gardée, reste disputé */
+  smg:{s:'x',n:'Super mitrailleuse',p:450,rg:30,dm:6,cd:.085,tn:8,e:'Tir dévastateur, très longue portée'},
   spk:{s:'c',n:'Piège à pointes',p:35,dm:9,dur:24,e:'Blesse qui le traverse, s\u2019use'},
   mine:{s:'c',n:'Mine',p:45,dm:70,rad:3.6,e:'Grosse explosion, une seule fois'},
   dit:{s:'c',n:'Fossé',p:40,e:'Ralentit fortement les zombies'},
   wal:{s:'c',n:'Mur',p:45,hp:90,e:'Bloque les zombies jusqu\u2019à sa chute'}};
-const DT={t:['mg','tur','can','fl'],c:['spk','mine','dit','wal']};
+const DT={t:['mg','tur','can','fl'],c:['spk','mine','dit','wal'],x:['smg']};
 /* par niveau d'amélioration (1 à 3) : dégâts, portée, prix pour monter, ralentissement des fossés, solidité des murs, usure des pièges */
 const LVD=[1,1.75,3],LVR=[1,1.1,1.2],LVC=[1,1.8],DITS=[.45,.33,.22],LVH=[1,1.8,3],LVU=[1,1.5,2.2];
 const WZ=1.95;/* pied du talus devant le rempart : les zombies s'y arrêtent et frappent (m) */
@@ -250,6 +260,8 @@ const WZ=1.95;/* pied du talus devant le rempart : les zombies s'y arrêtent et 
 const TIERS=[{FX:8.2,mid:0,bas:[5.4],r1:5,r2:4},{FX:10.8,mid:1,bas:[5.4],r1:6,r2:5},{FX:13.4,mid:1,bas:[5.4,10.8],r1:7,r2:6},{FX:16,mid:1,bas:[5.4,12.4],r1:8,r2:7}];
 const tierOf=(mode,L)=>mode===2?(L>=8?3:L>=5?2:L>=3?1:0):0;
 const GX=2.65,GEOC=[];
+/* plateformes d'extrémité : à PXO m au-delà des tours d'angle, en avant du rempart (visibles à côté des tours), dessus à PY m, rayon PR */
+const PXO=3.8,PZ=2.4,PY=4,PR=1.45;
 function geoOf(t){if(GEOC[t])return GEOC[t];const T=TIERS[t],FX=T.FX,MX=T.mid?(GX+FX)/2:0,sl=[],col=[];
   /* emplacements : tours d'angle, tours de porte, 1ers bastions (mêmes numéros qu'avant), puis tours du rempart, autres bastions, terrain */
   for(const s of[-1,1])sl.push({s:'t',x:s*FX,z:0,y:5,n:'Tour d\u2019angle'});for(const s of[-1,1])sl.push({s:'t',x:s*GX,z:0,y:4.4,n:'Tour de porte'});
@@ -257,9 +269,11 @@ function geoOf(t){if(GEOC[t])return GEOC[t];const T=TIERS[t],FX=T.FX,MX=T.mid?(G
   if(MX)for(const s of[-1,1])sl.push({s:'t',x:s*MX,z:0,y:4.4,n:'Tour du rempart'});
   for(const b of T.bas.slice(1))for(const s of[-1,1])sl.push({s:'t',x:s*b,z:4.3,y:.95,n:'Bastion'});
   for(const [n,z] of[[T.r1,8.6],[T.r2,15.4]])for(let i=0;i<n;i++)sl.push({s:'c',x:(i-(n-1)/2)*3.6,z,y:0,hw:1.75,hd:1.25,n:'Terrain'});
+  /* plateformes d'extrémité (super mitrailleuse) : en fin de liste, les numéros des autres emplacements (sauvegarde du mode 1) ne changent pas */
+  for(const s of[-1,1])sl.push({s:'x',x:s*(FX+PXO),z:PZ,y:PY,n:'Plateforme d\u2019extrémité'});
   sl.forEach((s,i)=>s.i=i);
   /* obstacles : tours (cercles) et bastions */
-  for(const s of[-1,1]){col.push({x:s*FX,z:0,r:1.75,f:1},{x:s*GX,z:0,r:1.35,f:1});if(MX)col.push({x:s*MX,z:0,r:1.15,f:1});for(const b of T.bas)col.push({x:s*b,z:4.3,r:1.55,f:1})}
+  for(const s of[-1,1]){col.push({x:s*FX,z:0,r:1.75,f:1},{x:s*GX,z:0,r:1.35,f:1});if(MX)col.push({x:s*MX,z:0,r:1.15,f:1});for(const b of T.bas)col.push({x:s*b,z:4.3,r:1.55,f:1});col.push({x:s*(FX+PXO),z:PZ,r:PR+.05,f:1})}
   /* soldats : places sur le chemin de ronde (rangée avant, puis arrière), entre les tours, y = haut du rempart */
   let xs;if(!t)xs=[0,-.95,.95,-5.4,5.4,-4.45,4.45,-6.35,6.35];
   else{xs=[0,-.95,.95];const segs=(MX?[[GX+1.35,MX-1.1],[MX+1.1,FX-1.75]]:[[GX+1.35,FX-1.75]]).map(([a,b])=>{a+=.45;b-=.1;const n=Math.max(1,Math.floor((b-a)/.95)+1),m=(a+b)/2,o=[];
@@ -267,7 +281,7 @@ function geoOf(t){if(GEOC[t])return GEOC[t];const T=TIERS[t],FX=T.FX,MX=T.mid?(G
     for(let k=0;segs.some(g=>g[k]!==undefined);k++)for(const g of segs)if(g[k]!==undefined)xs.push(-g[k],g[k])}
   const sp=[];for(const zr of[-.15,-1.05])for(const x of xs)sp.push([x+(zr<-.5?.45*Math.sign(x||1):0),zr]);
   const nt=sl.filter(s=>s.s==='t').length;
-  return GEOC[t]={t,FX,MX,bas:T.bas,slots:sl,col,spots:sp,FW:FX+5.8,LX:FX-.8,SX:FX+1,nt,nc:sl.length-nt}}
+  return GEOC[t]={t,FX,MX,bas:T.bas,slots:sl,col,spots:sp,FW:FX+5.8,LX:FX-.8,SX:FX+1,nt,nc:sl.filter(s=>s.s==='c').length}}
 const WALKY=3;
 const SRG=24;/* portée des soldats (depuis le rempart) */
 
@@ -286,11 +300,11 @@ function genLevel(L,fails,mode){mode=mode===2?2:1;const tier=tierOf(mode,L),geo=
     if(last)q.push({ty:'boss',t:D*.38,x:(R()-.5)*5});
     q.sort((a,b)=>a.t-b.t);waves.push({q,hm:G*(1+.06*w),sp:spd})}
   /* décor : arbres sur les côtés et au loin, touffes et rochers hors des chemins */
-  const E=FX-8.2,trees=[];for(const s of[-1,1])for(let z=-10;z<78;z+=3.5+R()*4){const x=s*(13.5+E+R()*9+Math.max(0,z-20)*.12);trees.push({x,z,v:R(),s:.8+R()*.5})}
+  const E=FX-8.2,trees=[];for(const s of[-1,1])for(let z=-10;z<78;z+=3.5+R()*4){let x=s*(13.5+E+R()*9+Math.max(0,z-20)*.12);if(z<7&&Math.abs(x)<FX+7.4)x=s*(FX+7.4);trees.push({x,z,v:R(),s:.8+R()*.5})}
   for(let x=-34-E;x<34+E;x+=4+R()*4)trees.push({x,z:66+R()*12,v:R(),s:.85+R()*.5});
   const okD=(x,z)=>!geo.slots.some(s=>Math.abs(x-s.x)<(s.hw||1.6)+.8&&Math.abs(z-s.z)<(s.hd||1.6)+.8)&&(z>7||Math.abs(x)>FX+2.3);
   const deco=[];for(let i=0,t=0;i<40+E*3&&t<500;t++){const x=(R()*2-1)*(15+E),z=-6+R()*60;if(!okD(x,z))continue;i++;deco.push({x,z,v:R(),r:R()})}
-  const obs=[];for(let i=0,t=0;i<6&&t<200;t++){const s=R()<.5?-1:1,x=s*(FX+2.6+R()*3),z=6+R()*40;if(obs.some(o=>Math.hypot(o.x-x,o.z-z)<6))continue;i++;obs.push({x,z,yaw:R()*6.28})}
+  const obs=[];for(let i=0,t=0;i<6&&t<200;t++){const s=R()<.5?-1:1;let x=s*(FX+2.6+R()*3);const z=6+R()*40;if(z<9&&Math.abs(x)<FX+5.6)x=s*(FX+5.6);if(obs.some(o=>Math.hypot(o.x-x,o.z-z)<6))continue;i++;obs.push({x,z,yaw:R()*6.28})}
   return{L,mode,tier,geo,FX,th,G,NW,waves,trees,deco,obs,boss:{hp:Math.round(450*G),c:80}};
 }
 
@@ -421,15 +435,17 @@ function update(dt){
   /* défenses */
   for(const d of S.def){if(d.born<1)d.born=Math.min(1,d.born+dt*2.5);if(d.fl>0)d.fl-=dt;if(d.mf>0)d.mf-=dt;
     if(d.k==='mine'){if(d.fuse>0){d.fuse-=dt;if(d.fuse<=0)mineBoom(d)}continue}
-    if(d.sl.s!=='t')continue;const D=DF[d.k],rg=D.rg*LVR[d.lv-1];d.cd-=dt;d.rt-=dt;
+    if(d.sl.s==='c')continue;const D=DF[d.k],rg=D.rg*LVR[d.lv-1];d.cd-=dt;d.rt-=dt;
     if(d.rt<=0||!d.tg||d.tg.hp<=0||(d.tg.x-d.x)**2+(d.tg.z-d.z)**2>(rg+d.tg.r)**2){d.rt=.2;d.tg=null;let bz=1e9;
       for(const o of S.en){if(o.hp<=0)continue;const dx=o.x-d.x,dz=o.z-d.z,m=rg+o.r;if(dx*dx+dz*dz<m*m&&o.z<bz){bz=o.z;d.tg=o}}
-      if(B&&B.hp>0&&!(B.em>0)){const dx=B.x-d.x,dz=B.z-d.z,m=rg+B.r;if(dx*dx+dz*dz<m*m&&(d.k==='can'||d.k==='tur'||!d.tg||B.z-2<bz))d.tg=B}}
+      if(B&&B.hp>0&&!(B.em>0)){const dx=B.x-d.x,dz=B.z-d.z,m=rg+B.r;if(dx*dx+dz*dz<m*m&&(d.k==='can'||d.k==='tur'||d.k==='smg'||!d.tg||B.z-2<bz))d.tg=B}}
     const o=d.tg;if(!o){if(d.cd<0)d.cd=0;continue}
     const ty=Math.atan2(o.x-d.x,-(o.z-d.z));let a=ty-d.yaw;a-=Math.round(a/(2*Math.PI))*2*Math.PI;d.yaw+=clamp(a,-D.tn*dt,D.tn*dt);
     if(d.cd>0||Math.abs(a)>.3||d.born<1)continue;d.cd+=D.cd*(d.k==='mg'?1/(1+.15*(d.lv-1)):1);if(d.cd<0)d.cd=0;
     const dm=D.dm*LVD[d.lv-1]*df,mx=d.x+Math.sin(d.yaw)*1.45,mz=d.z-Math.cos(d.yaw)*1.45,my=d.sl.y+1.1;d.mf=.06;
     if(d.k==='mg'){fire(mx,mz,my,o,dm,'#ffd84a');SFX.shot(1)}
+    /* super mitrailleuse : les canons tirent à tour de rôle (2, puis 4 au niveau 3), traceurs épais */
+    else if(d.k==='smg'){const n=d.lv>2?4:2,b=d.br=((d.br|0)+1)%n,m=smgMz(d,b);fire(m[0],m[1],m[2],o,dm,'#fff2a0',2);d.mb=b;SFX.shot(8)}
     else if(d.k==='tur'){fire(mx,mz,my,o,dm,'#ff8a3d',1);SFX.shot(6)}
     else if(d.k==='can'){const tx=o.x+(o.mvv?Math.sin(o.yaw)*o.mvv*.4:0),tz=o.z-(o.mvv?Math.cos(o.yaw)*o.mvv*1.1:0),T=.45+Math.hypot(tx-mx,tz-mz)/22;
       S.balls.push({x0:mx,z0:mz,y0:my,tx,tz,t:0,T,d:dm,rad:D.sp*(1+.12*(d.lv-1)),x:mx,z:mz,y:my});boom(mx,mz,.35,my/2.5);SFX.shot(5)}
@@ -452,6 +468,7 @@ function update(dt){
   updFx(dt);if(S.shake>0)S.shake-=dt;
   if(S.ph==='wave'&&!S.q.length&&!nAl&&!(B&&B.hp>0))waveCleared();
   /* tutoriel du premier niveau */
+  if(!(save.h&&save.h.sup)&&S.gold>=price('smg')&&S.slots.some(s=>s.sl.s==='x'&&!s.d)&&!hint('sup'))toast('Super mitrailleuse disponible : touchez une plateforme dorée !',3200);
   if(S.L===1){if(S.t>1&&!hint('build'))toast('Touchez un emplacement « + » pour construire une défense.',3600);
     else if(S.loot>0&&S.t>6&&!hint('coins'))toast('Les pièces des zombies arrivent toutes seules au fort.',3000)}
   if(S.fort.hp<=0&&S.state==='run')fortDown();
@@ -465,7 +482,7 @@ function bossDeath(dt){const B=S.boss;if(!B||B.dy===undefined)return;B.dy+=dt;if
 function zAt(x,z,r){const i0=clamp(Math.floor((x-r+S.FW+4)/GC),0,GNX-1),i1=clamp(Math.floor((x+r+S.FW+4)/GC),0,GNX-1),j0=clamp(Math.floor((z-r+4)/GC),0,GNZ-1),j1=clamp(Math.floor((z+r+4)/GC),0,GNZ-1);let b=null,bd=1e9;
   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)for(let k=GHD[j*GNX+i];k>=0;k=GNXT[k]){const o=S.en[k];if(!o||o.hp<=0)continue;const dx=o.x-x,dz=o.z-z,d=dx*dx+dz*dz,m=r+o.r;if(d<m*m&&d<bd){bd=d;b=o}}return b}
 /* tir : la balle part de (x0,z0,y0) vers la cible */
-function fire(x0,z0,y0,o,d,c,big){const tx=o.x,tz=o.t==='en'?o.z:o.z-o.r*.4,T=Math.max(.04,Math.hypot(tx-x0,tz-z0)/45);
+function fire(x0,z0,y0,o,d,c,big){const tx=o.x,tz=o.t==='en'?o.z:o.z-o.r*.4,T=Math.max(.04,Math.hypot(tx-x0,tz-z0)/(big===2?75:45));
   if(o.t==='en')o.pend+=d;if(S.bul.length<260)S.bul.push({x:x0,z:z0,x0,z0,tx,tz,t:0,T,tg:o,d,c,y0,y1:o.t==='en'?.9:3,big});else hit(o,d,tx,tz)}
 /* dégâts sans effet visuel (feu, pièges) */
 function hurt(o,d,nk){if(o.hp<=0)return;o.hp-=d;if(o.hp<=0&&!nk)kill(o)}
@@ -499,7 +516,7 @@ function updFx(dt){
 function build(si,k){const s=S.slots[si],D=DF[k];if(!s||s.d||D.s!==s.sl.s)return false;const p=price(k);if(S.gold<p)return false;S.gold-=p;
   const sl=s.sl,d={k,s,sl,x:sl.x,z:sl.z,lv:1,inv:p,yaw:Math.PI,cd:.3,rt:0,tg:null,born:0,fl:0,mf:0};
   if(k==='spk')d.dur=DF.spk.dur;if(k==='wal'){d.mx=d.hp=wallMx(S.L,1)}
-  s.d=d;S.def.push(d);SFX.build();ring(sl.x,sl.z,sl.s==='t'?1.6:2.4,sl.y);burst(sl.x,sl.z,'#ffe14d',14,1.3);pop(sl.x,sl.z,D.n+' !','#ffe14d',true,sl.y);return true}
+  s.d=d;S.def.push(d);SFX.build();ring(sl.x,sl.z,sl.s!=='c'?1.6:2.4,sl.y);burst(sl.x,sl.z,'#ffe14d',14,1.3);pop(sl.x,sl.z,D.n+' !','#ffe14d',true,sl.y);return true}
 function upgrade(d){const c=upPrice(d);if(!c||S.gold<c)return false;S.gold-=c;d.inv+=c;d.lv++;
   if(d.k==='wal'){const m=wallMx(S.L,d.lv);d.hp=Math.max(0,d.hp)+m-d.mx;d.mx=m}if(d.k==='spk')d.dur=DF.spk.dur*LVU[d.lv-1];
   d.born=.4;SFX.build();ring(d.x,d.z,1.8,d.sl.y);pop(d.x,d.z,'Niveau '+d.lv+' !','#7dff7a',true,d.sl.y);return true}
@@ -529,7 +546,7 @@ const SFX=(()=>{let A=null,M=null,NB=null,act=0,fG=null,seed=987654321;const las
   function tn(t,d,w,f0,f1,v,a,lp){const o=A.createOscillator(),g=A.createGain();o.type=w;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+d);env(g,t,a||.004,v,d);
     if(lp){const f=A.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;o.connect(f);f.connect(g)}else o.connect(g);g.connect(M);go(o,t,d)}
   /* armes : Pistolet, Mitraillette, Fusil à pompe, Lance-flammes, Laser, Lance-grenades, Plasma, Canon à rail */
-  const GAP=[.085,.06,.2,0,.1,.24,.11,.28];
+  const GAP=[.085,.06,.2,0,.1,.24,.11,.28,.075];
   function shot(i){if(i===3){flame();return}if(!ok('w',GAP[i]||.1))return;const t=A.currentTime+.005,p=.92+R()*.16;
     if(i===0){nz(t,.09,'bandpass',2600*p,900,.8,.5);tn(t,.06,'square',260*p,90,.1,.002,1800)}
     else if(i===1){nz(t,.055,'bandpass',3200*p,1400,.9,.38);tn(t,.04,'square',330*p,130,.07,.002,2200)}
@@ -537,6 +554,7 @@ const SFX=(()=>{let A=null,M=null,NB=null,act=0,fG=null,seed=987654321;const las
     else if(i===4){tn(t,.13,'sawtooth',1900*p,340,.15,.002,4200);tn(t,.13,'sine',2500*p,700,.08)}
     else if(i===5){tn(t,.17,'sine',270*p,68,.6);nz(t,.11,'lowpass',1000*p,220,.7,.3)}
     else if(i===6){tn(t,.17,'sawtooth',950*p,150,.15,.002,2400);tn(t,.17,'square',470*p,80,.05,.002,1600)}
+    else if(i===8){nz(t,.08,'bandpass',1900*p,600,.9,.5);tn(t,.07,'square',190*p,60,.12,.002,1300);tn(t,.1,'sine',110*p,45,.32)}
     else{tn(t,.22,'sine',420*p,3300,.13,.01);nz(t+.02,.2,'bandpass',4200*p,700,.8,.6)}}
   /* lance-flammes : souffle continu qui s'éteint seul dès qu'on ne tire plus */
   function flame(){if(!A||!on()||A.state!=='running')return;const t=A.currentTime;
@@ -2028,6 +2046,15 @@ const fortK=t=>kind('fortW'+(t|0),()=>{const p=[],R=rng(41),P=(g,c,x,y,zw,sx,sy,
     for(let i=0;i<3;i++)P('rbx',i%2?'#a8743e':'#94632f',s*(4.5+i*.9),.35,-3.2-(i%2)*.7,.7,.7,.7);for(let i=0;i<2;i++)P('cyl','#7a5230',s*(3.3+i*.8),.45,-6.8,.36,.9,.36);
     for(const b of GO.bas){const bx=s*b;P('hsph','#8a6a44',bx,0,4.3,2,.95,1.8);P('cyl','#9a7a52',bx,.86,4.3,1.5,.12,1.5);sandbags(p,bx,.75,-4.3,1.5,11,2)}}
   for(let i=0;i<5;i++)P('sphL','#2a2c30',-6.5+(i%3)*.32,.16+(i>2?.24:0),-5.2+(i>2?.1:0)-(i%2)*.1,.16,.16,.16);
+  /* plateformes d'extrémité (super mitrailleuse) : bastion de pierre rond accolé à la tour d'angle, liseré doré, sacs de sable à l'arrière */
+  for(const s of[-1,1]){const X=s*(FX+PXO),Z=PZ,Y=PY;
+    P('box',FST,s*(FX+1.75),(Y-.5)/2,1.15,1.5,Y-.5,1.8);P('box',FST3,s*(FX+1.75),Y-.47,1.15,1.6,.08,1.9);for(const z of[.55,1.75])P('box',FST3,s*(FX+1.75),Y-.2,z,.5,.5,.42);
+    P('cyl',FSTD,X,.3,Z,PR+.16,.6,PR+.16);P('cyl',FST,X,(Y-.1)/2,Z,PR,Y-.1,PR);P('cyl',FST3,X,Y-.06,Z,PR+.1,.12,PR+.1);
+    for(const y of[1.3,2.6])P('cyl',FST2,X,y,Z,PR+.02,.05,PR+.02);P('box','#2a2420',X+s*.5,2.4,Z+PR-.05,.18,.6,.06,0,-s*.35,0);P('cyl','#e8b830',X,Y-.38,Z,PR+.03,.12,PR+.03);
+    for(let i=0;i<12;i++){const a=i/12*PI2+.3;P('rbxL',i%3?FST2:FST3,X+Math.cos(a)*(PR+.01),.5+(i%4)*(Y-1.2)/3,Z+Math.sin(a)*(PR+.01),.45,.26,.08,0,a+Math.PI/2,0)}
+    for(let i=0;i<5;i++){const a=Math.PI*(1.15+i*.175);p.push(pt(0,'rbx',i%2?'#cdb683':'#b9a06c','Z',X+Math.cos(a)*(PR-.2),Y+.17,-Z+Math.sin(a)*(PR-.2),.58,.34,.4,0,-a+Math.PI/2,0))}
+    for(const dx of[-.34,.34])P('box',FWD,X+dx,Y/2,Z-PR-.07,.08,Y,.08);for(let i=0;i<9;i++)P('box',FWD2,X,.3+i*.42,Z-PR-.08,.7,.06,.06);
+    const fx=X+s*(PR-.3);P('cyl','#5a4a3a',fx,Y+.9,Z-.5,.045,1.8,.045);P('box','#e8b830',fx+s*.36,Y+1.55,Z-.5,.72,.44,.04);P('box','#c8452e',fx+s*.36,Y+1.55,Z-.5,.74,.1,.05)}
   return[p,null]},1);
 /* bannière : flotte au vent */
 const flagK=()=>kind('flag',()=>[[pt(0,'box',FBL,'Z',.75,0,0,1.5,.95,.05),pt(0,'box','#ffffff','Z',.75,0,0,1.52,.16,.06),pt(0,'box','#ffd23f','Z',.75,0,0,.18,.97,.07)],null],2);
@@ -2037,8 +2064,13 @@ function defBase(k){const p=[];
   if(k==='mg')sandbags(p,0,0,0,.95,10,2);
   else if(k==='tur'){p.push(pt(0,'cylQ','#6c7480','Z',0,.28,0,.85,.56,.85),pt(0,'cylQ','#4f5562','Z',0,.05,0,1,.1,1),pt(0,'cyl',GOLD,'Z',0,.5,0,.88,.06,.88))}
   else if(k==='can'){p.push(pt(0,'cyl','#9a7048','Z',0,.08,0,1.1,.16,1.1),pt(0,'cyl','#7a5230','Z',0,.17,0,1.12,.04,1.12));for(let i=0;i<4;i++)p.push(pt(0,'sphL','#2a2c30','Z',-.7+(i%2)*.28,.32+(i>1?.22:0),.55+(i>1?.14:0),.15,.15,.15))}
+  else if(k==='smg'){p.push(pt(0,'cylQ','#454b55','Z',0,.12,0,1.05,.24,1.05),pt(0,'cyl',GOLD,'Z',0,.25,0,1.07,.05,1.07),pt(0,'cyl','#2e3238','Z',0,.4,0,.5,.3,.5));
+    for(let i=0;i<6;i++){const a=i/6*PI2;p.push(pt(0,'sphL','#9a9ea8','Z',Math.cos(a)*.88,.26,Math.sin(a)*.88,.06,.05,.06))}}
   else{p.push(pt(0,'cylQ','#5a5f68','Z',0,.1,0,.95,.2,.95),pt(0,'cyl',GOLD,'Z',0,.22,0,.9,.04,.9),pt(0,'cyl','#3a3f4a','Z',0,.32,0,.38,.3,.38))}
   return p}
+/* super mitrailleuse : canons rotatifs (2, puis 4 au niveau 3) derrière un bouclier blindé ; dorures selon le niveau */
+const SMS=1.15,SMG={gy:1,dx:.28,dy:.34,L:1.85};
+function smgMz(d,b){const K=TSC*SMS,ox=(b%2?SMG.dx:-SMG.dx)*K,oy=(b>1?SMG.dy:0)*K,L=SMG.L*K,sx=Math.sin(d.yaw),cz=Math.cos(d.yaw);return[d.x+sx*L+cz*ox,d.z-cz*L+sx*ox,d.sl.y+SMG.gy*K+oy]}
 function defHead(k,lv){const p=[],P=(g,c,x,y,z,sx,sy,sz,rx,ry,rz)=>p.push(pt(0,g,c,'Z',x,y,z,sx,sy,sz,rx,ry,rz)),H=Math.PI/2;
   if(k==='mg'){const O='#5d7a2e',O2='#4a6424',D='#2a2d30';P('cyl','#3a3f2c',0,.35,0,.12,.7,.12);P('rbx',O,0,.78,-.05,.52,.4,.78);P('box',O2,0,.98,.32,1,.6,.07);P('rbx','#4a5a2a',.38,.72,-.08,.24,.28,.36);P('box',D,0,.82,-.5,.07,.07,.32);
     for(let i=0;i<lv;i++){const x=(i-(lv-1)/2)*.17;P('cyl',D,x,.82,.78,.055,.95,.055,H);P('cyl','#3b4048',x,.82,1.27,.085,.14,.085,H)}
@@ -2050,6 +2082,17 @@ function defHead(k,lv){const p=[],P=(g,c,x,y,z,sx,sy,sz,rx,ry,rz)=>p.push(pt(0,g
     for(const x of[-.56,.56]){P('cyl',FWD2,x*s,.42,.15,.42*s,.1,.42*s,0,0,H);P('cyl',FIR,x*s*1.02,.42,.15,.1,.12,.1,0,0,H);P('torL',FIR,x*s*1.01,.42,.15,.4*s,.4*s,.5,0,H,0)}
     P('tap','#2a2c30',0,.78,.25,.24*s,1.4*s,.24*s,-H-.22);P('sph','#2a2c30',0,.68,-.5*s,.15*s,.15*s,.15*s);P('cyl','#3a3d44',0,.93,.92*s,.2*s,.14,.2*s,-H-.22);
     if(lv>1)for(const z of[-.1,.45])P('cyl',lv>2?GOLD:'#4a4e56',0,.8+z*.22,z*s,.25*s,.07,.25*s,-H-.22)}
+  else if(k==='smg'){const ST='#4c5563',ST2='#3b4250',D='#1f2226',BR=lv>1?GOLD:'#8a7a4a';
+    P('cyl','#30353d',0,.6,0,.36,.45,.36);P('rbx',ST2,0,.95,-.25,1,.6,1.05);
+    P('box',ST,0,1.08,.42,1.62,1.1,.13,-.16);for(const s of[-1,1])P('box',ST,s*.87,1.03,.2,.13,1,.56,0,s*.42,0);P('box',BR,0,1.66,.33,1.64,.08,.15,-.16);
+    const gs=lv>2?[[-1,0],[1,0],[-1,1],[1,1]]:[[-1,0],[1,0]];
+    for(const [sx,r] of gs){const x=sx*SMG.dx,y=SMG.gy+r*SMG.dy;P('cyl','#2e3238',x,y,.1,.17,.75,.17,H);
+      for(let j=0;j<6;j++){const a=j/6*PI2;P('cylL',D,x+Math.cos(a)*.075,y+Math.sin(a)*.075,1.15,.03,1.4,.03,H)}
+      P('cyl',lv>1?GOLD:'#3b4048',x,y,.92,.125,.08,.125,H);P('cyl',lv>2?GOLD:'#3b4048',x,y,1.76,.12,.1,.12,H)}
+    for(const s of[-1,1]){P('rbx','#5d7a2e',s*.74,.74,-.4,.32,.38,.52);P('box','#c9a640',s*.5,.88,-.12,.24,.05,.13,0,0,s*.5)}
+    P('box',D,0,1.02,-.82,.52,.07,.07);P('box',D,0,1.6,-.05,.08,.22,.08);
+    if(lv>1)for(const s of[-1,1])P('box',GOLD,s*.82,1.53,.22,.15,.07,.6,0,s*.42,0);
+    if(lv>2){P('sph',GOLD,0,1.3,.5,.14,.14,.05,-.16);for(const s of[-1,1])P('box',GOLD,s*.8,1.06,.5,.08,1.04,.08,-.16)}}
   else{const n=lv+1,D='#3a3f4a';for(let i=0;i<n;i++){const x=(i-(n-1)/2)*.36;P('cap','#d9402c',x,.88,-.38,.32,.75,.32);P('sphL',D,x,1.3,-.38,.08,.06,.08);if(lv>2)P('cyl',GOLD,x,.95,-.38,.33,.07,.33)}
     P('box',D,0,.62,-.1,.5,.12,.5);P('cyl',D,0,.7,.35,.1,1,.1,H);P('cone',D,0,.7,.92,.16,.26,.16,H);P('sph','#ffb030',0,.7,1.08,.07,.07,.07);p[p.length-1].t='e'}
   return p}
@@ -2079,6 +2122,7 @@ class DC{constructor(tex,max,ro){this.m=new T3.InstancedMesh(GB.pl,new T3.MeshBa
   end(){this.m.count=this.n;this.m.instanceMatrix.needsUpdate=true;this.n=0}}
 const DCF=new DC(slotTex(0,'rgba(255,255,255,.85)'),16),DCT=new DC(slotTex(1,'rgba(255,255,255,.9)'),10),DCS=new DC(slotTex(0,'rgba(255,225,77,1)'),1,5),DCR=new DC(slotTex(1,'rgba(255,225,77,1)'),1,5);
 DCS.m.material.depthTest=DCR.m.material.depthTest=false;
+const DCX=new DC(slotTex(1,'rgba(255,196,40,1)'),2);
 /* cercle de portée (au sol, visible à travers le fort) */
 const RNG=(()=>{const g=new T3.Mesh(new T3.RingGeometry(.97,1,72),new T3.MeshBasicMaterial({color:'#ffe14d',transparent:true,opacity:.9,depthWrite:false,depthTest:false,toneMapped:false})),
   f=new T3.Mesh(new T3.CircleGeometry(1,64),new T3.MeshBasicMaterial({color:'#ffe14d',transparent:true,opacity:.13,depthWrite:false,depthTest:false,toneMapped:false}));g.rotation.x=-Math.PI/2;g.add(f);g.renderOrder=5;f.renderOrder=5;g.visible=false;scene.add(g);return g})();
@@ -2088,12 +2132,13 @@ const RNG=(()=>{const g=new T3.Mesh(new T3.RingGeometry(.97,1,72),new T3.MeshBas
    puis la visée qui pose l'arrière du fort juste au-dessus de la jauge (quel que soit le format de l'écran) */
 /* écran large (paysage) : angle de vue vertical fixe. Le fort (selon sa largeur) occupe une part fixe de la largeur de l'écran (toute la largeur pour les forts les plus larges) ;
    l'inclinaison est la plus plongeante qui laisse voir le champ de bataille (34 m devant le fort) jusque sous la barre du haut ; la visée pose l'arrière du rempart au bas de l'écran */
-Object.assign(CAMP,{vf:30,fr:.5,hy:5,hm:2.3,zb:-1.5,yb:4,zf:34,yt:50,pl:.8,ph:1.15});let CAMK='',CAMT=[40,12,1];
+Object.assign(CAMP,{xm:12,vf:30,fr:.5,hy:5,hm:2.3,zb:-1.5,yb:4,zf:34,yt:50,pl:.8,ph:1.15});let CAMK='',CAMT=[40,12,1];
 function camPlace(d,tz,p){cam.position.set(0,d*Math.sin(p),-tz+d*Math.cos(p));cam.lookAt(0,0,-tz);cam.updateMatrixWorld();cam.updateProjectionMatrix()}
 function camSolve(){const a=W/H,hw=geoOf(S?S.tier:0).FX+CAMP.hm,fr=Math.min(.94,CAMP.fr*hw/10.5);cam.aspect=a;cam.fov=CAMP.vf;let d=40,tz=12,p=.9;
   const pr=(x,z,y)=>{_v.set(x,y||0,-z).project(cam);return[(_v.x*.5+.5)*W,(-_v.y*.5+.5)*H]};
   const anchor=()=>{let lo=-30,hi=80;for(let k=0;k<26;k++){tz=(lo+hi)/2;camPlace(d,tz,p);if(pr(0,CAMP.zb)[1]>H-CAMP.yb)hi=tz;else lo=tz}};
-  const fitD=()=>{let lo=6,hi=220;for(let k=0;k<24;k++){d=(lo+hi)/2;anchor();if(pr(hw,0,CAMP.hy)[0]<=W/2*(1+fr))hi=d;else lo=d}d=hi;anchor()};
+  const px=hw-CAMP.hm+PXO+PR+.15,edge=()=>Math.max(pr(px,PZ-PR,0)[0],pr(px,PZ+PR,PY+1.6)[0]);
+  const fitD=()=>{let lo=6,hi=220;for(let k=0;k<24;k++){d=(lo+hi)/2;anchor();if(pr(hw,0,CAMP.hy)[0]<=W/2*(1+fr)&&edge()<=W-CAMP.xm)hi=d;else lo=d}d=hi;anchor()};
   let lo=CAMP.pl,hi=CAMP.ph;for(let k=0;k<18;k++){p=(lo+hi)/2;fitD();if(pr(0,CAMP.zf)[1]>=CAMP.yt)lo=p;else hi=p}
   p=lo;fitD();CAMT=[d,tz,p];CAMD0=d;
   /* lointain visible : on y place la brume */
@@ -2121,10 +2166,13 @@ function draw(){
   /* emplacements libres, défenses */
   const sel=SEL!==null?S.slots[SEL]:null;
   for(const s of S.slots){const sl=s.sl,d=s.d;
-    if(!d){if(S.state!=='run')continue;if(sl.s==='c')DCF.add(sl.x,.05,-sl.z,sl.hw*2,sl.hd*2);else DCT.add(sl.x,sl.y+.06,-sl.z,2.3,2.3);continue}
+    if(!d){if(S.state!=='run')continue;if(sl.s==='c')DCF.add(sl.x,.05,-sl.z,sl.hw*2,sl.hd*2);
+      else if(sl.s==='x'){const ok=S.gold>=price('smg'),w=Math.sin(T*5),pu=ok?1+.06*w:1;DCX.add(sl.x,sl.y+.06,-sl.z,2.7*pu,2.7*pu);if(ok)GLW.add(sl.x,sl.y+.5,-sl.z,3.4+.5*w,1,.78,.25,.5+.25*w)}
+      else DCT.add(sl.x,sl.y+.06,-sl.z,2.3,2.3);continue}
     const b=d.born<1?1-Math.pow(1-d.born,3):1,tn=d.fl>0?1.5:1;
-    if(sl.s==='t'){defK(d.k,1,0).add(rootAt(d.x,sl.y,-d.z,0,b*TSC),null,1);defK(d.k,d.lv,1).add(rootAt(d.x,sl.y+(1-b)*2,-d.z,d.yaw,TSC),null,d.mf>0?1.35:1);
-      if(d.mf>0&&d.k!=='fl'){const L=(d.k==='tur'?1.9+.2*d.lv:d.k==='can'?1.5:1.4)*TSC;FLASH.add(d.x+Math.sin(d.yaw)*L,sl.y+(d.k==='can'?1.05:.85)*TSC,-d.z+Math.cos(d.yaw)*L,d.k==='can'?1.6:.9,1,1,1,1)}
+    if(sl.s!=='c'){const ts=d.k==='smg'?TSC*SMS:TSC;defK(d.k,1,0).add(rootAt(d.x,sl.y,-d.z,0,b*ts),null,1);defK(d.k,d.lv,1).add(rootAt(d.x,sl.y+(1-b)*2,-d.z,d.yaw,ts),null,d.mf>0?1.3:1);
+      if(d.mf>0&&d.k==='smg'){const m=smgMz(d,d.mb|0),f=1.2+.15*d.lv+Math.random()*.3;FLASH.add(m[0],m[2],-m[1],f,1,1,1,1)}
+      else if(d.mf>0&&d.k!=='fl'){const L=(d.k==='tur'?1.9+.2*d.lv:d.k==='can'?1.5:1.4)*TSC;FLASH.add(d.x+Math.sin(d.yaw)*L,sl.y+(d.k==='can'?1.05:.85)*TSC,-d.z+Math.cos(d.yaw)*L,d.k==='can'?1.6:.9,1,1,1,1)}
       if(d.k==='fl'&&d.on>0){d.on-=1/60;FLASH.add(d.x+Math.sin(d.yaw)*1.2,sl.y+.7,-d.z+Math.cos(d.yaw)*1.2,.7,1,.7,.3,1)}}
     else{const k=defK(d.k,d.lv);
       if(d.k==='spk'){const R=rootAt(d.x,0,-d.z,0,1);if(d.dur<=0){_v.set(1,.35,1);R.scale(_v)}else if(b<1){_v.set(1,b,1);R.scale(_v)}k.add(R,null,d.dur<=0?.55:tn)}
@@ -2135,8 +2183,8 @@ function draw(){
   /* sélection : cadre jaune, cercle de portée */
   RNG.visible=false;
   if(sel){const sl=sel.sl,pu=1+.05*Math.sin(T*8);if(sl.s==='c')DCS.add(sl.x,.08,-sl.z,sl.hw*2*pu,sl.hd*2*pu);else{DCR.add(sl.x,sl.y+.1,-sl.z,2.5*pu,2.5*pu);
-      const d=sel.d,rg=d?DF[d.k].rg*LVR[d.lv-1]:SHV?DF[SHV].rg:0;if(rg){RNG.visible=true;RNG.position.set(sl.x,.08,-sl.z);RNG.scale.set(rg,rg,1)}}}
-  DCF.end();DCT.end();DCS.end();DCR.end();
+      const d=sel.d,rg=d?DF[d.k].rg*LVR[d.lv-1]:SHV?DF[SHV].rg:sl.s==='x'?DF.smg.rg:0;if(rg){RNG.visible=true;RNG.position.set(sl.x,.08,-sl.z);RNG.scale.set(rg,rg,1)}}}
+  DCF.end();DCT.end();DCX.end();DCS.end();DCR.end();
   /* soldats sur le chemin de ronde */
   const SK=[kind('sold',()=>soldierParts(0),20),kind('sold2',()=>soldierParts(1),20)],ap=SK[0].r.ap,mz=SK[0].r.mz;
   for(const s of S.soldiers){const X=s.x,Z=-s.z,scl=(s.hs||1)*SSC*CS*1.3;
@@ -2170,7 +2218,7 @@ function draw(){
   for(const k of KINDS.values())k.end();
   SHD.count=shN;SHD.instanceMatrix.needsUpdate=true;SHD.material.opacity=SHON?.5:.75;ambient(th);
   /* balles : traceurs lumineux (trait coloré, halo, tête blanche), du rempart vers la cible */
-  let bn=0;for(const b of S.bul){if(bn>=220)break;const dx=b.tx-b.x0,dz=b.tz-b.z0,L=Math.hypot(dx,dz)||1,ux=dx/L,uz=dz/L,tr=Math.min(2.2,b.t*42),x0=b.x,z0=-b.z,Ls=Math.max(.3,tr),u=Math.min(1,b.t/b.T),y=b.y0+(b.y1-b.y0)*u,w=b.big?1.5:1;
+  let bn=0;for(const b of S.bul){if(bn>=220)break;const dx=b.tx-b.x0,dz=b.tz-b.z0,L=Math.hypot(dx,dz)||1,ux=dx/L,uz=dz/L,tr=Math.min(2.2,b.t*42),x0=b.x,z0=-b.z,Ls=Math.max(.3,tr),u=Math.min(1,b.t/b.T),y=b.y0+(b.y1-b.y0)*u,w=b.big===2?1.65:b.big?1.5:1;
     _q.setFromAxisAngle(_up,Math.atan2(ux,-uz));let bc=BULC.get(b.c);if(!bc){bc=[new T3.Color(b.c).offsetHSL(0,.35,-.1),new T3.Color(b.c).lerp(_bW,.8)];BULC.set(b.c,bc)}
     _v2.set(x0-ux*Ls*.5,y,z0+uz*Ls*.5);_v.set(.22*w,.22*w,Ls);_L.compose(_v2,_q,_v);BUL[0].setMatrixAt(bn,_L);BUL[0].setColorAt(bn,bc[0]);_v.set(.55*w,.55*w,Ls*1.1);_L.compose(_v2,_q,_v);BUL[2].setMatrixAt(bn,_L);BUL[2].setColorAt(bn,bc[0]);
     _v2.set(x0,y,z0);_v.set(.16*w,.16*w,.22);_L.compose(_v2,_q,_v);BUL[1].setMatrixAt(bn,_L);BUL[1].setColorAt(bn,bc[1]);bn++}
@@ -2192,7 +2240,8 @@ function draw2D(){
   ctx.setTransform(PXR,0,0,PXR,0,0);ctx.clearRect(0,0,W,H);const T=S.t;
   /* emplacements libres : pastille « + » (grise si trop cher) ; défenses : niveau, usure, solidité */
   const run=S.state==='run',cheap={t:Math.min(...DT.t.map(price)),c:Math.min(...DT.c.map(price))};
-  for(const s of S.slots){const sl=s.sl,d=s.d,q=PJ(sl.x,sl.z,sl.y+(sl.s==='t'?.5:.15));
+  for(const s of S.slots){const sl=s.sl,d=s.d,q=PJ(sl.x,sl.z,sl.y+(sl.s!=='c'?.5:.15));
+    if(!d&&sl.s==='x'){if(run)supMark(q,T);continue}
     if(!d){if(!run)continue;const ok=S.gold>=cheap[sl.s],pu=ok&&S.ph==='build'?1+.08*Math.sin(T*5+sl.x):1,r=11*pu;
       ctx.fillStyle=ok?'rgba(255,255,255,.94)':'rgba(200,204,212,.75)';ctx.beginPath();ctx.arc(q.x,q.y,r,0,7);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=ok?'#22834a':'#6a707c';ctx.stroke();
       ctx.fillStyle=ok?'#2fa84f':'#7a808c';ctx.fillRect(q.x-r*.55,q.y-1.6,r*1.1,3.2);ctx.fillRect(q.x-1.6,q.y-r*.55,3.2,r*1.1);continue}
@@ -2213,6 +2262,13 @@ function draw2D(){
   ctx.drawImage(VIG,0,0,W,H);
   drawHUD();
 }
+/* plateforme d'extrémité libre : pastille dorée (étoile) qui pulse si la super mitrailleuse est abordable, sinon grise avec cadenas ; prix dessous */
+function supMark(q,T){const p=price('smg'),ok=S.gold>=p,w=Math.sin(T*6),r=13*(ok?1+.09*w:1),x=q.x,y=q.y;
+  if(ok){ctx.fillStyle='rgba(255,205,50,'+(.28+.18*w).toFixed(3)+')';ctx.beginPath();ctx.arc(x,y,r+7+2*w,0,7);ctx.fill()}
+  ctx.fillStyle=ok?'#ffd23f':'rgba(160,164,172,.9)';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=ok?'#8c6206':'#555a64';ctx.stroke();
+  if(ok){ctx.fillStyle='#fffbe6';ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr2=i%2?r*.3:r*.68;ctx.lineTo(x+Math.cos(a)*rr2,y+Math.sin(a)*rr2)}ctx.closePath();ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle='#b07d00';ctx.stroke()}
+  else{ctx.fillStyle='#3a3e46';ctx.fillRect(x-r*.42,y-r*.08,r*.84,r*.6);ctx.lineWidth=2.2;ctx.strokeStyle='#3a3e46';ctx.beginPath();ctx.arc(x,y-r*.1,r*.27,Math.PI,0);ctx.stroke()}
+  tag('Super · '+fmt(p),clamp(x,44,W-44),y-r-13,12,ok?'#ffe14d':'#d4d8de',ok?'rgba(92,62,0,.88)':'rgba(30,32,40,.72)')}
 /* HUD : pièces, vague, niveau (en haut) ; vie du fort (en bas) ; jauge du colosse */
 function pill(x,y,w,h,bg){ctx.fillStyle=bg||'rgba(20,22,30,.8)';rr(x,y,w,h,h/2);ctx.fill()}
 /* paysage : tout le HUD tient sur une barre en haut (le bas de l'écran reste au fort) :
@@ -2235,7 +2291,7 @@ function drawHUD(){const y0=6,h=34;
 /* ---------- préchauffage : modèles et shaders du niveau créés derrière l'écran d'accueil ---------- */
 function prewarm(){const th=S.th;setTheme(th);const tys=new Set(['grunt','runner','brute']);for(const w of lv.waves)for(const e of w.q)if(e.ty!=='boss')tys.add(e.ty);
   for(const ty of tys){enKind(th,ty);enKindMid(th,ty,1);enKindMid(th,ty,2);enKindMid(th,ty,3);enKindLo(th,ty,0);enKindLo(th,ty,1)}
-  kind(th.n+'|boss',()=>bossParts(th),1);fortK(S.tier);flagK();ballK();rockK();for(const k in DF){defK(k,1,0);if(DF[k].s==='t')defK(k,1,1)}
+  kind(th.n+'|boss',()=>bossParts(th),1);fortK(S.tier);flagK();ballK();rockK();for(const k in DF){defK(k,1,0);if(DF[k].s!=='c')defK(k,1,1)}
   for(const k of KINDS.values()){k.end()}try{R3.compile(scene,cam)}catch(e){}}
 /* ---------- écrans ---------- */
 function modal(html,acts,cls){closeSheet();M.innerHTML='<div class="card'+(cls?' '+cls:'')+'" role="dialog" aria-modal="true">'+html+'</div>';M.hidden=false;M.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>acts[b.dataset.a](b))}
@@ -2275,6 +2331,10 @@ const ICO={mg:'<ellipse cx="21" cy="31" rx="16" ry="7" fill="#c8b483"/><ellipse 
   spk:'<rect x="3" y="29" width="36" height="6" rx="2" fill="#5a5e66"/><path d="M6 29L9 15L12 29ZM14 29L17 12L20 29ZM22 29L25 15L28 29ZM30 29L33 12L36 29Z" fill="#d4d8de" stroke="#4a4e56" stroke-width="1.2" stroke-linejoin="round"/>',
   mine:'<ellipse cx="21" cy="31" rx="17" ry="5" fill="#7a5e3e"/><path d="M7 30Q7 19 21 19Q35 19 35 30Z" fill="#5d6b3a"/><rect x="5" y="28" width="32" height="3" fill="#ffd23f"/><rect x="18" y="13" width="6" height="7" rx="2" fill="#2a2d30"/><circle cx="21" cy="11" r="3.6" fill="#ff3a2a"/>',
   dit:'<path d="M5 19H37L33 34H9Z" fill="#2e2018"/><path d="M10 31H32" stroke="#4a6a80" stroke-width="3" stroke-linecap="round"/><path d="M1 21Q5 13 12 19L12 22H1ZM30 19Q37 13 41 21V22H30Z" fill="#9a7a52"/><path d="M14 30L16 22M21 30V21M28 30L26 22" stroke="#a8743e" stroke-width="2.4" stroke-linecap="round"/>',
+  smg:'<path d="M5 38L8 29H27L30 38Z" fill="#454b55"/><rect x="5" y="36" width="25" height="2.6" fill="#e8b830"/><rect x="4" y="10" width="15" height="20" rx="2.5" fill="#5b6472"/><rect x="4" y="9" width="15" height="3" rx="1.5" fill="#e8b830"/>'+
+    '<rect x="15" y="13" width="23" height="6" rx="3" fill="#22252a"/><rect x="15" y="21.5" width="23" height="6" rx="3" fill="#22252a"/><path d="M18 15.2H37M18 17H37M18 23.7H37M18 25.5H37" stroke="#4a5060" stroke-width=".9"/>'+
+    '<rect x="25" y="12.4" width="2.6" height="7.2" fill="#e8b830"/><rect x="25" y="20.9" width="2.6" height="7.2" fill="#e8b830"/><path d="M11.5 14.5L12.9 18.2L16.8 18.3L13.7 20.6L14.8 24.4L11.5 22.1L8.2 24.4L9.3 20.6L6.2 18.3L10.1 18.2Z" fill="#ffd23f"/>'+
+    '<path d="M38 16L42 13M38 16L42 16.5M38 24.5L42 22M38 24.5L42 26" stroke="#ffb020" stroke-width="1.8" stroke-linecap="round"/>',
   wal:'<path d="M3 37V15L6.5 9L10 15V37ZM12 37V13L15.5 7L19 13V37ZM21 37V15L24.5 9L28 15V37ZM30 37V13L33.5 7L37 13V37Z" fill="#a8743e" stroke="#5a3517" stroke-width="1.4" stroke-linejoin="round"/><rect x="2" y="20" width="37" height="3.6" fill="#6b4220"/><rect x="2" y="29" width="37" height="3.6" fill="#6b4220"/>'};
 const svgI=k=>'<svg viewBox="0 0 42 42" aria-hidden="true">'+ICO[k]+'</svg>';
 function rules(back){(save.h||(save.h={})).rules=1;persist();const R=(ic,t)=>'<div class="r"><svg viewBox="0 0 42 42" aria-hidden="true">'+ic+'</svg><span>'+t+'</span></div>';
@@ -2303,6 +2363,8 @@ function rules(back){(save.h||(save.h={})).rules=1;persist();const R=(ic,t)=>'<d
   '<h3>🏗️ Construire</h3>'+R(plus,'<b>Touchez un emplacement « + »</b>, puis choisissez une défense. Le prix est en pièces ; grisé = pas assez de pièces.')+
   '<p style="margin:6px 0 2px"><b>Sur les tours et les bastions du fort :</b></p>'+
   R(ICO.mg,'<b>Mitrailleuse</b> : rafales très rapides, courte portée.')+R(ICO.tur,'<b>Tourelle</b> : équilibrée, tire loin.')+R(ICO.can,'<b>Canon</b> : lent, ses boulets explosent sur un groupe.')+R(ICO.fl,'<b>Lance-flammes</b> : cône de feu tout près du fort, brûle la foule.')+
+  '<p style="margin:6px 0 2px"><b>Aux deux extrémités du fort (plateformes dorées) :</b></p>'+
+  R(ICO.smg,'<b>Super mitrailleuse</b> : très chère, mais <b>tir dévastateur</b> et très longue portée, même sur le colosse. Économisez vos pièces !')+
   '<p style="margin:6px 0 2px"><b>Sur le terrain, devant le fort :</b></p>'+
   R(ICO.spk,'<b>Piège à pointes</b> : blesse ceux qui le traversent, <b>s\u2019use</b> (à réarmer).')+R(ICO.mine,'<b>Mine</b> : une grosse explosion, <b>une seule fois</b> (à réarmer).')+
   R(ICO.dit,'<b>Fossé</b> : ralentit fortement les zombies qui le traversent.')+R(ICO.wal,'<b>Mur</b> : bloque les zombies jusqu\u2019à ce qu\u2019ils le cassent. <b>Réparable.</b>')+
@@ -2324,13 +2386,17 @@ function openSlot(i){if(SEL===i){closeSheet();return}SEL=i;sheetSig='';SHV=null;
 function closeSheet(){SEL=null;SHV=null;sheetSig='';SHEET.hidden=true;SHEET.innerHTML='';NEXTW.style.left=''}
 const pr$=v=>`<span class="pr"><i class="coin s"></i>${fmt(v)}</span>`;
 function statsOf(d,lv){const D=DF[d.k],df=dfG(S.L),f=v=>fmt(Math.round(v));
-  if(D.s==='t'){const dm=D.dm*LVD[lv-1]*df,rt=d.k==='mg'?(1+.15*(lv-1))/D.cd:1/D.cd;return d.k==='fl'?['Feu',f(dm)+'/s','Portée',f(D.rg*LVR[lv-1])+' m']:['Dégâts',f(dm)+(d.k==='can'?' (zone)':''),'Portée',f(D.rg*LVR[lv-1])+' m','Tirs',(rt<10?rt.toFixed(1).replace('.',','):f(rt))+'/s']}
+  if(D.s!=='c'){const dm=D.dm*LVD[lv-1]*df,rt=d.k==='mg'?(1+.15*(lv-1))/D.cd:1/D.cd;return d.k==='fl'?['Feu',f(dm)+'/s','Portée',f(D.rg*LVR[lv-1])+' m']:['Dégâts',f(dm)+(d.k==='can'?' (zone)':''),'Portée',f(D.rg*LVR[lv-1])+' m','Tirs',(rt<10?rt.toFixed(1).replace('.',','):f(rt))+'/s']}
   if(d.k==='spk')return['Dégâts',f(D.dm*LVD[lv-1]*df)+'/s','Usure',lv===d.lv?Math.round(100*(1-d.dur/(D.dur*LVU[lv-1])))+'\u00a0%':'×'+LVU[lv-1]];
   if(d.k==='mine')return['Explosion',f(D.dm*LVD[lv-1]*df),'État',d.used?'à réarmer':'prête'];
   if(d.k==='dit')return['Ralentit',Math.round(100*(1-DITS[lv-1]))+'\u00a0%','Pieux',lv>=3?'oui':'non'];
   return['Solidité',lv===d.lv?f(d.hp)+' / '+f(d.mx):f(DF.wal.hp*Math.pow(1.1,S.L-1)*LVH[lv-1])]}
 function renderSheet(){if(SEL===null||!S)return;const s=S.slots[SEL],d=s.d,G=S.gold;let sig,html;
-  if(!d){const ks=DT[s.sl.s];sig='b'+ks.map(k=>price(k)+(G>=price(k)?'+':'-')).join()+SHV;
+  /* plateforme d'extrémité : une seule défense possible, la super mitrailleuse */
+  if(!d&&s.sl.s==='x'){const k='smg',p=price(k),ok=G>=p;sig='x'+p+(ok?'+':'-'+(p-G));
+    html=`<div class="sh-h"><b>${s.sl.n} · construire</b><button class="x" data-b="x" aria-label="Fermer">✕</button></div><div class="supc${ok?'':' no'}">${svgI(k)}<div><b>${DF[k].n} ${pr$(p)}</b><small>${DF[k].e}</small></div></div>`+
+      (ok?`<button class="act bx" data-b="b" data-k="${k}">Construire ${pr$(p)}</button>`:`<button class="act bx" data-b="b" data-k="${k}" disabled>Pas assez de pièces</button><p class="need">Encore <b>${fmt(p-G)}</b> pièces à gagner</p>`)}
+  else if(!d){const ks=DT[s.sl.s];sig='b'+ks.map(k=>price(k)+(G>=price(k)?'+':'-')).join()+SHV;
     html=`<div class="sh-h"><b>${s.sl.n} · construire</b><button class="x" data-b="x" aria-label="Fermer">✕</button></div><div class="opts">`+
       ks.map(k=>`<button class="opt${SHV===k?' on':''}" data-b="b" data-k="${k}"${G<price(k)?' disabled':''}>${svgI(k)}<b>${DF[k].n}</b>${pr$(price(k))}<small>${DF[k].e}</small></button>`).join('')+'</div>'}
   else{const D=DF[d.k],up=upPrice(d),st=statsOf(d,d.lv),nx=d.lv<3?statsOf(d,d.lv+1):null,rp=d.k==='wal'?repairPrice(d):(d.k==='mine'&&d.used)||(d.k==='spk'&&d.dur<=0)?rearmPrice(d):0;
@@ -2368,7 +2434,7 @@ const lpos=e=>{if(RTD)return[(e.clientY-FL)/sc,(RTD-e.clientX-FT)/sc];const r=cv
 function gAt(sx,sy){_gv.set(sx/W*2-1,1-sy/H*2,.5).unproject(cam);_gd.copy(_gv).sub(cam.position);if(_gd.y>-1e-4)return null;const t=-cam.position.y/_gd.y;return[(cam.position.x+_gd.x*t)/XW,-(cam.position.z+_gd.z*t)/ZS]}
 function slotAt(x,y){camSet();const g=gAt(x,y);let b=-1,bd=40*40;
   for(const s of S.slots){const sl=s.sl;if(sl.s==='c'&&g&&Math.abs(g[0]-sl.x)<sl.hw+.15&&Math.abs(g[1]-sl.z)<sl.hd+.3)return sl.i;
-    const q=PJ(sl.x,sl.z,sl.y+(sl.s==='t'?.5:0)),d=(q.x-x)**2+(q.y-y)**2;if(d<bd){bd=d;b=sl.i}}
+    const q=PJ(sl.x,sl.z,sl.y+(sl.s!=='c'?.5:0)),d=(q.x-x)**2+(q.y-y)**2;if(d<bd){bd=d;b=sl.i}}
   return b}
 cv.addEventListener('pointerdown',e=>{if(!S||S.state!=='run'||!M.hidden)return;const [x,y]=lpos(e),i=slotAt(x,y);if(i>=0)openSlot(i);else closeSheet()});
 $('gear').onclick=()=>{closeSheet();settings()};

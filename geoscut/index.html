@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icone-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Geoscut">
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.addEventListener("message",e=>{if(e.data==="geoscut-present")e.ports[0].postMessage("oui")});navigator.serviceWorker.startMessages();navigator.serviceWorker.register("sw.js")}</script>
 <title>Geoscut : dessin à l'échelle sur PDF</title>
 <style>
 :root{--encre:#1c2733;--doux:#55626f;--trait:#c5ced7;--fond:#cfd6dd;--accent:#0b5cad;--pale:#e3eefa;--rouge:#b3261e;--barre:#f3f5f7}
@@ -110,6 +110,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 #scene{flex:1;min-height:0;overflow:hidden;position:relative}#scene canvas{display:block}
 #cotes3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #impression{display:none}
+#fichiers .version{display:none}#maj{border-radius:0;padding:10px;white-space:normal;background:#007a3d;border-color:#007a3d;flex:none}#maj[hidden]{display:none}
 #b-installer i{display:none}#b-installer::first-letter{text-transform:uppercase}
 #di{width:min(720px,96vw)}#di .c{width:auto;max-width:none}.qr>div{min-width:0}.qr{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center}.qr p{margin:0 0 9px}#qr{display:block;width:100%;height:auto}#di-adresse{width:100%;margin-bottom:8px}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:14px}.deux h3{margin:0 0 6px}.deux ol{margin:0;padding-left:20px;line-height:1.5}#di svg.i{display:inline-block;width:18px;height:18px;vertical-align:-4px}#di .info{margin:12px 0 0}
@@ -134,9 +135,9 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
  #fichiers{position:relative;z-index:5;padding-top:max(5px,env(safe-area-inset-top))}
  #fichiers button{min-height:40px}#fichiers div button span,#fichiers .t{display:none}#fichiers select{height:40px;padding:4px}
  #fichiers{gap:5px;padding-inline:6px}#fichiers>button{padding:5px 8px;flex:none}#fichiers>div:not(.menu){gap:3px}#b-annuler,#b-retablir{padding:5px 0;width:34px}#fichiers select{appearance:none;text-align:center;width:44px}#fichiers #echelle{width:58px}
- #b-installer i{display:inline;font-style:normal}#b-menu{display:block;font-weight:600}#b-phrase{display:inline-block}
+ #fichiers.ouvert .version{display:block;color:var(--doux);padding:2px 4px}#b-installer i{display:inline;font-style:normal}#b-menu{display:block;font-weight:600}#b-phrase{display:inline-block}
  #fichiers .menu{display:none}
- #fichiers.ouvert .menu{display:grid;position:absolute;left:8px;width:min(270px,80vw);background:#fff;padding:6px 8px;gap:5px;border:1px solid #9aa7b4;top:calc(100% - 2px);border-radius:0 0 8px 8px;box-shadow:0 10px 24px #0004}
+ #fichiers.ouvert .menu{display:grid;position:absolute;left:8px;width:min(310px,90vw);background:#fff;padding:6px 8px;gap:5px;border:1px solid #9aa7b4;top:calc(100% - 2px);border-radius:0 0 8px 8px;box-shadow:0 10px 24px #0004}
  #fichiers.ouvert .menu:nth-of-type(1){border-bottom:0;border-radius:0}
  #fichiers.ouvert .menu button{text-align:left;min-height:44px}
  #outils,#proprietes{overflow-x:auto;scrollbar-width:none}#outils::-webkit-scrollbar,#proprietes::-webkit-scrollbar{display:none}
@@ -180,11 +181,12 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" hidden>Partager</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer Geoscut sur un téléphone"><i>Installer sur un </i>téléphone</button></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer Geoscut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">Geoscut version <span id="version">8</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
 <div class="barre" id="proprietes" role="toolbar" aria-label="Couleur et trait"></div>
+<button id="maj" class="principal" hidden>Nouvelle version : toucher pour mettre à jour</button>
 <div id="centre">
  <div id="vue"><div id="feuille"><canvas id="fondpdf"></canvas><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg><div id="invite"></div></div></div>
  <section id="boite" aria-label="Boîte de dialogue : mesures exactes">
@@ -208,7 +210,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation</h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 8)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -310,7 +312,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 </section>
 
 <section id="m-mobile"><h3>16. Sur le téléphone</h3>
-<ul><li><b>Un doigt</b> trace. <b>Deux doigts</b> zooment et déplacent la feuille.</li><li>Avec <b>Sélectionner</b>, un doigt posé sur un endroit vide déplace aussi la feuille.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Enregistrer, Partager, Imprimer et la 3D. Le bouton bleu <b>Manuel</b> est toujours en haut à droite.</li><li>Les mises à jour arrivent seules : avec Internet, fermez Geoscut puis rouvrez-le.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir.</li><li><b>Installer sur un autre téléphone</b> : bouton <b>Téléphone</b>, en haut sur le PC, ou <b>Menu</b> puis <b>Installer sur un téléphone</b>. Il montre un QR code à viser et les étapes pour Android et iPhone.</li><li><b>iPhone</b> : « Enregistrer » ouvre la liste de partage. Choisissez <b>Enregistrer dans Fichiers</b>. « Imprimer » passe par la même liste. Un dessin commencé dans Safari ne se retrouve pas dans l'icône : dessinez toujours depuis l'icône.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
+<ul><li><b>Un doigt</b> trace. <b>Deux doigts</b> zooment et déplacent la feuille.</li><li>Avec <b>Sélectionner</b>, un doigt posé sur un endroit vide déplace aussi la feuille.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Enregistrer, Partager, Imprimer et la 3D. Le bouton bleu <b>Manuel</b> est toujours en haut à droite.</li><li><b>Mises à jour</b> : elles arrivent seules avec Internet. Si la bande verte « Nouvelle version » apparaît, touchez-la : votre dessin est gardé et repris. Le numéro de version est écrit dans la fenêtre de bienvenue et au bas du <b>Menu</b>.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir.</li><li><b>Installer sur un autre téléphone</b> : bouton <b>Téléphone</b>, en haut sur le PC, ou <b>Menu</b> puis <b>Installer sur un téléphone</b>. Il montre un QR code à viser et les étapes pour Android et iPhone.</li><li><b>iPhone</b> : « Enregistrer » ouvre la liste de partage. Choisissez <b>Enregistrer dans Fichiers</b>. « Imprimer » passe par la même liste. Un dessin commencé dans Safari ne se retrouve pas dans l'icône : dessinez toujours depuis l'icône.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
 </section>
 
 <section id="m-clavier"><h3>17. Raccourcis du clavier</h3>
@@ -5492,7 +5494,7 @@ void main() {
   function fenetre(titre, contenu, boutons, aide) {
     return new Promise(ok => {
       const d = $('dq'); let rep = null; $('dq-t').textContent = titre; if (aide) $('dq-t').append(el('button', { type: 'button', id: 'dq-manuel', className: 'principal', textContent: 'Manuel', title: 'Manuel d’utilisation (F1)', onclick: () => $('b-manuel').click() }));
-      if (aide) boutons = [...boutons, ['Installer sur un téléphone', () => $('b-installer').click()]];
+      if (aide) boutons = [...boutons, ['Installer sur un téléphone (QR code)', () => $('b-installer').click()]];
       const clore = v => { rep = v; d.close(); }, c = typeof contenu === 'function' ? contenu(clore) : contenu;
       $('dq-c').replaceChildren(...(typeof c === 'string' ? [el('p', { style: 'margin:0', textContent: c })] : [].concat(c)));
       $('dq-b').replaceChildren(...boutons.map(([t, v, p]) => el('button', { textContent: t, className: p ? 'principal' : '', onclick: () => typeof v === 'function' ? v() : clore(v) })));
@@ -5505,9 +5507,11 @@ void main() {
   function textEchelle(e, u) { const mm = u === 'mm' || u === 'cm' ? 100 : 1000; return 'À 1:' + M.ecrireNombre(e) + ', ' + M.ecrireCote(mm, u) + ' réels mesurent ' + M.ecrireNombre(mm / e, 2) + ' mm sur la feuille.'; }
 
   /* Une seule fenêtre pour commencer */
-  let reglageOuverture = null;
+  let reglageOuverture = null, enMiseAJour = false;
   async function accueil(premier) {
     let e = doc.echelle, u = doc.unite; const enCoursGarde = premier ? await lireBrouillon() : null;
+    let apresMaj = false; try { apresMaj = premier && !!sessionStorage.getItem('geoscut-maj'); sessionStorage.removeItem('geoscut-maj'); } catch (x) { /* stockage refusé */ }
+    if (apresMaj && enCoursGarde) try { await reprendreBrouillon(enCoursGarde); return dire('Geoscut est à jour. Votre dessin est repris.'); } catch (x) { /* la fenêtre ci-dessous le propose encore */ }
     const r = await fenetre(premier ? 'Bienvenue dans Geoscut' : 'Nouveau dessin', clore => {
       const zone = el('div', {}), note = el('p', { className: 'info' });
       const remplir = () => {
@@ -5520,9 +5524,10 @@ void main() {
       remplir();
       const carte = (b, s, v, p) => el('button', { type: 'button', className: p ? 'principal' : '', autofocus: !!p, onclick: () => clore(v) }, el('b', { textContent: b }), el('small', { textContent: s }));
       const reprise = enCoursGarde ? [el('div', { className: 'cartes', style: 'margin-bottom:16px' }, carte('Reprendre le dessin en cours', enCoursGarde.nom + ', ' + new Date(enCoursGarde.quand).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }), 'reprendre', true))] : [];
+      const version = premier ? [el('p', { className: 'info', style: 'margin:12px 0 0', textContent: 'Geoscut version ' + $('version').textContent })] : [];
       return [...reprise, zone, note, el('h3', { textContent: '3. Sur quoi dessiner ?' }),
         el('div', { className: 'cartes' }, carte('A4', 'feuille vierge', 'A4', !enCoursGarde), carte('A3', 'feuille vierge', 'A3'), carte('A0', 'feuille vierge', 'A0')),
-        el('div', { className: 'cartes', style: 'margin-top:8px' }, carte('Ouvrir un PDF', 'pour dessiner dessus, ou reprendre un dessin', 'ouvrir'))];
+        el('div', { className: 'cartes', style: 'margin-top:8px' }, carte('Ouvrir un PDF', 'pour dessiner dessus, ou reprendre un dessin', 'ouvrir')), ...version];
     }, premier ? [] : [['Annuler', null]], true);
     if (r === null && !premier) return;
     if (r === 'reprendre') { try { await reprendreBrouillon(enCoursGarde); } catch (x) { dire('Ce dessin en cours n’a pas pu être repris.', true); } return; }
@@ -6105,12 +6110,20 @@ void main() {
   };
   addEventListener('keydown', e => { if (e.key === 'F1') { e.preventDefault(); if (!$('d3').open) manuel(); } });
 
-  /* Téléphone : une nouvelle version vient d'arriver */
+  /* Téléphone : mises à jour. L'application revient souvent de l'arrière-plan sans se recharger : on vérifie donc aussi à ce moment-là */
   const sw = navigator.serviceWorker;
-  if (sw && sw.controller) sw.addEventListener('controllerchange', () => {
-    if ($('dq').open && !$('dm').open && !doc.objets.length) location.reload();
-    else dire('Nouvelle version de Geoscut prête : elle s’affichera à la prochaine ouverture.');
-  });
+  async function mettreAJour() { // le dessin en cours est rangé, puis repris tout seul après le rechargement
+    enMiseAJour = true; finCorrection();
+    if (doc.objets.length) { await magasin('readwrite', s2 => s2.put({ json: etatJson(), octets, nom: nomFichier, page, quand: Date.now() }, 'dessin')); try { sessionStorage.setItem('geoscut-maj', '1'); } catch (e) { /* la fenêtre de bienvenue proposera de reprendre */ } }
+    location.reload();
+  }
+  $('maj').onclick = mettreAJour;
+  if (sw) {
+    let suivi = !!sw.controller; // la toute première installation n'est pas une mise à jour
+    sw.addEventListener('controllerchange', () => { if (!suivi) { suivi = true; return; } if ($('dq').open && !$('dm').open && !$('di').open && !doc.objets.length) mettreAJour(); else $('maj').hidden = false; });
+    let vu = Date.now(); const verifier = () => { if (document.hidden || Date.now() - vu < 20000) return; vu = Date.now(); sw.getRegistration().then(r => r && r.update()).catch(() => {}); };
+    document.addEventListener('visibilitychange', verifier); addEventListener('online', verifier); addEventListener('pageshow', verifier);
+  }
 
   let tire = null; const bt = $('boite');
   $('titre').addEventListener('pointerdown', e => { if (e.target.closest('button') || petit.matches) return; const r = bt.getBoundingClientRect(); tire = { x: e.clientX - r.left, y: e.clientY - r.top }; $('titre').setPointerCapture(e.pointerId); });
@@ -6131,7 +6144,7 @@ void main() {
     else if (e.ctrlKey && k === 'z') { e.preventDefault(); restaurer(passe, futur); } else if (e.ctrlKey && k === 'y') { e.preventDefault(); restaurer(futur, passe); }
     else if (k === 'delete') supprimer(); else if (k === 'enter' && clics && f.p.brisee.segments.length) { e.preventDefault(); tracer(); }
   });
-  window.addEventListener('beforeunload', e => { if (sale && doc.objets.length) e.preventDefault(); });
+  window.addEventListener('beforeunload', e => { if (sale && doc.objets.length && !enMiseAJour) e.preventDefault(); });
   document.addEventListener('dragover', e => e.preventDefault());
   document.addEventListener('drop', garder(async e => { e.preventDefault(); const x = e.dataTransfer.files[0]; if ($('dq').open) $('dq').close(); if (x && await abandonOk()) await ouvrirFichier(x); }));
 

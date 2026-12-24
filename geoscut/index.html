@@ -68,6 +68,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .pastille{width:24px;height:24px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--trait)}
 button.pastille:hover:not(:disabled){background:var(--c);border-color:#fff}
 .pastille[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--accent)}
+.epais{display:flex;align-items:center;gap:6px}.epais input[type=range]{width:150px;height:28px;padding:0;border:0;margin:0;accent-color:var(--accent);cursor:pointer;touch-action:none}.epais input[type=text]{width:52px;height:28px;text-align:right}
+.apercu-trait{width:48px;height:24px;flex:none;background:#fff;border-radius:4px}
+#proprietes>div:not(.epais){display:contents}#proprietes>.epais{order:1}#proprietes>div:not(.epais)>:nth-child(n+3){order:2}
 .choix{display:flex;gap:3px}
 .choix button{padding:0 8px;height:28px;display:grid;place-items:center}
 .choix svg{width:44px;height:14px}
@@ -140,9 +143,9 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  #fichiers.ouvert .menu{display:grid;position:absolute;left:8px;width:min(310px,90vw);background:#fff;padding:6px 8px;gap:5px;border:1px solid #9aa7b4;top:calc(100% - 2px);border-radius:0 0 8px 8px;box-shadow:0 10px 24px #0004}
  #fichiers.ouvert .menu:nth-of-type(1){border-bottom:0;border-radius:0}
  #fichiers.ouvert .menu button{text-align:left;min-height:44px}
- #outils,#proprietes{overflow-x:auto;scrollbar-width:none}#outils::-webkit-scrollbar,#proprietes::-webkit-scrollbar{display:none}
+ #outils,#proprietes>div:not(.epais){overflow-x:auto;scrollbar-width:none}#outils::-webkit-scrollbar,#proprietes>div::-webkit-scrollbar{display:none}
  #outils button{flex:none;width:76px}
- #proprietes>div{flex:none}.pastille{width:32px;height:32px}#proprietes .choix button{height:36px}
+ #proprietes{flex-direction:column;align-items:stretch;gap:3px}#proprietes>div:not(.epais){display:flex;align-items:center;gap:8px;padding:2px}#proprietes>div>*{flex:none}#proprietes>.epais>input[type=range]{flex:1 1 60px;min-width:0}.epais input[type=range]{height:36px}.epais input[type=text]{height:36px;width:58px}#dq .epais{flex-wrap:wrap}#dq .epais input[type=range]{width:100%}.pastille{width:32px;height:32px}#proprietes .choix button{height:36px}
  #centre{display:flex;flex-direction:column}
  #vue{position:relative;inset:auto;flex:1;min-height:90px;padding:10px}
  #boite{position:static;width:auto;max-height:44dvh;border-radius:0;border-width:1px 0 0;box-shadow:none;flex:none}
@@ -161,7 +164,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  #d3[open]{width:100vw;height:100dvh;border:0;border-radius:0}
 }
 @media (max-height:520px) and (pointer:coarse){#centre{flex-direction:row}#boite{width:300px;max-height:none;border-width:0 0 0 1px;overflow:auto}#boite.replie{width:120px}
- #outils button{width:46px;height:36px;font-size:0;padding:4px 0}#fichiers button{min-height:34px}#fichiers{padding-block:3px}#proprietes{padding-block:2px}.pastille{width:28px;height:28px}#aide{padding:1px 10px}#titre{min-height:32px}#pied{padding:4px 10px}body:not(.pages) #etat{display:none}}
+ #outils button{width:46px;height:36px;font-size:0;padding:4px 0}#fichiers button{min-height:34px}#fichiers{padding-block:3px}#proprietes{padding-block:2px;flex-direction:row}#proprietes>div:not(.epais){flex:1 1 0;min-width:0}#proprietes>.epais{flex:0 0 330px}.pastille{width:28px;height:28px}#aide{padding:1px 10px}#titre{min-height:32px}#pied{padding:4px 10px}body:not(.pages) #etat{display:none}}
 @media (max-width:560px){.qr,.deux{grid-template-columns:1fr;gap:12px}.qr>div:first-child{width:min(200px,60vw);margin:auto}}
 @media (max-width:349px){#b-menu span{display:none}}
 @media print{
@@ -181,7 +184,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" hidden>Partager</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">11</span></small></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">12</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
@@ -210,7 +213,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 11)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 12)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -287,7 +290,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 </section>
 
 <section id="m-aspect"><h3>10. Couleur, épaisseur, sorte de trait</h3>
-<ul><li>Sans forme choisie, la barre règle les <b>prochains</b> tracés. Avec une forme choisie, elle change <b>cette forme</b>.</li><li>« Remplir » colore l'intérieur des formes fermées.</li><li>Pour <b>tout le dessin d'un coup</b> : bouton <b>Feuille et réglages</b>, partie « Tout le dessin ». Vous pouvez aussi y choisir d'écrire ou non les mesures.</li></ul>
+<ul><li>Sans forme choisie, la barre règle les <b>prochains</b> tracés. Avec une forme choisie, elle change <b>cette forme</b>.</li><li><b>Épaisseur</b> : glissez le curseur, de 0,1 à 5 mm. L'aperçu montre le trait. Pour une valeur précise, écrivez-la dans la case à côté, par exemple <b>0,35</b>.</li><li>« Remplir » colore l'intérieur des formes fermées.</li><li>Pour <b>tout le dessin d'un coup</b> : bouton <b>Feuille et réglages</b>, partie « Tout le dessin ». Vous pouvez aussi y choisir d'écrire ou non les mesures.</li></ul>
 </section>
 
 <section id="m-reglages"><h3>11. Garder vos réglages de base</h3>
@@ -5440,7 +5443,8 @@ void main() {
   };
   const icone = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const PALETTE = [['Noir', '#000000'], ['Rouge', '#d00000'], ['Bleu', '#0050c8'], ['Vert', '#008040'], ['Orange', '#e87000'], ['Gris', '#707070']];
-  const EPAISSEURS = [[0.25, 'Fin'], [0.5, 'Normal'], [1, 'Épais']];
+  const EPAISSEURS = []; // crans du curseur, en mm : serrés pour les traits fins
+  for (let v = 10; v <= 500; v += v < 100 ? 5 : v < 200 ? 10 : 25) EPAISSEURS.push(v / 100);
   const TRAITS = { continu: 'none', tirets: '9 5', pointille: '2 4', mixte: '12 4 2 4' };
   const OBLIQUES = ['hd', 'hg', 'bd', 'bg'];
   const VERS = { droite: 'Vers la droite', gauche: 'Vers la gauche', haut: 'Vers le haut', bas: 'Vers le bas', hd: 'En haut à droite', hg: 'En haut à gauche', bd: 'En bas à droite', bg: 'En bas à gauche' };
@@ -5512,7 +5516,24 @@ void main() {
     const libre = el('input', { type: 'color', value: val || '#000000', title: 'Autre couleur', 'aria-label': 'Autre couleur' }); libre.onchange = () => fn(libre.value); r.append(libre); return r;
   };
   const boutonsTrait = (val, fn, cle) => choix(...Object.keys(TRAITS).map(k => bouton(cle + k, `<svg viewBox="0 0 48 14"><path d="M2 7H46" stroke="currentColor" stroke-width="2.4" stroke-dasharray="${TRAITS[k]}"/></svg>`, M.STRUCTURES[k], val === k, () => fn(k))));
-  const boutonsEpaisseur = (val, fn, cle) => choix(...EPAISSEURS.map(([v, n]) => bouton(cle + v, n, n + ' (' + M.ecrireNombre(v) + ' mm)', val === v, () => fn(v))));
+  function curseurEpaisseur(val, fn, style, cle) { // curseur, valeur exacte et aperçu ; fn est appelé pendant le glissement
+    const cran = v => EPAISSEURS.reduce((m, x, i) => Math.abs(x - v) < Math.abs(EPAISSEURS[m] - v) ? i : m, 0), dit = v => v > 0 ? M.ecrireNombre(v) + ' mm' : 'plusieurs épaisseurs';
+    const c = el('input', { type: 'range', min: 0, max: EPAISSEURS.length - 1, step: 1, value: cran(val > 0 ? val : 0.5), title: 'Épaisseur du trait', 'aria-label': 'Épaisseur du trait' });
+    const n = el('input', { type: 'text', inputMode: 'decimal', autocomplete: 'off', value: val > 0 ? M.ecrireNombre(val) : '', placeholder: '…', title: 'Épaisseur exacte', 'aria-label': 'Épaisseur en mm' });
+    const trait = s('path', { d: 'M3 12H45', fill: 'none' }), vue = s('svg', { viewBox: '0 0 48 24', class: 'apercu-trait', 'aria-hidden': 'true' }); vue.append(trait);
+    const montrer = v => {
+      const w = Math.min(20, (v > 0 ? v : 0.5) * 96 / 25.4), k = 96 / 25.4; // grandeur réelle à l'écran
+      for (const [a, x] of [['stroke', style.couleur || 'currentColor'], ['stroke-width', w], ['stroke-dasharray', M.motif(style.structure || 'continu', v > 0 ? v : 0.5).map(q => q * k).join(' ') || 'none']]) trait.setAttribute(a, x);
+      c.setAttribute('aria-valuetext', dit(v));
+    };
+    let garde = val; montrer(val); c.dataset.k = cle + 'curseur'; n.dataset.k = cle + 'mm';
+    let tenu = false; c.onpointerdown = () => { tenu = true; enCours = false; }; c.onpointerup = c.onpointercancel = () => { tenu = false; }; // à la souris, le curseur peut bouger avant de recevoir le clavier
+    c.addEventListener('focusin', e => { e.stopPropagation(); if (!tenu) enCours = false; }); n.onpointerdown = () => { enCours = false; }; n.onfocus = () => { enCours = false; n.select(); }; // un glissement = une seule annulation
+    c.oninput = () => { const v = EPAISSEURS[+c.value]; n.value = M.ecrireNombre(v); n.classList.remove('faux'); montrer(garde = v); fn(v); };
+    n.oninput = () => { const v = M.lireNombre(n.value); n.classList.toggle('faux', !(v > 0)); if (v > 0) { c.value = cran(v); montrer(garde = v); fn(v); } };
+    n.onblur = () => { if (n.classList.contains('faux')) { n.classList.remove('faux'); n.value = garde > 0 ? M.ecrireNombre(garde) : ''; } }; // saisie incomplète : on remontre l'épaisseur en place
+    return el('div', { className: 'epais' }, c, n, uni('mm'), vue);
+  }
 
   /* ---------- Messages et fenêtres ---------- */
   function dire(t, err, action) { const m = $('message'); m.className = err ? 'err' : ''; m.replaceChildren((t || '').replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»')); if (action) m.append(el('button', { type: 'button', textContent: action[0], onclick: action[1] })); }
@@ -5629,6 +5650,7 @@ void main() {
 
   /* ---------- Barre d'outils et barre de propriétés ---------- */
   const refaire = () => { panneau(); saisi(); };
+  const barreEpaisseur = (v, fn, style) => { const c = curseurEpaisseur(v, fn, style, 'e'); c.prepend(uni('Épaisseur')); return c; };
   function barres() {
     const o = objSel();
     $('outils').replaceChildren(bouton('fsel', icone(DESSINS.selection) + 'Sélectionner', 'Sélectionner, corriger ou déplacer une forme', !fige && (selection || o), outilSelection),
@@ -5636,14 +5658,14 @@ void main() {
       bouton('aimant', icone(DESSINS.aimant) + (aimante ? 'Aimant : oui' : 'Aimant : non'), aimante ? 'Aimant en marche : les petits ronds attirent les formes proches. Cliquer pour le couper' : 'Aimant coupé. Cliquer pour le remettre', aimante, () => { aimante = !aimante; survol = null; barres(); apercu(); dire(aimante ? 'Aimant en marche : les petits ronds attirent les formes proches.' : 'Aimant coupé : les formes se posent librement.'); }, 'aimant'),
       ...Object.keys(NOMS).map(k => bouton('f' + k, icone(DESSINS[k]) + NOMS[k], M.FORMES[k], !selection && !o && k === f.type, () => choisirForme(k))));
     $('feuille').classList.toggle('fleche', selection); $('feuille').classList.toggle('bloc', fige);
-    if (fige) return $('proprietes').replaceChildren(el('div', {}, uni('Tout le dessin :'), pastilles(memes('couleur'), couleurPartout, 'gc'), uni('Épaisseur'), boutonsEpaisseur(memes('epaisseur'), epaisseurPartout, 'ge'), uni('Trait'), boutonsTrait(memes('structure'), traitPartout, 'gs')));
+    if (fige) return $('proprietes').replaceChildren(el('div', {}, uni('Tout le dessin :'), pastilles(memes('couleur'), couleurPartout, 'gc'), uni('Trait'), boutonsTrait(memes('structure'), traitPartout, 'gs')), barreEpaisseur(memes('epaisseur'), epaisseurPartout, { couleur: memes('couleur'), structure: memes('structure') }));
     const L = [uni(o ? 'Forme choisie :' : 'Couleur'), pastilles(f.style.couleur, c => { f.style.couleur = c; refaire(); }, 'c')];
-    if (f.type !== 'texte') L.push(uni('Épaisseur'), boutonsEpaisseur(f.style.epaisseur, v => { f.style.epaisseur = v; refaire(); }, 'e'), uni('Trait'), boutonsTrait(f.style.structure, k => { f.style.structure = k; refaire(); }, 's'));
+    if (f.type !== 'texte') L.push(uni('Trait'), boutonsTrait(f.style.structure, k => { f.style.structure = k; refaire(); }, 's'));
     if (M.estFerme(brouillon())) {
       const c = caseA('Remplir', !!f.style.fond, v => { f.style.fond = v ? '#cfe2f5' : null; refaire(); }); c.style.margin = '0'; L.push(c);
       if (f.style.fond) { const k = el('input', { type: 'color', value: f.style.fond, 'aria-label': 'Couleur de remplissage' }); k.onchange = () => { f.style.fond = k.value; refaire(); }; L.push(k); }
     }
-    $('proprietes').replaceChildren(el('div', {}, ...L));
+    $('proprietes').replaceChildren(el('div', {}, ...L), ...(f.type === 'texte' ? [] : [barreEpaisseur(f.style.epaisseur, v => { f.style.epaisseur = v; saisi(); }, f.style)]));
   }
   function outilSelection() { finCorrection(); finBrisee(); selection = true; fige = false; tout(); guider(); }
   function choisirForme(k) {
@@ -5715,7 +5737,7 @@ void main() {
       const X = [], b = brouillon(), pts = M.pointsLocaux(b), noms = {}; pts.forEach(q => { noms[q.nom] = q.titre; });
       if (!noms[f.ancre]) f.ancre = M.ANCRE_DEFAUT[t]; if (!noms[f.sortie]) f.sortie = M.SORTIE_DEFAUT[t];
       if (t === 'brisee') X.push(rangee('Inclinaison', champNombre(() => f.angle, v => { poserAngle(v); }, 3), uni('°')));
-      if (t !== 'texte') X.push(caseA('Écrire la mesure', f.cote, v => { f.cote = v; saisi(); }), rangee('Épaisseur', champNombre(() => f.style.epaisseur, v => { f.style.epaisseur = v; }), uni('mm')));
+      if (t !== 'texte') X.push(caseA('Écrire la mesure', f.cote, v => { f.cote = v; saisi(); }));
       if (t === 'fleche' || t === 'ligne' || (t === 'brisee' && !p.ferme)) {
         X.push(rangee('Pointes', liste(t === 'fleche' ? { fin: 'Au bout', debut: 'Au début', deux: 'Aux deux bouts' } : { aucune: 'Aucune', fin: 'Au bout', debut: 'Au début', deux: 'Aux deux bouts' }, p.pointes, v => { p.pointes = v; refaire(); })));
         if (p.pointes !== 'aucune') X.push(rangee('Pointe', champNombre(() => p.pointe, v => { p.pointe = v; }), uni('mm')));
@@ -5884,7 +5906,9 @@ void main() {
   }
   function partout(fn, quoi) { memoriser(); doc.objets.forEach(fn); tout(); dire(quoi + ' : appliqué à tout le dessin.'); }
   const memes = k => { const v = new Set(doc.objets.map(o => o.style[k])); return v.size === 1 ? [...v][0] : null; };
-  const couleurPartout = c => { f.style.couleur = c; partout(o => { o.style.couleur = c; }, 'Couleur'); }, epaisseurPartout = v => { f.style.epaisseur = v; partout(o => { o.style.epaisseur = v; }, 'Épaisseur'); }, traitPartout = v => { f.style.structure = v; partout(o => { o.style.structure = v; }, 'Trait'); };
+  const couleurPartout = c => { f.style.couleur = c; partout(o => { o.style.couleur = c; }, 'Couleur'); }, epaisseurPartout = v => { // pendant le glissement : la barre reste en place, une seule annulation
+    f.style.epaisseur = v; if (!enCours) { memoriser(); enCours = true; } doc.objets.forEach(o => { o.style.epaisseur = v; }); rendre(); dire('Épaisseur de ' + M.ecrireNombre(v) + ' mm : appliquée à tout le dessin.');
+  }, traitPartout = v => { f.style.structure = v; partout(o => { o.style.structure = v; }, 'Trait'); };
   $('b-reglages').onclick = async () => {
     finCorrection(); tout(); let remplir = null;
     await fenetre('Feuille et réglages', clore => {
@@ -5896,12 +5920,12 @@ void main() {
         L.push(caseA('Quadrillage à l’écran (carreaux de 10 mm, non imprimé)', grille, v => { grille = v; rendre(); }), caseA('Imprimer une règle témoin pour vérifier l’échelle', doc.temoin, v => { memoriser(); doc.temoin = v; rendre(); }), el('h3', { textContent: doc.objets.length ? 'Tout le dessin' : 'Prochains tracés' }));
         if (!doc.objets.length) {
           const poser = k => v => { f.style[k] = v; rendre(); remplir(); };
-          L.push(rangee('Couleur', pastilles(f.style.couleur, poser('couleur'), 'gc')), rangee('Épaisseur', boutonsEpaisseur(f.style.epaisseur, poser('epaisseur'), 'ge')), rangee('Trait', boutonsTrait(f.style.structure, poser('structure'), 'gs')),
+          L.push(rangee('Couleur', pastilles(f.style.couleur, poser('couleur'), 'gc')), rangee('Épaisseur', curseurEpaisseur(f.style.epaisseur, v => { f.style.epaisseur = v; rendre(); }, f.style, 'ge')), rangee('Trait', boutonsTrait(f.style.structure, poser('structure'), 'gs')),
             caseA('Écrire les mesures sur les formes', f.cote, v => { f.cote = v; }));
         }
         else {
           L.push(rangee('Couleur', pastilles(memes('couleur'), c => { couleurPartout(c); remplir(); }, 'gc')),
-            rangee('Épaisseur', boutonsEpaisseur(memes('epaisseur'), v => { epaisseurPartout(v); remplir(); }, 'ge')), rangee('Trait', boutonsTrait(memes('structure'), v => { traitPartout(v); remplir(); }, 'gs')),
+            rangee('Épaisseur', curseurEpaisseur(memes('epaisseur'), epaisseurPartout, { couleur: memes('couleur'), structure: memes('structure') }, 'ge')), rangee('Trait', boutonsTrait(memes('structure'), v => { traitPartout(v); remplir(); }, 'gs')),
             rangee('Position', el('button', { type: 'button', textContent: 'Déplacer ou tourner', onclick: () => { clore(true); figer(); } })),
             caseA('Écrire les mesures sur les formes', doc.objets.some(o => o.cote), v => { f.cote = v; partout(o => { o.cote = v; }, 'Mesures'); remplir(); }));
         }
@@ -6268,7 +6292,7 @@ void main() {
   $('titre').addEventListener('click', e => { if (petit.matches && !e.target.closest('button')) bt.classList.toggle('replie'); });
   petit.addEventListener('change', () => { bt.removeAttribute('style'); ajuster(); });
   document.addEventListener('keydown', e => {
-    if (document.querySelector('dialog[open]')) return; const champ = /INPUT|TEXTAREA|SELECT/.test(e.target.tagName), k = e.key.toLowerCase();
+    if (document.querySelector('dialog[open]')) return; const champ = /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.type !== 'range', k = e.key.toLowerCase();
     if (e.ctrlKey && k === 's') { e.preventDefault(); enregistrerPdf(); } else if (e.ctrlKey && k === 'p') { e.preventDefault(); imprimer(); }
     else if (k === 'escape' && fige) { if (glisse && glisse.photo) abandonnerGeste(); else outilSelection(); }
     else if (k === 'escape') { glisse = null; finCorrection(); finBrisee(); tout(); guider(); }

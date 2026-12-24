@@ -75,7 +75,7 @@ button.pastille:hover:not(:disabled){background:var(--c);border-color:#fff}
 .seg button{padding:3px 0}.seg input,.seg select{padding:4px}
 .tours{display:flex;gap:6px;align-items:center;margin-bottom:6px}.tours button{flex:1;padding-inline:4px}#corps h3{font-size:14px;margin:10px 0 7px}#corps h3:first-child{margin-top:0}
 #feuille.bloc #svg{cursor:move}
-.info{color:var(--doux);font-size:13px;margin:0 0 9px}
+.info{color:var(--doux);font-size:13px;margin:0 0 9px}.info.bon{color:#00632f;font-weight:600}.info.err{color:var(--rouge);font-weight:600}.info button{padding:2px 10px}
 .case{display:flex;gap:8px;align-items:center;margin-bottom:9px;cursor:pointer}
 details{border-top:1px solid var(--trait);padding:7px 0}
 summary{cursor:pointer;color:var(--accent);padding:2px 0}
@@ -99,11 +99,11 @@ dialog h2{margin:0;padding:11px 18px;font-size:17px;background:var(--encre);colo
 dialog h3{font-size:15px;margin:16px 0 8px}dialog h3:first-child{margin-top:0}
 dialog .c{padding:16px 18px;width:500px;max-width:92vw;max-height:70vh;overflow:auto}
 dialog .c .l{grid-template-columns:150px minmax(0,1fr)}
-dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
+dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
 .cartes button{padding:13px 8px;white-space:normal}.cartes b{display:block;font-size:16px}.cartes small{color:var(--doux)}
 .cartes .principal small{color:#fff}
-.rang{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+#dq .choix{flex-wrap:wrap}.rang{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
 #d3[open]{width:min(1200px,94vw);height:88vh;max-width:none;max-height:none;display:flex;flex-direction:column}
 #d3 .outils{display:flex;gap:6px;flex-wrap:wrap;padding:9px 14px;align-items:center;border-bottom:1px solid var(--trait)}
 #d3-h{width:80px}
@@ -181,7 +181,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" hidden>Partager</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer Geoscut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">Geoscut version <span id="version">9</span></small></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer Geoscut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">Geoscut version <span id="version">10</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
@@ -201,7 +201,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
  <div id="nav"><button id="b-prec" aria-label="Page précédente">◀</button><span id="numpage"></span><button id="b-suiv" aria-label="Page suivante">▶</button></div>
  <div><button id="b-ajuster">Page entière</button><button id="b-largeur">Largeur</button><button id="b-moins" aria-label="Zoom arrière">−</button><span id="zoom"></span><button id="b-plus" aria-label="Zoom avant">+</button></div>
 </div>
-<input type="file" id="fichier" accept=".pdf,.geoscut,application/pdf" hidden>
+<input type="file" id="fichier" accept=".pdf,.geoscut,.txt,application/pdf" hidden>
 <dialog id="dq"><h2 id="dq-t"></h2><div class="c" id="dq-c"></div><div class="b" id="dq-b"></div></dialog>
 <dialog id="d3"><h2>Vue 3D</h2>
  <div class="outils"><button data-v="iso">Perspective</button><button data-v="face">Façade avant</button><button data-v="arriere">Arrière</button><button data-v="gauche">Gauche</button><button data-v="droite">Droite</button><button data-v="dessus">Dessus</button>
@@ -210,7 +210,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 9)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 10)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -290,39 +290,45 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 <ul><li>Sans forme choisie, la barre règle les <b>prochains</b> tracés. Avec une forme choisie, elle change <b>cette forme</b>.</li><li>« Remplir » colore l'intérieur des formes fermées.</li><li>Pour <b>tout le dessin d'un coup</b> : bouton <b>Feuille et réglages</b>, partie « Tout le dessin ». Vous pouvez aussi y choisir d'écrire ou non les mesures.</li></ul>
 </section>
 
-<section id="m-pdf"><h3>11. Dessiner sur un PDF</h3>
+<section id="m-reglages"><h3>11. Garder vos réglages de base</h3>
+<ol><li>Réglez Geoscut comme vous l'aimez : échelle, unité, feuille, couleur, épaisseur, trait, mesures, hauteur 3D, aimant, quadrillage.</li><li>Ouvrez <b>Feuille et réglages</b> (sur le téléphone : <b>Menu</b>, puis <b>Feuille et réglages</b>).</li><li>Cliquez sur <b>Enregistrer comme réglages de base</b>.</li></ol>
+<p>Ils reviennent à chaque ouverture et pour chaque nouveau dessin. Un dessin déjà enregistré garde ses propres réglages. <b>Réglages d'origine</b> remet Geoscut comme au premier jour.</p>
+<p><b>Autre PC ou téléphone</b> : les réglages restent sur l'appareil où vous les enregistrez. Pour les transporter, ouvrez « Passer ces réglages à un autre appareil », cliquez sur <b>Envoyer</b>, puis sur l'autre appareil <b>Recevoir</b> et choisissez le fichier « Reglages Geoscut ». Gardez ce fichier : il sert aussi si le navigateur efface ses données.</p>
+</section>
+
+<section id="m-pdf"><h3>12. Dessiner sur un PDF</h3>
 <ol><li>Cliquez sur <b>Ouvrir</b> et choisissez le PDF.</li><li>Réglez <b>Échelle</b> sur celle du plan. Geoscut ne peut pas la deviner.</li><li>Dessinez par-dessus. Les flèches ◀ ▶ en bas changent de page.</li></ol>
 <p>Votre PDF d'origine n'est jamais modifié tant que vous n'enregistrez pas à sa place.</p>
 </section>
 
-<section id="m-phrases"><h3>12. Écrire une commande</h3>
+<section id="m-phrases"><h3>13. Écrire une commande</h3>
 <p>Dans la case « Ou écrivez », tapez une phrase puis Entrée :</p>
 <ul class="phrases"><li>trait de 10 cm vers la droite</li><li>trait discontinu de 8 cm à 30° vers le haut à droite</li><li>cercle rouge de diamètre 20 cm</li><li>rectangle 4 m x 3 m</li><li>carré de 5 cm à 30°</li><li>ligne brisée 10 cm à droite puis 5 cm vers le haut puis 3 cm à gauche</li><li>triangle rectangle 30 cm sur 40 cm</li><li>texte "Cuisine"</li></ul>
 </section>
 
-<section id="m-enregistrer"><h3>13. Enregistrer, reprendre, imprimer</h3>
+<section id="m-enregistrer"><h3>14. Enregistrer, reprendre, imprimer</h3>
 <ul><li><b>Enregistrer</b> crée un PDF que tout le monde peut lire. Geoscut sait aussi le rouvrir pour modifier chaque forme : <b>Ouvrir</b>, puis <b>Reprendre le dessin</b>.</li><li>Le dessin en cours est gardé tout seul sur l'appareil. Si vous fermez par accident, l'accueil propose <b>Reprendre le dessin en cours</b>. Pensez quand même à enregistrer.</li><li><b>Imprimer</b> : gardez l'échelle à <b>100 %</b> dans la fenêtre d'impression, sans « ajuster à la page ».</li></ul>
 <p>Pour vérifier l'impression : <b>Feuille et réglages</b>, cochez la <b>règle témoin</b>, imprimez et mesurez-la. Elle doit faire <b>50 mm</b>.</p>
 </section>
 
-<section id="m-3d"><h3>14. Vue 3D</h3>
+<section id="m-3d"><h3>15. Vue 3D</h3>
 <p><b>Voir en 3D</b> élève chaque forme selon sa hauteur (2,50 m au départ). « Hauteur de tout » change l'ensemble ; pour une seule forme, utilisez « Hauteur 3D » dans « Plus d'options ». Les boutons de façade montrent les cotes d'ensemble.</p>
 </section>
 
-<section id="m-exemple"><h3>15. Exemple complet : une pièce de 4 m sur 3 m</h3>
+<section id="m-exemple"><h3>16. Exemple complet : une pièce de 4 m sur 3 m</h3>
 <ol><li><b>Nouveau</b>, échelle <b>1:50</b>, unité <b>cm</b>, feuille <b>A4</b>.</li><li>Outil <b>Rectangle</b>, longueur <b>400</b>, largeur <b>300</b>, <b>Tracer</b>.</li><li>La porte : outil <b>Trait</b>, couleur rouge, longueur <b>90</b>, flèche <b>↑</b>, <b>Tracer</b>. Elle part du coin en bas à droite de la pièce.</li><li>Outil <b>Texte</b>, écrivez <b>Cuisine</b>, puis cliquez au milieu de la pièce.</li><li><b>Voir en 3D</b>, puis <b>Enregistrer</b>.</li></ol>
 <svg viewBox="0 0 520 190" role="img" aria-label="La pièce terminée, avec sa porte rouge et le mot Cuisine"><path d="M150 10H350V160H150z" fill="none" stroke="#1c2733" stroke-width="3"/><path d="M350 160V115" stroke="#d00000" stroke-width="5"/><g font-size="15" fill="#1c2733"><text x="222" y="90" font-size="18">Cuisine</text><text x="225" y="180">400 cm</text><text x="140" y="110" transform="rotate(-90 140 110)">300 cm</text></g><text x="360" y="143" font-size="15" fill="#d00000">90 cm</text></svg>
 </section>
 
-<section id="m-mobile"><h3>16. Sur le téléphone</h3>
+<section id="m-mobile"><h3>17. Sur le téléphone</h3>
 <ul><li><b>Un doigt</b> trace. <b>Deux doigts</b> zooment et déplacent la feuille.</li><li>Avec <b>Sélectionner</b>, un doigt posé sur un endroit vide déplace aussi la feuille.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Enregistrer, Partager, Imprimer et la 3D. Le bouton bleu <b>Manuel</b> est toujours en haut à droite.</li><li><b>Mises à jour</b> : elles arrivent seules avec Internet. Si la bande verte « Nouvelle version » apparaît, touchez-la : votre dessin est gardé et repris. Le numéro de version est écrit dans la fenêtre de bienvenue et au bas du <b>Menu</b>.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir.</li><li><b>Installer sur un autre téléphone</b> : bouton <b>Téléphone</b>, en haut sur le PC, ou <b>Menu</b> puis <b>Installer sur un téléphone</b>. Il montre un QR code à viser et les étapes pour Android et iPhone.</li><li><b>iPhone</b> : « Enregistrer » ouvre la liste de partage. Choisissez <b>Enregistrer dans Fichiers</b>. « Imprimer » passe par la même liste. Un dessin commencé dans Safari ne se retrouve pas dans l'icône : dessinez toujours depuis l'icône.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
 </section>
 
-<section id="m-clavier"><h3>17. Raccourcis du clavier</h3>
+<section id="m-clavier"><h3>18. Raccourcis du clavier</h3>
 <table><tr><td>Entrée</td><td>Tracer, ou terminer la correction</td></tr><tr><td>Échap</td><td>Abandonner ou désélectionner</td></tr><tr><td>Suppr</td><td>Supprimer la forme choisie</td></tr><tr><td>Ctrl + Z, Ctrl + Y</td><td>Annuler, rétablir</td></tr><tr><td>Ctrl + S, Ctrl + P</td><td>Enregistrer, imprimer</td></tr><tr><td>Ctrl + molette</td><td>Zoomer</td></tr><tr><td>F1</td><td>Ce manuel</td></tr></table>
 </section>
 
-<section id="m-aide"><h3>18. En cas de souci</h3>
+<section id="m-aide"><h3>19. En cas de souci</h3>
 <table><tr><th>Ce que vous voyez</th><th>Que faire</th></tr>
 <tr><td>Le trait est minuscule</td><td>L'échelle est trop petite pour cette mesure : prenez 1:10 au lieu de 1:100, ou zoomez.</td></tr>
 <tr><td>« La forme dépasse de la feuille »</td><td>Déplacez-la, changez d'échelle ou prenez une feuille plus grande.</td></tr>
@@ -5442,8 +5448,15 @@ void main() {
   const SEGMENTS_NEUFS = () => [{ l: 100, a: 0 }, { l: 50, a: 90 }];
 
   /* ---------- État ---------- */
-  const docNeuf = () => ({ version: 2, echelle: 10, unite: 'cm', format: 'A4', orientation: 'portrait', temoin: false, tailleCote: 3.5,
+  const docOrigine = () => ({ version: 2, echelle: 10, unite: 'cm', format: 'A4', orientation: 'portrait', temoin: false, tailleCote: 3.5,
     general: { couleur: '#000000', epaisseur: 0.5, structure: 'continu', fond: null, hauteur: 2500, cote: true }, pages: [{ w: 210, h: 297 }], objets: [] });
+  let deBase = null; // réglages de base enregistrés sur cet appareil, repris par chaque nouveau dessin
+  const feuilleVierge = (fm, or) => { const [a, b] = M.FORMATS[fm]; return or === 'portrait' ? { w: a, h: b } : { w: b, h: a }; };
+  function docNeuf() {
+    const d = docOrigine(), b = deBase; if (!b) return d;
+    for (const k of ['echelle', 'unite', 'format', 'orientation', 'temoin', 'tailleCote']) d[k] = b[k];
+    d.general = copie(b.general); d.pages = [feuilleVierge(d.format, d.orientation)]; return d;
+  }
   let doc = docNeuf(), octets = null, vue = null, page = 0, zoom = 1, nomFichier = 'Mon dessin';
   let depart = { x: 60, y: 200 }, lien = null; // lien : { id, nom } du point de raccord d'où repart le dessin
   let sel = null, passe = [], futur = [], sale = false, grille = true, compteur = 1;
@@ -5529,7 +5542,8 @@ void main() {
   /* Une seule fenêtre pour commencer */
   let reglageOuverture = null, enMiseAJour = false;
   async function accueil(premier) {
-    let e = doc.echelle, u = doc.unite; const enCoursGarde = premier ? await lireBrouillon() : null;
+    if (premier) { deBase = lireReglages(await magasin('readonly', s2 => s2.get('reglages'))); if (deBase) { reprendreAides(); if (!doc.objets.length && !octets) installer(docNeuf(), null, null, 'Mon dessin'); } }
+    let e = deBase ? deBase.echelle : doc.echelle, u = deBase ? deBase.unite : doc.unite; const enCoursGarde = premier ? await lireBrouillon() : null;
     let apresMaj = false; try { apresMaj = premier && !!sessionStorage.getItem('geoscut-maj'); sessionStorage.removeItem('geoscut-maj'); } catch (x) { /* stockage refusé */ }
     if (apresMaj && enCoursGarde) try { await reprendreBrouillon(enCoursGarde); return dire('Geoscut est à jour. Votre dessin est repris.'); } catch (x) { /* la fenêtre ci-dessous le propose encore */ }
     const r = await fenetre(premier ? 'Bienvenue dans Geoscut' : 'Nouveau dessin', clore => {
@@ -5545,16 +5559,72 @@ void main() {
       const carte = (b, s, v, p) => el('button', { type: 'button', className: p ? 'principal' : '', autofocus: !!p, onclick: () => clore(v) }, el('b', { textContent: b }), el('small', { textContent: s }));
       const reprise = enCoursGarde ? [el('div', { className: 'cartes', style: 'margin-bottom:16px' }, carte('Reprendre le dessin en cours', enCoursGarde.nom + ', ' + new Date(enCoursGarde.quand).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }), 'reprendre', true))] : [];
       const version = premier ? [el('p', { className: 'info', style: 'margin:12px 0 0', textContent: 'Geoscut version ' + $('version').textContent })] : [];
+      const cartesFeuilles = ['A4', 'A3', 'A0'], mien = deBase ? deBase.format : 'A4'; if (!cartesFeuilles.includes(mien)) cartesFeuilles.unshift(mien);
       return [...reprise, zone, note, el('h3', { textContent: '3. Sur quoi dessiner ?' }),
-        el('div', { className: 'cartes' }, carte('A4', 'feuille vierge', 'A4', !enCoursGarde), carte('A3', 'feuille vierge', 'A3'), carte('A0', 'feuille vierge', 'A0')),
+        el('div', { className: 'cartes' }, ...cartesFeuilles.map(k => carte(k, 'feuille vierge' + (deBase && k === mien ? ', ' + deBase.orientation : ''), k, k === mien && !enCoursGarde))),
         el('div', { className: 'cartes', style: 'margin-top:8px' }, carte('Ouvrir un PDF', 'pour dessiner dessus, ou reprendre un dessin', 'ouvrir')), ...version];
     }, premier ? [] : [['Annuler', null]], true);
     if (r === null && !premier) return;
     if (r === 'reprendre') { try { await reprendreBrouillon(enCoursGarde); } catch (x) { dire('Ce dessin en cours n’a pas pu être repris.', true); } return; }
     if (r === 'ouvrir') { reglageOuverture = [e, u]; $('fichier').click(); return; }
     const d = docNeuf(); d.echelle = e; d.unite = u;
-    if (r === 'A3' || r === 'A0') { d.format = r; d.orientation = 'paysage'; const [a, b] = M.FORMATS[r]; d.pages = [{ w: b, h: a }]; }
+    if (M.FORMATS[r] && !(deBase && r === deBase.format)) { d.format = r; d.orientation = r === 'A4' ? 'portrait' : 'paysage'; d.pages = [feuilleVierge(d.format, d.orientation)]; }
+    reprendreAides();
     installer(d, null, null, 'Mon dessin');
+  }
+
+  /* ---------- Réglages de base ---------- */
+  function lireReglages(r) { // ne garde que des valeurs saines, d'où qu'elles viennent
+    const g = r && r.general, n = v => typeof v === 'number' && isFinite(v), coul = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c), a = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+    if (!g || !n(r.echelle) || !(r.echelle > 0) || !a(M.UNITES, r.unite) || !a(M.FORMATS, r.format) || !['portrait', 'paysage'].includes(r.orientation) || !n(r.tailleCote) || !(r.tailleCote > 0) || !coul(g.couleur) || !n(g.epaisseur) || !(g.epaisseur > 0) || !a(M.STRUCTURES, g.structure) || !n(g.hauteur) || g.hauteur < 0) return null;
+    return { echelle: r.echelle, unite: r.unite, format: r.format, orientation: r.orientation, tailleCote: r.tailleCote, temoin: !!r.temoin, grille: r.grille !== false, aimant: r.aimant !== false, quand: n(r.quand) ? r.quand : Date.now(),
+      general: { couleur: g.couleur, epaisseur: g.epaisseur, structure: g.structure, fond: coul(g.fond) ? g.fond : null, hauteur: g.hauteur, cote: g.cote !== false } };
+  }
+  function reglagesActuels() { // la feuille d'un PDF ouvert n'est pas un réglage de base
+    const d = octets ? docNeuf() : doc;
+    return lireReglages({ echelle: doc.echelle, unite: doc.unite, format: d.format, orientation: d.orientation, tailleCote: doc.tailleCote || 2.5, temoin: doc.temoin, grille, aimant: aimante, general: Object.assign(copie(f.style), { hauteur: f.hauteur, cote: f.cote }) });
+  }
+  function reprendreAides() { if (deBase) { grille = deBase.grille; aimante = deBase.aimant; } }
+  async function garderReglages(r) { // null : retour aux réglages d'origine
+    const fait = r ? await magasin('readwrite', s2 => s2.put(r, 'reglages')) === 'reglages' : (await magasin('readwrite', s2 => s2.delete('reglages')), !await magasin('readonly', s2 => s2.count('reglages')));
+    if (fait) deBase = r; return fait;
+  }
+  function appliquerAuVide() { // une feuille encore vide prend tout de suite les réglages ; un dessin commencé garde les siens
+    if (deBase) reprendreAides(); else grille = aimante = true;
+    if (doc.objets.length || octets) { rendre(); barres(); return false; } installer(docNeuf(), null, null, nomFichier); return true;
+  }
+  const resumeReglages = r => ['1:' + M.ecrireNombre(r.echelle), M.UNITES[r.unite].nom, r.format + ' ' + r.orientation, 'trait de ' + M.ecrireNombre(r.general.epaisseur) + ' mm ' + M.STRUCTURES[r.general.structure].toLowerCase(), 'hauteur 3D ' + M.ecrireCote(r.general.hauteur, r.unite), r.general.cote ? 'mesures écrites' : 'sans mesures', r.aimant ? 'aimant en marche' : 'aimant coupé'].join(', ');
+  async function recevoirReglages(texte) {
+    let r = null; try { const j = JSON.parse(texte); r = j.logiciel === 'Geoscut' && lireReglages(j.reglages); } catch (e) { /* message ci-dessous */ }
+    if (!r) throw new Error('Ce fichier ne contient pas de réglages Geoscut.');
+    if (!await garderReglages(r)) throw new Error(REFUS); return appliquerAuVide();
+  }
+  const REFUS = 'Ce navigateur refuse de garder les réglages. Vérifiez qu’il n’est pas en navigation privée.', NOM_REGLAGES = 'Reglages Geoscut';
+  function partieReglages(remplir, info) { // bas de « Feuille et réglages »
+    const B = (t, fn, cls) => el('button', { type: 'button', textContent: t, onclick: garderIci(fn), className: cls || '' }), dit = (t, err, annuler) => remplir({ t, err, annuler });
+    function garderIci(fn) { return async () => { try { await fn(); } catch (e) { dit(e.message || String(e), true); } }; }
+    const note = el('p', { className: 'info', id: 'note-reglages', textContent: info ? info.t : deBase ? 'Enregistrés : ' + resumeReglages(deBase) + '.' : 'Choisissez vos réglages, puis enregistrez-les : échelle, unité, feuille, couleur, trait, mesures, hauteur 3D et aimant seront repris à chaque ouverture et pour chaque nouveau dessin.' });
+    note.setAttribute('role', 'status'); if (info) note.classList.add(info.err ? 'err' : 'bon'); if (info && info.annuler) note.append(' ', B('Annuler', info.annuler));
+    const recevoir = el('input', { type: 'file', accept: '.txt,.geoscut,text/plain', hidden: true, id: 'fichier-reglages' });
+    recevoir.onchange = garderIci(async () => { const x = recevoir.files[0]; if (x) dit(await recevoirReglages(await x.text()) ? 'Réglages reçus et repris sur cette feuille.' : 'Réglages reçus. Ils serviront au prochain nouveau dessin ; celui-ci garde les siens.'); });
+    const passer = el('details', {}, el('summary', { textContent: 'Passer ces réglages à un autre appareil' }), el('p', { className: 'info', textContent: 'Ici, envoyez le fichier « ' + NOM_REGLAGES + ' ». Sur l’autre appareil, ouvrez cette même fenêtre et touchez « Recevoir ».' }),
+      el('div', { className: 'rang' }, B('Envoyer', async () => {
+        const nom = await envoyerReglages(deBase || reglagesActuels()); if (nom) dit('Fichier prêt : ' + nom + '.txt.');
+      }), B('Recevoir', () => recevoir.click())), recevoir);
+    return [el('h3', { textContent: 'Mes réglages de base' }), note, el('div', { className: 'rang' },
+      B('Réglages d’origine', async () => {
+        const avant = deBase; if (!await garderReglages(null)) throw new Error(REFUS); const vide = appliquerAuVide();
+        dit(vide ? 'Réglages d’origine repris.' : 'Réglages d’origine repris pour les prochains dessins ; celui-ci garde les siens.', false, avant && (async () => { if (!await garderReglages(avant)) throw new Error(REFUS); appliquerAuVide(); dit('Vos réglages de base sont revenus.'); }));
+      })), passer];
+  }
+  async function enregistrerReglages(remplir) {
+    const r = reglagesActuels(); if (!r) return remplir({ t: 'Un réglage est incorrect : vérifiez les valeurs ci-dessus.', err: true });
+    remplir(await garderReglages(r) ? { t: 'Réglages enregistrés ✓ ' + resumeReglages(r) + '.' } : { t: REFUS, err: true });
+  }
+  async function envoyerReglages(r) {
+    const texte = JSON.stringify({ logiciel: 'Geoscut', reglages: r }, null, 1), x = new File([texte], NOM_REGLAGES + '.txt', { type: 'text/plain' });
+    if (tactile && partageable(x)) return await partagerFichier(x) ? NOM_REGLAGES : false;
+    return enregistrer(async () => texte, NOM_REGLAGES, 'text/plain', '.txt', 'Réglages Geoscut');
   }
 
   /* ---------- Barre d'outils et barre de propriétés ---------- */
@@ -5814,27 +5884,32 @@ void main() {
   }
   function partout(fn, quoi) { memoriser(); doc.objets.forEach(fn); tout(); dire(quoi + ' : appliqué à tout le dessin.'); }
   const memes = k => { const v = new Set(doc.objets.map(o => o.style[k])); return v.size === 1 ? [...v][0] : null; };
-  const couleurPartout = c => { f.style.couleur = c; partout(o => { o.style.couleur = c; }, 'Couleur'); }, epaisseurPartout = v => partout(o => { o.style.epaisseur = v; }, 'Épaisseur'), traitPartout = v => partout(o => { o.style.structure = v; }, 'Trait');
+  const couleurPartout = c => { f.style.couleur = c; partout(o => { o.style.couleur = c; }, 'Couleur'); }, epaisseurPartout = v => { f.style.epaisseur = v; partout(o => { o.style.epaisseur = v; }, 'Épaisseur'); }, traitPartout = v => { f.style.structure = v; partout(o => { o.style.structure = v; }, 'Trait'); };
   $('b-reglages').onclick = async () => {
-    finCorrection(); tout();
+    finCorrection(); tout(); let remplir = null;
     await fenetre('Feuille et réglages', clore => {
-      const z = el('div', {}), remplir = () => {
+      const z = el('div', {}); remplir = info => {
         const L = [el('h3', { textContent: 'Feuille' })];
         if (octets) L.push(el('p', { className: 'info', textContent: 'La feuille est celle du PDF ouvert : ' + dimsFeuille() + '.' }));
         else L.push(rangee('Format', choix(...Object.keys(M.FORMATS).map(k => bouton('fm' + k, k, 'Format ' + k, doc.format === k, () => { changerFeuille(k, doc.orientation); remplir(); })))),
           rangee('Sens', choix(...[['portrait', 'Portrait'], ['paysage', 'Paysage']].map(([k, t]) => bouton('or' + k, t, t, doc.orientation === k, () => { changerFeuille(doc.format, k); remplir(); })))));
-        L.push(caseA('Quadrillage à l’écran (carreaux de 10 mm, non imprimé)', grille, v => { grille = v; rendre(); }), caseA('Imprimer une règle témoin pour vérifier l’échelle', doc.temoin, v => { memoriser(); doc.temoin = v; rendre(); }), el('h3', { textContent: 'Tout le dessin' }));
-        if (!doc.objets.length) L.push(el('p', { className: 'info', textContent: 'Couleur, trait et position d’ensemble apparaîtront ici dès la première forme tracée.' }));
+        L.push(caseA('Quadrillage à l’écran (carreaux de 10 mm, non imprimé)', grille, v => { grille = v; rendre(); }), caseA('Imprimer une règle témoin pour vérifier l’échelle', doc.temoin, v => { memoriser(); doc.temoin = v; rendre(); }), el('h3', { textContent: doc.objets.length ? 'Tout le dessin' : 'Prochains tracés' }));
+        if (!doc.objets.length) {
+          const poser = k => v => { f.style[k] = v; rendre(); remplir(); };
+          L.push(rangee('Couleur', pastilles(f.style.couleur, poser('couleur'), 'gc')), rangee('Épaisseur', boutonsEpaisseur(f.style.epaisseur, poser('epaisseur'), 'ge')), rangee('Trait', boutonsTrait(f.style.structure, poser('structure'), 'gs')),
+            caseA('Écrire les mesures sur les formes', f.cote, v => { f.cote = v; }));
+        }
         else {
           L.push(rangee('Couleur', pastilles(memes('couleur'), c => { couleurPartout(c); remplir(); }, 'gc')),
             rangee('Épaisseur', boutonsEpaisseur(memes('epaisseur'), v => { epaisseurPartout(v); remplir(); }, 'ge')), rangee('Trait', boutonsTrait(memes('structure'), v => { traitPartout(v); remplir(); }, 'gs')),
             rangee('Position', el('button', { type: 'button', textContent: 'Déplacer ou tourner', onclick: () => { clore(true); figer(); } })),
             caseA('Écrire les mesures sur les formes', doc.objets.some(o => o.cote), v => { f.cote = v; partout(o => { o.cote = v; }, 'Mesures'); remplir(); }));
         }
-        L.push(rangee('Taille des mesures', champNombre(() => doc.tailleCote || 2.5, v => { if (v > 0) { doc.tailleCote = v; sale = true; rendre(); } }, 2, () => {}), uni('mm')));
-        z.replaceChildren(...L);
+        L.push(rangee('Taille des mesures', champNombre(() => doc.tailleCote || 2.5, v => { if (v > 0) { doc.tailleCote = v; sale = true; rendre(); } }, 2, () => {}), uni('mm')),
+          rangee('Hauteur 3D', champNombre(() => M.depuisMm(f.hauteur, doc.unite), v => { const h = M.enMm(v, doc.unite); if (h >= 0) f.hauteur = h; }, undefined, () => {}), uni(M.UNITES[doc.unite].nom)), ...partieReglages(remplir, info));
+        z.replaceChildren(...L); if (info) $('note-reglages').scrollIntoView({ block: 'nearest' });
       }; remplir(); return z;
-    }, [['Fermer', true, true]]); tout();
+    }, [['Enregistrer comme réglages de base', () => enregistrerReglages(remplir)], ['Fermer', true, true]]); tout();
   };
 
   /* ---------- Rendu ---------- */
@@ -6091,6 +6166,7 @@ void main() {
         u = await Pdf.sansJoint(u); r = await Pdf.ouvrir(u);
       }
       const d = docNeuf(); [d.echelle, d.unite] = reglage; d.pages = r.pages; installer(d, u, r.vue, nom + ' - dessin'); dire('PDF ouvert. Vérifiez que l’échelle choisie en haut est bien celle du plan.');
+    } else if (/^\s*\{\s*"logiciel":\s*"Geoscut",\s*"reglages"/.test(new TextDecoder().decode(u.subarray(0, 200)))) { dire(await recevoirReglages(new TextDecoder().decode(u)) ? 'Réglages reçus et repris sur cette feuille.' : 'Réglages reçus. Ils serviront au prochain nouveau dessin.');
     } else { await ouvrirProjet(new TextDecoder().decode(u), nom); dire('Dessin ouvert : ' + file.name); }
   }
   function installer(d, o, v, nom) {

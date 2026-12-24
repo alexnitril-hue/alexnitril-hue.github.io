@@ -7,12 +7,15 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Geoscut">
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
 <title>Geoscut : dessin à l'échelle sur PDF</title>
 <style>
 :root{--encre:#1c2733;--doux:#55626f;--trait:#c5ced7;--fond:#cfd6dd;--accent:#0b5cad;--pale:#e3eefa;--rouge:#b3261e;--barre:#f3f5f7}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
+body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 body{font:14px/1.4 "Segoe UI",Arial,sans-serif;color:var(--encre);background:var(--fond);display:flex;flex-direction:column;overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:#fff;border:1px solid var(--trait);border-radius:5px;padding:5px 11px;cursor:pointer;white-space:nowrap}
@@ -42,7 +45,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #vue{position:absolute;inset:0;overflow:auto scroll;display:flex;padding:18px 318px 18px 24px}
 #feuille{position:relative;margin:auto;background:#fff;box-shadow:0 2px 12px #0004;flex:none}
 #feuille canvas,#feuille svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#feuille svg{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+#feuille svg{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #feuille.fleche svg{cursor:default}
 .objet .touche{cursor:pointer}.objet:hover .touche{stroke:#0b5cad33!important}.objet.choisi .touche{cursor:move}
 #invite{position:absolute;left:8%;right:8%;text-align:center;color:var(--doux);pointer-events:none;font-size:15px}
@@ -107,6 +110,9 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 #scene{flex:1;min-height:0;overflow:hidden;position:relative}#scene canvas{display:block}
 #cotes3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #impression{display:none}
+#b-installer i{display:none}#b-installer::first-letter{text-transform:uppercase}
+#di{width:min(720px,96vw)}#di .c{width:auto;max-width:none}.qr>div{min-width:0}.qr{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center}.qr p{margin:0 0 9px}#qr{display:block;width:100%;height:auto}#di-adresse{width:100%;margin-bottom:8px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:14px}.deux h3{margin:0 0 6px}.deux ol{margin:0;padding-left:20px;line-height:1.5}#di svg.i{display:inline-block;width:18px;height:18px;vertical-align:-4px}#di .info{margin:12px 0 0}
 #b-menu,#b-phrase{display:none}
 #dm[open]{width:min(1060px,96vw);height:90vh;height:90dvh;max-width:none;max-height:none;display:flex;flex-direction:column}
 .mt{display:flex;align-items:center;gap:8px;background:var(--encre);padding-right:12px;border-radius:8px 8px 0 0}.mt h2{flex:1}
@@ -128,7 +134,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
  #fichiers{position:relative;z-index:5;padding-top:max(5px,env(safe-area-inset-top))}
  #fichiers button{min-height:40px}#fichiers div button span,#fichiers .t{display:none}#fichiers select{height:40px;padding:4px}
  #fichiers{gap:5px;padding-inline:6px}#fichiers>button{padding:5px 8px;flex:none}#fichiers>div:not(.menu){gap:3px}#b-annuler,#b-retablir{padding:5px 0;width:34px}#fichiers select{appearance:none;text-align:center;width:44px}#fichiers #echelle{width:58px}
- #b-menu{display:block;font-weight:600}#b-phrase{display:inline-block}
+ #b-installer i{display:inline;font-style:normal}#b-menu{display:block;font-weight:600}#b-phrase{display:inline-block}
  #fichiers .menu{display:none}
  #fichiers.ouvert .menu{display:grid;position:absolute;left:8px;width:min(270px,80vw);background:#fff;padding:6px 8px;gap:5px;border:1px solid #9aa7b4;top:calc(100% - 2px);border-radius:0 0 8px 8px;box-shadow:0 10px 24px #0004}
  #fichiers.ouvert .menu:nth-of-type(1){border-bottom:0;border-radius:0}
@@ -155,6 +161,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 }
 @media (max-height:520px) and (pointer:coarse){#centre{flex-direction:row}#boite{width:300px;max-height:none;border-width:0 0 0 1px;overflow:auto}#boite.replie{width:120px}
  #outils button{width:46px;height:36px;font-size:0;padding:4px 0}#fichiers button{min-height:34px}#fichiers{padding-block:3px}#proprietes{padding-block:2px}.pastille{width:28px;height:28px}#aide{padding:1px 10px}#titre{min-height:32px}#pied{padding:4px 10px}body:not(.pages) #etat{display:none}}
+@media (max-width:560px){.qr,.deux{grid-template-columns:1fr;gap:12px}.qr>div:first-child{width:min(200px,60vw);margin:auto}}
 @media (max-width:349px){#b-menu span{display:none}}
 @media print{
  html,body{height:auto;overflow:visible;background:#fff;display:block}
@@ -173,7 +180,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" hidden>Partager</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer Geoscut sur un téléphone"><i>Installer sur un </i>téléphone</button></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
@@ -303,7 +310,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 </section>
 
 <section id="m-mobile"><h3>16. Sur le téléphone</h3>
-<ul><li><b>Un doigt</b> trace. <b>Deux doigts</b> zooment et déplacent la feuille.</li><li>Avec <b>Sélectionner</b>, un doigt posé sur un endroit vide déplace aussi la feuille.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Enregistrer, Partager, Imprimer et la 3D. Le bouton bleu <b>Manuel</b> est toujours en haut à droite.</li><li>Les mises à jour arrivent seules : avec Internet, fermez Geoscut puis rouvrez-le.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
+<ul><li><b>Un doigt</b> trace. <b>Deux doigts</b> zooment et déplacent la feuille.</li><li>Avec <b>Sélectionner</b>, un doigt posé sur un endroit vide déplace aussi la feuille.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Enregistrer, Partager, Imprimer et la 3D. Le bouton bleu <b>Manuel</b> est toujours en haut à droite.</li><li>Les mises à jour arrivent seules : avec Internet, fermez Geoscut puis rouvrez-le.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir.</li><li><b>Installer sur un autre téléphone</b> : bouton <b>Téléphone</b>, en haut sur le PC, ou <b>Menu</b> puis <b>Installer sur un téléphone</b>. Il montre un QR code à viser et les étapes pour Android et iPhone.</li><li><b>iPhone</b> : « Enregistrer » ouvre la liste de partage. Choisissez <b>Enregistrer dans Fichiers</b>. « Imprimer » passe par la même liste. Un dessin commencé dans Safari ne se retrouve pas dans l'icône : dessinez toujours depuis l'icône.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
 </section>
 
 <section id="m-clavier"><h3>17. Raccourcis du clavier</h3>
@@ -319,6 +326,14 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 <tr><td>Une case devient rouge</td><td>Ce n'est pas un nombre : écrivez par exemple 12,5.</td></tr></table>
 </section>
 </div></div></dialog>
+<dialog id="di" aria-labelledby="di-t"><h2 id="di-t">Installer Geoscut sur un téléphone</h2>
+ <div class="c"><div class="qr"><div><svg id="qr" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code de l'adresse de Geoscut"><path d="M0 0H37V37H0z" fill="#fff"/><path d="M4 4h7v1h-7zM12 4h1v1h-1zM14 4h4v1h-4zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h2v1h-2zM18 5h1v1h-1zM20 5h2v1h-2zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h2v1h-2zM17 6h2v1h-2zM22 6h3v1h-3zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM17 7h1v1h-1zM19 7h3v1h-3zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h2v1h-2zM15 8h1v1h-1zM18 8h1v1h-1zM20 8h4v1h-4zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h4v1h-4zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM17 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM4 12h1v1h-1zM7 12h6v1h-6zM16 12h1v1h-1zM18 12h4v1h-4zM23 12h3v1h-3zM28 12h1v1h-1zM30 12h3v1h-3zM5 13h1v1h-1zM7 13h3v1h-3zM12 13h1v1h-1zM14 13h3v1h-3zM19 13h1v1h-1zM21 13h3v1h-3zM27 13h2v1h-2zM30 13h2v1h-2zM5 14h2v1h-2zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM19 14h4v1h-4zM24 14h1v1h-1zM26 14h3v1h-3zM30 14h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM14 15h3v1h-3zM18 15h2v1h-2zM21 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM32 15h1v1h-1zM4 16h1v1h-1zM9 16h6v1h-6zM19 16h2v1h-2zM24 16h1v1h-1zM26 16h1v1h-1zM32 16h1v1h-1zM4 17h2v1h-2zM9 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM19 17h2v1h-2zM26 17h7v1h-7zM5 18h3v1h-3zM9 18h2v1h-2zM15 18h5v1h-5zM23 18h3v1h-3zM27 18h2v1h-2zM30 18h1v1h-1zM32 18h1v1h-1zM4 19h1v1h-1zM8 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM18 19h2v1h-2zM22 19h1v1h-1zM25 19h4v1h-4zM30 19h1v1h-1zM32 19h1v1h-1zM4 20h3v1h-3zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h2v1h-2zM16 20h3v1h-3zM23 20h2v1h-2zM27 20h1v1h-1zM29 20h1v1h-1zM4 21h2v1h-2zM8 21h1v1h-1zM11 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM19 21h2v1h-2zM22 21h2v1h-2zM25 21h1v1h-1zM28 21h1v1h-1zM30 21h2v1h-2zM4 22h2v1h-2zM7 22h1v1h-1zM10 22h1v1h-1zM12 22h2v1h-2zM15 22h2v1h-2zM19 22h1v1h-1zM21 22h4v1h-4zM26 22h4v1h-4zM32 22h1v1h-1zM4 23h2v1h-2zM7 23h3v1h-3zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM19 23h2v1h-2zM22 23h2v1h-2zM27 23h1v1h-1zM29 23h2v1h-2zM4 24h2v1h-2zM9 24h2v1h-2zM12 24h2v1h-2zM16 24h2v1h-2zM20 24h2v1h-2zM24 24h8v1h-8zM12 25h1v1h-1zM14 25h6v1h-6zM24 25h1v1h-1zM28 25h2v1h-2zM4 26h7v1h-7zM12 26h2v1h-2zM17 26h1v1h-1zM19 26h3v1h-3zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h2v1h-2zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h4v1h-4zM20 27h2v1h-2zM23 27h2v1h-2zM28 27h1v1h-1zM31 27h2v1h-2zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h2v1h-2zM15 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM23 28h7v1h-7zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h1v1h-1zM15 29h1v1h-1zM18 29h3v1h-3zM22 29h1v1h-1zM24 29h2v1h-2zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM13 30h1v1h-1zM16 30h2v1h-2zM19 30h6v1h-6zM27 30h2v1h-2zM30 30h3v1h-3zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM16 31h4v1h-4zM22 31h1v1h-1zM26 31h5v1h-5zM32 31h1v1h-1zM4 32h7v1h-7zM12 32h1v1h-1zM14 32h2v1h-2zM17 32h2v1h-2zM22 32h7v1h-7z" fill="#000"/></svg></div><div><p><b>Avec l'autre téléphone</b>, visez ce carré avec l'appareil photo, puis touchez l'adresse affichée. Ou envoyez-lui le lien :</p>
+ <input id="di-adresse" readonly value="https://alexnitril-hue.github.io/geoscut/" aria-label="Adresse de Geoscut">
+ <div class="rang"><button id="di-copier">Copier l'adresse</button><button id="di-envoyer" hidden>Envoyer le lien</button><button id="di-ici" class="principal" hidden>Installer sur ce téléphone</button></div></div></div>
+ <div class="deux"><section><h3>Android</h3><ol><li>Ouvrez l'adresse dans <b>Chrome</b>.</li><li>Touchez le menu <b>⋮</b>, puis <b>Ajouter à l'écran d'accueil</b> ou <b>Installer</b>.</li><li>Ouvrez Geoscut une première fois par son icône, avec Internet.</li></ol></section>
+ <section><h3>iPhone</h3><ol><li>Ouvrez l'adresse dans <b>Safari</b>.</li><li>Touchez <b>Partager</b> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10H5v11h14V10h-3M12 15V3M8 6.5l4-4 4 4"/></svg>. S'il n'est pas visible, touchez d'abord <b>•••</b>.</li><li>Choisissez <b>Sur l'écran d'accueil</b>, laissez <b>Ouvrir comme app web</b> activé, puis <b>Ajouter</b>.</li><li>Ouvrez Geoscut une première fois par son icône, avec Internet.</li></ol></section></div>
+ <p class="info">Ensuite, Geoscut marche aussi sans Internet. Chaque téléphone garde ses propres dessins.</p></div>
+ <div class="b"><button id="di-fermer" class="principal">Fermer</button></div></dialog>
 <div id="impression"></div>
 <script id="lib-worker" type="text/plain">/**
  * @licstart The following is the entire license notice for the
@@ -5423,6 +5438,7 @@ void main() {
       cercle: { d: 200, mode: 'diametre' }, carre: { c: 200 }, rectangle: { l: 300, h: 200 }, ovale: { l: 300, h: 150 }, ellipse: { l: 300, h: 150 },
       triangle: { genre: 'equilateral', a: 200, b: 200, c: 200, h: 200 }, texte: { texte: '', taille: 5 } } };
   const tactile = matchMedia('(pointer: coarse)').matches, petit = matchMedia('(max-width: 760px), (max-height: 520px) and (pointer: coarse)');
+  const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   let crayon = null; // réglages du crayon mis de côté pendant la correction d'une forme
   const objSel = () => doc.objets.find(o => o.id === sel) || null;
   const nouvelId = () => Date.now() * 1000 + compteur++;
@@ -5476,9 +5492,10 @@ void main() {
   function fenetre(titre, contenu, boutons, aide) {
     return new Promise(ok => {
       const d = $('dq'); let rep = null; $('dq-t').textContent = titre; if (aide) $('dq-t').append(el('button', { type: 'button', id: 'dq-manuel', className: 'principal', textContent: 'Manuel', title: 'Manuel d’utilisation (F1)', onclick: () => $('b-manuel').click() }));
+      if (aide) boutons = [...boutons, ['Installer sur un téléphone', () => $('b-installer').click()]];
       const clore = v => { rep = v; d.close(); }, c = typeof contenu === 'function' ? contenu(clore) : contenu;
       $('dq-c').replaceChildren(...(typeof c === 'string' ? [el('p', { style: 'margin:0', textContent: c })] : [].concat(c)));
-      $('dq-b').replaceChildren(...boutons.map(([t, v, p]) => el('button', { textContent: t, className: p ? 'principal' : '', onclick: () => clore(v) })));
+      $('dq-b').replaceChildren(...boutons.map(([t, v, p]) => el('button', { textContent: t, className: p ? 'principal' : '', onclick: () => typeof v === 'function' ? v() : clore(v) })));
       d.onclose = () => ok(rep); d.showModal();
     });
   }
@@ -5958,7 +5975,20 @@ void main() {
   /* ---------- Fichiers ---------- */
   const b64 = u => { let r = ''; for (let i = 0; i < u.length; i += 32768) r += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(r); };
   const deB64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+  const partageable = fichier => !!(navigator.canShare && navigator.canShare({ files: [fichier] }));
+  async function partagerFichier(fichier) { // vrai si le fichier est parti, faux si la personne a renoncé
+    for (let essai = 0; ; essai++) {
+      try { await navigator.share({ files: [fichier], title: fichier.name }); return true; } catch (e) {
+        if (e.name === 'AbortError') return false; if (e.name !== 'NotAllowedError' || essai) throw new Error('Le partage n’a pas abouti. Recommencez.');
+        if (!await fenetre('Votre fichier est prêt', 'Touchez « Continuer » pour choisir où l’envoyer ou l’enregistrer.', [['Annuler', false], ['Continuer', true, true]])) return false; // le système veut un nouveau toucher après un long calcul
+      }
+    }
+  }
   async function enregistrer(produire, nom, type, ext, description) {
+    if (iphone) { // un téléchargement bloquerait l'application installée sur l'écran d'accueil
+      const x = new File([await produire()], nom + ext, { type });
+      if (partageable(x)) { if (!await partagerFichier(x)) return false; dire('Fichier transmis : ' + nom + ext); return nom; }
+    }
     let cible = null;
     if (window.showSaveFilePicker) { try { cible = await window.showSaveFilePicker({ suggestedName: nom + ext, types: [{ description, accept: { [type]: [ext] } }] }); } catch (e) { if (e.name === 'AbortError') return false; } }
     const blob = new Blob([await produire()], { type });
@@ -5976,9 +6006,9 @@ void main() {
   const fichierPdf = async () => { const r = await Pdf.produire(doc, octets, JSON.stringify({ logiciel: 'Geoscut', doc, pdf: octets ? b64(octets) : null })); return new File([r.octets], nomFichier + '.pdf', { type: 'application/pdf' }); };
   const partager = garder(async () => {
     finCorrection(); tout(); if (!doc.objets.length) return dire('Tracez d’abord une forme.', true);
-    try { await navigator.share({ files: [await fichierPdf()], title: nomFichier }); dire('PDF partagé.'); } catch (e) { if (e.name !== 'AbortError') throw new Error('Le partage n’a pas abouti. Utilisez « Enregistrer », puis envoyez le PDF depuis vos fichiers.'); }
+    if (await partagerFichier(await fichierPdf())) dire('PDF partagé.');
   });
-  try { $('b-partager').hidden = !(tactile && navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.pdf', { type: 'application/pdf' })] })); } catch (e) { /* partage absent : le bouton reste caché */ }
+  try { $('b-partager').hidden = !(tactile && partageable(new File(['x'], 'x.pdf', { type: 'application/pdf' }))); } catch (e) { /* partage absent : le bouton reste caché */ }
   $('b-partager').onclick = partager;
   function validerProjet(d) {
     const n = v => typeof v === 'number' && isFinite(v), coul = c => /^#[0-9a-f]{6}$/i.test(c);
@@ -6012,7 +6042,9 @@ void main() {
 
   /* Impression : pages HTML en mm réels, tracé vectoriel, fond PDF en image à 200 points par pouce */
   const imprimer = garder(async () => {
-    finCorrection(); tout(); let css = ''; const pages = []; dire('Préparation de l’impression…');
+    finCorrection(); tout();
+    if (iphone) { const x = await fichierPdf(); if (partageable(x)) { if (await fenetre('Imprimer', 'Touchez « Continuer », puis « Imprimer » dans la liste. Pour des mesures exactes, ne laissez pas l’iPhone ajuster la page, et vérifiez avec la règle témoin.', [['Annuler', false], ['Continuer', true, true]])) await partagerFichier(x); return; } }
+    let css = ''; const pages = []; dire('Préparation de l’impression…');
     for (let i = 0; i < doc.pages.length; i++) {
       const P = doc.pages[i], d = el('div', { className: 'ip', style: `width:${P.w}mm;height:${P.h - 0.2}mm;page:p${i}` }); css += `@page p${i}{size:${P.w}mm ${P.h}mm;margin:0}`;
       if (vue) { const c = document.createElement('canvas'); await Pdf.peindre(vue, i + 1, c, P.w / 25.4 * 200); const m = el('img', { src: c.toDataURL('image/jpeg', 0.92), alt: '', style: `width:${P.w}mm;height:${P.h}mm` }); await m.decode(); d.append(m); }
@@ -6032,6 +6064,16 @@ void main() {
   $('f-phrase').onsubmit = e => { e.preventDefault(); parPhrase(); };
   for (const z of ['boite', 'proprietes']) for (const ev of ['focusin', 'pointerdown']) $(z).addEventListener(ev, () => { enCours = false; });
   $('corps').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type === 'text') { e.preventDefault(); if (fige) return; if (sel) { finCorrection(); tout(); guider(); } else tracerExact(); } });
+
+  /* Installer sur un autre téléphone */
+  let invitation = null; const lienGeoscut = $('di-adresse').value;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); invitation = e; $('di-ici').hidden = false; }); addEventListener('appinstalled', () => { invitation = null; $('di-ici').hidden = true; });
+  $('b-installer').onclick = () => { $('di-copier').textContent = 'Copier l’adresse'; $('di').showModal(); $('di').scrollTop = 0; }; $('di-fermer').onclick = () => $('di').close();
+  $('di-copier').onclick = async () => { const i = $('di-adresse'); try { await navigator.clipboard.writeText(lienGeoscut); } catch (e) { i.focus(); i.select(); if (!document.execCommand('copy')) return; } $('di-copier').textContent = 'Adresse copiée ✓'; };
+  $('di-envoyer').hidden = !(tactile && navigator.share); $('di-envoyer').onclick = () => navigator.share({ title: 'Geoscut', url: lienGeoscut }).catch(() => {});
+  $('di-ici').onclick = async () => { if (!invitation) return; const x = invitation; invitation = null; $('di-ici').hidden = true; x.prompt(); };
+  if (tactile && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); // demande au téléphone de ne pas effacer le dessin en cours
+  document.addEventListener('gesturestart', e => e.preventDefault()); // iPhone : deux doigts zooment la feuille, pas toute la page
 
   $('b-3d').onclick = () => {
     finCorrection(); tout(); if (!doc.objets.some(o => o.page === page)) return dire('Tracez d’abord une forme.', true);

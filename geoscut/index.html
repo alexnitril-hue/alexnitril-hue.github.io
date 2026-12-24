@@ -33,10 +33,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #dq h2{display:flex;align-items:center;gap:10px}#dq h2 button{margin-left:auto;font-size:15px;min-height:36px;border-color:#fff}
 .barre select{width:auto}.barre .t{color:var(--doux)}
 #outils{gap:4px}#proprietes .u:not(:first-child),#proprietes .case{margin-left:14px!important}
-#outils button{background:none;border-color:transparent;padding:4px 0 2px;width:74px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:1px}
+#outils button{background:none;border-color:transparent;padding:4px 0 2px;width:72px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:1px}
 #outils button:hover{background:#fff}
 #outils button[aria-pressed=true]{background:var(--pale);border-color:var(--accent)}
 #outils svg{width:25px;height:25px}
+#outils .aimant,#outils .aimant[aria-pressed=true]{background:none;border-color:transparent;box-shadow:none;color:var(--doux)}#outils .aimant[aria-pressed=true]{color:#007a3d;font-weight:600}#outils .aimant[aria-pressed=true] svg{fill:#00a05040}
 #centre{flex:1;position:relative;min-height:0}
 #vue{position:absolute;inset:0;overflow:auto scroll;display:flex;padding:18px 318px 18px 24px}
 #feuille{position:relative;margin:auto;background:#fff;box-shadow:0 2px 12px #0004;flex:none}
@@ -220,7 +221,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 <section id="m-souris"><h3>3. Tracer à la souris ou au doigt</h3>
 <ol><li>Choisissez un outil en haut, par exemple <span data-icone="rectangle"></span> <b>Rectangle</b>.</li><li>Sur la feuille, appuyez, glissez, puis relâchez. La mesure s'affiche pendant le tracé.</li></ol>
 <ul><li>Les mesures sont arrondies pour vous. Pour une valeur précise, cliquez ensuite sur <b>Corriger</b>.</li>
-<li>Près d'un point d'une autre forme, le tracé s'y accroche exactement.</li>
+<li>Les petits ronds sont <b>aimantés</b> : voyez le chapitre 5.</li>
 <li>Avec la touche <b>Maj</b> : traits à 0°, 45° ou 90°, et rectangles réguliers.</li>
 <li><span data-icone="brisee"></span> <b>Ligne brisée</b> : cliquez chaque angle, puis double-cliquez au dernier point.</li>
 <li><span data-icone="texte"></span> <b>Texte</b> : écrivez-le dans la boîte, puis cliquez à l'endroit voulu.</li></ul>
@@ -233,9 +234,12 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 <svg viewBox="0 0 520 120" role="img" aria-label="Un trait discontinu à 30 degrés"><path d="M60 100H300" stroke="#9aa7b4" stroke-width="1.5"/><path d="M60 100 233 0" stroke="#1c2733" stroke-width="3" stroke-dasharray="14 8"/><path d="M130 100A70 70 0 0 0 120.6 65" fill="none" stroke="#0b5cad" stroke-width="2"/><text x="138" y="88" font-size="15" fill="#0b5cad">30°</text><circle cx="60" cy="100" r="6" fill="#d0021b"/></svg>
 </section>
 
-<section id="m-raccord"><h3>5. Repartir du bout d'une forme</h3>
+<section id="m-raccord"><h3>5. Les petits ronds et l'aimant</h3>
 <p>Après chaque tracé, le point rouge « Départ » se place tout seul au bout de la forme. La suivante partira de là.</p>
 <ul><li>Pour repartir <b>d'un autre point</b>, cliquez sur un des petits ronds bleus d'une forme.</li><li>Pour partir <b>d'ailleurs</b>, cliquez sur un endroit vide de la feuille.</li><li>Pour choisir le point de sortie à l'avance : « Plus d'options », puis « Repartir de ».</li></ul>
+<svg viewBox="0 0 520 120" role="img" aria-label="Un trait approche du bout d'un autre, un anneau vert apparaît, puis les deux traits se touchent"><g fill="none" stroke="#1c2733" stroke-width="3"><path d="M30 90H150M172 72V15"/><path d="M340 90H460V33"/></g><circle cx="150" cy="90" r="13" fill="#00a05040" stroke="#00a050" stroke-width="3"/><g fill="#fff" stroke="#0b5cad" stroke-width="2"><circle cx="30" cy="90" r="5"/><circle cx="150" cy="90" r="5"/><circle cx="172" cy="72" r="5"/><circle cx="172" cy="15" r="5"/><circle cx="340" cy="90" r="5"/><circle cx="460" cy="90" r="5"/><circle cx="460" cy="33" r="5"/></g><path d="M225 62H285M274 52l11 10-11 10" fill="none" stroke="#0b5cad" stroke-width="3"/></svg>
+<p><b>L'aimant</b> : quand vous tracez ou déplacez une forme, les ronds proches l'attirent. Un <b>anneau vert</b> montre où elle va s'accrocher. Relâchez : les deux points se touchent exactement.</p>
+<ul><li>Une forme <b>déplacée</b> garde toujours ses mesures.</li><li>Un trait <b>tracé</b> jusqu'à un rond prend la longueur exacte entre les deux points.</li><li>Pour poser une forme tout près sans l'accrocher, coupez l'aimant : bouton <span data-icone="aimant"></span> <b>Aimant</b>, en haut.</li></ul>
 </section>
 
 <section id="m-formes"><h3>6. Les formes et leurs mesures</h3>
@@ -5387,6 +5391,7 @@ void main() {
   const NOMS = { ligne: 'Trait', fleche: 'Flèche', brisee: 'Ligne brisée', carre: 'Carré', rectangle: 'Rectangle', triangle: 'Triangle', cercle: 'Cercle', ovale: 'Ovale', ellipse: 'Ellipse', texte: 'Texte' };
   const DESSINS = {
     figer: '<rect x="5" y="11" width="14" height="9.5" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    aimant: '<path d="M5 4v8a7 7 0 0 0 14 0V4h-4.5v8a2.5 2.5 0 0 1-5 0V4zM5 8h4.5M14.5 8H19"/>',
     selection: '<path d="M6 3 19 13 12.5 14 9.5 20z"/>', ligne: '<path d="M4 20 20 4"/>', brisee: '<path d="M3 19 9 7 15 16 21 5"/>', fleche: '<path d="M4 20 20 4M11 4h9v9"/>', texte: '<path d="M5 6V4H19V6M12 4V20M9 20h6"/>',
     cercle: '<circle cx="12" cy="12" r="8.5"/>', carre: '<path d="M4 4H20V20H4z"/>', rectangle: '<path d="M2 6H22V18H2z"/>', triangle: '<path d="M12 4 21 20H3z"/>',
     ovale: '<rect x="2" y="6" width="20" height="12" rx="6"/>', ellipse: '<ellipse cx="12" cy="12" rx="10" ry="6"/>'
@@ -5407,6 +5412,7 @@ void main() {
   let depart = { x: 60, y: 200 }, lien = null; // lien : { id, nom } du point de raccord d'où repart le dessin
   let sel = null, passe = [], futur = [], sale = false, grille = true, compteur = 1;
   let selection = false; // outil « Sélectionner » actif
+  let aimante = true, survol = null; // aimant des ronds ; survol : rond où la souris va accrocher
   let fige = false, bloc = null; // « Tout figer » : les formes de la page bougent ensemble autour de bloc (centre, mm papier)
   const parBloc = { a: 90, l: 100, dir: 'droite', oblique: 45 }; // valeurs de la boîte « Dessin figé »
   let fantome = true, enCours = false, glisse = null, clics = false, plus = false, listeOuverte = false;
@@ -5515,6 +5521,7 @@ void main() {
     const o = objSel();
     $('outils').replaceChildren(bouton('fsel', icone(DESSINS.selection) + 'Sélectionner', 'Sélectionner, corriger ou déplacer une forme', !fige && (selection || o), outilSelection),
       bouton('figer', icone(DESSINS.figer) + (fige ? 'Défiger' : 'Tout figer'), fige ? 'Défiger le dessin pour modifier une forme' : 'Figer tout le dessin pour le déplacer ou le tourner d’un bloc', fige, () => fige ? outilSelection() : figer()),
+      bouton('aimant', icone(DESSINS.aimant) + (aimante ? 'Aimant : oui' : 'Aimant : non'), aimante ? 'Aimant en marche : les petits ronds attirent les formes proches. Cliquer pour le couper' : 'Aimant coupé. Cliquer pour le remettre', aimante, () => { aimante = !aimante; survol = null; barres(); apercu(); dire(aimante ? 'Aimant en marche : les petits ronds attirent les formes proches.' : 'Aimant coupé : les formes se posent librement.'); }, 'aimant'),
       ...Object.keys(NOMS).map(k => bouton('f' + k, icone(DESSINS[k]) + NOMS[k], M.FORMES[k], !selection && !o && k === f.type, () => choisirForme(k))));
     $('feuille').classList.toggle('fleche', selection); $('feuille').classList.toggle('bloc', fige);
     if (fige) return $('proprietes').replaceChildren(el('div', {}, uni('Tout le dessin :'), pastilles(memes('couleur'), couleurPartout, 'gc'), uni('Épaisseur'), boutonsEpaisseur(memes('epaisseur'), epaisseurPartout, 'ge'), uni('Trait'), boutonsTrait(memes('structure'), traitPartout, 'gs')));
@@ -5790,6 +5797,7 @@ void main() {
     const g = $('calque'); if (!g) return; const H = doc.pages[page].h, px = 1 / zoom; g.replaceChildren();
     const b = glisse && glisse.forme ? glisse.forme : !sel && !selection && fantome ? brouillon() : null;
     if (!fige) for (const o of doc.objets) if (o.page === page) { const fort = o.id === sel || (!sel && lien && o.id === lien.id); const vus = []; for (const q of M.pointsRaccord(o, doc.echelle)) if (!vus.some(v => Math.hypot(v.x - q.x, v.y - q.y) * zoom < 13)) vus.push(q); for (const q of vus) g.append(s('circle', { cx: q.x, cy: H - q.y, r: (fort ? 4.5 : 2.6) * px, fill: '#fff', stroke: '#0b5cad', 'stroke-opacity': fort ? 1 : 0.55, 'stroke-width': (fort ? 2 : 1.2) * px })); }
+    const ac = glisse ? glisse.accroche : survol; if (ac) g.append(s('circle', { class: 'accroche', cx: ac.x, cy: H - ac.y, r: 11 * px, fill: '#00a050', 'fill-opacity': 0.25, stroke: '#00a050', 'stroke-width': 3 * px }));
     const pg = fige && poignee();
     if (pg) {
       const e = pg.b, tourne = glisse && glisse.main, c = centreBloc(), R = tourne ? glisse.main : pg, bleu = { stroke: '#0b5cad', 'stroke-width': 1.6 * px, fill: 'none' };
@@ -5840,16 +5848,28 @@ void main() {
 
   /* ---------- Souris ---------- */
   function mm(e) { const r = $('svg').getBoundingClientRect(), P = doc.pages[page]; return { x: (e.clientX - r.left) / r.width * P.w, y: P.h - (e.clientY - r.top) / r.height * P.h }; }
-  function aimant(q, sauf) {
-    let m = null, d = (tactile ? 18 : 10) / zoom;
-    for (const o of doc.objets) if (o.page === page && o.id !== sauf) for (const r of M.pointsRaccord(o, doc.echelle)) { const x = Math.hypot(r.x - q.x, r.y - q.y); if (x < d) { d = x; m = { x: r.x, y: r.y, titre: r.titre, lien: { id: o.id, nom: r.nom } }; } }
+  const portee = () => (tactile ? 20 : 14) / zoom; // même distance à l'écran quel que soit le zoom
+  function aimant(q, d, eviter) { // rond le plus proche de q, à moins de d
+    let m = null;
+    for (const o of doc.objets) if (o.page === page) for (const r of M.pointsRaccord(o, doc.echelle)) { const x = Math.hypot(r.x - q.x, r.y - q.y); if (x < d && !(eviter && Math.hypot(r.x - eviter.x, r.y - eviter.y) < 1e-6)) { d = x; m = { x: r.x, y: r.y, titre: r.titre, lien: { id: o.id, nom: r.nom } }; } }
     if (!sel && !selection && Math.hypot(depart.x - q.x, depart.y - q.y) < d) m = { x: depart.x, y: depart.y, titre: 'Départ', lien };
     return m;
+  }
+  const pointDepart = q => { if (aimante) return aimant(q, portee()); return Math.hypot(depart.x - q.x, depart.y - q.y) < portee() ? { x: depart.x, y: depart.y, titre: 'Départ', lien } : null; };
+  const pointArrivee = (q, A) => aimante ? aimant(q, Math.min(portee(), Math.max(4 / zoom, Math.hypot(q.x - A.x, q.y - A.y) * 0.4)), A) : null; // les petites formes restent possibles près d'un rond
+  function attirer(o) { // décalage qui amène le rond le plus proche de la forme o sur celui d'une autre ; la forme garde ses mesures
+    if (!aimante || o.type === 'texte') return null; let m = null, d = portee(); const P = M.pointsRaccord(o, doc.echelle);
+    for (const c of doc.objets) if (c.page === page && c.id !== o.id) for (const r of M.pointsRaccord(c, doc.echelle)) for (const p of P) { const x = Math.hypot(r.x - p.x, r.y - p.y); if (x < d) { d = x; m = { dx: r.x - p.x, dy: r.y - p.y, x: r.x, y: r.y, titre: r.titre }; } }
+    return m;
+  }
+  function touche(o, c) { return M.pointsRaccord(o, doc.echelle).some(p => Math.hypot(p.x - c.x, p.y - c.y) < 1e-6) || (o.type === 'cercle' && Math.abs(Math.hypot(c.x - o.pos.x, c.y - o.pos.y) - o.p.d / 2 / doc.echelle) < 1e-6); }
+  function montrerAccroche(c) { // anneau vert, et une petite vibration au téléphone quand le rond attrape
+    if (c && !(glisse.accroche && glisse.accroche.x === c.x && glisse.accroche.y === c.y) && navigator.vibrate) navigator.vibrate(12); glisse.accroche = c;
   }
   function boutBrisee() { const P = M.pointsRaccord(brouillon(), doc.echelle); return P[P.length - 1]; }
   function segmentVers(q, maj) { // prochain segment d'une ligne brisée tracée au clic
     const a = f.p.brisee.segments.length ? boutBrisee() : depart; if (Math.hypot(q.x - a.x, q.y - a.y) * zoom < (tactile ? 16 : 6)) return null;
-    const c = aimant(q), r = M.depuisGlisse('ligne', { l: 1 }, a, c || q, doc.echelle, !!c, maj); return { l: r.p.l, a: r.angle };
+    const c = pointArrivee(q, a), r = M.depuisGlisse('ligne', { l: 1 }, a, c || q, doc.echelle, !!c, maj); return { l: r.p.l, a: r.angle };
   }
   const doigts = new Map(); let pince = null;
   const mesurePince = () => { const [a, b] = [...doigts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
@@ -5865,33 +5885,35 @@ void main() {
       if (doigts.size > 1) return;
     }
     if (e.button) return; const q = mm(e), g = e.target.closest('.objet'); if (document.activeElement) document.activeElement.blur();
-    glisse = { q, cx: e.clientX, cy: e.clientY, id: g ? +g.dataset.id : null, bouge: false, pris: aimant(q) }; $('svg').setPointerCapture(e.pointerId);
+    glisse = { q, cx: e.clientX, cy: e.clientY, id: g ? +g.dataset.id : null, bouge: false, pris: aimant(q, (tactile ? 18 : 10) / zoom) }; survol = null; $('svg').setPointerCapture(e.pointerId);
   });
   $('svg').addEventListener('pointermove', e => {
     if (doigts.has(e.pointerId)) doigts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pince) { if (doigts.size === 2) { const n = mesurePince(); $('vue').scrollLeft -= n.x - pince.x; $('vue').scrollTop -= n.y - pince.y; if (pince.d > 10) zoomer(pince.z * n.d / pince.d, n.x, n.y); pince.x = n.x; pince.y = n.y; } return; }
     const q = mm(e); $('position').textContent = dimsFeuille() + '   |   X ' + M.ecrireNombre(q.x, 0) + '  Y ' + M.ecrireNombre(q.y, 0) + ' mm';
-    if (!glisse) { if (clics) { const s2 = segmentVers(q, e.shiftKey), b = brouillon(); if (s2) b.p.segments.push(s2); if (b.p.segments.length) { glisse = { forme: b }; apercu(); glisse = null; } } return; }
+    if (!glisse) { if (clics) { const s2 = segmentVers(q, e.shiftKey), b = brouillon(); if (s2) b.p.segments.push(s2); if (b.p.segments.length) { glisse = { forme: b, accroche: s2 && pointArrivee(q, f.p.brisee.segments.length ? boutBrisee() : depart) }; apercu(); glisse = null; } } else if (!tactile && !selection && !sel && f.type !== 'texte') { const v = aimante && doc.objets.length ? aimant(q, portee()) : null; if ((v && v.x + ' ' + v.y) !== (survol && survol.x + ' ' + survol.y)) { survol = v; apercu(); } } return; }
     if (!glisse.bouge) {
       if (Math.hypot(e.clientX - glisse.cx, e.clientY - glisse.cy) < 6) return;
       const prise = fige ? priseBloc(glisse.q) : null; if (fige) { glisse.id = null; if (prise !== 'main') { centreBloc(); memoriser(); glisse.mode = prise; glisse.photo = photoBloc(); glisse.bouge = true; return glisserBloc(q); } }
       if (selection && glisse.id !== null && glisse.id !== sel) choisir(glisse.id);
       if (sel && glisse.id === sel) { memoriser(); glisse.mode = 'deplacer'; glisse.o0 = copie(objSel()); }
-      else glisse.mode = sel || selection || clics || f.type === 'texte' || f.type === 'brisee' ? 'rien' : 'tracer';
+      else glisse.mode = sel || selection || clics || f.type === 'texte' || f.type === 'brisee' ? 'rien' : 'tracer'; if (glisse.mode === 'tracer') glisse.pris = pointDepart(glisse.q);
       if (selection && glisse.id === null) { glisse.mode = 'main'; glisse.sx = $('vue').scrollLeft; glisse.sy = $('vue').scrollTop; }
       glisse.bouge = true;
     }
     if (glisse.photo) return glisserBloc(q);
     if (glisse.mode === 'main') { $('vue').scrollLeft = glisse.sx - (e.clientX - glisse.cx); $('vue').scrollTop = glisse.sy - (e.clientY - glisse.cy); return; }
     if (glisse.mode === 'deplacer') {
-      const o = objSel(); let dx = q.x - glisse.q.x, dy = q.y - glisse.q.y;
-      if (glisse.pris) { const c = aimant({ x: glisse.pris.x + dx, y: glisse.pris.y + dy }, sel); if (c) { dx = c.x - glisse.pris.x; dy = c.y - glisse.pris.y; } }
-      o.pos = { x: glisse.o0.pos.x + dx, y: glisse.o0.pos.y + dy }; f.pos = { x: o.pos.x, y: o.pos.y }; suivreLien(); rendre();
+      const o = objSel(), dx = q.x - glisse.q.x, dy = q.y - glisse.q.y;
+      o.pos = { x: glisse.o0.pos.x + dx, y: glisse.o0.pos.y + dy }; const m = attirer(o); if (m) { o.pos.x += m.dx; o.pos.y += m.dy; } montrerAccroche(m); f.pos = { x: o.pos.x, y: o.pos.y }; suivreLien(); rendre();
     } else if (glisse.mode === 'tracer') {
-      const A = glisse.pris || glisse.q, c = aimant(q), exact = !!c && !(c.x === A.x && c.y === A.y);
-      glisse.forme = Object.assign(brouillon(), M.depuisGlisse(f.type, f.p[f.type], A, exact ? c : q, doc.echelle, exact, e.shiftKey)); apercu();
+      const A = glisse.pris || glisse.q, c = pointArrivee(q, A), former = (B, exact) => Object.assign(brouillon(), M.depuisGlisse(f.type, f.p[f.type], A, B, doc.echelle, exact, e.shiftKey));
+      let o = c && former(c, true), pris = o && touche(o, c) ? c : null;
+      if (!pris) { o = former(q, false); if (!glisse.pris && !['ligne', 'fleche'].includes(f.type)) { pris = attirer(o); if (pris) { o.pos.x += pris.dx; o.pos.y += pris.dy; } } } // la forme entière vient au rond
+      glisse.forme = o; montrerAccroche(pris); apercu();
     }
   });
+  $('svg').addEventListener('pointerleave', () => { if (survol) { survol = null; apercu(); } });
   const leverDoigt = e => { doigts.delete(e.pointerId); if (pince && !doigts.size) { pince = null; return true; } return !!pince; };
   $('svg').addEventListener('pointercancel', e => { if (!leverDoigt(e)) abandonnerGeste(); });
   $('svg').addEventListener('pointerup', e => {
@@ -5899,12 +5921,12 @@ void main() {
     const g = glisse; glisse = null; if (!g || !g.q || g.mode === 'main') return;
     if (g.photo) { tout(); return direBloc(g.mode === 'bloc' ? 'Dessin déplacé : ' + g.texte + '.' : 'Dessin tourné de ' + g.texte.trim() + '.'); }
     if (fige) return guider();
-    if (g.mode === 'deplacer') { tout(); return dire('Forme déplacée.'); }
+    if (g.mode === 'deplacer') { tout(); return dire(g.accroche ? 'Forme déplacée et accrochée : ' + g.accroche.titre.toLowerCase() + '.' : 'Forme déplacée.'); }
     if (g.mode === 'tracer') { if (!g.forme) return apercu(); Object.assign(f.p[f.type], copie(g.forme.p)); if (f.type === 'ligne' || f.type === 'fleche') poserAngle(g.forme.angle); return ajouter(g.forme); }
     if (selection) { if (g.id !== null) { if (g.id !== sel) choisir(g.id); } else { finCorrection(); tout(); guider(); } return; }
     if (sel) { if (g.id !== null && g.id !== sel) return choisir(g.id); if (g.id === sel) return; finCorrection(); tout(); return guider(); }
     if (f.type === 'brisee') { // un clic par angle, double-clic pour finir
-      if (!clics) { if (g.id !== null && !g.pris) return choisir(g.id); placerDepart(g); clics = true; f.p.brisee.segments = []; poserAngle(0); tout(); return guider(); }
+      if (!clics) { if (g.id !== null && !g.pris) return choisir(g.id); g.pris = g.pris || pointDepart(g.q); placerDepart(g); clics = true; f.p.brisee.segments = []; poserAngle(0); tout(); return guider(); }
       const s2 = segmentVers(g.q, e.shiftKey); if (s2) { f.p.brisee.segments.push(s2); tout(); guider(); } else if (f.p.brisee.segments.length) tracer(); return;
     }
     if (g.mode === 'rien') return;

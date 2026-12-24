@@ -1,10 +1,19 @@
 /* La Grande Rafale : tout est gardé sur le téléphone pour jouer sans connexion */
-const V='grande-rafale-v33';
+const V='grande-rafale-v34';
 const FILES=['./','index.html','manifest.webmanifest','fredoka.woff2','three.min.js','icon-192.png','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-/* réseau d'abord (pour recevoir les mises à jour), sinon la copie gardée */
+const keep=r=>{if(r&&r.ok){const c=r.clone();caches.open(V).then(x=>x.put(r.url,c)).catch(()=>{})}return r};
 self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
-  e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok){const c=r.clone();caches.open(V).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html'))));
+  const u=new URL(e.request.url);
+  if(e.request.method!=='GET'||u.origin!==location.origin)return;
+  /* moteur 3D, police, icônes : lus directement sur le téléphone (ils changent avec le numéro de version ci-dessus) */
+  if(/\.(js|woff2|png|webmanifest)$/.test(u.pathname)){
+    e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(keep)));return}
+  /* page du jeu : réseau d'abord pour recevoir les mises à jour, mais 3 s au plus, sinon la copie gardée */
+  const net=fetch(e.request,{cache:'no-cache'}).then(keep);
+  const old=()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html'));
+  e.respondWith(new Promise(res=>{let done=0;const fin=r=>{if(!done&&r){done=1;res(r)}};
+    const t=setTimeout(()=>old().then(fin),3000);
+    net.then(r=>{clearTimeout(t);fin(r)},()=>{clearTimeout(t);old().then(r=>{fin(r);if(!r)res(Response.error())})})}));
 });

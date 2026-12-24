@@ -1,6 +1,6 @@
 {
-  "name": "Geoscut",
-  "short_name": "Geoscut",
+  "name": "GeosCut",
+  "short_name": "GeosCut",
   "description": "Dessin à l'échelle sur PDF",
   "lang": "fr",
   "start_url": "./",

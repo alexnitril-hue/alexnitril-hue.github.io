@@ -8,9 +8,9 @@
 <link rel="icon" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Geoscut">
+<meta name="apple-mobile-web-app-title" content="GeosCut">
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.addEventListener("message",e=>{if(e.data==="geoscut-present")e.ports[0].postMessage("oui")});navigator.serviceWorker.startMessages();navigator.serviceWorker.register("sw.js")}</script>
-<title>Geoscut : dessin à l'échelle sur PDF</title>
+<title>GeosCut : dessin à l'échelle sur PDF</title>
 <style>
 :root{--encre:#1c2733;--doux:#55626f;--trait:#c5ced7;--fond:#cfd6dd;--accent:#0b5cad;--pale:#e3eefa;--rouge:#b3261e;--barre:#f3f5f7}
 *{box-sizing:border-box}
@@ -181,7 +181,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" hidden>Partager</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer Geoscut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">Geoscut version <span id="version">10</span></small></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">11</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
@@ -210,7 +210,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 10)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 11)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -223,7 +223,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 </section>
 
 <section id="m-ecran"><h3>2. L'écran</h3>
-<svg viewBox="0 0 520 250" role="img" aria-label="Schéma de l'écran de Geoscut"><g stroke="#9aa7b4" fill="#f3f5f7"><path d="M5 5H515V33H5zM5 33H515V65H5zM5 65H515V93H5zM5 193H515V219H5zM5 219H515V245H5z"/><path d="M5 93H515V193H5z" fill="#cfd6dd"/><path d="M35 101H345V193H35z" fill="#fff"/><path d="M365 101H505V185H365z" fill="#fff"/></g><g font-size="13" fill="#1c2733"><text x="15" y="24">A. Fichiers, échelle, unité, réglages, 3D, manuel</text><text x="15" y="54">B. Outils : Sélectionner, Tout figer, Trait, Cercle…</text><text x="15" y="84">C. Couleur, épaisseur, sorte de trait</text><text x="130" y="150">D. Votre feuille</text><text x="378" y="130">E. Boîte :</text><text x="378" y="150">les mesures</text><text x="378" y="170">exactes</text><text x="15" y="211">F. Ce qu'il faut faire, et la commande écrite</text><text x="15" y="237">G. Pages et zoom</text></g></svg>
+<svg viewBox="0 0 520 250" role="img" aria-label="Schéma de l'écran de GeosCut"><g stroke="#9aa7b4" fill="#f3f5f7"><path d="M5 5H515V33H5zM5 33H515V65H5zM5 65H515V93H5zM5 193H515V219H5zM5 219H515V245H5z"/><path d="M5 93H515V193H5z" fill="#cfd6dd"/><path d="M35 101H345V193H35z" fill="#fff"/><path d="M365 101H505V185H365z" fill="#fff"/></g><g font-size="13" fill="#1c2733"><text x="15" y="24">A. Fichiers, échelle, unité, réglages, 3D, manuel</text><text x="15" y="54">B. Outils : Sélectionner, Tout figer, Trait, Cercle…</text><text x="15" y="84">C. Couleur, épaisseur, sorte de trait</text><text x="130" y="150">D. Votre feuille</text><text x="378" y="130">E. Boîte :</text><text x="378" y="150">les mesures</text><text x="378" y="170">exactes</text><text x="15" y="211">F. Ce qu'il faut faire, et la commande écrite</text><text x="15" y="237">G. Pages et zoom</text></g></svg>
 <p>La ligne <b>F</b> vous dit toujours quoi faire ensuite. La boîte <b>E</b> se déplace en la tirant par son titre, et se replie avec le bouton « – ». Le bouton bleu <b>Manuel</b>, en haut à droite, rouvre ces explications à tout moment.</p>
 </section>
 
@@ -281,7 +281,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 </section>
 
 <section id="m-echelle"><h3>9. Échelle et unités</h3>
-<p>Donnez toujours les mesures <b>réelles</b> : Geoscut calcule la taille sur la feuille.</p>
+<p>Donnez toujours les mesures <b>réelles</b> : GeosCut calcule la taille sur la feuille.</p>
 <table><tr><th>Échelle</th><th>1 m réel mesure sur la feuille</th><th>Une feuille A4 en longueur représente</th></tr><tr><td>1:10</td><td>10 cm</td><td>2,97 m</td></tr><tr><td>1:25</td><td>4 cm</td><td>7,42 m</td></tr><tr><td>1:50</td><td>2 cm</td><td>14,85 m</td></tr><tr><td>1:100</td><td>1 cm</td><td>29,70 m</td></tr></table>
 <p>Si vous changez l'échelle en cours de route, les mesures réelles restent et le dessin change de taille sur la feuille. « ml » veut dire mètre linéaire.</p>
 </section>
@@ -291,13 +291,13 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 </section>
 
 <section id="m-reglages"><h3>11. Garder vos réglages de base</h3>
-<ol><li>Réglez Geoscut comme vous l'aimez : échelle, unité, feuille, couleur, épaisseur, trait, mesures, hauteur 3D, aimant, quadrillage.</li><li>Ouvrez <b>Feuille et réglages</b> (sur le téléphone : <b>Menu</b>, puis <b>Feuille et réglages</b>).</li><li>Cliquez sur <b>Enregistrer comme réglages de base</b>.</li></ol>
-<p>Ils reviennent à chaque ouverture et pour chaque nouveau dessin. Un dessin déjà enregistré garde ses propres réglages. <b>Réglages d'origine</b> remet Geoscut comme au premier jour.</p>
-<p><b>Autre PC ou téléphone</b> : les réglages restent sur l'appareil où vous les enregistrez. Pour les transporter, ouvrez « Passer ces réglages à un autre appareil », cliquez sur <b>Envoyer</b>, puis sur l'autre appareil <b>Recevoir</b> et choisissez le fichier « Reglages Geoscut ». Gardez ce fichier : il sert aussi si le navigateur efface ses données.</p>
+<ol><li>Réglez GeosCut comme vous l'aimez : échelle, unité, feuille, couleur, épaisseur, trait, mesures, hauteur 3D, aimant, quadrillage.</li><li>Ouvrez <b>Feuille et réglages</b> (sur le téléphone : <b>Menu</b>, puis <b>Feuille et réglages</b>).</li><li>Cliquez sur <b>Enregistrer comme réglages de base</b>.</li></ol>
+<p>Ils reviennent à chaque ouverture et pour chaque nouveau dessin. Un dessin déjà enregistré garde ses propres réglages. <b>Réglages d'origine</b> remet GeosCut comme au premier jour.</p>
+<p><b>Autre PC ou téléphone</b> : les réglages restent sur l'appareil où vous les enregistrez. Pour les transporter, ouvrez « Passer ces réglages à un autre appareil », cliquez sur <b>Envoyer</b>, puis sur l'autre appareil <b>Recevoir</b> et choisissez le fichier « Reglages GeosCut ». Gardez ce fichier : il sert aussi si le navigateur efface ses données.</p>
 </section>
 
 <section id="m-pdf"><h3>12. Dessiner sur un PDF</h3>
-<ol><li>Cliquez sur <b>Ouvrir</b> et choisissez le PDF.</li><li>Réglez <b>Échelle</b> sur celle du plan. Geoscut ne peut pas la deviner.</li><li>Dessinez par-dessus. Les flèches ◀ ▶ en bas changent de page.</li></ol>
+<ol><li>Cliquez sur <b>Ouvrir</b> et choisissez le PDF.</li><li>Réglez <b>Échelle</b> sur celle du plan. GeosCut ne peut pas la deviner.</li><li>Dessinez par-dessus. Les flèches ◀ ▶ en bas changent de page.</li></ol>
 <p>Votre PDF d'origine n'est jamais modifié tant que vous n'enregistrez pas à sa place.</p>
 </section>
 
@@ -307,7 +307,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 </section>
 
 <section id="m-enregistrer"><h3>14. Enregistrer, reprendre, imprimer</h3>
-<ul><li><b>Enregistrer</b> crée un PDF que tout le monde peut lire. Geoscut sait aussi le rouvrir pour modifier chaque forme : <b>Ouvrir</b>, puis <b>Reprendre le dessin</b>.</li><li>Le dessin en cours est gardé tout seul sur l'appareil. Si vous fermez par accident, l'accueil propose <b>Reprendre le dessin en cours</b>. Pensez quand même à enregistrer.</li><li><b>Imprimer</b> : gardez l'échelle à <b>100 %</b> dans la fenêtre d'impression, sans « ajuster à la page ».</li></ul>
+<ul><li><b>Enregistrer</b> crée un PDF que tout le monde peut lire. GeosCut sait aussi le rouvrir pour modifier chaque forme : <b>Ouvrir</b>, puis <b>Reprendre le dessin</b>.</li><li>Le dessin en cours est gardé tout seul sur l'appareil. Si vous fermez par accident, l'accueil propose <b>Reprendre le dessin en cours</b>. Pensez quand même à enregistrer.</li><li><b>Imprimer</b> : gardez l'échelle à <b>100 %</b> dans la fenêtre d'impression, sans « ajuster à la page ».</li></ul>
 <p>Pour vérifier l'impression : <b>Feuille et réglages</b>, cochez la <b>règle témoin</b>, imprimez et mesurez-la. Elle doit faire <b>50 mm</b>.</p>
 </section>
 
@@ -337,13 +337,13 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 <tr><td>Une case devient rouge</td><td>Ce n'est pas un nombre : écrivez par exemple 12,5.</td></tr></table>
 </section>
 </div></div></dialog>
-<dialog id="di" aria-labelledby="di-t"><h2 id="di-t">Installer Geoscut sur un téléphone</h2>
- <div class="c"><div class="qr"><div><svg id="qr" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code de l'adresse de Geoscut"><path d="M0 0H37V37H0z" fill="#fff"/><path d="M4 4h7v1h-7zM12 4h1v1h-1zM14 4h4v1h-4zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h2v1h-2zM18 5h1v1h-1zM20 5h2v1h-2zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h2v1h-2zM17 6h2v1h-2zM22 6h3v1h-3zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM17 7h1v1h-1zM19 7h3v1h-3zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h2v1h-2zM15 8h1v1h-1zM18 8h1v1h-1zM20 8h4v1h-4zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h4v1h-4zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM17 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM4 12h1v1h-1zM7 12h6v1h-6zM16 12h1v1h-1zM18 12h4v1h-4zM23 12h3v1h-3zM28 12h1v1h-1zM30 12h3v1h-3zM5 13h1v1h-1zM7 13h3v1h-3zM12 13h1v1h-1zM14 13h3v1h-3zM19 13h1v1h-1zM21 13h3v1h-3zM27 13h2v1h-2zM30 13h2v1h-2zM5 14h2v1h-2zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM19 14h4v1h-4zM24 14h1v1h-1zM26 14h3v1h-3zM30 14h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM14 15h3v1h-3zM18 15h2v1h-2zM21 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM32 15h1v1h-1zM4 16h1v1h-1zM9 16h6v1h-6zM19 16h2v1h-2zM24 16h1v1h-1zM26 16h1v1h-1zM32 16h1v1h-1zM4 17h2v1h-2zM9 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM19 17h2v1h-2zM26 17h7v1h-7zM5 18h3v1h-3zM9 18h2v1h-2zM15 18h5v1h-5zM23 18h3v1h-3zM27 18h2v1h-2zM30 18h1v1h-1zM32 18h1v1h-1zM4 19h1v1h-1zM8 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM18 19h2v1h-2zM22 19h1v1h-1zM25 19h4v1h-4zM30 19h1v1h-1zM32 19h1v1h-1zM4 20h3v1h-3zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h2v1h-2zM16 20h3v1h-3zM23 20h2v1h-2zM27 20h1v1h-1zM29 20h1v1h-1zM4 21h2v1h-2zM8 21h1v1h-1zM11 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM19 21h2v1h-2zM22 21h2v1h-2zM25 21h1v1h-1zM28 21h1v1h-1zM30 21h2v1h-2zM4 22h2v1h-2zM7 22h1v1h-1zM10 22h1v1h-1zM12 22h2v1h-2zM15 22h2v1h-2zM19 22h1v1h-1zM21 22h4v1h-4zM26 22h4v1h-4zM32 22h1v1h-1zM4 23h2v1h-2zM7 23h3v1h-3zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM19 23h2v1h-2zM22 23h2v1h-2zM27 23h1v1h-1zM29 23h2v1h-2zM4 24h2v1h-2zM9 24h2v1h-2zM12 24h2v1h-2zM16 24h2v1h-2zM20 24h2v1h-2zM24 24h8v1h-8zM12 25h1v1h-1zM14 25h6v1h-6zM24 25h1v1h-1zM28 25h2v1h-2zM4 26h7v1h-7zM12 26h2v1h-2zM17 26h1v1h-1zM19 26h3v1h-3zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h2v1h-2zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h4v1h-4zM20 27h2v1h-2zM23 27h2v1h-2zM28 27h1v1h-1zM31 27h2v1h-2zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h2v1h-2zM15 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM23 28h7v1h-7zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h1v1h-1zM15 29h1v1h-1zM18 29h3v1h-3zM22 29h1v1h-1zM24 29h2v1h-2zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM13 30h1v1h-1zM16 30h2v1h-2zM19 30h6v1h-6zM27 30h2v1h-2zM30 30h3v1h-3zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM16 31h4v1h-4zM22 31h1v1h-1zM26 31h5v1h-5zM32 31h1v1h-1zM4 32h7v1h-7zM12 32h1v1h-1zM14 32h2v1h-2zM17 32h2v1h-2zM22 32h7v1h-7z" fill="#000"/></svg></div><div><p><b>Avec l'autre téléphone</b>, visez ce carré avec l'appareil photo, puis touchez l'adresse affichée. Ou envoyez-lui le lien :</p>
- <input id="di-adresse" readonly value="https://alexnitril-hue.github.io/geoscut/" aria-label="Adresse de Geoscut">
+<dialog id="di" aria-labelledby="di-t"><h2 id="di-t">Installer GeosCut sur un téléphone</h2>
+ <div class="c"><div class="qr"><div><svg id="qr" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code de l'adresse de GeosCut"><path d="M0 0H37V37H0z" fill="#fff"/><path d="M4 4h7v1h-7zM12 4h1v1h-1zM14 4h4v1h-4zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h2v1h-2zM18 5h1v1h-1zM20 5h2v1h-2zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h2v1h-2zM17 6h2v1h-2zM22 6h3v1h-3zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM17 7h1v1h-1zM19 7h3v1h-3zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h2v1h-2zM15 8h1v1h-1zM18 8h1v1h-1zM20 8h4v1h-4zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h4v1h-4zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM17 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM4 12h1v1h-1zM7 12h6v1h-6zM16 12h1v1h-1zM18 12h4v1h-4zM23 12h3v1h-3zM28 12h1v1h-1zM30 12h3v1h-3zM5 13h1v1h-1zM7 13h3v1h-3zM12 13h1v1h-1zM14 13h3v1h-3zM19 13h1v1h-1zM21 13h3v1h-3zM27 13h2v1h-2zM30 13h2v1h-2zM5 14h2v1h-2zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM19 14h4v1h-4zM24 14h1v1h-1zM26 14h3v1h-3zM30 14h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM14 15h3v1h-3zM18 15h2v1h-2zM21 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM32 15h1v1h-1zM4 16h1v1h-1zM9 16h6v1h-6zM19 16h2v1h-2zM24 16h1v1h-1zM26 16h1v1h-1zM32 16h1v1h-1zM4 17h2v1h-2zM9 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM19 17h2v1h-2zM26 17h7v1h-7zM5 18h3v1h-3zM9 18h2v1h-2zM15 18h5v1h-5zM23 18h3v1h-3zM27 18h2v1h-2zM30 18h1v1h-1zM32 18h1v1h-1zM4 19h1v1h-1zM8 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM18 19h2v1h-2zM22 19h1v1h-1zM25 19h4v1h-4zM30 19h1v1h-1zM32 19h1v1h-1zM4 20h3v1h-3zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h2v1h-2zM16 20h3v1h-3zM23 20h2v1h-2zM27 20h1v1h-1zM29 20h1v1h-1zM4 21h2v1h-2zM8 21h1v1h-1zM11 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM19 21h2v1h-2zM22 21h2v1h-2zM25 21h1v1h-1zM28 21h1v1h-1zM30 21h2v1h-2zM4 22h2v1h-2zM7 22h1v1h-1zM10 22h1v1h-1zM12 22h2v1h-2zM15 22h2v1h-2zM19 22h1v1h-1zM21 22h4v1h-4zM26 22h4v1h-4zM32 22h1v1h-1zM4 23h2v1h-2zM7 23h3v1h-3zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM19 23h2v1h-2zM22 23h2v1h-2zM27 23h1v1h-1zM29 23h2v1h-2zM4 24h2v1h-2zM9 24h2v1h-2zM12 24h2v1h-2zM16 24h2v1h-2zM20 24h2v1h-2zM24 24h8v1h-8zM12 25h1v1h-1zM14 25h6v1h-6zM24 25h1v1h-1zM28 25h2v1h-2zM4 26h7v1h-7zM12 26h2v1h-2zM17 26h1v1h-1zM19 26h3v1h-3zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h2v1h-2zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h4v1h-4zM20 27h2v1h-2zM23 27h2v1h-2zM28 27h1v1h-1zM31 27h2v1h-2zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h2v1h-2zM15 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM23 28h7v1h-7zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h1v1h-1zM15 29h1v1h-1zM18 29h3v1h-3zM22 29h1v1h-1zM24 29h2v1h-2zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM13 30h1v1h-1zM16 30h2v1h-2zM19 30h6v1h-6zM27 30h2v1h-2zM30 30h3v1h-3zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM16 31h4v1h-4zM22 31h1v1h-1zM26 31h5v1h-5zM32 31h1v1h-1zM4 32h7v1h-7zM12 32h1v1h-1zM14 32h2v1h-2zM17 32h2v1h-2zM22 32h7v1h-7z" fill="#000"/></svg></div><div><p><b>Avec l'autre téléphone</b>, visez ce carré avec l'appareil photo, puis touchez l'adresse affichée. Ou envoyez-lui le lien :</p>
+ <input id="di-adresse" readonly value="https://alexnitril-hue.github.io/geoscut/" aria-label="Adresse de GeosCut">
  <div class="rang"><button id="di-copier">Copier l'adresse</button><button id="di-envoyer" hidden>Envoyer le lien</button><button id="di-ici" class="principal" hidden>Installer sur ce téléphone</button></div></div></div>
- <div class="deux"><section><h3>Android</h3><ol><li>Ouvrez l'adresse dans <b>Chrome</b>.</li><li>Touchez le menu <b>⋮</b>, puis <b>Ajouter à l'écran d'accueil</b> ou <b>Installer</b>.</li><li>Ouvrez Geoscut une première fois par son icône, avec Internet.</li></ol></section>
- <section><h3>iPhone</h3><ol><li>Ouvrez l'adresse dans <b>Safari</b>.</li><li>Touchez <b>Partager</b> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10H5v11h14V10h-3M12 15V3M8 6.5l4-4 4 4"/></svg>. S'il n'est pas visible, touchez d'abord <b>•••</b>.</li><li>Choisissez <b>Sur l'écran d'accueil</b>, laissez <b>Ouvrir comme app web</b> activé, puis <b>Ajouter</b>.</li><li>Ouvrez Geoscut une première fois par son icône, avec Internet.</li></ol></section></div>
- <p class="info">Ensuite, Geoscut marche aussi sans Internet. Chaque téléphone garde ses propres dessins.</p></div>
+ <div class="deux"><section><h3>Android</h3><ol><li>Ouvrez l'adresse dans <b>Chrome</b>.</li><li>Touchez le menu <b>⋮</b>, puis <b>Ajouter à l'écran d'accueil</b> ou <b>Installer</b>.</li><li>Ouvrez GeosCut une première fois par son icône, avec Internet.</li></ol></section>
+ <section><h3>iPhone</h3><ol><li>Ouvrez l'adresse dans <b>Safari</b>.</li><li>Touchez <b>Partager</b> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10H5v11h14V10h-3M12 15V3M8 6.5l4-4 4 4"/></svg>. S'il n'est pas visible, touchez d'abord <b>•••</b>.</li><li>Choisissez <b>Sur l'écran d'accueil</b>, laissez <b>Ouvrir comme app web</b> activé, puis <b>Ajouter</b>.</li><li>Ouvrez GeosCut une première fois par son icône, avec Internet.</li></ol></section></div>
+ <p class="info">Ensuite, GeosCut marche aussi sans Internet. Chaque téléphone garde ses propres dessins.</p></div>
  <div class="b"><button id="di-fermer" class="principal">Fermer</button></div></dialog>
 <div id="impression"></div>
 <script id="lib-worker" type="text/plain">/**
@@ -1039,7 +1039,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
     });
     // demande au lecteur PDF d'imprimer en taille réelle, sans ajustement à la page
     pdf.catalog.getOrCreateViewerPreferences().setPrintScaling(L.PrintScaling.None);
-    if (joint) await pdf.attach(new TextEncoder().encode(joint), JOINT, { mimeType: 'application/json', description: 'Dessin modifiable dans Geoscut' });
+    if (joint) await pdf.attach(new TextEncoder().encode(joint), JOINT, { mimeType: 'application/json', description: 'Dessin modifiable dans GeosCut' });
     return { octets: await pdf.save({ useObjectStreams: false }), manquants: [...manquants] };
   }
   window.Pdf = { ouvrir, peindre, produire, lireJoint, sansJoint };
@@ -5545,8 +5545,8 @@ void main() {
     if (premier) { deBase = lireReglages(await magasin('readonly', s2 => s2.get('reglages'))); if (deBase) { reprendreAides(); if (!doc.objets.length && !octets) installer(docNeuf(), null, null, 'Mon dessin'); } }
     let e = deBase ? deBase.echelle : doc.echelle, u = deBase ? deBase.unite : doc.unite; const enCoursGarde = premier ? await lireBrouillon() : null;
     let apresMaj = false; try { apresMaj = premier && !!sessionStorage.getItem('geoscut-maj'); sessionStorage.removeItem('geoscut-maj'); } catch (x) { /* stockage refusé */ }
-    if (apresMaj && enCoursGarde) try { await reprendreBrouillon(enCoursGarde); return dire('Geoscut est à jour. Votre dessin est repris.'); } catch (x) { /* la fenêtre ci-dessous le propose encore */ }
-    const r = await fenetre(premier ? 'Bienvenue dans Geoscut' : 'Nouveau dessin', clore => {
+    if (apresMaj && enCoursGarde) try { await reprendreBrouillon(enCoursGarde); return dire('GeosCut est à jour. Votre dessin est repris.'); } catch (x) { /* la fenêtre ci-dessous le propose encore */ }
+    const r = await fenetre(premier ? 'Bienvenue dans GeosCut' : 'Nouveau dessin', clore => {
       const zone = el('div', {}), note = el('p', { className: 'info' });
       const remplir = () => {
         const autre = ![1, 10, 25, 50, 100].includes(e), ch = el('input', { value: autre ? M.ecrireNombre(e) : '', placeholder: 'autre', style: 'width:76px', 'aria-label': 'Autre échelle, 1 sur' });
@@ -5558,7 +5558,7 @@ void main() {
       remplir();
       const carte = (b, s, v, p) => el('button', { type: 'button', className: p ? 'principal' : '', autofocus: !!p, onclick: () => clore(v) }, el('b', { textContent: b }), el('small', { textContent: s }));
       const reprise = enCoursGarde ? [el('div', { className: 'cartes', style: 'margin-bottom:16px' }, carte('Reprendre le dessin en cours', enCoursGarde.nom + ', ' + new Date(enCoursGarde.quand).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }), 'reprendre', true))] : [];
-      const version = premier ? [el('p', { className: 'info', style: 'margin:12px 0 0', textContent: 'Geoscut version ' + $('version').textContent })] : [];
+      const version = premier ? [el('p', { className: 'info', style: 'margin:12px 0 0', textContent: 'GeosCut version ' + $('version').textContent })] : [];
       const cartesFeuilles = ['A4', 'A3', 'A0'], mien = deBase ? deBase.format : 'A4'; if (!cartesFeuilles.includes(mien)) cartesFeuilles.unshift(mien);
       return [...reprise, zone, note, el('h3', { textContent: '3. Sur quoi dessiner ?' }),
         el('div', { className: 'cartes' }, ...cartesFeuilles.map(k => carte(k, 'feuille vierge' + (deBase && k === mien ? ', ' + deBase.orientation : ''), k, k === mien && !enCoursGarde))),
@@ -5596,10 +5596,10 @@ void main() {
   const resumeReglages = r => ['1:' + M.ecrireNombre(r.echelle), M.UNITES[r.unite].nom, r.format + ' ' + r.orientation, 'trait de ' + M.ecrireNombre(r.general.epaisseur) + ' mm ' + M.STRUCTURES[r.general.structure].toLowerCase(), 'hauteur 3D ' + M.ecrireCote(r.general.hauteur, r.unite), r.general.cote ? 'mesures écrites' : 'sans mesures', r.aimant ? 'aimant en marche' : 'aimant coupé'].join(', ');
   async function recevoirReglages(texte) {
     let r = null; try { const j = JSON.parse(texte); r = j.logiciel === 'Geoscut' && lireReglages(j.reglages); } catch (e) { /* message ci-dessous */ }
-    if (!r) throw new Error('Ce fichier ne contient pas de réglages Geoscut.');
+    if (!r) throw new Error('Ce fichier ne contient pas de réglages GeosCut.');
     if (!await garderReglages(r)) throw new Error(REFUS); return appliquerAuVide();
   }
-  const REFUS = 'Ce navigateur refuse de garder les réglages. Vérifiez qu’il n’est pas en navigation privée.', NOM_REGLAGES = 'Reglages Geoscut';
+  const REFUS = 'Ce navigateur refuse de garder les réglages. Vérifiez qu’il n’est pas en navigation privée.', NOM_REGLAGES = 'Reglages GeosCut';
   function partieReglages(remplir, info) { // bas de « Feuille et réglages »
     const B = (t, fn, cls) => el('button', { type: 'button', textContent: t, onclick: garderIci(fn), className: cls || '' }), dit = (t, err, annuler) => remplir({ t, err, annuler });
     function garderIci(fn) { return async () => { try { await fn(); } catch (e) { dit(e.message || String(e), true); } }; }
@@ -5624,7 +5624,7 @@ void main() {
   async function envoyerReglages(r) {
     const texte = JSON.stringify({ logiciel: 'Geoscut', reglages: r }, null, 1), x = new File([texte], NOM_REGLAGES + '.txt', { type: 'text/plain' });
     if (tactile && partageable(x)) return await partagerFichier(x) ? NOM_REGLAGES : false;
-    return enregistrer(async () => texte, NOM_REGLAGES, 'text/plain', '.txt', 'Réglages Geoscut');
+    return enregistrer(async () => texte, NOM_REGLAGES, 'text/plain', '.txt', 'Réglages GeosCut');
   }
 
   /* ---------- Barre d'outils et barre de propriétés ---------- */
@@ -6152,8 +6152,8 @@ void main() {
     return d.objets.every(o => { try { return M.FORMES[o.type] && n(o.id) && d.pages[o.page] && coul(o.style.couleur) && (!o.style.fond || coul(o.style.fond)) && M.STRUCTURES[o.style.structure] && !M.valider(o); } catch (e) { return false; } });
   }
   async function ouvrirProjet(texte, nom) {
-    let j; try { j = JSON.parse(texte); } catch (e) { throw new Error('Fichier non reconnu : choisissez un PDF ou un dessin Geoscut.'); }
-    if (!validerProjet(j.doc)) throw new Error('Ce dessin est abîmé ou ne vient pas de Geoscut.');
+    let j; try { j = JSON.parse(texte); } catch (e) { throw new Error('Fichier non reconnu : choisissez un PDF ou un dessin GeosCut.'); }
+    if (!validerProjet(j.doc)) throw new Error('Ce dessin est abîmé ou ne vient pas de GeosCut.');
     const o = j.pdf ? deB64(j.pdf) : null; installer(j.doc, o, o ? (await Pdf.ouvrir(o)).vue : null, nom);
   }
   async function ouvrirFichier(file) {
@@ -6161,7 +6161,7 @@ void main() {
     if (String.fromCharCode(...u.subarray(0, 1024)).includes('%PDF')) {
       let r = await Pdf.ouvrir(u); const joint = await Pdf.lireJoint(r.vue);
       if (joint) {
-        const c = await fenetre('Dessin Geoscut trouvé', 'Ce PDF a été fait avec Geoscut. « Reprendre le dessin » permet de modifier chaque forme, mais sans les annotations ajoutées depuis dans un autre logiciel. « Dessiner par-dessus » garde le PDF tel quel.', [['Dessiner par-dessus', 'pdf'], ['Reprendre le dessin', 'dessin', true]]);
+        const c = await fenetre('Dessin GeosCut trouvé', 'Ce PDF a été fait avec GeosCut. « Reprendre le dessin » permet de modifier chaque forme, mais sans les annotations ajoutées depuis dans un autre logiciel. « Dessiner par-dessus » garde le PDF tel quel.', [['Dessiner par-dessus', 'pdf'], ['Reprendre le dessin', 'dessin', true]]);
         if (!c) return; if (c === 'dessin') { await ouvrirProjet(joint, nom); return dire('Dessin repris : ' + file.name); }
         u = await Pdf.sansJoint(u); r = await Pdf.ouvrir(u);
       }
@@ -6207,7 +6207,7 @@ void main() {
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); invitation = e; $('di-ici').hidden = false; }); addEventListener('appinstalled', () => { invitation = null; $('di-ici').hidden = true; });
   $('b-installer').onclick = () => { $('di-copier').textContent = 'Copier l’adresse'; $('di').showModal(); $('di').scrollTop = 0; }; $('di-fermer').onclick = () => $('di').close();
   $('di-copier').onclick = async () => { const i = $('di-adresse'); try { await navigator.clipboard.writeText(lienGeoscut); } catch (e) { i.focus(); i.select(); if (!document.execCommand('copy')) return; } $('di-copier').textContent = 'Adresse copiée ✓'; };
-  $('di-envoyer').hidden = !(tactile && navigator.share); $('di-envoyer').onclick = () => navigator.share({ title: 'Geoscut', url: lienGeoscut }).catch(() => {});
+  $('di-envoyer').hidden = !(tactile && navigator.share); $('di-envoyer').onclick = () => navigator.share({ title: 'GeosCut', url: lienGeoscut }).catch(() => {});
   $('di-ici').onclick = async () => { if (!invitation) return; const x = invitation; invitation = null; $('di-ici').hidden = true; x.prompt(); };
   if (tactile && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); // demande au téléphone de ne pas effacer le dessin en cours
   document.addEventListener('gesturestart', e => e.preventDefault()); // iPhone : deux doigts zooment la feuille, pas toute la page
@@ -6237,7 +6237,7 @@ void main() {
   const manuel = () => { if (!$('dm').open) { $('dm').showModal(); $('dm-texte').focus(); } };
   $('b-manuel').onclick = manuel; $('dm-fermer').onclick = () => $('dm').close();
   $('dm-imprimer').onclick = () => {
-    const c = el('div', { className: 'man' }, el('h1', { textContent: 'Geoscut : manuel d’utilisation' })); titres.forEach(x => { const n = x.cloneNode(true); n.removeAttribute('id'); c.append(n); });
+    const c = el('div', { className: 'man' }, el('h1', { textContent: 'GeosCut : manuel d’utilisation' })); titres.forEach(x => { const n = x.cloneNode(true); n.removeAttribute('id'); c.append(n); });
     $('css-page').textContent = '@page{size:A4;margin:15mm}.man section{max-width:none;break-inside:avoid}'; $('impression').replaceChildren(c); $('dm').close(); window.print();
   };
   addEventListener('keydown', e => { if (e.key === 'F1') { e.preventDefault(); if (!$('d3').open) manuel(); } });

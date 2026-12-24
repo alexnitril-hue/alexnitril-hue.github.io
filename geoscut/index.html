@@ -184,7 +184,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" hidden>Partager</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">12</span></small></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">13</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
@@ -213,7 +213,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 12)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 13)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -294,9 +294,9 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 </section>
 
 <section id="m-reglages"><h3>11. Garder vos réglages de base</h3>
-<ol><li>Réglez GeosCut comme vous l'aimez : échelle, unité, feuille, couleur, épaisseur, trait, mesures, hauteur 3D, aimant, quadrillage.</li><li>Ouvrez <b>Feuille et réglages</b> (sur le téléphone : <b>Menu</b>, puis <b>Feuille et réglages</b>).</li><li>Cliquez sur <b>Enregistrer comme réglages de base</b>.</li></ol>
+<ol><li>Réglez GeosCut comme vous l'aimez : échelle, unité, feuille, couleur, épaisseur, trait, mesures, hauteur 3D, aimant, quadrillage.</li><li>Ouvrez <b>Feuille et réglages</b> (sur le téléphone : <b>Menu</b>, puis <b>Feuille et réglages</b>).</li><li>Cliquez sur <b>Sauvegarder</b>.</li></ol>
 <p>Ils reviennent à chaque ouverture et pour chaque nouveau dessin. Un dessin déjà enregistré garde ses propres réglages. <b>Réglages d'origine</b> remet GeosCut comme au premier jour.</p>
-<p><b>Autre PC ou téléphone</b> : les réglages restent sur l'appareil où vous les enregistrez. Pour les transporter, ouvrez « Passer ces réglages à un autre appareil », cliquez sur <b>Envoyer</b>, puis sur l'autre appareil <b>Recevoir</b> et choisissez le fichier « Reglages GeosCut ». Gardez ce fichier : il sert aussi si le navigateur efface ses données.</p>
+<p><b>Autre PC ou téléphone</b> : les réglages restent sur l'appareil où vous les sauvegardez. Pour les transporter, ouvrez « Passer ces réglages à un autre appareil », cliquez sur <b>Envoyer</b>, puis sur l'autre appareil <b>Recevoir</b> et choisissez le fichier « Reglages GeosCut ». Gardez ce fichier : il sert aussi si le navigateur efface ses données.</p>
 </section>
 
 <section id="m-pdf"><h3>12. Dessiner sur un PDF</h3>
@@ -5624,7 +5624,7 @@ void main() {
   function partieReglages(remplir, info) { // bas de « Feuille et réglages »
     const B = (t, fn, cls) => el('button', { type: 'button', textContent: t, onclick: garderIci(fn), className: cls || '' }), dit = (t, err, annuler) => remplir({ t, err, annuler });
     function garderIci(fn) { return async () => { try { await fn(); } catch (e) { dit(e.message || String(e), true); } }; }
-    const note = el('p', { className: 'info', id: 'note-reglages', textContent: info ? info.t : deBase ? 'Enregistrés : ' + resumeReglages(deBase) + '.' : 'Choisissez vos réglages, puis enregistrez-les : échelle, unité, feuille, couleur, trait, mesures, hauteur 3D et aimant seront repris à chaque ouverture et pour chaque nouveau dessin.' });
+    const note = el('p', { className: 'info', id: 'note-reglages', textContent: info ? info.t : deBase ? 'Sauvegardés : ' + resumeReglages(deBase) + '.' : 'Choisissez vos réglages, puis « Sauvegarder » : échelle, unité, feuille, couleur, trait, mesures, hauteur 3D et aimant seront repris à chaque ouverture et pour chaque nouveau dessin.' });
     note.setAttribute('role', 'status'); if (info) note.classList.add(info.err ? 'err' : 'bon'); if (info && info.annuler) note.append(' ', B('Annuler', info.annuler));
     const recevoir = el('input', { type: 'file', accept: '.txt,.geoscut,text/plain', hidden: true, id: 'fichier-reglages' });
     recevoir.onchange = garderIci(async () => { const x = recevoir.files[0]; if (x) dit(await recevoirReglages(await x.text()) ? 'Réglages reçus et repris sur cette feuille.' : 'Réglages reçus. Ils serviront au prochain nouveau dessin ; celui-ci garde les siens.'); });
@@ -5640,7 +5640,7 @@ void main() {
   }
   async function enregistrerReglages(remplir) {
     const r = reglagesActuels(); if (!r) return remplir({ t: 'Un réglage est incorrect : vérifiez les valeurs ci-dessus.', err: true });
-    remplir(await garderReglages(r) ? { t: 'Réglages enregistrés ✓ ' + resumeReglages(r) + '.' } : { t: REFUS, err: true });
+    remplir(await garderReglages(r) ? { t: 'Réglages sauvegardés ✓ ' + resumeReglages(r) + '.' } : { t: REFUS, err: true });
   }
   async function envoyerReglages(r) {
     const texte = JSON.stringify({ logiciel: 'Geoscut', reglages: r }, null, 1), x = new File([texte], NOM_REGLAGES + '.txt', { type: 'text/plain' });
@@ -5933,7 +5933,7 @@ void main() {
           rangee('Hauteur 3D', champNombre(() => M.depuisMm(f.hauteur, doc.unite), v => { const h = M.enMm(v, doc.unite); if (h >= 0) f.hauteur = h; }, undefined, () => {}), uni(M.UNITES[doc.unite].nom)), ...partieReglages(remplir, info));
         z.replaceChildren(...L); if (info) $('note-reglages').scrollIntoView({ block: 'nearest' });
       }; remplir(); return z;
-    }, [['Enregistrer comme réglages de base', () => enregistrerReglages(remplir)], ['Fermer', true, true]]); tout();
+    }, [['Sauvegarder', () => enregistrerReglages(remplir)], ['Fermer', true, true]]); tout();
   };
 
   /* ---------- Rendu ---------- */

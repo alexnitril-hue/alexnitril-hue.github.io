@@ -1,7 +1,7 @@
 /* Garde Geoscut sur le téléphone pour l'ouvrir sans Internet. Aucun dessin ne passe par ici.
    Les fichiers sont rangés dans IndexedDB et non dans « caches » : d'autres applications publiées
    à la même adresse effacent tous les caches qui ne sont pas les leurs. */
-const V = 'a2c9f07c3ac4/', FICHIERS = ['./', 'manifest.json', 'icone-192.png', 'icone-512.png'];
+const V = '8d65a038794d/', FICHIERS = ['./', 'manifest.json', 'icone-192.png', 'icone-512.png'];
 const attendre = r => new Promise((ok, non) => { r.onsuccess = () => ok(r.result); r.onerror = () => non(r.error); });
 const base = () => { const r = indexedDB.open('geoscut-hors-ligne', 1); r.onupgradeneeded = () => r.result.createObjectStore('fichiers'); return attendre(r); };
 async function ecrire(fn) {

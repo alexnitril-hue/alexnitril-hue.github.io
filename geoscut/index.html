@@ -29,6 +29,8 @@ input.faux{border-color:var(--rouge);background:#fdeeed}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;display:block;flex:none}
 .barre{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:var(--barre);border-bottom:1px solid var(--trait);padding:5px 10px}
 .barre>div{display:flex;gap:5px;align-items:center}
+#b-manuel{margin-left:auto}
+#dq h2{display:flex;align-items:center;gap:10px}#dq h2 button{margin-left:auto;font-size:15px;min-height:36px;border-color:#fff}
 .barre select{width:auto}.barre .t{color:var(--doux)}
 #outils{gap:4px}#proprietes .u:not(:first-child),#proprietes .case{margin-left:14px!important}
 #outils button{background:none;border-color:transparent;padding:4px 0 2px;width:74px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:1px}
@@ -121,8 +123,8 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
  input,select,textarea{font-size:16px}
  .barre{flex-wrap:nowrap;padding:5px 8px;gap:8px}
  #fichiers{position:relative;z-index:5;padding-top:max(5px,env(safe-area-inset-top))}
- #fichiers button{min-height:40px}#fichiers button span,#fichiers .t{display:none}#fichiers select{height:40px;padding:4px}
- #fichiers>div:not(.menu){margin-left:auto}#fichiers>div:not(.menu)~div:not(.menu){margin-left:0}
+ #fichiers button{min-height:40px}#fichiers div button span,#fichiers .t{display:none}#fichiers select{height:40px;padding:4px}
+ #fichiers{gap:5px;padding-inline:6px}#fichiers>button{padding:5px 8px;flex:none}#fichiers>div:not(.menu){gap:3px}#b-annuler,#b-retablir{padding:5px 0;width:34px}#fichiers select{appearance:none;text-align:center;width:44px}#fichiers #echelle{width:58px}
  #b-menu{display:block;font-weight:600}#b-phrase{display:inline-block}
  #fichiers .menu{display:none}
  #fichiers.ouvert .menu{display:grid;position:absolute;left:8px;width:min(270px,80vw);background:#fff;padding:6px 8px;gap:5px;border:1px solid #9aa7b4;top:calc(100% - 2px);border-radius:0 0 8px 8px;box-shadow:0 10px 24px #0004}
@@ -150,6 +152,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 }
 @media (max-height:520px) and (pointer:coarse){#centre{flex-direction:row}#boite{width:300px;max-height:none;border-width:0 0 0 1px;overflow:auto}#boite.replie{width:120px}
  #outils button{width:46px;height:36px;font-size:0;padding:4px 0}#fichiers button{min-height:34px}#fichiers{padding-block:3px}#proprietes{padding-block:2px}.pastille{width:28px;height:28px}#aide{padding:1px 10px}#titre{min-height:32px}#pied{padding:4px 10px}body:not(.pages) #etat{display:none}}
+@media (max-width:349px){#b-menu span{display:none}}
 @media print{
  html,body{height:auto;overflow:visible;background:#fff;display:block}
  body>:not(#impression){display:none!important}
@@ -163,11 +166,12 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 </head>
 <body>
 <div class="barre" id="fichiers">
- <button id="b-menu" aria-expanded="false">☰ Menu</button>
+ <button id="b-menu" aria-expanded="false">☰<span> Menu</span></button>
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" hidden>Partager</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-manuel" title="F1">Manuel</button></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button></div>
+ <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
 <div class="barre" id="proprietes" role="toolbar" aria-label="Couleur et trait"></div>
@@ -208,7 +212,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 
 <section id="m-ecran"><h3>2. L'écran</h3>
 <svg viewBox="0 0 520 250" role="img" aria-label="Schéma de l'écran de Geoscut"><g stroke="#9aa7b4" fill="#f3f5f7"><path d="M5 5H515V33H5zM5 33H515V65H5zM5 65H515V93H5zM5 193H515V219H5zM5 219H515V245H5z"/><path d="M5 93H515V193H5z" fill="#cfd6dd"/><path d="M35 101H345V193H35z" fill="#fff"/><path d="M365 101H505V185H365z" fill="#fff"/></g><g font-size="13" fill="#1c2733"><text x="15" y="24">A. Fichiers, échelle, unité, réglages, 3D, manuel</text><text x="15" y="54">B. Outils : Sélectionner, Trait, Flèche, Cercle…</text><text x="15" y="84">C. Couleur, épaisseur, sorte de trait</text><text x="130" y="150">D. Votre feuille</text><text x="378" y="130">E. Boîte :</text><text x="378" y="150">les mesures</text><text x="378" y="170">exactes</text><text x="15" y="211">F. Ce qu'il faut faire, et la commande écrite</text><text x="15" y="237">G. Pages et zoom</text></g></svg>
-<p>La ligne <b>F</b> vous dit toujours quoi faire ensuite. La boîte <b>E</b> se déplace en la tirant par son titre, et se replie avec le bouton « – ».</p>
+<p>La ligne <b>F</b> vous dit toujours quoi faire ensuite. La boîte <b>E</b> se déplace en la tirant par son titre, et se replie avec le bouton « – ». Le bouton bleu <b>Manuel</b>, en haut à droite, rouvre ces explications à tout moment.</p>
 </section>
 
 <section id="m-souris"><h3>3. Tracer à la souris ou au doigt</h3>
@@ -286,7 +290,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 </section>
 
 <section id="m-mobile"><h3>15. Sur le téléphone</h3>
-<ul><li><b>Un doigt</b> trace. <b>Deux doigts</b> zooment et déplacent la feuille.</li><li>Avec <b>Sélectionner</b>, un doigt posé sur un endroit vide déplace aussi la feuille.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Enregistrer, Partager, Imprimer, 3D et ce manuel.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
+<ul><li><b>Un doigt</b> trace. <b>Deux doigts</b> zooment et déplacent la feuille.</li><li>Avec <b>Sélectionner</b>, un doigt posé sur un endroit vide déplace aussi la feuille.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Enregistrer, Partager, Imprimer et la 3D. Le bouton bleu <b>Manuel</b> est toujours en haut à droite.</li><li>Les mises à jour arrivent seules : avec Internet, fermez Geoscut puis rouvrez-le.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
 </section>
 
 <section id="m-clavier"><h3>16. Raccourcis du clavier</h3>
@@ -5450,9 +5454,9 @@ void main() {
     if (f.type === 'texte') return dire('Écrivez le texte dans la boîte, puis cliquez sur la page à l’endroit voulu.');
     dire(tactile ? 'Glissez le doigt pour tracer, ou donnez la mesure puis « Tracer ».' : 'Glissez la souris sur la page pour tracer. Pour une mesure exacte, remplissez la boîte puis « Tracer ».');
   }
-  function fenetre(titre, contenu, boutons) {
+  function fenetre(titre, contenu, boutons, aide) {
     return new Promise(ok => {
-      const d = $('dq'); let rep = null; $('dq-t').textContent = titre;
+      const d = $('dq'); let rep = null; $('dq-t').textContent = titre; if (aide) $('dq-t').append(el('button', { type: 'button', id: 'dq-manuel', className: 'principal', textContent: 'Manuel', title: 'Manuel d’utilisation (F1)', onclick: () => $('b-manuel').click() }));
       const clore = v => { rep = v; d.close(); }, c = typeof contenu === 'function' ? contenu(clore) : contenu;
       $('dq-c').replaceChildren(...(typeof c === 'string' ? [el('p', { style: 'margin:0', textContent: c })] : [].concat(c)));
       $('dq-b').replaceChildren(...boutons.map(([t, v, p]) => el('button', { textContent: t, className: p ? 'principal' : '', onclick: () => clore(v) })));
@@ -5483,7 +5487,7 @@ void main() {
       return [...reprise, zone, note, el('h3', { textContent: '3. Sur quoi dessiner ?' }),
         el('div', { className: 'cartes' }, carte('A4', 'feuille vierge', 'A4', !enCoursGarde), carte('A3', 'feuille vierge', 'A3'), carte('A0', 'feuille vierge', 'A0')),
         el('div', { className: 'cartes', style: 'margin-top:8px' }, carte('Ouvrir un PDF', 'pour dessiner dessus, ou reprendre un dessin', 'ouvrir'))];
-    }, premier ? [] : [['Annuler', null]]);
+    }, premier ? [] : [['Annuler', null]], true);
     if (r === null && !premier) return;
     if (r === 'reprendre') { try { await reprendreBrouillon(enCoursGarde); } catch (x) { dire('Ce dessin en cours n’a pas pu être repris.', true); } return; }
     if (r === 'ouvrir') { reglageOuverture = [e, u]; $('fichier').click(); return; }
@@ -5957,7 +5961,14 @@ void main() {
     const c = el('div', { className: 'man' }, el('h1', { textContent: 'Geoscut : manuel d’utilisation' })); titres.forEach(x => { const n = x.cloneNode(true); n.removeAttribute('id'); c.append(n); });
     $('css-page').textContent = '@page{size:A4;margin:15mm}.man section{max-width:none;break-inside:avoid}'; $('impression').replaceChildren(c); $('dm').close(); window.print();
   };
-  addEventListener('keydown', e => { if (e.key === 'F1') { e.preventDefault(); if (!document.querySelector('dialog[open]')) manuel(); } });
+  addEventListener('keydown', e => { if (e.key === 'F1') { e.preventDefault(); if (!$('d3').open) manuel(); } });
+
+  /* Téléphone : une nouvelle version vient d'arriver */
+  const sw = navigator.serviceWorker;
+  if (sw && sw.controller) sw.addEventListener('controllerchange', () => {
+    if ($('dq').open && !$('dm').open && !doc.objets.length) location.reload();
+    else dire('Nouvelle version de Geoscut prête : elle s’affichera à la prochaine ouverture.');
+  });
 
   let tire = null; const bt = $('boite');
   $('titre').addEventListener('pointerdown', e => { if (e.target.closest('button') || petit.matches) return; const r = bt.getBoundingClientRect(); tire = { x: e.clientX - r.left, y: e.clientY - r.top }; $('titre').setPointerCapture(e.pointerId); });

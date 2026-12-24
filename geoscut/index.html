@@ -181,7 +181,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" hidden>Partager</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer Geoscut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">Geoscut version <span id="version">8</span></small></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer Geoscut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">Geoscut version <span id="version">9</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
@@ -210,7 +210,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 8)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 9)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -256,18 +256,21 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 <tr><td><span data-icone="ligne"></span> Trait</td><td>Longueur et direction</td></tr>
 <tr><td><span data-icone="fleche"></span> Flèche</td><td>Longueur et direction ; pointe à un bout ou aux deux</td></tr>
 <tr><td><span data-icone="brisee"></span> Ligne brisée</td><td>Longueur et direction de chaque segment</td></tr>
-<tr><td><span data-icone="carre"></span> Carré</td><td>Côté</td></tr>
-<tr><td><span data-icone="rectangle"></span> Rectangle</td><td>Longueur et largeur</td></tr>
-<tr><td><span data-icone="triangle"></span> Triangle</td><td>3 côtés égaux, 2 côtés égaux, angle droit ou 3 côtés libres</td></tr>
+<tr><td><span data-icone="carre"></span> Carré</td><td>Côté et angle</td></tr>
+<tr><td><span data-icone="rectangle"></span> Rectangle</td><td>Longueur, largeur et angle</td></tr>
+<tr><td><span data-icone="triangle"></span> Triangle</td><td>3 côtés égaux, 2 côtés égaux, angle droit ou 3 côtés libres ; et l'angle</td></tr>
 <tr><td><span data-icone="cercle"></span> Cercle</td><td>Diamètre ou rayon</td></tr>
-<tr><td><span data-icone="ovale"></span> Ovale</td><td>Longueur et largeur ; bouts arrondis, côtés droits</td></tr>
-<tr><td><span data-icone="ellipse"></span> Ellipse</td><td>Longueur et largeur ; courbe continue</td></tr>
-<tr><td><span data-icone="texte"></span> Texte</td><td>Le texte et sa taille en mm</td></tr></table>
+<tr><td><span data-icone="ovale"></span> Ovale</td><td>Longueur, largeur et angle ; bouts arrondis, côtés droits</td></tr>
+<tr><td><span data-icone="ellipse"></span> Ellipse</td><td>Longueur, largeur et angle ; courbe continue</td></tr>
+<tr><td><span data-icone="texte"></span> Texte</td><td>Le texte, sa taille en mm et son angle</td></tr></table>
+<h4>Orienter une forme</h4>
+<svg viewBox="0 0 520 150" role="img" aria-label="Un rectangle à plat avec le rond bleu au-dessus, puis le même rectangle penché de 30 degrés"><g fill="none" stroke="#1c2733" stroke-width="3"><path d="M60 70H180V130H60z"/><path transform="rotate(-30 390 85)" d="M330 55H450V115H330z"/></g><path d="M120 62V38" stroke="#0b5cad" stroke-width="2"/><circle cx="120" cy="26" r="12" fill="#0b5cad"/><path d="M225 90H275M264 80l11 10-11 10" fill="none" stroke="#0b5cad" stroke-width="3"/><g font-size="14" fill="#1c2733"><text x="142" y="31">Rond bleu : tourner</text><text x="462" y="90">30°</text></g></svg>
+<ul><li><b>Avant de tracer</b> : choisissez une flèche dans la boîte, ou écrivez l'<b>angle</b>, par exemple <b>30</b>. Tracez ensuite à la souris ou avec <b>Tracer</b>. L'angle reste pour les formes suivantes ; il revient à 0 quand vous choisissez un outil en haut.</li><li><b>Forme déjà tracée</b> : cliquez dessus, puis changez l'angle ou glissez le <b>rond bleu</b>.</li><li>0 : à plat. 30 : penché vers la gauche. -30 : penché vers la droite.</li><li>Une forme libre tourne sur place. Une forme accrochée à une autre tourne autour du rond qui les relie.</li></ul>
 </section>
 
 <section id="m-corriger"><h3>7. Corriger, déplacer, copier, supprimer</h3>
 <ol><li>Cliquez sur le bord de la forme (ou prenez d'abord <span data-icone="selection"></span> <b>Sélectionner</b>). Elle devient bleue.</li><li>Changez une mesure ou une couleur : la forme se corrige aussitôt, et celles accrochées à sa suite suivent.</li><li>Cliquez sur <b>Terminé</b>.</li></ol>
-<ul><li><b>Déplacer</b> : glissez la forme choisie.</li><li><b>Copier</b>, <b>Supprimer</b>, <b>tourner de 90°</b> : boutons en bas de la boîte.</li><li>Une erreur ? <b>Annuler</b>, en haut, revient en arrière autant de fois que nécessaire.</li><li>Forme difficile à attraper ? Choisissez-la dans la liste « Formes tracées ».</li></ul>
+<ul><li><b>Déplacer</b> : glissez la forme choisie.</li><li><b>Tourner</b> : glissez le rond bleu, ou écrivez l'angle dans la boîte.</li><li><b>Copier</b>, <b>Supprimer</b>, <b>tourner de 90°</b> : boutons en bas de la boîte.</li><li>Une erreur ? <b>Annuler</b>, en haut, revient en arrière autant de fois que nécessaire.</li><li>Forme difficile à attraper ? Choisissez-la dans la liste « Formes tracées ».</li></ul>
 </section>
 
 <section id="m-figer"><h3>8. Déplacer ou tourner tout le dessin</h3>
@@ -294,7 +297,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 
 <section id="m-phrases"><h3>12. Écrire une commande</h3>
 <p>Dans la case « Ou écrivez », tapez une phrase puis Entrée :</p>
-<ul class="phrases"><li>trait de 10 cm vers la droite</li><li>trait discontinu de 8 cm à 30° vers le haut à droite</li><li>cercle rouge de diamètre 20 cm</li><li>rectangle 4 m x 3 m</li><li>ligne brisée 10 cm à droite puis 5 cm vers le haut puis 3 cm à gauche</li><li>triangle rectangle 30 cm sur 40 cm</li><li>texte "Cuisine"</li></ul>
+<ul class="phrases"><li>trait de 10 cm vers la droite</li><li>trait discontinu de 8 cm à 30° vers le haut à droite</li><li>cercle rouge de diamètre 20 cm</li><li>rectangle 4 m x 3 m</li><li>carré de 5 cm à 30°</li><li>ligne brisée 10 cm à droite puis 5 cm vers le haut puis 3 cm à gauche</li><li>triangle rectangle 30 cm sur 40 cm</li><li>texte "Cuisine"</li></ul>
 </section>
 
 <section id="m-enregistrer"><h3>13. Enregistrer, reprendre, imprimer</h3>
@@ -767,12 +770,14 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
     for (const m of [1, 2, 5, 10]) if (m * b >= echelle - 1e-9) return m * b;
   }
   /* Forme obtenue en glissant de A vers B (mm papier). exact : B est un point de raccord, on ne l'arrondit pas */
-  function depuisGlisse(type, p, A, B, echelle, exact, droit) { // droit (touche Maj) : angles de 45°, formes régulières
+  function depuisGlisse(type, p, A, B, echelle, exact, droit, angle) { // droit (touche Maj) : angles de 45°, formes régulières ; angle : inclinaison donnée à la forme (jamais au trait, qui suit la souris)
     const q = JSON.parse(JSON.stringify(p)), pas = pasSouris(echelle);
     const rond = v => exact ? Math.abs(v) * echelle : Math.max(pas, Math.round(Math.abs(v) * echelle / pas) * pas);
-    let dx = B.x - A.x, dy = B.y - A.y;
+    const pen = ['carre', 'rectangle', 'triangle', 'ovale', 'ellipse'].includes(type) ? normAngle(angle || 0) : 0;
+    let { x: dx, y: dy } = pen ? tourner({ x: B.x - A.x, y: B.y - A.y }, -pen) : { x: B.x - A.x, y: B.y - A.y }; // longueurs mesurées le long des côtés
+    const decaler = (x, y) => { const v = pen ? tourner({ x, y }, pen) : { x, y }; res.pos = { x: A.x + v.x, y: A.y + v.y }; };
     if (droit && ['rectangle', 'ovale', 'ellipse'].includes(type)) { const m = Math.max(Math.abs(dx), Math.abs(dy)); dx = dx < 0 ? -m : m; dy = dy < 0 ? -m : m; }
-    const d = Math.hypot(dx, dy), res = { p: q, angle: 0, ancre: ANCRE_DEFAUT[type], pos: { x: A.x, y: A.y } };
+    const d = Math.hypot(dx, dy), res = { p: q, angle: pen, ancre: ANCRE_DEFAUT[type], pos: { x: A.x, y: A.y } };
     if (type === 'ligne' || type === 'fleche') {
       let a = normAngle(Math.atan2(dy, dx) * 180 / Math.PI);
       if (!exact) { const s = Math.round(a / 15) * 15; a = normAngle(Math.abs(a - s) <= 4 ? s : Math.round(a)); }
@@ -784,15 +789,29 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
       res.ancre = (dy < 0 ? 'h' : 'b') + (dx < 0 ? 'd' : 'g');
     } else if (type === 'ovale' || type === 'ellipse') {
       q.l = rond(dx); q.h = rond(dy);
-      res.pos = { x: A.x + (dx < 0 ? -1 : 1) * q.l / echelle / 2, y: A.y + (dy < 0 ? -1 : 1) * q.h / echelle / 2 };
+      decaler((dx < 0 ? -1 : 1) * q.l / echelle / 2, (dy < 0 ? -1 : 1) * q.h / echelle / 2);
     } else if (type === 'triangle') {
       const a = rond(dx), k = a / q.a;
       q.a = a; q.b *= k; q.c *= k; if (q.genre === 'isocele' || q.genre === 'rectangle') q.h = rond(dy); else q.h *= k;
       if (dx < 0) res.ancre = 'B';
-      if (dy < 0) { const h = sommetsTriangle(q)[2].y; res.pos.y -= h / echelle; }
+      if (dy < 0) { const h = sommetsTriangle(q)[2].y; decaler(0, -h / echelle); }
     }
     return res;
   }
+  /* Point fixe quand on oriente une forme déjà tracée : le début d'un trait, sinon le rond qui touche une autre forme, sinon le centre */
+  function pivot(o, objets, echelle) {
+    if (['ligne', 'fleche', 'brisee', 'cercle'].includes(o.type)) return { x: o.pos.x, y: o.pos.y };
+    const pres = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) < 1e-6, P = pointsRaccord(o, echelle), rang = objets.findIndex(q => q.id === o.id);
+    P.sort((a, b) => pres(b, o.pos) - pres(a, o.pos)); // l'accroche d'abord
+    const autres = [];
+    objets.forEach((q, i) => { if (q.id !== o.id && q.page === o.page && !(i > rang && P.some(x => pres(x, q.pos)))) autres.push(...pointsRaccord(q, echelle)); }); // celles qui partent de cette forme la suivent
+    const c = P.find(x => autres.some(y => pres(x, y))) || P.find(x => x.nom === 'centre');
+    if (c) return { x: c.x, y: c.y };
+    const b = emprise([o], echelle); return { x: b.cx, y: b.cy };
+  }
+  /* Position de l'accroche une fois la forme orientée à l'angle donné autour de P */
+  function orienter(o, angle, P) { const r = tourner({ x: o.pos.x - P.x, y: o.pos.y - P.y }, angle - o.angle); return { x: P.x + r.x, y: P.y + r.y }; }
+
   /* Les formes accrochées à une forme modifiée suivent son nouveau point de raccord */
   function entrainer(objets, ancien, nouveau, echelle, vus) {
     vus = vus || new Set([nouveau.id]);
@@ -888,7 +907,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
   }
 
   return { UNITES, FORMATS, STRUCTURES, FORMES, DIRECTIONS, COULEURS, ANCRE_DEFAUT, SORTIE_DEFAUT, angleDirection, directionAngle, normAngle, tourner, enMm, depuisMm,
-    lireNombre, ecrireNombre, ecrireCote, pointsLocaux, pointsRaccord, contour, estFerme, motif, elements, elementsPage, aplatir, emprise, changerEchelle, pivoter, valider, lirePhrase, pasSouris, depuisGlisse, entrainer };
+    lireNombre, ecrireNombre, ecrireCote, pointsLocaux, pointsRaccord, contour, estFerme, motif, elements, elementsPage, aplatir, emprise, changerEchelle, pivoter, valider, lirePhrase, pasSouris, depuisGlisse, pivot, orienter, entrainer };
 });
 </script>
 <script>/* PDF : lecture (pdf.js), écriture à l'échelle exacte (pdf-lib). */
@@ -5431,6 +5450,7 @@ void main() {
   let selection = false; // outil « Sélectionner » actif
   let aimante = true, survol = null; // aimant des ronds ; survol : rond où la souris va accrocher
   let fige = false, bloc = null; // « Tout figer » : les formes de la page bougent ensemble autour de bloc (centre, mm papier)
+  const PENCHEES = ['carre', 'rectangle', 'triangle', 'ovale', 'ellipse', 'texte']; // formes que l'on oriente avec les flèches et l'angle
   const parBloc = { a: 90, l: 100, dir: 'droite', oblique: 45 }; // valeurs de la boîte « Dessin figé »
   let fantome = true, enCours = false, glisse = null, clics = false, plus = false, listeOuverte = false;
   // crayon : ce que montrent la boîte et la barre de propriétés (cotes en mm réels)
@@ -5485,7 +5505,7 @@ void main() {
   function dire(t, err, action) { const m = $('message'); m.className = err ? 'err' : ''; m.replaceChildren((t || '').replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»')); if (action) m.append(el('button', { type: 'button', textContent: action[0], onclick: action[1] })); }
   function guider() {
     if (fige) return dire(tactile ? 'Glissez le dessin pour le déplacer, ou le rond bleu pour le tourner.' : 'Glissez le dessin pour le déplacer, ou le rond bleu pour le tourner. Pour une valeur exacte, utilisez la boîte.');
-    if (sel) return dire('Changez les valeurs dans la boîte : la forme se corrige aussitôt. Glissez-la pour la déplacer.');
+    if (sel) return dire('Changez les valeurs dans la boîte : la forme se corrige aussitôt. Glissez-la pour la déplacer' + (f.type === 'cercle' ? '.' : ', ou le rond bleu pour la tourner.'));
     if (selection) return dire('Cliquez sur une forme pour la corriger, glissez-la pour la déplacer.');
     if (f.type === 'brisee') return dire(clics ? 'Cliquez chaque angle. Double-cliquez au dernier point pour finir.' : 'Cliquez le premier point sur la page, puis chaque angle.');
     if (f.type === 'texte') return dire('Écrivez le texte dans la boîte, puis cliquez sur la page à l’endroit voulu.');
@@ -5557,15 +5577,25 @@ void main() {
   }
   function outilSelection() { finCorrection(); finBrisee(); selection = true; fige = false; tout(); guider(); }
   function choisirForme(k) {
-    finCorrection(); finBrisee(); selection = fige = false; f.type = k; f.ancre = M.ANCRE_DEFAUT[k]; f.sortie = M.SORTIE_DEFAUT[k]; fantome = true; if (!['ligne', 'fleche'].includes(k)) poserAngle(0); // la direction du dernier trait ne penche pas la forme suivante
+    finCorrection(); finBrisee(); const T = ['ligne', 'fleche']; if (!T.includes(k) || !T.includes(f.type)) { poserAngle(0); f.oblique = 45; } // la direction du dernier trait ne penche pas la forme suivante, ni l'inverse
+    selection = fige = false; f.type = k; f.ancre = M.ANCRE_DEFAUT[k]; f.sortie = M.SORTIE_DEFAUT[k]; fantome = true;
     tout(); guider(); const c = document.querySelector('#corps [data-k=principal]'); if (c && !tactile) c.focus({ preventScroll: true });
   }
 
   /* ---------- Boîte de dialogue : mesures exactes ---------- */
+  function pave(dir, poser) {
+    const pav = ['hg', 'haut', 'hd', 'gauche', null, 'droite', 'bg', 'bas', 'bd'], tour = { droite: 0, bd: 45, bas: 90, bg: 135, gauche: 180, hg: 225, haut: 270, hd: 315 };
+    return el('div', { className: 'pad' }, ...pav.map(d => d ? bouton('dir' + d, `<svg class="i" viewBox="0 0 24 24"><g transform="rotate(${tour[d]} 12 12)"><path d="M3 12H20M13 5l7 7-7 7"/></g></svg>`, VERS[d], dir === d, () => poser(d)) : el('span', {})));
+  }
+  function orientation() { // les formes : mêmes flèches que le trait, et l'angle toujours visible
+    const p = pave(f.dir, d => { donnerAngle(M.angleDirection(d, f.oblique > 0 && f.oblique < 90 ? f.oblique : 45)); panneau(); saisi(); });
+    const a = champNombre(() => f.angle, v => { donnerAngle(v); p.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(isFinite(v) && b.dataset.k === 'dir' + f.dir))); }, 3);
+    a.dataset.k = 'angle'; a.setAttribute('aria-label', 'Angle en degrés'); a.title = '0 : à plat. 30 : penché de 30° vers la gauche. -30 : vers la droite.';
+    return el('div', { className: 'dir' }, p, el('div', {}, el('p', { textContent: 'Angle' }), el('span', { style: 'display:flex;gap:6px;align-items:center' }, a, uni('°'))));
+  }
   function directions(etat, fn) { // pavé de 8 directions + angle libre
     const pose = d => { etat.dir = d; if (OBLIQUES.includes(d) && !(etat.a > 0 && etat.a < 90)) etat.a = 45; fn(true); };
-    const pav = ['hg', 'haut', 'hd', 'gauche', null, 'droite', 'bg', 'bas', 'bd'], tour = { droite: 0, bd: 45, bas: 90, bg: 135, gauche: 180, hg: 225, haut: 270, hd: 315 };
-    const p = el('div', { className: 'pad' }, ...pav.map(d => d ? bouton('dir' + d, `<svg class="i" viewBox="0 0 24 24"><g transform="rotate(${tour[d]} 12 12)"><path d="M3 12H20M13 5l7 7-7 7"/></g></svg>`, VERS[d], etat.dir === d, () => pose(d)) : el('span', {})));
+    const p = pave(etat.dir, pose);
     const zone = el('div', {}, el('p', { textContent: VERS[etat.dir] }));
     if (OBLIQUES.includes(etat.dir)) { const a = champNombre(() => etat.a, v => { etat.a = v; fn(false); }, 3, () => {}); a.setAttribute('aria-label', 'Angle en degrés'); a.dataset.k = 'angle'; zone.append(el('span', { style: 'display:flex;gap:6px;align-items:center' }, a, uni('°'))); }
     return el('div', { className: 'dir' }, p, zone);
@@ -5599,6 +5629,7 @@ void main() {
         const a = el('textarea', { rows: 3, value: p.texte, placeholder: 'Votre texte', 'aria-label': 'Texte', style: 'margin-bottom:9px' }); a.dataset.k = 'principal'; a.oninput = () => { p.texte = a.value; saisi(); };
         L.push(a, rangee('Taille', champNombre(() => p.taille, v => { p.taille = v; }), uni('mm')));
       }
+      if (PENCHEES.includes(t)) L.push(orientation());
       if (t === 'brisee') {
         p.segments.forEach((s, i) => {
           const e = M.directionAngle(s.a), lg = longueur(s, 'l'), maj = () => { s.a = M.normAngle(M.angleDirection(e.dir, e.a)); }, obl = OBLIQUES.includes(e.dir);
@@ -5613,7 +5644,7 @@ void main() {
       /* le reste, replié */
       const X = [], b = brouillon(), pts = M.pointsLocaux(b), noms = {}; pts.forEach(q => { noms[q.nom] = q.titre; });
       if (!noms[f.ancre]) f.ancre = M.ANCRE_DEFAUT[t]; if (!noms[f.sortie]) f.sortie = M.SORTIE_DEFAUT[t];
-      if (!['ligne', 'fleche', 'cercle'].includes(t)) X.push(rangee('Inclinaison', champNombre(() => f.angle, v => { poserAngle(v); }, 3), uni('°')));
+      if (t === 'brisee') X.push(rangee('Inclinaison', champNombre(() => f.angle, v => { poserAngle(v); }, 3), uni('°')));
       if (t !== 'texte') X.push(caseA('Écrire la mesure', f.cote, v => { f.cote = v; saisi(); }), rangee('Épaisseur', champNombre(() => f.style.epaisseur, v => { f.style.epaisseur = v; }), uni('mm')));
       if (t === 'fleche' || t === 'ligne' || (t === 'brisee' && !p.ferme)) {
         X.push(rangee('Pointes', liste(t === 'fleche' ? { fin: 'Au bout', debut: 'Au début', deux: 'Aux deux bouts' } : { aucune: 'Aucune', fin: 'Au bout', debut: 'Au début', deux: 'Aux deux bouts' }, p.pointes, v => { p.pointes = v; refaire(); })));
@@ -5703,6 +5734,9 @@ void main() {
     return { id: 0, page, type: f.type, p: copie(f.p[f.type]), ancre: f.ancre, pos: { x: P.x, y: P.y }, angle: f.type === 'cercle' && !sel ? 0 : M.normAngle(f.angle), style: copie(f.style), cote: f.cote, hauteur: f.type === 'texte' ? 0 : f.hauteur, altitude: f.altitude };
   }
   function poserAngle(a) { if (!isFinite(a)) { f.angle = a; return; } const d = M.directionAngle(a); f.dir = d.dir; if (OBLIQUES.includes(d.dir)) f.oblique = d.a; f.angle = M.normAngle(a); }
+  function donnerAngle(a) { // une forme déjà tracée tourne sur place, ou autour du rond qui la tient à une autre
+    const o = objSel(); if (o && isFinite(a)) Object.assign(f.pos, M.orienter(o, a, M.pivot(o, doc.objets, doc.echelle))); poserAngle(a);
+  }
   const horsPage = objs => objs.some(o => { const b = M.emprise([o], doc.echelle), p = doc.pages[o.page]; return b.x0 < -0.01 || b.y0 < -0.01 || b.x1 > p.w + 0.01 || b.y1 > p.h + 0.01; });
 
   /* ---------- Tracer, corriger ---------- */
@@ -5710,7 +5744,7 @@ void main() {
     const e = M.valider(o); if (e) { dire(e, true); return false; }
     memoriser(); o.id = nouvelId(); doc.objets.push(o); fantome = false; clics = false;
     const P = M.pointsRaccord(o, doc.echelle), q = P.find(x => x.nom === f.sortie) || P.find(x => x.nom === M.SORTIE_DEFAUT[o.type]);
-    depart = { x: q.x, y: q.y }; lien = { id: o.id, nom: q.nom }; if (!['ligne', 'fleche'].includes(o.type)) poserAngle(0);
+    depart = { x: q.x, y: q.y }; lien = { id: o.id, nom: q.nom }; if (o.type === 'brisee' || o.type === 'cercle') poserAngle(0); // sinon l'angle reste, comme pour le trait
     tout(); const h = horsPage([o]);
     dire(resume(o) + (h ? ' : la forme dépasse de la feuille.' : ' : tracé.' + (o.type === 'texte' ? '' : ' La suite part du point rouge.')), h, ['Corriger', () => choisir(o.id)]); return true;
   }
@@ -5725,7 +5759,24 @@ void main() {
   function finCorrection() { if (crayon) Object.assign(f, crayon); crayon = null; sel = null; enCours = false; }
   function supprimer() { if (!sel) return; const id = sel; memoriser(); finCorrection(); doc.objets = doc.objets.filter(o => o.id !== id); if (lien && lien.id === id) lien = null; tout(); dire('Forme supprimée.', false, ['Annuler', () => restaurer(passe, futur)]); }
   function dupliquer() { const n = copie(objSel()); memoriser(); n.id = nouvelId(); n.pos.x += 8; n.pos.y -= 8; doc.objets.push(n); choisir(n.id); dire('Copie créée juste à côté : glissez-la où vous voulez.'); }
-  function tournerSel(a) { const o = objSel(); memoriser(); M.pivoter([o], doc.echelle, a); suivreLien(); choisir(o.id); }
+  function tournerSel(a) {
+    const o = objSel(); memoriser();
+    if (PENCHEES.includes(o.type)) { poserForme(o.angle + a, M.pivot(o, doc.objets, doc.echelle)); return choisir(o.id); }
+    M.pivoter([o], doc.echelle, a); suivreLien(); choisir(o.id);
+  }
+  function poserForme(a, P) { // oriente la forme choisie autour de P ; les formes qui en partent suivent
+    const o = objSel(), n = copie(o); n.pos = M.orienter(o, a, P); n.angle = M.normAngle(a); f.pos = copie(n.pos); poserAngle(a);
+    doc.objets[doc.objets.indexOf(o)] = n; M.entrainer(doc.objets, o, n, doc.echelle); suivreLien();
+  }
+  function poigneeForme() { // rond bleu au-dessus de la forme choisie, dessous si la place manque
+    const o = !fige && objSel(); if (!o || o.type === 'cercle') return null;
+    const b = M.emprise([o], doc.echelle), H = doc.pages[page].h, haut = b.y1 + 34 / zoom; return { b, x: b.cx, y: haut <= H - 14 / zoom ? haut : Math.max(14 / zoom, b.y0 - 34 / zoom) };
+  }
+  function tournerForme(q) {
+    const g = glisse, an = p => Math.atan2(p.y - g.pivot.y, p.x - g.pivot.x) * 180 / Math.PI; let a = Math.round(M.normAngle(g.o0.angle + an(q) - an(g.prise)));
+    const net = Math.round(a / 15) * 15; if (Math.abs(a - net) <= 2) a = net; a = M.normAngle(a);
+    poserForme(a, g.pivot); g.main = q; g.texte = M.ecrireNombre(a, 1) + '°'; rendre();
+  }
   function parPhrase() {
     const r = M.lirePhrase($('phrase').value, doc.unite); if (r.erreur) return dire(r.erreur, true);
     finCorrection(); finBrisee(); selection = fige = false; f.type = r.type; f.ancre = M.ANCRE_DEFAUT[r.type]; f.sortie = M.SORTIE_DEFAUT[r.type]; Object.assign(f.p[r.type], r.p); poserAngle(r.angle || 0);
@@ -5820,14 +5871,14 @@ void main() {
     const b = glisse && glisse.forme ? glisse.forme : !sel && !selection && fantome ? brouillon() : null;
     if (!fige) for (const o of doc.objets) if (o.page === page) { const fort = o.id === sel || (!sel && lien && o.id === lien.id); const vus = []; for (const q of M.pointsRaccord(o, doc.echelle)) if (!vus.some(v => Math.hypot(v.x - q.x, v.y - q.y) * zoom < 13)) vus.push(q); for (const q of vus) g.append(s('circle', { cx: q.x, cy: H - q.y, r: (fort ? 4.5 : 2.6) * px, fill: '#fff', stroke: '#0b5cad', 'stroke-opacity': fort ? 1 : 0.55, 'stroke-width': (fort ? 2 : 1.2) * px })); }
     const ac = glisse ? glisse.accroche : survol; if (ac) g.append(s('circle', { class: 'accroche', cx: ac.x, cy: H - ac.y, r: 11 * px, fill: '#00a050', 'fill-opacity': 0.25, stroke: '#00a050', 'stroke-width': 3 * px }));
-    const pg = fige && poignee();
+    const pf = glisse && (glisse.mode === 'deplacer' || glisse.forme) ? null : poigneeForme(), pg = fige ? poignee() : pf;
     if (pg) {
-      const e = pg.b, tourne = glisse && glisse.main, c = centreBloc(), R = tourne ? glisse.main : pg, bleu = { stroke: '#0b5cad', 'stroke-width': 1.6 * px, fill: 'none' };
+      const e = pg.b, tourne = glisse && glisse.main, c = fige ? centreBloc() : glisse && glisse.pivot, R = tourne ? glisse.main : pg, bleu = { stroke: '#0b5cad', 'stroke-width': 1.6 * px, fill: 'none' };
       if (!tourne) g.append(s('rect', Object.assign({ x: e.x0 - 8 * px, y: H - e.y1 - 8 * px, width: e.x1 - e.x0 + 16 * px, height: e.y1 - e.y0 + 16 * px, 'stroke-dasharray': `${6 * px} ${4 * px}` }, bleu)));
-      g.append(s('path', Object.assign({ d: tourne ? `M${c.x} ${H - c.y}L${R.x} ${H - R.y}` : `M${R.x} ${H - R.y}V${H - e.y1 - 8 * px}` }, bleu)), s('circle', { cx: R.x, cy: H - R.y, r: 13 * px, fill: '#0b5cad', stroke: '#fff', 'stroke-width': 2 * px }),
+      g.append(s('path', Object.assign({ d: tourne ? `M${c.x} ${H - c.y}L${R.x} ${H - R.y}` : `M${R.x} ${H - R.y}V${pg.y > e.y0 ? H - e.y1 - 8 * px : H - e.y0 + 8 * px}` }, bleu)), s('circle', { cx: R.x, cy: H - R.y, r: 13 * px, fill: '#0b5cad', stroke: '#fff', 'stroke-width': 2 * px }),
         s('path', { d: 'M5 -4A6.4 6.4 0 1 0 6.4 1M5.6 -7.5V-3.6H1.7', transform: `translate(${R.x} ${H - R.y}) scale(${px})`, fill: 'none', stroke: '#fff', 'stroke-width': 2 }));
       if (tourne) g.append(s('circle', { cx: c.x, cy: H - c.y, r: 4 * px, fill: '#0b5cad' }));
-      if (glisse && glisse.photo) etiquette(g, R.x + 20 * px, H - R.y - 30 * px, glisse.texte);
+      if (glisse && (glisse.photo || glisse.pivot)) etiquette(g, R.x + 20 * px, H - R.y - 30 * px, glisse.texte);
     }
     if (b && !M.valider(b)) {
       const q = s('g', { opacity: 0.55 }); M.elements(Object.assign({}, b, { cote: false }), doc).forEach(e => q.append(dessinerEl(e, H))); g.append(q);
@@ -5897,6 +5948,7 @@ void main() {
   const mesurePince = () => { const [a, b] = [...doigts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
   function abandonnerGeste() { // un second doigt se pose : le premier ne traçait pas
     if (glisse && glisse.photo) { poserBloc(glisse.photo, 0, 0, 0); passe.pop(); glisse = null; return tout(); }
+    if (glisse && glisse.pivot) { const o = glisse.o0; restaurer(passe, []); glisse = null; return choisir(o.id); }
     if (glisse && glisse.mode === 'deplacer') { const o = objSel(); o.pos = glisse.o0.pos; f.pos = { x: o.pos.x, y: o.pos.y }; passe.pop(); suivreLien(); rendre(); }
     glisse = null; apercu();
   }
@@ -5907,7 +5959,8 @@ void main() {
       if (doigts.size > 1) return;
     }
     if (e.button) return; const q = mm(e), g = e.target.closest('.objet'); if (document.activeElement) document.activeElement.blur();
-    glisse = { q, cx: e.clientX, cy: e.clientY, id: g ? +g.dataset.id : null, bouge: false, pris: aimant(q, (tactile ? 18 : 10) / zoom) }; survol = null; $('svg').setPointerCapture(e.pointerId);
+    glisse = { q, cx: e.clientX, cy: e.clientY, id: g ? +g.dataset.id : null, bouge: false, pris: aimant(q, (tactile ? 18 : 10) / zoom) };
+    const pf = poigneeForme(); if (pf && Math.hypot(q.x - pf.x, q.y - pf.y) * zoom < (tactile ? 26 : 15)) glisse.prise = q; survol = null; $('svg').setPointerCapture(e.pointerId);
   });
   $('svg').addEventListener('pointermove', e => {
     if (doigts.has(e.pointerId)) doigts.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -5917,19 +5970,20 @@ void main() {
     if (!glisse.bouge) {
       if (Math.hypot(e.clientX - glisse.cx, e.clientY - glisse.cy) < 6) return;
       const prise = fige ? priseBloc(glisse.q) : null; if (fige) { glisse.id = null; if (prise !== 'main') { centreBloc(); memoriser(); glisse.mode = prise; glisse.photo = photoBloc(); glisse.bouge = true; return glisserBloc(q); } }
+      if (glisse.prise) { const o = objSel(); memoriser(); enCours = false; glisse.mode = 'orienter'; glisse.o0 = copie(o); glisse.pivot = M.pivot(o, doc.objets, doc.echelle); glisse.bouge = true; return tournerForme(q); }
       if (selection && glisse.id !== null && glisse.id !== sel) choisir(glisse.id);
       if (sel && glisse.id === sel) { memoriser(); glisse.mode = 'deplacer'; glisse.o0 = copie(objSel()); }
       else glisse.mode = sel || selection || clics || f.type === 'texte' || f.type === 'brisee' ? 'rien' : 'tracer'; if (glisse.mode === 'tracer') glisse.pris = pointDepart(glisse.q);
       if (selection && glisse.id === null) { glisse.mode = 'main'; glisse.sx = $('vue').scrollLeft; glisse.sy = $('vue').scrollTop; }
       glisse.bouge = true;
     }
-    if (glisse.photo) return glisserBloc(q);
+    if (glisse.photo) return glisserBloc(q); if (glisse.pivot) return tournerForme(q);
     if (glisse.mode === 'main') { $('vue').scrollLeft = glisse.sx - (e.clientX - glisse.cx); $('vue').scrollTop = glisse.sy - (e.clientY - glisse.cy); return; }
     if (glisse.mode === 'deplacer') {
       const o = objSel(), dx = q.x - glisse.q.x, dy = q.y - glisse.q.y;
       o.pos = { x: glisse.o0.pos.x + dx, y: glisse.o0.pos.y + dy }; const m = attirer(o); if (m) { o.pos.x += m.dx; o.pos.y += m.dy; } montrerAccroche(m); f.pos = { x: o.pos.x, y: o.pos.y }; suivreLien(); rendre();
     } else if (glisse.mode === 'tracer') {
-      const A = glisse.pris || glisse.q, c = pointArrivee(q, A), former = (B, exact) => Object.assign(brouillon(), M.depuisGlisse(f.type, f.p[f.type], A, B, doc.echelle, exact, e.shiftKey));
+      const A = glisse.pris || glisse.q, c = pointArrivee(q, A), former = (B, exact) => Object.assign(brouillon(), M.depuisGlisse(f.type, f.p[f.type], A, B, doc.echelle, exact, e.shiftKey, f.angle));
       let o = c && former(c, true), pris = o && touche(o, c) ? c : null;
       if (!pris) { o = former(q, false); if (!glisse.pris && !['ligne', 'fleche'].includes(f.type)) { pris = attirer(o); if (pris) { o.pos.x += pris.dx; o.pos.y += pris.dy; } } } // la forme entière vient au rond
       glisse.forme = o; montrerAccroche(pris); apercu();
@@ -5943,6 +5997,8 @@ void main() {
     const g = glisse; glisse = null; if (!g || !g.q || g.mode === 'main') return;
     if (g.photo) { tout(); return direBloc(g.mode === 'bloc' ? 'Dessin déplacé : ' + g.texte + '.' : 'Dessin tourné de ' + g.texte.trim() + '.'); }
     if (fige) return guider();
+    if (g.pivot) { tout(); const h = horsPage([objSel()]); return dire('Forme orientée à ' + g.texte + '.' + (h ? ' Attention, elle dépasse de la feuille.' : ''), h); }
+    if (g.prise) return guider();
     if (g.mode === 'deplacer') { tout(); return dire(g.accroche ? 'Forme déplacée et accrochée : ' + g.accroche.titre.toLowerCase() + '.' : 'Forme déplacée.'); }
     if (g.mode === 'tracer') { if (!g.forme) return apercu(); Object.assign(f.p[f.type], copie(g.forme.p)); if (f.type === 'ligne' || f.type === 'fleche') poserAngle(g.forme.angle); return ajouter(g.forme); }
     if (selection) { if (g.id !== null) { if (g.id !== sel) choisir(g.id); } else { finCorrection(); tout(); guider(); } return; }

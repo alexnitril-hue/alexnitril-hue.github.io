@@ -41,7 +41,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #vue{position:absolute;inset:0;overflow:auto scroll;display:flex;padding:18px 318px 18px 24px}
 #feuille{position:relative;margin:auto;background:#fff;box-shadow:0 2px 12px #0004;flex:none}
 #feuille canvas,#feuille svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#feuille svg{cursor:crosshair;touch-action:none}
+#feuille svg{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
 #feuille.fleche svg{cursor:default}
 .objet .touche{cursor:pointer}.objet:hover .touche{stroke:#0b5cad33!important}.objet.choisi .touche{cursor:move}
 #invite{position:absolute;left:8%;right:8%;text-align:center;color:var(--doux);pointer-events:none;font-size:15px}
@@ -69,6 +69,8 @@ button.pastille:hover:not(:disabled){background:var(--c);border-color:#fff}
 .choix svg{width:44px;height:14px}
 .seg{display:grid;grid-template-columns:12px 56px minmax(0,1fr) 48px 24px;gap:4px;margin-bottom:5px;align-items:center}
 .seg button{padding:3px 0}.seg input,.seg select{padding:4px}
+.tours{display:flex;gap:6px;align-items:center;margin-bottom:6px}.tours button{flex:1;padding-inline:4px}#corps h3{font-size:14px;margin:10px 0 7px}#corps h3:first-child{margin-top:0}
+#feuille.bloc #svg{cursor:move}
 .info{color:var(--doux);font-size:13px;margin:0 0 9px}
 .case{display:flex;gap:8px;align-items:center;margin-bottom:9px;cursor:pointer}
 details{border-top:1px solid var(--trait);padding:7px 0}
@@ -211,7 +213,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 </section>
 
 <section id="m-ecran"><h3>2. L'écran</h3>
-<svg viewBox="0 0 520 250" role="img" aria-label="Schéma de l'écran de Geoscut"><g stroke="#9aa7b4" fill="#f3f5f7"><path d="M5 5H515V33H5zM5 33H515V65H5zM5 65H515V93H5zM5 193H515V219H5zM5 219H515V245H5z"/><path d="M5 93H515V193H5z" fill="#cfd6dd"/><path d="M35 101H345V193H35z" fill="#fff"/><path d="M365 101H505V185H365z" fill="#fff"/></g><g font-size="13" fill="#1c2733"><text x="15" y="24">A. Fichiers, échelle, unité, réglages, 3D, manuel</text><text x="15" y="54">B. Outils : Sélectionner, Trait, Flèche, Cercle…</text><text x="15" y="84">C. Couleur, épaisseur, sorte de trait</text><text x="130" y="150">D. Votre feuille</text><text x="378" y="130">E. Boîte :</text><text x="378" y="150">les mesures</text><text x="378" y="170">exactes</text><text x="15" y="211">F. Ce qu'il faut faire, et la commande écrite</text><text x="15" y="237">G. Pages et zoom</text></g></svg>
+<svg viewBox="0 0 520 250" role="img" aria-label="Schéma de l'écran de Geoscut"><g stroke="#9aa7b4" fill="#f3f5f7"><path d="M5 5H515V33H5zM5 33H515V65H5zM5 65H515V93H5zM5 193H515V219H5zM5 219H515V245H5z"/><path d="M5 93H515V193H5z" fill="#cfd6dd"/><path d="M35 101H345V193H35z" fill="#fff"/><path d="M365 101H505V185H365z" fill="#fff"/></g><g font-size="13" fill="#1c2733"><text x="15" y="24">A. Fichiers, échelle, unité, réglages, 3D, manuel</text><text x="15" y="54">B. Outils : Sélectionner, Tout figer, Trait, Cercle…</text><text x="15" y="84">C. Couleur, épaisseur, sorte de trait</text><text x="130" y="150">D. Votre feuille</text><text x="378" y="130">E. Boîte :</text><text x="378" y="150">les mesures</text><text x="378" y="170">exactes</text><text x="15" y="211">F. Ce qu'il faut faire, et la commande écrite</text><text x="15" y="237">G. Pages et zoom</text></g></svg>
 <p>La ligne <b>F</b> vous dit toujours quoi faire ensuite. La boîte <b>E</b> se déplace en la tirant par son titre, et se replie avec le bouton « – ». Le bouton bleu <b>Manuel</b>, en haut à droite, rouvre ces explications à tout moment.</p>
 </section>
 
@@ -255,49 +257,56 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
 <ul><li><b>Déplacer</b> : glissez la forme choisie.</li><li><b>Copier</b>, <b>Supprimer</b>, <b>tourner de 90°</b> : boutons en bas de la boîte.</li><li>Une erreur ? <b>Annuler</b>, en haut, revient en arrière autant de fois que nécessaire.</li><li>Forme difficile à attraper ? Choisissez-la dans la liste « Formes tracées ».</li></ul>
 </section>
 
-<section id="m-echelle"><h3>8. Échelle et unités</h3>
+<section id="m-figer"><h3>8. Déplacer ou tourner tout le dessin</h3>
+<p>Cliquez sur <span data-icone="figer"></span> <b>Tout figer</b>, en haut. Toutes les formes de la page bougent alors d'un seul bloc, comme si elles étaient collées ensemble.</p>
+<svg viewBox="0 0 520 190" role="img" aria-label="Le dessin figé, entouré de pointillés, avec le rond bleu qui sert à le tourner, puis le même dessin tourné"><g fill="none" stroke="#1c2733" stroke-width="3"><path d="M60 80H180V150H60z"/><circle cx="150" cy="115" r="16"/><g transform="rotate(-30 390 112)"><path d="M330 77H450V147H330z"/><circle cx="420" cy="112" r="16"/></g></g><path d="M48 68H192V162H48zM120 68V40" fill="none" stroke="#0b5cad" stroke-width="2" stroke-dasharray="7 5"/><circle cx="120" cy="30" r="12" fill="#0b5cad"/><path d="M225 112H275M264 102l11 10-11 10" fill="none" stroke="#0b5cad" stroke-width="3"/><g font-size="14" fill="#1c2733"><text x="142" y="35">Rond bleu : tourner</text><text x="48" y="182">Dessin : déplacer</text></g></svg>
+<ul><li><b>Déplacer</b> : glissez le dessin sur la feuille.</li><li><b>Tourner</b> : glissez le rond bleu. L'angle s'affiche.</li><li><b>Valeur exacte</b> : dans la boîte, écrivez l'angle puis « ↺ Gauche » ou « ↻ Droite » ; ou écrivez la distance réelle, choisissez la direction, puis « Déplacer ».</li><li><b>Centrer sur la feuille</b> replace le dessin au milieu.</li></ul>
+<p>Les mesures et l'échelle ne changent pas, et le PDF du fond ne bouge pas. Pour modifier une seule forme, cliquez sur <b>Défiger</b>. <b>Annuler</b> revient en arrière.</p>
+</section>
+
+<section id="m-echelle"><h3>9. Échelle et unités</h3>
 <p>Donnez toujours les mesures <b>réelles</b> : Geoscut calcule la taille sur la feuille.</p>
 <table><tr><th>Échelle</th><th>1 m réel mesure sur la feuille</th><th>Une feuille A4 en longueur représente</th></tr><tr><td>1:10</td><td>10 cm</td><td>2,97 m</td></tr><tr><td>1:25</td><td>4 cm</td><td>7,42 m</td></tr><tr><td>1:50</td><td>2 cm</td><td>14,85 m</td></tr><tr><td>1:100</td><td>1 cm</td><td>29,70 m</td></tr></table>
 <p>Si vous changez l'échelle en cours de route, les mesures réelles restent et le dessin change de taille sur la feuille. « ml » veut dire mètre linéaire.</p>
 </section>
 
-<section id="m-aspect"><h3>9. Couleur, épaisseur, sorte de trait</h3>
-<ul><li>Sans forme choisie, la barre règle les <b>prochains</b> tracés. Avec une forme choisie, elle change <b>cette forme</b>.</li><li>« Remplir » colore l'intérieur des formes fermées.</li><li>Pour <b>tout le dessin d'un coup</b> : bouton <b>Feuille et réglages</b>, partie « Tout le dessin ». Vous pouvez aussi y faire pivoter le dessin à gauche ou à droite, et choisir d'écrire ou non les mesures.</li></ul>
+<section id="m-aspect"><h3>10. Couleur, épaisseur, sorte de trait</h3>
+<ul><li>Sans forme choisie, la barre règle les <b>prochains</b> tracés. Avec une forme choisie, elle change <b>cette forme</b>.</li><li>« Remplir » colore l'intérieur des formes fermées.</li><li>Pour <b>tout le dessin d'un coup</b> : bouton <b>Feuille et réglages</b>, partie « Tout le dessin ». Vous pouvez aussi y choisir d'écrire ou non les mesures.</li></ul>
 </section>
 
-<section id="m-pdf"><h3>10. Dessiner sur un PDF</h3>
+<section id="m-pdf"><h3>11. Dessiner sur un PDF</h3>
 <ol><li>Cliquez sur <b>Ouvrir</b> et choisissez le PDF.</li><li>Réglez <b>Échelle</b> sur celle du plan. Geoscut ne peut pas la deviner.</li><li>Dessinez par-dessus. Les flèches ◀ ▶ en bas changent de page.</li></ol>
 <p>Votre PDF d'origine n'est jamais modifié tant que vous n'enregistrez pas à sa place.</p>
 </section>
 
-<section id="m-phrases"><h3>11. Écrire une commande</h3>
+<section id="m-phrases"><h3>12. Écrire une commande</h3>
 <p>Dans la case « Ou écrivez », tapez une phrase puis Entrée :</p>
 <ul class="phrases"><li>trait de 10 cm vers la droite</li><li>trait discontinu de 8 cm à 30° vers le haut à droite</li><li>cercle rouge de diamètre 20 cm</li><li>rectangle 4 m x 3 m</li><li>ligne brisée 10 cm à droite puis 5 cm vers le haut puis 3 cm à gauche</li><li>triangle rectangle 30 cm sur 40 cm</li><li>texte "Cuisine"</li></ul>
 </section>
 
-<section id="m-enregistrer"><h3>12. Enregistrer, reprendre, imprimer</h3>
+<section id="m-enregistrer"><h3>13. Enregistrer, reprendre, imprimer</h3>
 <ul><li><b>Enregistrer</b> crée un PDF que tout le monde peut lire. Geoscut sait aussi le rouvrir pour modifier chaque forme : <b>Ouvrir</b>, puis <b>Reprendre le dessin</b>.</li><li>Le dessin en cours est gardé tout seul sur l'appareil. Si vous fermez par accident, l'accueil propose <b>Reprendre le dessin en cours</b>. Pensez quand même à enregistrer.</li><li><b>Imprimer</b> : gardez l'échelle à <b>100 %</b> dans la fenêtre d'impression, sans « ajuster à la page ».</li></ul>
 <p>Pour vérifier l'impression : <b>Feuille et réglages</b>, cochez la <b>règle témoin</b>, imprimez et mesurez-la. Elle doit faire <b>50 mm</b>.</p>
 </section>
 
-<section id="m-3d"><h3>13. Vue 3D</h3>
+<section id="m-3d"><h3>14. Vue 3D</h3>
 <p><b>Voir en 3D</b> élève chaque forme selon sa hauteur (2,50 m au départ). « Hauteur de tout » change l'ensemble ; pour une seule forme, utilisez « Hauteur 3D » dans « Plus d'options ». Les boutons de façade montrent les cotes d'ensemble.</p>
 </section>
 
-<section id="m-exemple"><h3>14. Exemple complet : une pièce de 4 m sur 3 m</h3>
+<section id="m-exemple"><h3>15. Exemple complet : une pièce de 4 m sur 3 m</h3>
 <ol><li><b>Nouveau</b>, échelle <b>1:50</b>, unité <b>cm</b>, feuille <b>A4</b>.</li><li>Outil <b>Rectangle</b>, longueur <b>400</b>, largeur <b>300</b>, <b>Tracer</b>.</li><li>La porte : outil <b>Trait</b>, couleur rouge, longueur <b>90</b>, flèche <b>↑</b>, <b>Tracer</b>. Elle part du coin en bas à droite de la pièce.</li><li>Outil <b>Texte</b>, écrivez <b>Cuisine</b>, puis cliquez au milieu de la pièce.</li><li><b>Voir en 3D</b>, puis <b>Enregistrer</b>.</li></ol>
 <svg viewBox="0 0 520 190" role="img" aria-label="La pièce terminée, avec sa porte rouge et le mot Cuisine"><path d="M150 10H350V160H150z" fill="none" stroke="#1c2733" stroke-width="3"/><path d="M350 160V115" stroke="#d00000" stroke-width="5"/><g font-size="15" fill="#1c2733"><text x="222" y="90" font-size="18">Cuisine</text><text x="225" y="180">400 cm</text><text x="140" y="110" transform="rotate(-90 140 110)">300 cm</text></g><text x="360" y="143" font-size="15" fill="#d00000">90 cm</text></svg>
 </section>
 
-<section id="m-mobile"><h3>15. Sur le téléphone</h3>
+<section id="m-mobile"><h3>16. Sur le téléphone</h3>
 <ul><li><b>Un doigt</b> trace. <b>Deux doigts</b> zooment et déplacent la feuille.</li><li>Avec <b>Sélectionner</b>, un doigt posé sur un endroit vide déplace aussi la feuille.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Enregistrer, Partager, Imprimer et la 3D. Le bouton bleu <b>Manuel</b> est toujours en haut à droite.</li><li>Les mises à jour arrivent seules : avec Internet, fermez Geoscut puis rouvrez-le.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
 </section>
 
-<section id="m-clavier"><h3>16. Raccourcis du clavier</h3>
+<section id="m-clavier"><h3>17. Raccourcis du clavier</h3>
 <table><tr><td>Entrée</td><td>Tracer, ou terminer la correction</td></tr><tr><td>Échap</td><td>Abandonner ou désélectionner</td></tr><tr><td>Suppr</td><td>Supprimer la forme choisie</td></tr><tr><td>Ctrl + Z, Ctrl + Y</td><td>Annuler, rétablir</td></tr><tr><td>Ctrl + S, Ctrl + P</td><td>Enregistrer, imprimer</td></tr><tr><td>Ctrl + molette</td><td>Zoomer</td></tr><tr><td>F1</td><td>Ce manuel</td></tr></table>
 </section>
 
-<section id="m-aide"><h3>17. En cas de souci</h3>
+<section id="m-aide"><h3>18. En cas de souci</h3>
 <table><tr><th>Ce que vous voyez</th><th>Que faire</th></tr>
 <tr><td>Le trait est minuscule</td><td>L'échelle est trop petite pour cette mesure : prenez 1:10 au lieu de 1:100, ou zoomez.</td></tr>
 <tr><td>« La forme dépasse de la feuille »</td><td>Déplacez-la, changez d'échelle ou prenez une feuille plus grande.</td></tr>
@@ -858,7 +867,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px}
   }
 
   return { UNITES, FORMATS, STRUCTURES, FORMES, DIRECTIONS, COULEURS, ANCRE_DEFAUT, SORTIE_DEFAUT, angleDirection, directionAngle, normAngle, tourner, enMm, depuisMm,
-    lireNombre, ecrireNombre, ecrireCote, pointsLocaux, pointsRaccord, contour, estFerme, motif, elements, elementsPage, aplatir, emprise, changerEchelle, pivoter, valider, lirePhrase, depuisGlisse, entrainer };
+    lireNombre, ecrireNombre, ecrireCote, pointsLocaux, pointsRaccord, contour, estFerme, motif, elements, elementsPage, aplatir, emprise, changerEchelle, pivoter, valider, lirePhrase, pasSouris, depuisGlisse, entrainer };
 });
 </script>
 <script>/* PDF : lecture (pdf.js), écriture à l'échelle exacte (pdf-lib). */
@@ -5377,6 +5386,7 @@ void main() {
   const ECHELLES = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500];
   const NOMS = { ligne: 'Trait', fleche: 'Flèche', brisee: 'Ligne brisée', carre: 'Carré', rectangle: 'Rectangle', triangle: 'Triangle', cercle: 'Cercle', ovale: 'Ovale', ellipse: 'Ellipse', texte: 'Texte' };
   const DESSINS = {
+    figer: '<rect x="5" y="11" width="14" height="9.5" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     selection: '<path d="M6 3 19 13 12.5 14 9.5 20z"/>', ligne: '<path d="M4 20 20 4"/>', brisee: '<path d="M3 19 9 7 15 16 21 5"/>', fleche: '<path d="M4 20 20 4M11 4h9v9"/>', texte: '<path d="M5 6V4H19V6M12 4V20M9 20h6"/>',
     cercle: '<circle cx="12" cy="12" r="8.5"/>', carre: '<path d="M4 4H20V20H4z"/>', rectangle: '<path d="M2 6H22V18H2z"/>', triangle: '<path d="M12 4 21 20H3z"/>',
     ovale: '<rect x="2" y="6" width="20" height="12" rx="6"/>', ellipse: '<ellipse cx="12" cy="12" rx="10" ry="6"/>'
@@ -5397,6 +5407,8 @@ void main() {
   let depart = { x: 60, y: 200 }, lien = null; // lien : { id, nom } du point de raccord d'où repart le dessin
   let sel = null, passe = [], futur = [], sale = false, grille = true, compteur = 1;
   let selection = false; // outil « Sélectionner » actif
+  let fige = false, bloc = null; // « Tout figer » : les formes de la page bougent ensemble autour de bloc (centre, mm papier)
+  const parBloc = { a: 90, l: 100, dir: 'droite', oblique: 45 }; // valeurs de la boîte « Dessin figé »
   let fantome = true, enCours = false, glisse = null, clics = false, plus = false, listeOuverte = false;
   // crayon : ce que montrent la boîte et la barre de propriétés (cotes en mm réels)
   const f = { type: 'ligne', ancre: 'debut', sortie: 'fin', cote: true, angle: 0, dir: 'droite', oblique: 45, pos: null,
@@ -5409,12 +5421,12 @@ void main() {
   const objSel = () => doc.objets.find(o => o.id === sel) || null;
   const nouvelId = () => Date.now() * 1000 + compteur++;
 
-  const etatJson = () => JSON.stringify({ doc, depart, lien });
+  const etatJson = () => JSON.stringify({ doc, depart, lien, bloc: fige ? bloc : null });
   function memoriser() { passe.push(etatJson()); if (passe.length > 200) passe.shift(); futur = []; sale = true; }
   function restaurer(de, vers) {
     if (!de.length) return;
     finCorrection(); vers.push(etatJson()); const s = JSON.parse(de.pop());
-    doc = s.doc; depart = s.depart; lien = s.lien; sale = true; page = Math.min(page, doc.pages.length - 1); finBrisee(); fantome = false; taillerFeuille(); tout();
+    doc = s.doc; depart = s.depart; lien = s.lien; bloc = s.bloc; sale = true; page = Math.min(page, doc.pages.length - 1); finBrisee(); fantome = false; taillerFeuille(); tout();
   }
   function suivreLien() { // le départ suit la forme à laquelle il est accroché
     const o = lien && doc.objets.find(q => q.id === lien.id); if (!o) { lien = null; return; }
@@ -5448,6 +5460,7 @@ void main() {
   /* ---------- Messages et fenêtres ---------- */
   function dire(t, err, action) { const m = $('message'); m.className = err ? 'err' : ''; m.replaceChildren((t || '').replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»')); if (action) m.append(el('button', { type: 'button', textContent: action[0], onclick: action[1] })); }
   function guider() {
+    if (fige) return dire(tactile ? 'Glissez le dessin pour le déplacer, ou le rond bleu pour le tourner.' : 'Glissez le dessin pour le déplacer, ou le rond bleu pour le tourner. Pour une valeur exacte, utilisez la boîte.');
     if (sel) return dire('Changez les valeurs dans la boîte : la forme se corrige aussitôt. Glissez-la pour la déplacer.');
     if (selection) return dire('Cliquez sur une forme pour la corriger, glissez-la pour la déplacer.');
     if (f.type === 'brisee') return dire(clics ? 'Cliquez chaque angle. Double-cliquez au dernier point pour finir.' : 'Cliquez le premier point sur la page, puis chaque angle.');
@@ -5500,8 +5513,11 @@ void main() {
   const refaire = () => { panneau(); saisi(); };
   function barres() {
     const o = objSel();
-    $('outils').replaceChildren(bouton('fsel', icone(DESSINS.selection) + 'Sélectionner', 'Sélectionner, corriger ou déplacer une forme', selection || o, outilSelection),
+    $('outils').replaceChildren(bouton('fsel', icone(DESSINS.selection) + 'Sélectionner', 'Sélectionner, corriger ou déplacer une forme', !fige && (selection || o), outilSelection),
+      bouton('figer', icone(DESSINS.figer) + (fige ? 'Défiger' : 'Tout figer'), fige ? 'Défiger le dessin pour modifier une forme' : 'Figer tout le dessin pour le déplacer ou le tourner d’un bloc', fige, () => fige ? outilSelection() : figer()),
       ...Object.keys(NOMS).map(k => bouton('f' + k, icone(DESSINS[k]) + NOMS[k], M.FORMES[k], !selection && !o && k === f.type, () => choisirForme(k))));
+    $('feuille').classList.toggle('fleche', selection); $('feuille').classList.toggle('bloc', fige);
+    if (fige) return $('proprietes').replaceChildren(el('div', {}, uni('Tout le dessin :'), pastilles(memes('couleur'), couleurPartout, 'gc'), uni('Épaisseur'), boutonsEpaisseur(memes('epaisseur'), epaisseurPartout, 'ge'), uni('Trait'), boutonsTrait(memes('structure'), traitPartout, 'gs')));
     const L = [uni(o ? 'Forme choisie :' : 'Couleur'), pastilles(f.style.couleur, c => { f.style.couleur = c; refaire(); }, 'c')];
     if (f.type !== 'texte') L.push(uni('Épaisseur'), boutonsEpaisseur(f.style.epaisseur, v => { f.style.epaisseur = v; refaire(); }, 'e'), uni('Trait'), boutonsTrait(f.style.structure, k => { f.style.structure = k; refaire(); }, 's'));
     if (M.estFerme(brouillon())) {
@@ -5509,11 +5525,10 @@ void main() {
       if (f.style.fond) { const k = el('input', { type: 'color', value: f.style.fond, 'aria-label': 'Couleur de remplissage' }); k.onchange = () => { f.style.fond = k.value; refaire(); }; L.push(k); }
     }
     $('proprietes').replaceChildren(el('div', {}, ...L));
-    $('feuille').classList.toggle('fleche', selection);
   }
-  function outilSelection() { finCorrection(); finBrisee(); selection = true; tout(); guider(); }
+  function outilSelection() { finCorrection(); finBrisee(); selection = true; fige = false; tout(); guider(); }
   function choisirForme(k) {
-    finCorrection(); finBrisee(); selection = false; f.type = k; f.ancre = M.ANCRE_DEFAUT[k]; f.sortie = M.SORTIE_DEFAUT[k]; fantome = true; if (!['ligne', 'fleche'].includes(k)) poserAngle(0); // la direction du dernier trait ne penche pas la forme suivante
+    finCorrection(); finBrisee(); selection = fige = false; f.type = k; f.ancre = M.ANCRE_DEFAUT[k]; f.sortie = M.SORTIE_DEFAUT[k]; fantome = true; if (!['ligne', 'fleche'].includes(k)) poserAngle(0); // la direction du dernier trait ne penche pas la forme suivante
     tout(); guider(); const c = document.querySelector('#corps [data-k=principal]'); if (c && !tactile) c.focus({ preventScroll: true });
   }
 
@@ -5528,7 +5543,7 @@ void main() {
   }
   function panneau() {
     const ae = document.activeElement, actif = ae && ae.dataset ? ae.dataset.k : null;
-    barres(); const t = f.type, p = f.p[t], u = M.UNITES[doc.unite].nom, L = [], o = objSel(), vide = selection && !o;
+    barres(); if (fige) { panneauBloc(); return reprendreChamp(actif); } const t = f.type, p = f.p[t], u = M.UNITES[doc.unite].nom, L = [], o = objSel(), vide = selection && !o;
     $('titre-t').textContent = o ? 'Corriger : ' + NOMS[t].toLowerCase() : vide ? 'Sélection' : NOMS[t];
     const dim = (titre, k) => { const c = longueur(p, k), r = rangee(titre, c, uni(u)); r.classList.add('gros'); if (!L.length) c.dataset.k = 'principal'; L.push(r); };
 
@@ -5592,7 +5607,60 @@ void main() {
     $('pied').replaceChildren(...(o ? [B('Terminé', () => { finCorrection(); tout(); guider(); }, 'principal'), B('Supprimer', supprimer, 'danger'), B('Copier', dupliquer), B('↺ 90°', () => tournerSel(90)), B('↻ 90°', () => tournerSel(-90))]
       : vide ? [] : [B(clics ? 'Terminer la ligne' : t === 'texte' ? 'Placer le texte' : 'Tracer', tracerExact, 'principal')]));
     if (!o && !vide) { const x = $('pied').firstChild; x.id = 'b-tracer'; x.onpointerenter = x.onfocus = () => { if (!fantome) { fantome = true; apercu(); } }; }
-    if (actif) { const x = document.querySelector(`[data-k="${CSS.escape(actif)}"]`); if (x) x.focus({ preventScroll: true }); }
+    reprendreChamp(actif);
+  }
+  function reprendreChamp(k) { const x = k && document.querySelector(`[data-k="${CSS.escape(k)}"]`); if (x) x.focus({ preventScroll: true }); }
+  function panneauBloc() {
+    $('titre-t').textContent = 'Dessin figé'; const B = (t, titre, fn) => el('button', { type: 'button', textContent: t, title: titre, onclick: fn }), objs = surPage(), L = [];
+    if (!objs.length) L.push(el('p', { className: 'info', textContent: 'Il n’y a aucune forme sur cette page.' }));
+    else {
+      const a = champNombre(() => parBloc.a, v => { parBloc.a = v; }, 2, () => {}); a.dataset.k = 'bloc-angle'; a.setAttribute('aria-label', 'Angle en degrés'); a.style.width = '58px';
+      const l = longueur(parBloc, 'l'); l.oninput = () => { const v = M.lireNombre(l.value); l.classList.toggle('faux', isNaN(v)); parBloc.l = M.enMm(v, doc.unite); }; l.dataset.k = 'bloc-distance';
+      const e = { dir: parBloc.dir, a: parBloc.oblique }, aller = () => {
+        if (!(parBloc.l > 0)) return dire('Distance : indiquez un nombre supérieur à 0.', true); if (!isFinite(e.a)) return dire('Angle : indiquez un nombre.', true);
+        const d = M.tourner({ x: parBloc.l / doc.echelle, y: 0 }, M.angleDirection(e.dir, e.a)); bougerBloc(d.x, d.y, 0, 'Dessin déplacé de ' + M.ecrireCote(parBloc.l, doc.unite) + ' ' + VERS[e.dir].toLowerCase() + '.');
+      };
+      const tourne = s => { if (!isFinite(parBloc.a)) return dire('Angle : indiquez un nombre.', true); bougerBloc(0, 0, s * parBloc.a, 'Dessin tourné de ' + M.ecrireNombre(Math.abs(parBloc.a), 2) + '° vers la ' + (s * parBloc.a > 0 ? 'gauche' : 'droite') + '.'); };
+      const r = rangee('Distance', l, uni(M.UNITES[doc.unite].nom)); r.classList.add('gros');
+      L.push(el('h3', { textContent: 'Tourner' }), el('div', { className: 'tours' }, B('↺ Gauche', 'Tourner vers la gauche', () => tourne(1)), a, uni('°'), B('↻ Droite', 'Tourner vers la droite', () => tourne(-1))),
+        el('h3', { textContent: 'Déplacer' }), r, directions(e, refaireBoite => { parBloc.dir = e.dir; parBloc.oblique = e.a; if (refaireBoite) panneau(); }),
+        el('div', { className: 'rang' }, B('Déplacer', 'Déplacer tout le dessin de cette distance', aller), B('Centrer sur la feuille', 'Centrer sur la feuille', () => { const b = M.emprise(objs, doc.echelle), P = doc.pages[page]; bougerBloc(P.w / 2 - b.cx, P.h / 2 - b.cy, 0, 'Dessin centré sur la feuille.'); })));
+      l.onkeydown = x => { if (x.key === 'Enter') { x.preventDefault(); x.stopPropagation(); aller(); } };
+    }
+    $('corps').replaceChildren(...L); $('pied').replaceChildren(el('button', { type: 'button', className: 'principal', textContent: 'Défiger', onclick: outilSelection }));
+  }
+
+  /* ---------- Tout le dessin d'un bloc ---------- */
+  const surPage = () => doc.objets.filter(o => o.page === page);
+  function figer() {
+    if (!surPage().length) return dire('Tracez d’abord une forme : il n’y a rien à figer sur cette page.', true);
+    finCorrection(); finBrisee(); selection = fige = true; bloc = null; tout(); guider();
+  }
+  function centreBloc() { // gardé d'une rotation à l'autre : tourner puis revenir ramène exactement au même endroit
+    if (!bloc || bloc.page !== page) { const b = M.emprise(surPage(), doc.echelle); bloc = b && { page, x: b.cx, y: b.cy }; } return bloc;
+  }
+  const photoBloc = () => copie({ centre: centreBloc(), depart, objets: surPage().map(o => ({ id: o.id, pos: o.pos, angle: o.angle })) });
+  function poserBloc(ph, dx, dy, a) { // toujours calculé depuis la position d'origine ; les mesures ne changent pas
+    const c = ph.centre, t = p => { const r = M.tourner({ x: p.x - c.x, y: p.y - c.y }, a); return { x: c.x + r.x + dx, y: c.y + r.y + dy }; }, par = new Map(ph.objets.map(o => [o.id, o]));
+    for (const o of doc.objets) { const d = par.get(o.id); if (d) { o.pos = t(d.pos); o.angle = M.normAngle(d.angle + a); } }
+    depart = t(ph.depart); bloc = { page, x: c.x + dx, y: c.y + dy }; suivreLien();
+  }
+  function direBloc(texte) { const h = horsPage(surPage()); dire(texte + (h ? ' Attention, il dépasse de la feuille.' : ''), h); }
+  function bougerBloc(dx, dy, a, texte) { centreBloc(); memoriser(); poserBloc(photoBloc(), dx, dy, a); tout(); direBloc(texte); }
+  function poignee() { const b = M.emprise(surPage(), doc.echelle); return b && { b, x: b.cx, y: Math.min(b.y1 + 34 / zoom, doc.pages[page].h - 14 / zoom) }; }
+  function priseBloc(q) { // ce que l'on saisit : la poignée ronde, le dessin, ou la feuille
+    const p = poignee(), m = 12 / zoom; if (!p) return 'main'; if (Math.hypot(q.x - p.x, q.y - p.y) * zoom < (tactile ? 26 : 15)) return 'tourner';
+    return q.x > p.b.x0 - m && q.x < p.b.x1 + m && q.y > p.b.y0 - m && q.y < p.b.y1 + m ? 'bloc' : 'main';
+  }
+  function glisserBloc(q) {
+    const g = glisse, c = g.photo.centre;
+    if (g.mode === 'bloc') { const pas = M.pasSouris(doc.echelle) / doc.echelle, dx = Math.round((q.x - g.q.x) / pas) * pas, dy = Math.round((q.y - g.q.y) / pas) * pas, v = (d, p, n) => (d < 0 ? n : p) + ' ' + M.ecrireCote(Math.abs(d) * doc.echelle, doc.unite); poserBloc(g.photo, dx, dy, 0); g.texte = v(dx, '→', '←') + '  ' + v(dy, '↑', '↓'); }
+    else {
+      const an = p => Math.atan2(p.y - c.y, p.x - c.x) * 180 / Math.PI; let a = Math.round(an(q) - an(g.q)); a = ((a + 540) % 360 + 360) % 360 - 180;
+      const net = Math.round(a / 45) * 45; if (Math.abs(a - net) <= 3) a = net; if (a === -180) a = 180; // degrés entiers, un peu d'aimant aux multiples de 45°
+      poserBloc(g.photo, 0, 0, a); g.main = q; g.angle = a; g.texte = Math.abs(a) + '° ' + (a > 0 ? 'à gauche' : a < 0 ? 'à droite' : '');
+    }
+    rendre();
   }
   function saisi() { // une valeur a changé dans la boîte ou la barre de propriétés
     if (!sel) { fantome = true; return apercu(); }
@@ -5621,7 +5689,7 @@ void main() {
   const tracerExact = () => { if (tracer()) montrerDepart(); }; // depuis la boîte : la page défile si besoin, jamais pendant un tracé à la souris
   function choisir(id) {
     finCorrection(); const o = doc.objets.find(q => q.id === id); if (!o) return;
-    finBrisee(); crayon = copie(f); sel = id; fantome = false;
+    if (fige) { fige = false; selection = true; } finBrisee(); crayon = copie(f); sel = id; fantome = false;
     f.type = o.type; f.p[o.type] = Object.assign({}, f.p[o.type], copie(o.p)); f.ancre = o.ancre; f.style = copie(o.style); f.cote = !!o.cote; f.altitude = o.altitude || 0; if (o.type !== 'texte') f.hauteur = o.hauteur;
     f.pos = { x: o.pos.x, y: o.pos.y }; poserAngle(o.angle); tout(); guider();
   }
@@ -5631,7 +5699,7 @@ void main() {
   function tournerSel(a) { const o = objSel(); memoriser(); M.pivoter([o], doc.echelle, a); suivreLien(); choisir(o.id); }
   function parPhrase() {
     const r = M.lirePhrase($('phrase').value, doc.unite); if (r.erreur) return dire(r.erreur, true);
-    finCorrection(); finBrisee(); selection = false; f.type = r.type; f.ancre = M.ANCRE_DEFAUT[r.type]; f.sortie = M.SORTIE_DEFAUT[r.type]; Object.assign(f.p[r.type], r.p); poserAngle(r.angle || 0);
+    finCorrection(); finBrisee(); selection = fige = false; f.type = r.type; f.ancre = M.ANCRE_DEFAUT[r.type]; f.sortie = M.SORTIE_DEFAUT[r.type]; Object.assign(f.p[r.type], r.p); poserAngle(r.angle || 0);
     const o = brouillon(); Object.assign(o.style, r.style); if (ajouter(o)) { montrerDepart(); $('phrase').select(); } else { const m = $('message').textContent; tout(); dire(m, true); }
   }
   function resume(o) {
@@ -5654,37 +5722,33 @@ void main() {
     if ($('echelle').value === 'autre') { const c = el('input', { value: M.ecrireNombre(doc.echelle) }); n = await fenetre('Autre échelle', rangee('1 sur', c), [['Annuler', false], ['Appliquer', true, true]]) ? M.lireNombre(c.value) : doc.echelle; }
     if (!(n > 0)) { majBarre(); return dire('Échelle : indiquez un nombre supérieur à 0.', true); }
     if (n === doc.echelle) return majBarre();
-    finCorrection(); memoriser(); M.changerEchelle(doc, n, 'cotes'); suivreLien(); tout();
+    finCorrection(); memoriser(); bloc = null; M.changerEchelle(doc, n, 'cotes'); suivreLien(); tout();
     const h = horsPage(doc.objets); dire(textEchelle(n, doc.unite) + (h ? ' Attention, le dessin dépasse de la feuille.' : doc.objets.length ? ' Les mesures réelles n’ont pas changé.' : ''), h);
   };
   $('unite').onchange = () => { memoriser(); doc.unite = $('unite').value; tout(); };
   function changerFeuille(fm, or) {
-    memoriser(); const [a, b] = M.FORMATS[fm], avant = doc.pages[0].h; doc.format = fm; doc.orientation = or; doc.pages = [or === 'portrait' ? { w: a, h: b } : { w: b, h: a }];
+    memoriser(); bloc = null; const [a, b] = M.FORMATS[fm], avant = doc.pages[0].h; doc.format = fm; doc.orientation = or; doc.pages = [or === 'portrait' ? { w: a, h: b } : { w: b, h: a }];
     const P = doc.pages[0], dy = P.h - avant; doc.objets.forEach(o => { o.pos.y += dy; }); // le dessin garde sa distance au haut de la feuille
     depart = { x: Math.min(depart.x, P.w), y: Math.max(0, Math.min(depart.y + dy, P.h)) }; suivreLien(); tout(); ajuster();
     const h = horsPage(doc.objets); dire('Feuille ' + fm + '.' + (h ? ' Attention, le dessin dépasse de la feuille.' : ''), h);
   }
-  function pivoterTout(a) {
-    const objs = doc.objets.filter(q => q.page === page); if (!objs.length) return dire('Il n’y a rien à faire pivoter sur cette page.', true);
-    memoriser(); M.pivoter(objs, doc.echelle, a); suivreLien(); tout(); const h = horsPage(objs); dire('Dessin pivoté de ' + M.ecrireNombre(Math.abs(a)) + '° vers la ' + (a > 0 ? 'gauche' : 'droite') + '.' + (h ? ' Attention, il dépasse de la feuille.' : ''), h);
-  }
   function partout(fn, quoi) { memoriser(); doc.objets.forEach(fn); tout(); dire(quoi + ' : appliqué à tout le dessin.'); }
+  const memes = k => { const v = new Set(doc.objets.map(o => o.style[k])); return v.size === 1 ? [...v][0] : null; };
+  const couleurPartout = c => { f.style.couleur = c; partout(o => { o.style.couleur = c; }, 'Couleur'); }, epaisseurPartout = v => partout(o => { o.style.epaisseur = v; }, 'Épaisseur'), traitPartout = v => partout(o => { o.style.structure = v; }, 'Trait');
   $('b-reglages').onclick = async () => {
-    finCorrection(); tout(); let ang = 90;
-    await fenetre('Feuille et réglages', () => {
+    finCorrection(); tout();
+    await fenetre('Feuille et réglages', clore => {
       const z = el('div', {}), remplir = () => {
         const L = [el('h3', { textContent: 'Feuille' })];
         if (octets) L.push(el('p', { className: 'info', textContent: 'La feuille est celle du PDF ouvert : ' + dimsFeuille() + '.' }));
         else L.push(rangee('Format', choix(...Object.keys(M.FORMATS).map(k => bouton('fm' + k, k, 'Format ' + k, doc.format === k, () => { changerFeuille(k, doc.orientation); remplir(); })))),
           rangee('Sens', choix(...[['portrait', 'Portrait'], ['paysage', 'Paysage']].map(([k, t]) => bouton('or' + k, t, t, doc.orientation === k, () => { changerFeuille(doc.format, k); remplir(); })))));
         L.push(caseA('Quadrillage à l’écran (carreaux de 10 mm, non imprimé)', grille, v => { grille = v; rendre(); }), caseA('Imprimer une règle témoin pour vérifier l’échelle', doc.temoin, v => { memoriser(); doc.temoin = v; rendre(); }), el('h3', { textContent: 'Tout le dessin' }));
-        if (!doc.objets.length) L.push(el('p', { className: 'info', textContent: 'Couleur, trait et rotation d’ensemble apparaîtront ici dès la première forme tracée.' }));
+        if (!doc.objets.length) L.push(el('p', { className: 'info', textContent: 'Couleur, trait et position d’ensemble apparaîtront ici dès la première forme tracée.' }));
         else {
-          const a = champNombre(() => ang, v => { ang = v; }, 2, () => {}); a.style.width = '58px'; const piv = s => { if (isFinite(ang)) { pivoterTout(s * ang); remplir(); } };
-          const memes = k => { const v = new Set(doc.objets.map(o => o.style[k])); return v.size === 1 ? [...v][0] : null; };
-          L.push(rangee('Couleur', pastilles(memes('couleur'), c => { f.style.couleur = c; partout(o => { o.style.couleur = c; }, 'Couleur'); remplir(); }, 'gc')),
-            rangee('Épaisseur', boutonsEpaisseur(memes('epaisseur'), v => { partout(o => { o.style.epaisseur = v; }, 'Épaisseur'); remplir(); }, 'ge')), rangee('Trait', boutonsTrait(memes('structure'), v => { partout(o => { o.style.structure = v; }, 'Trait'); remplir(); }, 'gs')),
-            rangee('Pivoter', el('button', { type: 'button', textContent: '↺ Gauche', onclick: () => piv(1) }), a, uni('°'), el('button', { type: 'button', textContent: '↻ Droite', onclick: () => piv(-1) })),
+          L.push(rangee('Couleur', pastilles(memes('couleur'), c => { couleurPartout(c); remplir(); }, 'gc')),
+            rangee('Épaisseur', boutonsEpaisseur(memes('epaisseur'), v => { epaisseurPartout(v); remplir(); }, 'ge')), rangee('Trait', boutonsTrait(memes('structure'), v => { traitPartout(v); remplir(); }, 'gs')),
+            rangee('Position', el('button', { type: 'button', textContent: 'Déplacer ou tourner', onclick: () => { clore(true); figer(); } })),
             caseA('Écrire les mesures sur les formes', doc.objets.some(o => o.cote), v => { f.cote = v; partout(o => { o.cote = v; }, 'Mesures'); remplir(); }));
         }
         L.push(rangee('Taille des mesures', champNombre(() => doc.tailleCote || 2.5, v => { if (v > 0) { doc.tailleCote = v; sale = true; rendre(); } }, 2, () => {}), uni('mm')));
@@ -5725,7 +5789,16 @@ void main() {
   function apercu() { // forme en préparation, départ, points de raccord
     const g = $('calque'); if (!g) return; const H = doc.pages[page].h, px = 1 / zoom; g.replaceChildren();
     const b = glisse && glisse.forme ? glisse.forme : !sel && !selection && fantome ? brouillon() : null;
-    for (const o of doc.objets) if (o.page === page) { const fort = o.id === sel || (!sel && lien && o.id === lien.id); const vus = []; for (const q of M.pointsRaccord(o, doc.echelle)) if (!vus.some(v => Math.hypot(v.x - q.x, v.y - q.y) * zoom < 13)) vus.push(q); for (const q of vus) g.append(s('circle', { cx: q.x, cy: H - q.y, r: (fort ? 4.5 : 2.6) * px, fill: '#fff', stroke: '#0b5cad', 'stroke-opacity': fort ? 1 : 0.55, 'stroke-width': (fort ? 2 : 1.2) * px })); }
+    if (!fige) for (const o of doc.objets) if (o.page === page) { const fort = o.id === sel || (!sel && lien && o.id === lien.id); const vus = []; for (const q of M.pointsRaccord(o, doc.echelle)) if (!vus.some(v => Math.hypot(v.x - q.x, v.y - q.y) * zoom < 13)) vus.push(q); for (const q of vus) g.append(s('circle', { cx: q.x, cy: H - q.y, r: (fort ? 4.5 : 2.6) * px, fill: '#fff', stroke: '#0b5cad', 'stroke-opacity': fort ? 1 : 0.55, 'stroke-width': (fort ? 2 : 1.2) * px })); }
+    const pg = fige && poignee();
+    if (pg) {
+      const e = pg.b, tourne = glisse && glisse.main, c = centreBloc(), R = tourne ? glisse.main : pg, bleu = { stroke: '#0b5cad', 'stroke-width': 1.6 * px, fill: 'none' };
+      if (!tourne) g.append(s('rect', Object.assign({ x: e.x0 - 8 * px, y: H - e.y1 - 8 * px, width: e.x1 - e.x0 + 16 * px, height: e.y1 - e.y0 + 16 * px, 'stroke-dasharray': `${6 * px} ${4 * px}` }, bleu)));
+      g.append(s('path', Object.assign({ d: tourne ? `M${c.x} ${H - c.y}L${R.x} ${H - R.y}` : `M${R.x} ${H - R.y}V${H - e.y1 - 8 * px}` }, bleu)), s('circle', { cx: R.x, cy: H - R.y, r: 13 * px, fill: '#0b5cad', stroke: '#fff', 'stroke-width': 2 * px }),
+        s('path', { d: 'M5 -4A6.4 6.4 0 1 0 6.4 1M5.6 -7.5V-3.6H1.7', transform: `translate(${R.x} ${H - R.y}) scale(${px})`, fill: 'none', stroke: '#fff', 'stroke-width': 2 }));
+      if (tourne) g.append(s('circle', { cx: c.x, cy: H - c.y, r: 4 * px, fill: '#0b5cad' }));
+      if (glisse && glisse.photo) etiquette(g, R.x + 20 * px, H - R.y - 30 * px, glisse.texte);
+    }
     if (b && !M.valider(b)) {
       const q = s('g', { opacity: 0.55 }); M.elements(Object.assign({}, b, { cote: false }), doc).forEach(e => q.append(dessinerEl(e, H))); g.append(q);
       const e = M.emprise([b], doc.echelle); let t = resume(b).slice(NOMS[b.type].length + 1); if (b.type === 'brisee') { const d = b.p.segments[b.p.segments.length - 1]; t = M.ecrireCote(d.l, doc.unite) + (d.a ? ' à ' + M.ecrireNombre(d.a, 1) + '°' : ''); }
@@ -5781,6 +5854,7 @@ void main() {
   const doigts = new Map(); let pince = null;
   const mesurePince = () => { const [a, b] = [...doigts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
   function abandonnerGeste() { // un second doigt se pose : le premier ne traçait pas
+    if (glisse && glisse.photo) { poserBloc(glisse.photo, 0, 0, 0); passe.pop(); glisse = null; return tout(); }
     if (glisse && glisse.mode === 'deplacer') { const o = objSel(); o.pos = glisse.o0.pos; f.pos = { x: o.pos.x, y: o.pos.y }; passe.pop(); suivreLien(); rendre(); }
     glisse = null; apercu();
   }
@@ -5800,12 +5874,14 @@ void main() {
     if (!glisse) { if (clics) { const s2 = segmentVers(q, e.shiftKey), b = brouillon(); if (s2) b.p.segments.push(s2); if (b.p.segments.length) { glisse = { forme: b }; apercu(); glisse = null; } } return; }
     if (!glisse.bouge) {
       if (Math.hypot(e.clientX - glisse.cx, e.clientY - glisse.cy) < 6) return;
+      const prise = fige ? priseBloc(glisse.q) : null; if (fige) { glisse.id = null; if (prise !== 'main') { centreBloc(); memoriser(); glisse.mode = prise; glisse.photo = photoBloc(); glisse.bouge = true; return glisserBloc(q); } }
       if (selection && glisse.id !== null && glisse.id !== sel) choisir(glisse.id);
       if (sel && glisse.id === sel) { memoriser(); glisse.mode = 'deplacer'; glisse.o0 = copie(objSel()); }
       else glisse.mode = sel || selection || clics || f.type === 'texte' || f.type === 'brisee' ? 'rien' : 'tracer';
       if (selection && glisse.id === null) { glisse.mode = 'main'; glisse.sx = $('vue').scrollLeft; glisse.sy = $('vue').scrollTop; }
       glisse.bouge = true;
     }
+    if (glisse.photo) return glisserBloc(q);
     if (glisse.mode === 'main') { $('vue').scrollLeft = glisse.sx - (e.clientX - glisse.cx); $('vue').scrollTop = glisse.sy - (e.clientY - glisse.cy); return; }
     if (glisse.mode === 'deplacer') {
       const o = objSel(); let dx = q.x - glisse.q.x, dy = q.y - glisse.q.y;
@@ -5821,6 +5897,8 @@ void main() {
   $('svg').addEventListener('pointerup', e => {
     if (leverDoigt(e)) return;
     const g = glisse; glisse = null; if (!g || !g.q || g.mode === 'main') return;
+    if (g.photo) { tout(); return direBloc(g.mode === 'bloc' ? 'Dessin déplacé : ' + g.texte + '.' : 'Dessin tourné de ' + g.texte.trim() + '.'); }
+    if (fige) return guider();
     if (g.mode === 'deplacer') { tout(); return dire('Forme déplacée.'); }
     if (g.mode === 'tracer') { if (!g.forme) return apercu(); Object.assign(f.p[f.type], copie(g.forme.p)); if (f.type === 'ligne' || f.type === 'fleche') poserAngle(g.forme.angle); return ajouter(g.forme); }
     if (selection) { if (g.id !== null) { if (g.id !== sel) choisir(g.id); } else { finCorrection(); tout(); guider(); } return; }
@@ -5903,7 +5981,7 @@ void main() {
     } else { await ouvrirProjet(new TextDecoder().decode(u), nom); dire('Dessin ouvert : ' + file.name); }
   }
   function installer(d, o, v, nom) {
-    finCorrection(); finBrisee(); doc = d; octets = o; vue = v; nomFichier = nom; page = 0; passe = []; futur = []; sale = false; selection = false; fantome = true;
+    finCorrection(); finBrisee(); doc = d; octets = o; vue = v; nomFichier = nom; page = 0; passe = []; futur = []; sale = false; selection = fige = false; bloc = null; fantome = true;
     const g = d.general; Object.assign(f.style, { couleur: g.couleur, epaisseur: g.epaisseur, structure: g.structure, fond: g.fond || null }); f.hauteur = g.hauteur; f.cote = g.cote !== false;
     centrerDepart(); const der = d.objets.filter(q => q.page === 0).pop(); if (der) { fantome = false; lien = { id: der.id, nom: M.SORTIE_DEFAUT[der.type] }; suivreLien(); }
     tout(); ajuster(); peindreFond(); guider();
@@ -5931,7 +6009,7 @@ void main() {
   $('b-prec').onclick = () => allerPage(page - 1); $('b-suiv').onclick = () => allerPage(page + 1);
   $('f-phrase').onsubmit = e => { e.preventDefault(); parPhrase(); };
   for (const z of ['boite', 'proprietes']) for (const ev of ['focusin', 'pointerdown']) $(z).addEventListener(ev, () => { enCours = false; });
-  $('corps').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type === 'text') { e.preventDefault(); if (sel) { finCorrection(); tout(); guider(); } else tracerExact(); } });
+  $('corps').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type === 'text') { e.preventDefault(); if (fige) return; if (sel) { finCorrection(); tout(); guider(); } else tracerExact(); } });
 
   $('b-3d').onclick = () => {
     finCorrection(); tout(); if (!doc.objets.some(o => o.page === page)) return dire('Tracez d’abord une forme.', true);
@@ -5983,6 +6061,7 @@ void main() {
   document.addEventListener('keydown', e => {
     if (document.querySelector('dialog[open]')) return; const champ = /INPUT|TEXTAREA|SELECT/.test(e.target.tagName), k = e.key.toLowerCase();
     if (e.ctrlKey && k === 's') { e.preventDefault(); enregistrerPdf(); } else if (e.ctrlKey && k === 'p') { e.preventDefault(); imprimer(); }
+    else if (k === 'escape' && fige) { if (glisse && glisse.photo) abandonnerGeste(); else outilSelection(); }
     else if (k === 'escape') { glisse = null; finCorrection(); finBrisee(); tout(); guider(); }
     else if (champ) return;
     else if (e.ctrlKey && k === 'z') { e.preventDefault(); restaurer(passe, futur); } else if (e.ctrlKey && k === 'y') { e.preventDefault(); restaurer(futur, passe); }
@@ -5993,7 +6072,7 @@ void main() {
   document.addEventListener('drop', garder(async e => { e.preventDefault(); const x = e.dataTransfer.files[0]; if ($('dq').open) $('dq').close(); if (x && await abandonOk()) await ouvrirFichier(x); }));
 
   tout(); ajuster(); guider(); accueil(true);
-  window.Geoscut = { etat: () => ({ doc, depart, lien, sel, page, zoom, f }) };
+  window.Geoscut = { etat: () => ({ doc, depart, lien, sel, page, zoom, f, fige }) };
 })();
 </script>
 </body>

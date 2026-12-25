@@ -189,7 +189,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-photo" hidden>Photographier un plan</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" title="Envoyer le dessin sur un téléphone ou un autre PC">Envoyer</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">22</span></small></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">23</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
@@ -220,7 +220,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 22)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 23)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -317,7 +317,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 
 <section id="m-presentation"><h3>13. Logo, client, affaire et date</h3>
 <p>Chaque nouveau plan porte la même présentation : le <b>logo</b> de l'agence, le <b>nom du client</b>, le <b>nom d'affaire</b> et la <b>date du jour</b>. C'est vrai pour une feuille neuve, une photo ou un PDF.</p>
-<ol><li><b>Le logo, une seule fois</b> : dans la fenêtre <b>Nouveau</b>, ou dans <b>Feuille et réglages</b>, cliquez sur <b>Choisir le logo</b>. Prenez une image PNG ou JPEG, ou un PDF.</li><li><b>Le client et l'affaire</b> : écrivez-les au moment de créer le plan. Pour une feuille neuve, ils donnent aussi le nom du fichier. Un nom laissé vide apparaît « à compléter » à l'écran, jamais sur le papier.</li><li><b>La date</b> se met toute seule. Elle ne change plus ensuite.</li></ol>
+<ol><li><b>Le logo, une seule fois</b> : dans la fenêtre <b>Nouveau</b>, ou dans <b>Feuille et réglages</b>, cliquez sur <b>Choisir le logo</b>. Prenez une image PNG ou JPEG, ou un PDF.</li><li><b>Le client et l'affaire</b> : écrivez-les au moment de créer le plan, sans vous soucier des majuscules. Le client passe en MAJUSCULES et l'affaire en Nom Propre. Un sigle écrit en majuscules (DOE, SCI) le reste. Pour une feuille neuve, ils donnent aussi le nom du fichier. Un nom laissé vide apparaît « à compléter » à l'écran, jamais sur le papier.</li><li><b>La date</b> se met toute seule. Elle ne change plus ensuite.</li></ol>
 <ul><li><b>Corriger</b> : outil <b>Sélectionner</b>, puis cliquez sur le bloc. Ou bien <b>Feuille et réglages</b>, « Présentation de la page ».</li><li><b>Place</b> : choisissez un des quatre coins. Il est repris pour les plans suivants. Si le plan occupe déjà ce coin, GeosCut cherche l'endroit vide le plus proche.</li><li><b>Un ancien plan</b> n'est pas modifié. Pour lui ajouter la présentation, cochez la case dans <b>Feuille et réglages</b>.</li><li><b>Sur un autre appareil</b> : le logo part avec « Passer ces réglages à un autre appareil » (chapitre 12).</li></ul>
 <p>Le logo reste sur votre appareil et dans vos plans. Il n'est pas mis sur Internet.</p>
 </section>
@@ -1535,6 +1535,16 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
     return res;
   }
   /* Présentation commune aux nouveaux plans : logo, client, affaire, date. doc.presentation = { client, affaire, date, logo: { src, w, h } | null, coin: 'bd' | 'bg' | 'hd' | 'hg' | 'libre', pos: [{ x, y, k } par page] } */
+  const nomClient = t => String(t || '').toLocaleUpperCase('fr');
+  /* Comme NOMPROPRE d'Excel (majuscule après une espace, une apostrophe ou un tiret), mais les sigles, les chiffres romains et « 1er » restent justes */
+  const SIGLES = /^(DOE|DCE|APS|APD|PRO|SCI|SCCV|SARL|SAS|SASU|SA|EURL|SNC|ZAC|ZI|ZA|HLM|EHPAD|RDC|SDB|WC|PMR|ERP|BET|VRD|CCAS|CHU|II|III|IV|VI|VII|VIII|IX|XI|XII|XIII|XIV|XV|XVI)$/, PETITS = /^(DE|DU|DES|LE|LA|LES|ET|EN|AU|AUX|SUR|UN|UNE|PAR|À)$/;
+  function nomAffaire(t) {
+    t = String(t || ''); const toutMajuscule = t === t.toLocaleUpperCase('fr'), propre = m => m.charAt(0).toLocaleUpperCase('fr') + m.slice(1).toLocaleLowerCase('fr');
+    return t.replace(/[\p{L}\p{N}\p{M}]+/gu, m => {
+      if (/^\d+(er|ers|ere|ère|e|eme|ème|nd|nde)$/i.test(m)) return m.toLocaleLowerCase('fr'); if (/\d/.test(m)) return /^\d/.test(m) ? m : m.charAt(0).toLocaleUpperCase('fr') + m.slice(1);
+      if (SIGLES.test(m) || (!toutMajuscule && m.length > 1 && m.length < 6 && m === m.toLocaleUpperCase('fr') && !PETITS.test(m))) return m; return propre(m);
+    });
+  }
   const largeurTexte = (t, taille) => [...t].reduce((s, c) => s + (/[ilj.,:;'’!|I]/.test(c) ? 0.29 : /[ frt()\-]/.test(c) ? 0.36 : /[mwMW@%]/.test(c) ? 0.94 : /[A-ZÀ-Ý]/.test(c) ? 0.74 : 0.57), 0) * taille; // un peu plus que la vraie largeur
   function cadrePresentation(doc, page, reduit) { // place et taille du bloc, en mm depuis le bas gauche
     const p = doc.presentation, P = doc.pages[page]; if (!p || !P) return null; const libre = p.coin === 'libre' && p.pos && p.pos[page], k = Math.min(2.2, Math.sqrt(Math.min(P.w, P.h) / 210)) * (reduit || (libre && libre.k) || 1), w = Math.min((p.logo ? 100 : 68) * k, P.w * 0.9), h = 30 * k, m = Math.min(10, P.w * 0.05);
@@ -1801,7 +1811,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
   }
 
   return { UNITES, FORMATS, STRUCTURES, FORMES, DIRECTIONS, COULEURS, ANCRE_DEFAUT, SORTIE_DEFAUT, angleDirection, directionAngle, normAngle, tourner, enMm, depuisMm,
-    lireNombre, ecrireNombre, ecrireCote, pointsLocaux, pointsRaccord, contour, estFerme, motif, elements, elementsPage, presentation, cadrePresentation, aplatir, emprise, changerEchelle, pivoter, valider, lirePhrase, pasSouris, depuisGlisse, pivot, orienter, entrainer };
+    lireNombre, ecrireNombre, ecrireCote, pointsLocaux, pointsRaccord, contour, estFerme, motif, elements, elementsPage, presentation, cadrePresentation, nomClient, nomAffaire, aplatir, emprise, changerEchelle, pivoter, valider, lirePhrase, pasSouris, depuisGlisse, pivot, orienter, entrainer };
 });
 </script>
 <script>/* PDF : lecture (pdf.js), écriture à l'échelle exacte (pdf-lib). */
@@ -6838,7 +6848,12 @@ void main() {
   const lireLogoGarde = l => l && typeof l.src === 'string' && /^data:image\/(png|jpeg);base64,[a-z0-9+/=]+$/i.test(l.src) && l.src.length < 3e6 && l.w > 0 && l.h > 0 ? { src: l.src, w: l.w, h: l.h } : null;
   const COINS = { hg: 'En haut à gauche', hd: 'En haut à droite', bg: 'En bas à gauche', bd: 'En bas à droite' }, garderCoin = k => { coinHabituel = k; return magasin('readwrite', s2 => s2.put(k, 'coin')); }; // la place choisie vaut aussi pour les prochains plans
   const champTexte = (classe, titre, exemple, v) => el('input', { type: 'text', value: v || '', className: classe, autocomplete: 'off', maxLength: 120, placeholder: exemple, 'aria-label': titre });
-  function champsIdentite(v) { const client = champTexte('client', 'Nom du client', 'Nom du client', v && v.client), affaire = champTexte('affaire', 'Nom d’affaire', 'Nom d’affaire', v && v.affaire); return { client, affaire, lire: () => ({ client: client.value.trim(), affaire: affaire.value.trim() }) }; }
+  function champsIdentite(v) { const client = champTexte('client', 'Nom du client', 'Nom du client', v && v.client), affaire = champTexte('affaire', 'Nom d’affaire', 'Nom d’affaire', v && v.affaire);
+    client.autocapitalize = 'characters'; affaire.autocapitalize = 'words';
+    client.addEventListener('input', e => { const x = M.nomClient(client.value); if (e.isComposing || x === client.value) return; const a = client.selectionStart; client.value = x; client.setSelectionRange(a, a); }); // majuscules dès la frappe
+    client.addEventListener('change', () => { client.value = M.nomClient(client.value); }); affaire.addEventListener('change', () => { affaire.value = M.nomAffaire(affaire.value); }); // l'affaire, une fois écrite : un sigle ne se reconnaît qu'en entier
+    return { client, affaire, lire: () => ({ client: M.nomClient(client.value.trim()), affaire: M.nomAffaire(affaire.value.trim()) }) };
+  }
   function lignesIdentite(champs) { // le logo n'est proposé que s'il manque encore
     const z = el('div', { className: 'rang ligne-affaire' }, champs.client, champs.affaire), note = el('p', { className: 'info', hidden: true }); if (!logoAgence) { const b = el('button', { type: 'button', textContent: 'Choisir le logo', onclick: async () => { try { if (await choisirLogo()) { b.remove(); note.hidden = false; note.className = 'info bon'; note.textContent = 'Logo retenu : il sera sur chaque nouveau plan.'; } } catch (e) { note.hidden = false; note.className = 'info err'; note.textContent = e.message; } } }); z.append(b); } return [z, note];
   }
@@ -6884,7 +6899,7 @@ void main() {
       const p = doc.presentation, L = [...(titre ? [el('h3', { textContent: titre })] : []), caseA('Logo, client, affaire et date sur ce plan', !!p, async v => { memoriser(); if (v) { presenter(doc, null); await placerLibre(doc, vue); } else delete doc.presentation; rendre(); barres(); montrer(); })];
       const B = (x, fn) => el('button', { type: 'button', textContent: x, onclick: async () => { try { await fn(); } catch (e) { montrer(e.message || String(e), true); } } });
       if (p) {
-        const { client: q, affaire: a } = champsIdentite(p), d = el('input', { type: 'text', value: p.date, autocomplete: 'off', maxLength: 30, 'aria-label': 'Date du plan' }); q.oninput = () => { avant(); p.client = q.value; rendre(); }; a.oninput = () => { avant(); p.affaire = a.value; rendre(); }; d.oninput = () => { avant(); p.date = d.value; rendre(); }; q.id = 'presentation-client'; a.id = 'presentation-affaire'; d.id = 'presentation-date';
+        const { client: q, affaire: a } = champsIdentite(p), d = el('input', { type: 'text', value: p.date, autocomplete: 'off', maxLength: 30, 'aria-label': 'Date du plan' }); q.oninput = () => { avant(); p.client = M.nomClient(q.value); rendre(); }; a.oninput = () => { avant(); p.affaire = M.nomAffaire(a.value); rendre(); }; d.oninput = () => { avant(); p.date = d.value; rendre(); }; q.id = 'presentation-client'; a.id = 'presentation-affaire'; d.id = 'presentation-date';
         const coin = (k, x, n) => bouton('coin' + k, x, n, p.coin === k, async () => { memoriser(); if (k === 'libre') { const net = await placerLibre(doc, vue); rendre(); montrer(net ? p.coin === 'libre' ? '' : 'Votre coin habituel est déjà vide.' : RECOUVRE.trim(), !net); } else { p.coin = k; garderCoin(k); rendre(); montrer(); } });
         L.push(rangee('Nom du client', q), rangee('Nom d’affaire', a), rangee('Date', d), rangee('Place', choix(...[['hg', '↖'], ['hd', '↗'], ['bg', '↙'], ['bd', '↘']].map(([k, x]) => coin(k, x, COINS[k])), coin('libre', 'Endroit libre', 'À l’endroit libre le plus proche'))));
       }

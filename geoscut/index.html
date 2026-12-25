@@ -189,7 +189,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-photo" hidden>Photographier un plan</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" title="Envoyer le dessin sur un téléphone ou un autre PC">Envoyer</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">23</span></small></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">24</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
@@ -220,7 +220,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 23)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 24)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -2230,7 +2230,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
       const d = $('dp'), dit = (t, err) => { $('dp-info').textContent = t; $('dp-info').className = 'info' + (err ? ' err' : ''); peindre(); }, titre = (t, a) => { $('dp-t').textContent = t; $('dp-aide').textContent = a; };
       const boutons = L => $('dp-b').replaceChildren(...L.map(([t, fn, p]) => el('button', { type: 'button', textContent: t, className: p ? 'principal' : '', onclick: fn })));
       const occupe = fn => { dit('Un instant…'); $('dp-b').querySelectorAll('button').forEach(b => { b.disabled = true; }); setTimeout(() => { try { fn(); } catch (e) { rendre(null, e); } }, 40); }; // laisse l'écran afficher le message
-      let photo = null, coins = null, sortie = null;
+      let photo = null, coins = null, sortie = null, ouverte = false;
       const rendre = (r, e) => { sortie = r; V = null; arreter(); d.onclose = null; if (d.open) d.close(); if (e) non(e); else fin(r); };
       const choix = { mode: 'cote', format: null, feuille: null, unite, echelle, l: '', h: '', deux: false, details: 1, textes: true, photo: false }; let plan = null, pts = null, R = null, plat = null, force = null;
 
@@ -2298,8 +2298,8 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
         }
         remplir(); boutons([['Annuler', () => rendre(null)], R.k ? ['Retour', () => { force = null; choix.unite = uniteProbable(R); etapeResultat(); }] : ['Corriger les coins', () => etapeCoins(false)], ['Suivant', finir, true]]);
       }
-      d.oncancel = e => { e.preventDefault(); rendre(null); }; d.onclose = () => rendre(null);
-      charger(fichier).then(c => { photo = c; d.showModal(); const t = trouverFeuille(photo), W = photo.width, H = photo.height; coins = t || [{ x: 0, y: 0 }, { x: W, y: 0 }, { x: W, y: H }, { x: 0, y: H }]; titre('Lecture du plan', ''); image(photo, coins, tour); occupe(() => { plan = t ? redresser(photo.getContext('2d').getImageData(0, 0, W, H), coins) : photo; etapeLecture(); }); }).catch(e => rendre(null, e));
+      d.oncancel = e => { e.preventDefault(); rendre(null); }; d.onclose = () => { if (ouverte && !d.open) rendre(null); }; // la fermeture de la fenêtre précédente est parfois annoncée après coup
+      charger(fichier).then(c => { photo = c; d.showModal(); ouverte = true; const t = trouverFeuille(photo), W = photo.width, H = photo.height; coins = t || [{ x: 0, y: 0 }, { x: W, y: 0 }, { x: W, y: H }, { x: 0, y: H }]; titre('Lecture du plan', ''); image(photo, coins, tour); occupe(() => { plan = t ? redresser(photo.getContext('2d').getImageData(0, 0, W, H), coins) : photo; etapeLecture(); }); }).catch(e => rendre(null, e));
     });
   }
   if (typeof document !== 'undefined' && $('dp-vue')) brancher();
@@ -6833,7 +6833,7 @@ void main() {
       const clore = v => { rep = v; d.close(); }, c = typeof contenu === 'function' ? contenu(clore) : contenu;
       $('dq-c').replaceChildren(...(typeof c === 'string' ? [el('p', { style: 'margin:0', textContent: c })] : [].concat(c)));
       $('dq-b').replaceChildren(...boutons.map(([t, v, p]) => el('button', { textContent: t, className: p ? 'principal' : '', onclick: () => typeof v === 'function' ? v() : clore(v) })));
-      d.onclose = () => ok(rep); d.showModal();
+      d.onclose = () => { if (!d.open) ok(rep); }; d.showModal();
     });
   }
   async function abandonOk() {

@@ -47,6 +47,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #feuille{position:relative;margin:auto;background:#fff;box-shadow:0 2px 12px #0004;flex:none}
 #feuille canvas,#feuille svg{position:absolute;inset:0;width:100%;height:100%;display:block}#photo-plan{position:absolute;opacity:.45;pointer-events:none;max-width:none}#photo-plan[hidden]{display:none}
 #feuille svg{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ligne-affaire input{flex:1 1 150px;min-width:0}.logo-agence{max-height:44px;max-width:130px;background:#fff;border:1px solid #ccd3dc;border-radius:4px;padding:3px}
 #feuille.fleche svg{cursor:default}#feuille.gomme svg{cursor:cell}
 .objet .touche{cursor:pointer}.objet:hover .touche{stroke:#0b5cad33!important}.objet.choisi path.touche{stroke:#0b5cad40}.objet.choisi .touche{cursor:move}
 #invite{position:absolute;left:8%;right:8%;text-align:center;color:var(--doux);pointer-events:none;font-size:15px}
@@ -188,7 +189,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-photo" hidden>Photographier un plan</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" title="Envoyer le dessin sur un téléphone ou un autre PC">Envoyer</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">21</span></small></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">22</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
@@ -208,7 +209,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <div id="nav"><button id="b-prec" aria-label="Page précédente">◀</button><span id="numpage"></span><button id="b-suiv" aria-label="Page suivante">▶</button></div>
  <div><button id="b-comparer" aria-pressed="false" hidden>Voir la photo</button><button id="b-ajuster">Page entière</button><button id="b-largeur">Largeur</button><button id="b-moins" aria-label="Zoom arrière">−</button><span id="zoom"></span><button id="b-plus" aria-label="Zoom avant">+</button></div>
 </div>
-<input type="file" id="fichier" accept=".pdf,.geoscut,.txt,application/pdf,image/*" hidden><input type="file" id="appareil" accept="image/*" capture="environment" hidden>
+<input type="file" id="fichier" accept=".pdf,.geoscut,.txt,application/pdf,image/*" hidden><input type="file" id="fichier-logo" accept="image/*,.pdf,application/pdf" hidden><input type="file" id="appareil" accept="image/*" capture="environment" hidden>
 <dialog id="dq"><h2 id="dq-t"></h2><div class="c" id="dq-c"></div><div class="b" id="dq-b"></div></dialog>
 <dialog id="dp" aria-labelledby="dp-t"><h2 id="dp-t"></h2><div class="c"><p id="dp-aide"></p><div id="dp-zone"></div><p class="info" id="dp-info" role="status"></p></div>
  <canvas id="dp-vue"></canvas><div class="b" id="dp-b"></div></dialog>
@@ -219,7 +220,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 21)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 22)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -314,19 +315,26 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 <p><b>Autre PC ou téléphone</b> : les réglages restent sur l'appareil où vous les sauvegardez. Pour les transporter, ouvrez « Passer ces réglages à un autre appareil », cliquez sur <b>Envoyer</b>, puis sur l'autre appareil <b>Recevoir</b> et choisissez le fichier « Reglages GeosCut ». Gardez ce fichier : il sert aussi si le navigateur efface ses données.</p>
 </section>
 
-<section id="m-pdf"><h3>13. Dessiner sur un PDF</h3>
+<section id="m-presentation"><h3>13. Logo, client, affaire et date</h3>
+<p>Chaque nouveau plan porte la même présentation : le <b>logo</b> de l'agence, le <b>nom du client</b>, le <b>nom d'affaire</b> et la <b>date du jour</b>. C'est vrai pour une feuille neuve, une photo ou un PDF.</p>
+<ol><li><b>Le logo, une seule fois</b> : dans la fenêtre <b>Nouveau</b>, ou dans <b>Feuille et réglages</b>, cliquez sur <b>Choisir le logo</b>. Prenez une image PNG ou JPEG, ou un PDF.</li><li><b>Le client et l'affaire</b> : écrivez-les au moment de créer le plan. Pour une feuille neuve, ils donnent aussi le nom du fichier. Un nom laissé vide apparaît « à compléter » à l'écran, jamais sur le papier.</li><li><b>La date</b> se met toute seule. Elle ne change plus ensuite.</li></ol>
+<ul><li><b>Corriger</b> : outil <b>Sélectionner</b>, puis cliquez sur le bloc. Ou bien <b>Feuille et réglages</b>, « Présentation de la page ».</li><li><b>Place</b> : choisissez un des quatre coins. Il est repris pour les plans suivants. Si le plan occupe déjà ce coin, GeosCut cherche l'endroit vide le plus proche.</li><li><b>Un ancien plan</b> n'est pas modifié. Pour lui ajouter la présentation, cochez la case dans <b>Feuille et réglages</b>.</li><li><b>Sur un autre appareil</b> : le logo part avec « Passer ces réglages à un autre appareil » (chapitre 12).</li></ul>
+<p>Le logo reste sur votre appareil et dans vos plans. Il n'est pas mis sur Internet.</p>
+</section>
+
+<section id="m-pdf"><h3>14. Dessiner sur un PDF</h3>
 <ol><li>Cliquez sur <b>Ouvrir</b>, choisissez le PDF, puis <b>Dessiner par-dessus</b>.</li><li>Réglez <b>Échelle</b> sur celle du plan.</li><li>Dessinez par-dessus. Les flèches ◀ ▶ en bas changent de page.</li></ol>
 <p>Votre PDF d'origine n'est jamais modifié tant que vous n'enregistrez pas à sa place.</p>
 </section>
 
-<section id="m-plan"><h3>14. Transformer un plan PDF en dessin</h3>
+<section id="m-plan"><h3>15. Transformer un plan PDF en dessin</h3>
 <p>Le plan devient un <b>vrai dessin à la bonne échelle</b> : murs, hachures, traits, textes et cotes se modifient comme si vous les aviez tracés.</p>
 <ol><li>Cliquez sur <b>Ouvrir</b>, choisissez le PDF, puis <b>Transformer en dessin</b>. S'il a plusieurs pages, indiquez laquelle.</li><li>Attendez la lecture : une dizaine de secondes sur un PC pour un grand plan, plus sur un téléphone. Rien n'est envoyé sur Internet.</li><li>Vérifiez l'<b>échelle</b>. GeosCut la calcule avec les cotes écrites sur le plan. Elle peut différer du cartouche : un plan au 1/50 imprimé en plus petit n'est plus au 1/50.</li><li>Cliquez sur <b>Créer le dessin</b>.</li></ol>
-<ul><li><b>Comparer</b> : bouton <b>Voir le PDF</b>, en bas. Il montre l'original dessous.</li><li><b>Modifier une partie</b> : <b>Choisir plusieurs</b>, puis entourez-la (chapitre 8).</li><li><b>Hachures</b> : celles d'un mur forment une seule forme.</li><li><b>PDF scanné</b> : c'est une image. GeosCut la lit comme une photo (chapitre 15).</li></ul>
+<ul><li><b>Comparer</b> : bouton <b>Voir le PDF</b>, en bas. Il montre l'original dessous.</li><li><b>Modifier une partie</b> : <b>Choisir plusieurs</b>, puis entourez-la (chapitre 8).</li><li><b>Hachures</b> : celles d'un mur forment une seule forme.</li><li><b>PDF scanné</b> : c'est une image. GeosCut la lit comme une photo (chapitre 16).</li></ul>
 <p>Les logos et les images ne sont pas repris. Le PDF d'origine n'est pas modifié. <b>Contrôlez les cotes importantes</b> : un chiffre très petit peut être mal lu.</p>
 </section>
 
-<section id="m-photo"><h3>15. Photographier un plan</h3>
+<section id="m-photo"><h3>16. Photographier un plan</h3>
 <p>GeosCut transforme la photo en <b>vrai dessin</b> : des traits, des cercles, des textes et des cotes que vous corrigez comme les autres. La photo n'est pas gardée dans le dessin.</p>
 <ol><li>Posez la feuille bien à plat. Sur le téléphone : <b>Menu</b>, puis <b>Photographier un plan</b>. Une photo déjà prise, ou reçue sur le PC : bouton <b>Ouvrir</b>.</li><li>Attendez la lecture : quelques secondes pour un petit plan, une demi-minute ou plus pour un plan chargé, surtout sur un téléphone. Rien n'est envoyé sur Internet.</li><li><b>L'échelle se trouve toute seule</b> : GeosCut lit les cotes écrites sur le plan et l'échelle du cartouche (1/50, ou règle graduée 0, 1, 2 m), les compare, puis corrige les plis de la feuille.</li><li>Choisissez la <b>Feuille</b> de votre plan : A4, A3… L'échelle du papier s'affiche à côté, par exemple « à 1:75 ». Les mesures réelles ne changent pas.</li><li>Regardez le résultat. <b>Voir la photo</b> la montre dessous, pour comparer. <b>Détails</b> garde plus ou moins de petits traits.</li><li>Touchez <b>Créer le dessin</b>.</li></ol>
 <p><b>Ce que GeosCut reconnaît</b> : les murs gris, hachurés ou noirs (dessinés pleins), les traits, les portes, les ronds, les textes imprimés, et les cotes, écrites à la même place que sur le plan.</p>
@@ -335,42 +343,42 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 <p><b>Pour une bonne lecture</b> : photo nette, de près, en face, sans reflet ni ombre forte. Un reflet cache les traits et les chiffres. Restent mal lus : les logos, les mots traversés par un trait et les très petits symboles. <b>Contrôlez les cotes importantes</b> avant de vous en servir.</p>
 </section>
 
-<section id="m-envoyer"><h3>16. Passer un dessin du PC au téléphone, et retour</h3>
+<section id="m-envoyer"><h3>17. Passer un dessin du PC au téléphone, et retour</h3>
 <p>Le fichier envoyé contient tout le dessin. À l'arrivée, chaque forme reste modifiable.</p>
 <ul><li><b>Du téléphone</b> : <b>Menu</b>, <b>Envoyer</b>, puis choisissez <b>Tailscale</b>, le courrier ou une autre application.</li><li><b>Du PC</b> : <b>Envoyer</b>, en haut, puis suivez les étapes affichées.</li><li><b>À l'arrivée</b> : dans GeosCut, <b>Ouvrir</b>, puis choisissez le fichier. Sur Android, vous pouvez aussi toucher <b>Partager</b> sur le fichier ou la photo, puis <b>GeosCut</b>.</li></ul>
 <p>Ce sont deux copies : si vous modifiez l'une, l'autre ne change pas. Renvoyez toujours la dernière.</p>
 </section>
 
-<section id="m-phrases"><h3>17. Écrire une commande</h3>
+<section id="m-phrases"><h3>18. Écrire une commande</h3>
 <p>Dans la case « Ou écrivez », tapez une phrase puis Entrée :</p>
 <ul class="phrases"><li>trait de 10 cm vers la droite</li><li>trait discontinu de 8 cm à 30° vers le haut à droite</li><li>cercle rouge de diamètre 20 cm</li><li>rectangle 4 m x 3 m</li><li>carré de 5 cm à 30°</li><li>ligne brisée 10 cm à droite puis 5 cm vers le haut puis 3 cm à gauche</li><li>triangle rectangle 30 cm sur 40 cm</li><li>texte "Cuisine"</li></ul>
 </section>
 
-<section id="m-enregistrer"><h3>18. Enregistrer, reprendre, imprimer</h3>
+<section id="m-enregistrer"><h3>19. Enregistrer, reprendre, imprimer</h3>
 <ul><li><b>Enregistrer</b> crée un PDF que tout le monde peut lire. GeosCut sait aussi le rouvrir pour modifier chaque forme : <b>Ouvrir</b>, puis <b>Reprendre le dessin</b>.</li><li>Le dessin en cours est gardé tout seul sur l'appareil. Si vous fermez par accident, l'accueil propose <b>Reprendre le dessin en cours</b>. Pensez quand même à enregistrer.</li><li><b>Imprimer</b> : gardez l'échelle à <b>100 %</b> dans la fenêtre d'impression, sans « ajuster à la page ».</li></ul>
 <p><b>Choisir le dossier d'enregistrement</b> : <b>Feuille et réglages</b>, puis <b>Choisir le dossier</b>, sous « Dossier d'enregistrement des plans ». Prenez un dossier du PC, de la clef USB ou du NAS.</p>
 <ul><li><b>Enregistrer</b> demande seulement le nom du plan. Les fois suivantes, le même dessin est mis à jour sans question. Un autre plan qui porte déjà ce nom n'est jamais remplacé sans votre accord.</li><li>Le navigateur peut demander l'autorisation d'écrire dans ce dossier : répondez <b>Autoriser à chaque visite</b>, ou <b>Autoriser</b>.</li><li>Clef retirée ou NAS éteint : GeosCut le dit et propose d'enregistrer ailleurs.</li><li>Chaque appareil garde son propre dossier. L'iPhone ne le permet pas ; sur Android, il faut Chrome à jour.</li></ul>
 <p>Pour vérifier l'impression : <b>Feuille et réglages</b>, cochez la <b>règle témoin</b>, imprimez et mesurez-la. Elle doit faire <b>50 mm</b>.</p>
 </section>
 
-<section id="m-3d"><h3>19. Vue 3D</h3>
+<section id="m-3d"><h3>20. Vue 3D</h3>
 <p><b>Voir en 3D</b> élève chaque forme selon sa hauteur (2,50 m au départ). « Hauteur de tout » change l'ensemble ; pour une seule forme, utilisez « Hauteur 3D » dans « Plus d'options ». Les boutons de façade montrent les cotes d'ensemble.</p>
 </section>
 
-<section id="m-exemple"><h3>20. Exemple complet : une pièce de 4 m sur 3 m</h3>
+<section id="m-exemple"><h3>21. Exemple complet : une pièce de 4 m sur 3 m</h3>
 <ol><li><b>Nouveau</b>, échelle <b>1:50</b>, unité <b>cm</b>, feuille <b>A4</b>.</li><li>Outil <b>Rectangle</b>, longueur <b>400</b>, largeur <b>300</b>, <b>Tracer</b>.</li><li>La porte : outil <b>Trait</b>, couleur rouge, longueur <b>90</b>, flèche <b>↑</b>, <b>Tracer</b>. Elle part du coin en bas à droite de la pièce.</li><li>Outil <b>Texte</b>, écrivez <b>Cuisine</b>, puis cliquez au milieu de la pièce.</li><li><b>Voir en 3D</b>, puis <b>Enregistrer</b>.</li></ol>
 <svg viewBox="0 0 520 190" role="img" aria-label="La pièce terminée, avec sa porte rouge et le mot Cuisine"><path d="M150 10H350V160H150z" fill="none" stroke="#1c2733" stroke-width="3"/><path d="M350 160V115" stroke="#d00000" stroke-width="5"/><g font-size="15" fill="#1c2733"><text x="222" y="90" font-size="18">Cuisine</text><text x="225" y="180">400 cm</text><text x="140" y="110" transform="rotate(-90 140 110)">300 cm</text></g><text x="360" y="143" font-size="15" fill="#d00000">90 cm</text></svg>
 </section>
 
-<section id="m-mobile"><h3>21. Sur le téléphone</h3>
+<section id="m-mobile"><h3>22. Sur le téléphone</h3>
 <ul><li><b>Un doigt</b> trace. <b>Deux doigts</b> zooment et déplacent la feuille.</li><li>Avec <b>Sélectionner</b>, un doigt posé sur un endroit vide déplace aussi la feuille.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Photographier un plan, Enregistrer, Envoyer, Imprimer et la 3D. Le bouton bleu <b>Manuel</b> est toujours en haut à droite.</li><li><b>Mises à jour</b> : elles arrivent seules avec Internet. Si la bande verte « Nouvelle version » apparaît, touchez-la : votre dessin est gardé et repris. Le numéro de version est écrit dans la fenêtre de bienvenue et au bas du <b>Menu</b>.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir.</li><li><b>Installer sur un autre téléphone</b> : bouton <b>Téléphone</b>, en haut sur le PC, ou <b>Menu</b> puis <b>Installer sur un téléphone</b>. Il montre un QR code à viser et les étapes pour Android et iPhone.</li><li><b>iPhone</b> : « Enregistrer » ouvre la liste de partage. Choisissez <b>Enregistrer dans Fichiers</b>. « Imprimer » passe par la même liste. Un dessin commencé dans Safari ne se retrouve pas dans l'icône : dessinez toujours depuis l'icône.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
 </section>
 
-<section id="m-clavier"><h3>22. Raccourcis du clavier</h3>
+<section id="m-clavier"><h3>23. Raccourcis du clavier</h3>
 <table><tr><td>Entrée</td><td>Tracer, ou terminer la correction</td></tr><tr><td>Échap</td><td>Abandonner ou désélectionner</td></tr><tr><td>Suppr</td><td>Supprimer la forme choisie, ou toutes les formes choisies</td></tr><tr><td>Maj + clic</td><td>Choisir une forme de plus</td></tr><tr><td>Ctrl + A</td><td>Choisir toutes les formes de la page</td></tr><tr><td>Ctrl + Z, Ctrl + Y</td><td>Annuler, rétablir</td></tr><tr><td>Ctrl + S, Ctrl + P</td><td>Enregistrer, imprimer</td></tr><tr><td>Ctrl + molette</td><td>Zoomer</td></tr><tr><td>F1</td><td>Ce manuel</td></tr></table>
 </section>
 
-<section id="m-aide"><h3>23. En cas de souci</h3>
+<section id="m-aide"><h3>24. En cas de souci</h3>
 <table><tr><th>Ce que vous voyez</th><th>Que faire</th></tr>
 <tr><td>Le trait est minuscule</td><td>L'échelle est trop petite pour cette mesure : prenez 1:10 au lieu de 1:100, ou zoomez.</td></tr>
 <tr><td>« La forme dépasse de la feuille »</td><td>Déplacez-la, changez d'échelle ou prenez une feuille plus grande.</td></tr>
@@ -1526,8 +1534,29 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
       texte: 'Échelle 1:' + ecrireNombre(doc.echelle) + '   (cette règle doit mesurer 50 mm = ' + ecrireCote(50 * doc.echelle, doc.unite) + ' réels)' });
     return res;
   }
+  /* Présentation commune aux nouveaux plans : logo, client, affaire, date. doc.presentation = { client, affaire, date, logo: { src, w, h } | null, coin: 'bd' | 'bg' | 'hd' | 'hg' | 'libre', pos: [{ x, y, k } par page] } */
+  const largeurTexte = (t, taille) => [...t].reduce((s, c) => s + (/[ilj.,:;'’!|I]/.test(c) ? 0.29 : /[ frt()\-]/.test(c) ? 0.36 : /[mwMW@%]/.test(c) ? 0.94 : /[A-ZÀ-Ý]/.test(c) ? 0.74 : 0.57), 0) * taille; // un peu plus que la vraie largeur
+  function cadrePresentation(doc, page, reduit) { // place et taille du bloc, en mm depuis le bas gauche
+    const p = doc.presentation, P = doc.pages[page]; if (!p || !P) return null; const libre = p.coin === 'libre' && p.pos && p.pos[page], k = Math.min(2.2, Math.sqrt(Math.min(P.w, P.h) / 210)) * (reduit || (libre && libre.k) || 1), w = Math.min((p.logo ? 100 : 68) * k, P.w * 0.9), h = 30 * k, m = Math.min(10, P.w * 0.05);
+    if (libre) return { x: Math.max(0, Math.min(P.w - w, libre.x)), y: Math.max(0, Math.min(P.h - h, libre.y)), w, h, k };
+    const c = p.coin || 'bd'; return { x: /g$/.test(c) ? m : P.w - m - w, y: /^h/.test(c) ? P.h - m - h : m + (doc.temoin ? 8 : 0), w, h, k };
+  }
+  function presentation(doc, page) {
+    const c = cadrePresentation(doc, page); if (!c) return []; const p = doc.presentation, { x, y, w, h, k } = c, res = [], noir = '#000000', gris = '#666666', X = p.logo ? x + 32 * k : x, D = 8 * k, C = 19 * k, g = 2.5 * k;
+    const trait = (segs, e, fond) => res.push({ genre: 'trace', segs, couleur: noir, epaisseur: e, motif: [], fond: fond || null }), ecrit = (texte, x2, y2, taille, couleur) => res.push({ genre: 'texte', x: x2, y: y2, angle: 0, taille, couleur, ancrage: 'debut', texte });
+    trait([['M', x, y], ['L', x + w, y], ['L', x + w, y + h], ['L', x, y + h], ['Z']], 0.35 * k, '#ffffff'); for (const v of [D, C]) trait([['M', X, y + v], ['L', x + w, y + v]], 0.18 * k);
+    if (p.logo) { trait([['M', X, y], ['L', X, y + h]], 0.18 * k); const q = Math.min((X - x - 3 * k) / p.logo.w, (h - 3 * k) / p.logo.h), a = p.logo.w * q, b = p.logo.h * q; res.push({ genre: 'image', src: p.logo.src, x: (x + X - a) / 2, y: y + (h - b) / 2, w: a, h: b }); }
+    const A = X + g + 13 * k, L = x + w - A - g, titre = (nom, bas) => ecrit(nom, X + g, bas - 0.9 * k, 2.5 * k, gris);
+    const poser = (texte, bas, haut) => { // une ou deux lignes, plus petites si le nom est long
+      const M = String(texte || '').trim().split(/\s+/); if (!M[0]) return; let taille = 4.2 * k, lignes = []; const couper = () => { lignes = ['']; for (const mot of M) { const n = lignes.length - 1, z = lignes[n] ? lignes[n] + ' ' + mot : mot; if (!lignes[n] || largeurTexte(z, taille) <= L) lignes[n] = z; else lignes.push(mot); } };
+      couper(); while (taille > 1 * k && (lignes.length > 2 || (lignes.length === 2 && taille > 3.6 * k) || lignes.some(z => largeurTexte(z, taille) > L))) { taille *= 0.95; couper(); }
+      lignes.forEach((z, i) => ecrit(z, A, (bas + haut) / 2 + ((lignes.length - 1) / 2 - i) * taille * 1.2 - taille * 0.35, taille, noir));
+    };
+    titre('Client', y + (C + h) / 2); titre('Affaire', y + (D + C) / 2); titre('Date', y + D / 2); poser(p.client, y + C, y + h); poser(p.affaire, y + D, y + C); poser(p.date, y, y + D);
+    return res;
+  }
   function elementsPage(doc, page) {
-    const r = [];
+    const r = presentation(doc, page);
     for (const o of doc.objets) if (o.page === page) r.push(...elements(o, doc));
     if (doc.temoin) r.push(...temoin(doc));
     return r;
@@ -1772,7 +1801,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
   }
 
   return { UNITES, FORMATS, STRUCTURES, FORMES, DIRECTIONS, COULEURS, ANCRE_DEFAUT, SORTIE_DEFAUT, angleDirection, directionAngle, normAngle, tourner, enMm, depuisMm,
-    lireNombre, ecrireNombre, ecrireCote, pointsLocaux, pointsRaccord, contour, estFerme, motif, elements, elementsPage, aplatir, emprise, changerEchelle, pivoter, valider, lirePhrase, pasSouris, depuisGlisse, pivot, orienter, entrainer };
+    lireNombre, ecrireNombre, ecrireCote, pointsLocaux, pointsRaccord, contour, estFerme, motif, elements, elementsPage, presentation, cadrePresentation, aplatir, emprise, changerEchelle, pivoter, valider, lirePhrase, pasSouris, depuisGlisse, pivot, orienter, entrainer };
 });
 </script>
 <script>/* PDF : lecture (pdf.js), écriture à l'échelle exacte (pdf-lib). */
@@ -1831,7 +1860,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
   }
   const rvb = h => PDFLib.rgb(...[1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255));
 
-  function ecrire(page, elements, police, manquants) {
+  function ecrire(page, elements, police, manquants, image) {
     const L = PDFLib, n = L.PDFNumber.of, op = [];
     const O = (nom, ...a) => op.push(L.PDFOperator.of(nom, a.map(v => typeof v === 'number' ? n(+v.toFixed(5)) : v)));
     const N = L.PDFOperatorNames;
@@ -1839,7 +1868,8 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
     O(N.PushGraphicsState); O(N.ConcatTransformationMatrix, ...matrice(page));
     for (const e of elements) {
       O(N.PushGraphicsState);
-      if (e.genre === 'trace') {
+      if (e.genre === 'image') { if (image) { O(N.ConcatTransformationMatrix, e.w, 0, 0, e.h, e.x, e.y); op.push(L.PDFOperator.of(N.DrawObject, [page.node.newXObject('Logo', image.ref)])); } }
+      else if (e.genre === 'trace') {
         if (e.fond) { const c = rvb(e.fond); O(N.NonStrokingColorRgb, c.red, c.green, c.blue); }
         if (e.epaisseur) {
           const c = rvb(e.couleur);
@@ -1891,10 +1921,11 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
     const L = PDFLib;
     const pdf = octetsBase ? await L.PDFDocument.load(octetsBase) : await L.PDFDocument.create();
     if (!octetsBase) for (const p of doc.pages) pdf.addPage([p.w * PT, p.h * PT]);
-    const police = await pdf.embedFont(L.StandardFonts.Helvetica), manquants = new Set();
+    const police = await pdf.embedFont(L.StandardFonts.Helvetica), manquants = new Set(), logo = doc.presentation && doc.presentation.logo;
+    const image = logo ? await (/^data:image\/png/.test(logo.src) ? pdf.embedPng(logo.src) : pdf.embedJpg(logo.src)) : null;
     pdf.getPages().forEach((page, i) => {
       const els = Moteur.elementsPage(doc, i);
-      if (els.length) ecrire(page, els, police, manquants);
+      if (els.length) ecrire(page, els, police, manquants, image);
     });
     // demande au lecteur PDF d'imprimer en taille réelle, sans ajustement à la page
     pdf.catalog.getOrCreateViewerPreferences().setPrintScaling(L.PrintScaling.None);
@@ -6711,11 +6742,13 @@ void main() {
   const etatJson = () => JSON.stringify({ doc, depart, lien, bloc: fige ? bloc : null, choix: enGroupe() ? [...choisies] : [], fond: iFond });
   const rempli = () => !!(doc.objets.length || doc.photo); // un plan mis à l'échelle est déjà un travail à garder
   let textes = new Map(); // une forme inchangée garde le même texte d'une étape à l'autre : l'historique d'un plan de 10 000 formes reste léger
+  const logos = []; // le logo n'est gardé qu'une fois, pas à chaque étape de l'historique
   function instantane() {
     const T = new Map(), L = doc.objets.map(o => { const j = JSON.stringify(o), v = textes.get(o.id), q = v === j ? v : j; T.set(o.id, q); return q; }); textes = T;
-    const O = doc.objets; doc.objets = []; const tete = etatJson(); doc.objets = O; return { tete, L };
+    const O = doc.objets, p = doc.presentation, l = p && p.logo; let n = -1; if (l) { n = logos.findIndex(x => x.src === l.src); if (n < 0) n = logos.push(l) - 1; p.logo = null; }
+    doc.objets = []; const tete = etatJson(); doc.objets = O; if (l) p.logo = l; return { tete, L, n };
   }
-  const relire = i => { const s = JSON.parse(i.tete); s.doc.objets = i.L.length ? JSON.parse('[' + i.L.join() + ']') : []; return s; };
+  const relire = i => { const s = JSON.parse(i.tete); s.doc.objets = i.L.length ? JSON.parse('[' + i.L.join() + ']') : []; if (i.n >= 0 && s.doc.presentation) s.doc.presentation.logo = logos[i.n]; return s; };
   function memoriser() { passe.push(instantane()); if (passe.length > 200) passe.shift(); futur = []; sale = true; }
   function restaurer(de, vers) {
     if (!de.length) return;
@@ -6800,8 +6833,71 @@ void main() {
 
   /* Une seule fenêtre pour commencer */
   let reglageOuverture = null, enMiseAJour = false;
+  /* ---------- Présentation commune aux nouveaux plans : logo, client, affaire, date ---------- */
+  let logoAgence = null, coinHabituel = 'bd', identiteOuverture = null; // identiteOuverture : client et affaire déjà donnés avant de choisir le fichier ; null = pas encore demandé
+  const lireLogoGarde = l => l && typeof l.src === 'string' && /^data:image\/(png|jpeg);base64,[a-z0-9+/=]+$/i.test(l.src) && l.src.length < 3e6 && l.w > 0 && l.h > 0 ? { src: l.src, w: l.w, h: l.h } : null;
+  const COINS = { hg: 'En haut à gauche', hd: 'En haut à droite', bg: 'En bas à gauche', bd: 'En bas à droite' }, garderCoin = k => { coinHabituel = k; return magasin('readwrite', s2 => s2.put(k, 'coin')); }; // la place choisie vaut aussi pour les prochains plans
+  const champTexte = (classe, titre, exemple, v) => el('input', { type: 'text', value: v || '', className: classe, autocomplete: 'off', maxLength: 120, placeholder: exemple, 'aria-label': titre });
+  function champsIdentite(v) { const client = champTexte('client', 'Nom du client', 'Nom du client', v && v.client), affaire = champTexte('affaire', 'Nom d’affaire', 'Nom d’affaire', v && v.affaire); return { client, affaire, lire: () => ({ client: client.value.trim(), affaire: affaire.value.trim() }) }; }
+  function lignesIdentite(champs) { // le logo n'est proposé que s'il manque encore
+    const z = el('div', { className: 'rang ligne-affaire' }, champs.client, champs.affaire), note = el('p', { className: 'info', hidden: true }); if (!logoAgence) { const b = el('button', { type: 'button', textContent: 'Choisir le logo', onclick: async () => { try { if (await choisirLogo()) { b.remove(); note.hidden = false; note.className = 'info bon'; note.textContent = 'Logo retenu : il sera sur chaque nouveau plan.'; } } catch (e) { note.hidden = false; note.className = 'info err'; note.textContent = e.message; } } }); z.append(b); } return [z, note];
+  }
+  function presenter(d, qui) { d.presentation = { client: qui ? qui.client : '', affaire: qui ? qui.affaire : '', date: new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }), logo: logoAgence, coin: coinHabituel, pos: [] }; return d; }
+  async function encre(d, v, i) { // ce qui est déjà sur la page, compté par zones
+    const P = d.pages[i], W = 800, k = W / P.w, H = Math.round(P.h * k), c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+    if (v) { const t = document.createElement('canvas'); await Pdf.peindre(v, i + 1, t, W); x.drawImage(t, 0, 0, W, H); }
+    x.strokeStyle = x.fillStyle = '#000'; for (const o of d.objets) if (o.page === i) for (const e of M.elements(o, d)) {
+      if (e.genre === 'texte') { x.save(); x.translate(e.x * k, H - e.y * k); x.rotate(-e.angle * Math.PI / 180); x.font = e.taille * k + 'px Arial'; x.textAlign = e.ancrage === 'milieu' ? 'center' : 'left'; x.fillText(e.texte, 0, 0); x.restore(); continue; }
+      x.beginPath(); for (const q of e.segs) { const a = q.slice(1).map((n, j) => j % 2 ? H - n * k : n * k); if (q[0] === 'M') x.moveTo(...a); else if (q[0] === 'L') x.lineTo(...a); else if (q[0] === 'C') x.bezierCurveTo(...a); else x.closePath(); } if (e.fond && e.fond !== '#ffffff') x.fill(); if (e.epaisseur) { x.lineWidth = Math.max(1.2, e.epaisseur * k); x.stroke(); }
+    }
+    const D = x.getImageData(0, 0, W, H).data, S = new Uint32Array((W + 1) * (H + 1)); for (let y = 0; y < H; y++) { let s2 = 0; for (let a = 0; a < W; a++) { const q = (y * W + a) * 4; if (D[q] + D[q + 1] + D[q + 2] < 600) s2++; S[(y + 1) * (W + 1) + a + 1] = S[y * (W + 1) + a + 1] + s2; } }
+    return (a, b, w, h) => { const X0 = Math.max(0, Math.floor(a * k)), X1 = Math.min(W, Math.ceil((a + w) * k)), Y0 = Math.max(0, Math.floor(H - (b + h) * k)), Y1 = Math.min(H, Math.ceil(H - b * k)), n = (y, z) => S[y * (W + 1) + z]; return (n(Y1, X1) - n(Y0, X1) - n(Y1, X0) + n(Y0, X0)) / Math.max(1, (X1 - X0) * (Y1 - Y0)); }; // part de la zone déjà occupée
+  }
+  async function placerLibre(d, v) { // au coin habituel si c'est vide, sinon à l'endroit libre le plus proche. Rend false si le bloc recouvre quelque chose
+    const p = d.presentation; let net = true; const K = p.coin = coinHabituel; p.pos = []; const T = [];
+    for (let i = 0; i < Math.min(d.pages.length, 12); i++) {
+      const plein = await encre(d, v, i), P = d.pages[i], c = M.cadrePresentation(d, i), RIEN = 0.001; if (plein(c.x - 1, c.y - 1, c.w + 2, c.h + 2) <= RIEN) continue; let m = null;
+      for (const r of [1, 0.8, 0.62]) { const { w, h } = M.cadrePresentation(d, i, r), bord = Math.min(5, P.w * 0.03); for (let y = bord; y + h <= P.h - bord; y += 1.5) for (let x = P.w - bord - w; x >= bord; x -= 1.5) { const q = plein(x - 1, y - 1, w + 2, h + 2), note = (q <= RIEN ? 0 : 1e6 * (1 + q)) + Math.hypot(K[1] === 'd' ? P.w - x - w : x, K[0] === 'b' ? y : P.h - y - h); if (!m || note < m.note) m = { x: +x.toFixed(2), y: +y.toFixed(2), k: r, note, q }; } if (m && m.q <= RIEN) break; }
+      if (!m) continue; if (m.q > RIEN) net = false; T[i] = { x: m.x, y: m.y, k: m.k };
+    }
+    if (T.some(Boolean)) { p.coin = 'libre'; p.pos = Array.from(T, z => z || null); } return net;
+  }
+  const RECOUVRE = ' Aucun endroit n’est assez vide pour le logo, les noms et la date : ils touchent le plan. Changez leur place dans « Feuille et réglages ».';
+  async function toile(file) { // image ou PDF -> canvas
+    const c = document.createElement('canvas'); if (/pdf$/i.test(file.type) || /\.pdf$/i.test(file.name)) { await Pdf.peindre((await Pdf.ouvrir(new Uint8Array(await file.arrayBuffer()))).vue, 1, c, 2400); return c; }
+    const u = URL.createObjectURL(file), i = new Image(); try { i.src = u; await i.decode(); const l = i.naturalWidth || 600, h = i.naturalHeight || 300, k = Math.min(1, 2400 / Math.max(l, h)); c.width = Math.max(1, Math.round(l * k)); c.height = Math.max(1, Math.round(h * k)); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); } finally { URL.revokeObjectURL(u); } return c;
+  }
+  async function lireLogo(file) { // bords vides enlevés, taille suffisante pour l'impression
+    let c; try { c = await toile(file); } catch (e) { throw new Error('Ce logo ne peut pas être lu. Choisissez une image PNG ou JPEG, ou un PDF.'); }
+    const { width: W, height: H } = c, D = c.getContext('2d').getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = -1, y1 = -1; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const q = (y * W + x) * 4; if (D[q + 3] > 12 && D[q] + D[q + 1] + D[q + 2] < 735) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }
+    if (x1 < 0) throw new Error('Cette image est vide ou toute blanche : choisissez un autre fichier.'); const w = x1 - x0 + 1, h = y1 - y0 + 1, k = Math.min(1, 700 / w, 500 / h), n = document.createElement('canvas'); n.width = Math.max(1, Math.round(w * k)); n.height = Math.max(1, Math.round(h * k));
+    const g = n.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, n.width, n.height); g.imageSmoothingQuality = 'high'; g.drawImage(c, x0, y0, w, h, 0, 0, n.width, n.height); let src = n.toDataURL('image/png'); if (src.length > 3e5) src = n.toDataURL('image/jpeg', 0.92); return { src, w: n.width, h: n.height };
+  }
+  async function garderLogo(l) { // pour les prochains plans, et pour celui-ci s'il a la présentation
+    logoAgence = l; if (doc.presentation) { memoriser(); doc.presentation.logo = l; rendre(); barres(); }
+    const fait = await magasin('readwrite', s2 => l ? s2.put(l, 'logo') : s2.delete('logo')); if (l && fait !== 'logo') throw new Error('Logo choisi, mais ce navigateur ne peut pas le retenir après la fermeture.');
+  }
+  const choisirLogo = () => new Promise((ok, non) => { const i = $('fichier-logo'); i.value = ''; i.onchange = async () => { try { const x = i.files[0]; if (!x) return ok(false); await garderLogo(await lireLogo(x)); ok(true); } catch (e) { non(e); } }; i.oncancel = () => ok(false); i.click(); });
+  function partiePresentation(titre) { // dans « Feuille et réglages », et en touchant le bloc sur la page
+    const zone = el('div', { id: 'zone-presentation' }); let ecrit = false; const avant = () => { if (!ecrit) { memoriser(); ecrit = true; } sale = true; };
+    const montrer = (t, err) => {
+      const p = doc.presentation, L = [...(titre ? [el('h3', { textContent: titre })] : []), caseA('Logo, client, affaire et date sur ce plan', !!p, async v => { memoriser(); if (v) { presenter(doc, null); await placerLibre(doc, vue); } else delete doc.presentation; rendre(); barres(); montrer(); })];
+      const B = (x, fn) => el('button', { type: 'button', textContent: x, onclick: async () => { try { await fn(); } catch (e) { montrer(e.message || String(e), true); } } });
+      if (p) {
+        const { client: q, affaire: a } = champsIdentite(p), d = el('input', { type: 'text', value: p.date, autocomplete: 'off', maxLength: 30, 'aria-label': 'Date du plan' }); q.oninput = () => { avant(); p.client = q.value; rendre(); }; a.oninput = () => { avant(); p.affaire = a.value; rendre(); }; d.oninput = () => { avant(); p.date = d.value; rendre(); }; q.id = 'presentation-client'; a.id = 'presentation-affaire'; d.id = 'presentation-date';
+        const coin = (k, x, n) => bouton('coin' + k, x, n, p.coin === k, async () => { memoriser(); if (k === 'libre') { const net = await placerLibre(doc, vue); rendre(); montrer(net ? p.coin === 'libre' ? '' : 'Votre coin habituel est déjà vide.' : RECOUVRE.trim(), !net); } else { p.coin = k; garderCoin(k); rendre(); montrer(); } });
+        L.push(rangee('Nom du client', q), rangee('Nom d’affaire', a), rangee('Date', d), rangee('Place', choix(...[['hg', '↖'], ['hd', '↗'], ['bg', '↙'], ['bd', '↘']].map(([k, x]) => coin(k, x, COINS[k])), coin('libre', 'Endroit libre', 'À l’endroit libre le plus proche'))));
+      }
+      L.push(el('p', { className: 'info' + (err ? ' err' : ''), id: 'note-logo', textContent: t || (logoAgence ? 'Le logo est retenu sur cet appareil : il sera sur chaque nouveau plan.' : 'Aucun logo choisi sur cet appareil.') }),
+        el('div', { className: 'rang' }, ...(logoAgence ? [el('img', { src: logoAgence.src, alt: 'Logo de l’agence', className: 'logo-agence' })] : []), B(logoAgence ? 'Changer le logo' : 'Choisir le logo', async () => { if (await choisirLogo()) montrer(); }), ...(logoAgence ? [B('Retirer le logo', async () => { await garderLogo(null); montrer(); })] : [])));
+      zone.replaceChildren(...L);
+    };
+    montrer(); return zone;
+  }
+  const surPresentation = q => { const c = M.cadrePresentation(doc, page); return !!c && q.x >= c.x && q.x <= c.x + c.w && q.y >= c.y && q.y <= c.y + c.h; };
+  async function ouvrirPresentation() { finCorrection(); tout(); const z = partiePresentation(); setTimeout(() => { const a = $('presentation-client'); if (a && !tactile) a.focus(); }, 0); await fenetre('Présentation de la page', z, [['Fermer', true, true]]); tout(); }
   async function accueil(premier) {
-    if (premier) { deBase = lireReglages(await magasin('readonly', s2 => s2.get('reglages'))); if (deBase) { reprendreAides(); if (!doc.objets.length && !octets) installer(docNeuf(), null, null, 'Mon dessin'); } }
+    if (premier) { logoAgence = lireLogoGarde(await magasin('readonly', s2 => s2.get('logo'))); const k = await magasin('readonly', s2 => s2.get('coin')); if (COINS[k]) coinHabituel = k; deBase = lireReglages(await magasin('readonly', s2 => s2.get('reglages'))); if (deBase) { reprendreAides(); if (!doc.objets.length && !octets) installer(docNeuf(), null, null, 'Mon dessin'); } }
     let e = deBase ? deBase.echelle : doc.echelle, u = deBase ? deBase.unite : doc.unite; const enCoursGarde = premier ? await lireBrouillon() : null;
     if (premier) { // fichier envoyé vers GeosCut depuis une autre application du téléphone
       const x = await magasin('readonly', s2 => s2.get('recu'));
@@ -6813,6 +6909,7 @@ void main() {
     }
     let apresMaj = false; try { apresMaj = premier && !!sessionStorage.getItem('geoscut-maj'); sessionStorage.removeItem('geoscut-maj'); } catch (x) { /* stockage refusé */ }
     if (apresMaj && enCoursGarde) try { await reprendreBrouillon(enCoursGarde); return dire('GeosCut est à jour. Votre dessin est repris.'); } catch (x) { /* la fenêtre ci-dessous le propose encore */ }
+    const qui = champsIdentite(null);
     const r = await fenetre(premier ? 'Bienvenue dans GeosCut By Eg' : 'Nouveau dessin', clore => {
       const zone = el('div', {}), note = el('p', { className: 'info' });
       const remplir = () => {
@@ -6827,18 +6924,18 @@ void main() {
       const reprise = enCoursGarde ? [el('div', { className: 'cartes', style: 'margin-bottom:16px' }, carte('Reprendre le dessin en cours', enCoursGarde.nom + ', ' + new Date(enCoursGarde.quand).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }), 'reprendre', true))] : [];
       const version = premier ? [el('p', { className: 'info', style: 'margin:12px 0 0', textContent: 'GeosCut version ' + $('version').textContent })] : [];
       const cartesFeuilles = ['A4', 'A3', 'A0'], mien = deBase ? deBase.format : 'A4'; if (!cartesFeuilles.includes(mien)) cartesFeuilles.unshift(mien);
-      return [...reprise, zone, note, el('h3', { textContent: '3. Sur quoi dessiner ?' }),
+      return [...reprise, zone, note, el('h3', { textContent: '3. Client et affaire' }), ...lignesIdentite(qui), el('h3', { textContent: '4. Sur quoi dessiner ?' }),
         el('div', { className: 'cartes' }, ...cartesFeuilles.map(k => carte(k, 'feuille vierge' + (deBase && k === mien ? ', ' + deBase.orientation : ''), k, k === mien && !enCoursGarde))),
         el('div', { className: 'cartes', style: 'margin-top:8px' }, ...(tactile ? [carte('Photographier un plan', 'et le transformer en dessin', 'photo')] : []), carte('Ouvrir', 'un PDF, un dessin reçu ou la photo d’un plan', 'ouvrir')), ...version];
     }, premier ? [] : [['Annuler', null]], true);
     if (r === null && !premier) return;
     if (r === 'reprendre') { try { await reprendreBrouillon(enCoursGarde); } catch (x) { dire('Ce dessin en cours n’a pas pu être repris.', true); } return; }
-    if (r === 'photo') { reglageOuverture = [e, u]; $('appareil').click(); return; }
-    if (r === 'ouvrir') { reglageOuverture = [e, u]; $('fichier').click(); return; }
+    if (r === 'photo') { reglageOuverture = [e, u]; identiteOuverture = qui.lire(); $('appareil').click(); return; }
+    if (r === 'ouvrir') { reglageOuverture = [e, u]; identiteOuverture = qui.lire(); $('fichier').click(); return; }
     const d = docNeuf(); d.echelle = e; d.unite = u;
     if (M.FORMATS[r] && !(deBase && r === deBase.format)) { d.format = r; d.orientation = r === 'A4' ? 'portrait' : 'paysage'; d.pages = [feuilleVierge(d.format, d.orientation)]; }
-    reprendreAides();
-    installer(d, null, null, 'Mon dessin');
+    reprendreAides(); presenter(d, qui.lire());
+    installer(d, null, null, nomPropre(Object.values(qui.lire()).filter(Boolean).join(' - ')) || 'Mon dessin');
   }
 
   /* ---------- Réglages de base ---------- */
@@ -6859,13 +6956,13 @@ void main() {
   }
   function appliquerAuVide() { // une feuille encore vide prend tout de suite les réglages ; un dessin commencé garde les siens
     if (deBase) reprendreAides(); else grille = aimante = true;
-    if (doc.objets.length || octets) { rendre(); barres(); return false; } installer(docNeuf(), null, null, nomFichier); return true;
+    if (doc.objets.length || octets) { rendre(); barres(); return false; } const d = docNeuf(); if (doc.presentation) d.presentation = doc.presentation; installer(d, null, null, nomFichier); return true;
   }
   const resumeReglages = r => ['1:' + M.ecrireNombre(r.echelle), M.UNITES[r.unite].nom, r.format + ' ' + r.orientation, 'trait de ' + M.ecrireNombre(r.general.epaisseur) + ' mm ' + M.STRUCTURES[r.general.structure].toLowerCase(), 'hauteur 3D ' + M.ecrireCote(r.general.hauteur, r.unite), r.general.cote ? 'mesures écrites' : 'sans mesures', r.grille ? 'carreaux de ' + M.ecrireNombre(r.carreau) + ' mm' : 'sans quadrillage', r.aimant ? 'aimant en marche' : 'aimant coupé'].join(', ');
   async function recevoirReglages(texte) {
     let r = null; try { const j = JSON.parse(texte); r = j.logiciel === 'Geoscut' && lireReglages(j.reglages); } catch (e) { /* message ci-dessous */ }
-    if (!r) throw new Error('Ce fichier ne contient pas de réglages GeosCut.');
-    if (!await garderReglages(r)) throw new Error(REFUS); return appliquerAuVide();
+    if (!r) throw new Error('Ce fichier ne contient pas de réglages GeosCut.'); const { logo, coin } = JSON.parse(texte), l = lireLogoGarde(logo); if (COINS[coin]) await garderCoin(coin);
+    if (!await garderReglages(r)) throw new Error(REFUS); if (l) await garderLogo(l); return appliquerAuVide();
   }
   const REFUS = 'Ce navigateur refuse de garder les réglages. Vérifiez qu’il n’est pas en navigation privée.', NOM_REGLAGES = 'Reglages GeosCut';
   function partieDossier() {
@@ -6899,7 +6996,7 @@ void main() {
     remplir(await garderReglages(r) ? { t: 'Réglages sauvegardés ✓ ' + resumeReglages(r) + '.' } : { t: REFUS, err: true });
   }
   async function envoyerReglages(r) {
-    const texte = JSON.stringify({ logiciel: 'Geoscut', reglages: r }, null, 1), x = new File([texte], NOM_REGLAGES + '.txt', { type: 'text/plain' });
+    const texte = JSON.stringify(Object.assign({ logiciel: 'Geoscut', reglages: r, coin: coinHabituel }, logoAgence && { logo: logoAgence }), null, 1), x = new File([texte], NOM_REGLAGES + '.txt', { type: 'text/plain' });
     if (tactile && partageable(x)) return await partagerFichier(x) ? NOM_REGLAGES : false;
     return enregistrer(async () => texte, NOM_REGLAGES, 'text/plain', '.txt', 'Réglages GeosCut');
   }
@@ -7262,7 +7359,7 @@ void main() {
             caseA('Écrire les mesures sur les formes', doc.objets.some(o => o.cote), v => { f.cote = v; partout(o => { o.cote = v; }, 'Mesures'); remplir(); }));
         }
         L.push(rangee('Taille des mesures', champNombre(() => doc.tailleCote || 2.5, v => { if (v > 0) { doc.tailleCote = v; sale = true; rendre(); } }, 2, () => {}), uni('mm')),
-          rangee('Hauteur 3D', champNombre(() => M.depuisMm(f.hauteur, doc.unite), v => { const h = M.enMm(v, doc.unite); if (h >= 0) f.hauteur = h; }, undefined, () => {}), uni(M.UNITES[doc.unite].nom)), partieDossier(), ...partieReglages(remplir, info));
+          rangee('Hauteur 3D', champNombre(() => M.depuisMm(f.hauteur, doc.unite), v => { const h = M.enMm(v, doc.unite); if (h >= 0) f.hauteur = h; }, undefined, () => {}), uni(M.UNITES[doc.unite].nom)), partiePresentation('Présentation de la page'), partieDossier(), ...partieReglages(remplir, info));
         z.replaceChildren(...L); if (info) $('note-reglages').scrollIntoView({ block: 'nearest' });
       }; remplir(); return z;
     }, [['Sauvegarder', () => enregistrerReglages(remplir)], ['Fermer', true, true]]); tout();
@@ -7272,6 +7369,7 @@ void main() {
   const s = (nom, a, t) => { const e = document.createElementNS(NS, nom); for (const k in a) e.setAttribute(k, a[k]); if (t !== undefined) e.textContent = t; return e; };
   function dessinerEl(e, H) {
     if (e.genre === 'texte') return s('text', { transform: `translate(${e.x} ${H - e.y}) rotate(${-e.angle})`, 'font-size': e.taille, 'font-family': 'Helvetica, Arial, sans-serif', fill: e.couleur, 'text-anchor': e.ancrage === 'milieu' ? 'middle' : 'start', 'xml:space': 'preserve' }, e.texte);
+    if (e.genre === 'image') return s('image', { x: e.x, y: H - e.y - e.h, width: e.w, height: e.h, href: e.src, preserveAspectRatio: 'none' });
     const d = e.segs.map(q => q[0] + q.slice(1).map((v, i) => i % 2 ? H - v : v).join(' ')).join('');
     return s('path', { d, fill: e.fond || 'none', stroke: e.epaisseur ? e.couleur : 'none', 'stroke-width': e.epaisseur, 'stroke-dasharray': e.motif.length ? e.motif.join(' ') : 'none', 'stroke-miterlimit': 10 });
   }
@@ -7279,12 +7377,13 @@ void main() {
   const estChoisi = id => id === sel || (enGroupe() && choisies.has(id));
   function rendre() {
     const P = doc.pages[page], H = P.h, svg = $('svg'); svg.setAttribute('viewBox', `0 0 ${P.w} ${H}`); svg.style.setProperty('--doigt', (tactile ? 24 : 11) / zoom + 'px'); svg.querySelectorAll(':scope > .hors').forEach(n => n.remove());
+    if (doc.presentation) { const g = s('g', { id: 'presentation', class: 'hors', 'pointer-events': 'none' }), c = M.cadrePresentation(doc, page); M.presentation(doc, page).forEach(e => g.append(dessinerEl(e, H))); for (const [cle, y] of [['client', 24.4], ['affaire', 13.2]]) if (!doc.presentation[cle].trim()) g.append(s('text', { x: c.x + (doc.presentation.logo ? 48 : 16) * c.k, y: H - c.y - y * c.k, 'font-size': 3 * c.k, 'font-family': 'Helvetica, Arial, sans-serif', fill: '#b00018' }, 'à compléter')); svg.prepend(g); } // sous les formes : rien du dessin n'est caché
     if (grille) {
       const pas = carreau() * lignesSautees(); let d = ''; for (let i = 1; i * pas < P.w; i++) d += `M${i * pas} 0V${H}`; for (let i = 1; i * pas < H; i++) d += `M0 ${H - i * pas}H${P.w}`;
       svg.prepend(s('path', { class: 'hors grille', d, stroke: '#3b82c4', 'stroke-opacity': 0.2, 'stroke-width': 1 / zoom, fill: 'none', 'pointer-events': 'none' }));
     }
     /* Seules les formes qui ont changé sont redessinées */
-    const commun = [H, doc.echelle, doc.unite, doc.tailleCote].join(), N = new Map(); let ici = grille ? svg.firstChild.nextSibling : svg.firstChild;
+    const commun = [H, doc.echelle, doc.unite, doc.tailleCote].join(), N = new Map(); let ici = svg.firstChild; while (ici && ici.classList.contains('hors')) ici = ici.nextSibling;
     for (const o of doc.objets) if (o.page === page) {
       const k = JSON.stringify(o), pris = estChoisi(o.id); let v = affiches.get(o.id);
       if (!v || v.k !== k || v.commun !== commun || !v.g.isConnected) {
@@ -7297,7 +7396,7 @@ void main() {
       if (v.g === ici) ici = ici.nextSibling; else svg.insertBefore(v.g, ici); N.set(o.id, v);
     }
     while (ici) { const n = ici.nextSibling; ici.remove(); ici = n; } affiches = N;
-    if (doc.temoin) M.elementsPage(Object.assign({}, doc, { objets: [] }), page).forEach(e => { const n = dessinerEl(e, H); n.classList.add('hors'); svg.append(n); });
+    if (doc.temoin) M.elementsPage(Object.assign({}, doc, { objets: [], presentation: null }), page).forEach(e => { const n = dessinerEl(e, H); n.classList.add('hors'); svg.append(n); });
     svg.append(s('g', { id: 'calque', class: 'hors', 'pointer-events': 'none' })); apercu(); majBarre(); placerPhoto();
     clearTimeout(minuterie); minuterie = setTimeout(garderBrouillon, 700);
     $('zoom').textContent = Math.round(zoom / (96 / 25.4) * 100) + ' %'; $('position').textContent = dimsFeuille();
@@ -7444,6 +7543,7 @@ void main() {
     if (leverDoigt(e)) return;
     if (gomme && glisse) { gommer(e); const n = glisse.efface; glisse = null; if (n) { tout(); dire(n > 1 ? n + ' formes effacées.' : 'Forme effacée.', false, ['Annuler', () => restaurer(passe, futur)]); } return; }
     const g = glisse; glisse = null; if (!g || !g.q || g.mode === 'main') return;
+    if (!g.bouge && g.id === null && !fige && !clics && (selection || sel) && surPresentation(g.q)) return ouvrirPresentation();
     if (g.photo) { tout(); return direBloc(g.mode === 'bloc' ? quoi('déplacé') + ' : ' + g.texte + '.' : quoi('tourné') + ' de ' + g.texte.trim() + '.'); }
     if (g.cadre) { const L = entourees(g.cadre), avant = choisies.size; choisirPlusieurs([...choisies, ...L]); if (choisies.size === avant) dire(L.length ? 'Ces formes étaient déjà choisies.' : 'Aucune forme entière dans ce cadre : entourez-la complètement, ou touchez-la.'); return; }
     if (enGroupe()) return g.id !== null ? basculer(g.id) : guider();
@@ -7561,6 +7661,8 @@ void main() {
   function validerProjet(d) {
     const n = v => typeof v === 'number' && isFinite(v), coul = c => /^#[0-9a-f]{6}$/i.test(c);
     if (!d || !(d.echelle > 0) || !M.UNITES[d.unite] || !Array.isArray(d.pages) || !d.pages.length || !d.pages.every(p => p.w > 0 && p.h > 0) || !Array.isArray(d.objets) || !d.general || !coul(d.general.couleur)) return false;
+    const p = d.presentation; if (p !== undefined && !(p && typeof p.client === 'string' && typeof p.affaire === 'string' && typeof p.date === 'string')) delete d.presentation;
+    else if (p) { p.logo = lireLogoGarde(p.logo); if (!['bd', 'bg', 'hd', 'hg', 'libre'].includes(p.coin)) p.coin = 'bd'; p.pos = Array.isArray(p.pos) ? p.pos.map(z => z && n(z.x) && n(z.y) && z.k > 0.2 && z.k <= 1 ? { x: z.x, y: z.y, k: z.k } : null) : []; }
     return d.objets.every(o => { try { return M.FORMES[o.type] && n(o.id) && d.pages[o.page] && coul(o.style.couleur) && (!o.style.fond || coul(o.style.fond)) && M.STRUCTURES[o.style.structure] && !M.valider(o); } catch (e) { return false; } });
   }
   async function ouvrirProjet(texte, nom) {
@@ -7575,14 +7677,15 @@ void main() {
     if (i.src !== c.src) i.src = c.src; const P = doc.pages[0], q = n => n * 100 + '%'; i.style.left = q(c.x / P.w); i.style.top = q(1 - (c.y + c.h) / P.h); i.style.width = q(c.l / P.w); i.style.height = q(c.h / P.h);
   }
   $('b-comparer').onclick = () => { comparer.vue = !comparer.vue; placerPhoto(); };
-  const ouvrirPhoto = async (file, nom, [echelle, unite]) => {
+  const ouvrirPhoto = async (file, nom, [echelle, unite], donnee) => {
     const r = await Photo.importer(file, unite, echelle); if (!r) return false;
     const d = docNeuf(); d.unite = r.unite; d.echelle = r.echelle; const e = d.echelle, L = placerPlan(r.l, r.h, e, r.format), X = L.image, borne = (v, a, b) => Math.max(a, Math.min(b, v)); d.pages = [L.page]; if (r.format) { d.format = r.format; d.orientation = L.page.w > L.page.h ? 'paysage' : 'portrait'; } if (r.hautCote) d.tailleCote = +borne(r.hautCote / e, 1, 6).toFixed(1);
     d.objets = r.objets.map(o => Object.assign({ id: nouvelId(), page: 0, type: o.type, p: o.type === 'texte' ? { texte: o.p.texte, taille: +borne(o.p.taille / e, 0.8, 50).toFixed(2) } : o.type === 'fleche' ? Object.assign(o.p, { pointe: +borne(o.p.l / e / 4, 0.4, 2).toFixed(2) }) : o.p, ancre: M.ANCRE_DEFAUT[o.type], pos: { x: X.x + o.pos.x / e, y: X.y + o.pos.y / e }, angle: o.angle,
       style: { couleur: o.couleur, epaisseur: o.type === 'fleche' ? 0.15 : +borne(o.epaisseur / e, 0.1, 5).toFixed(2), structure: o.structure, fond: o.fond || null }, cote: o.cote, hauteur: d.general.hauteur, altitude: 0 }, o.ecrit && { ecrit: Object.assign(o.ecrit, { d: o.ecrit.d / e }) })).filter(o => !M.valider(o));
-    installer(d, null, null, nom); lien = null; fantome = true; sale = true; centrerDepart(); outilSelection();
+    let a = donnee === undefined ? identiteOuverture : donnee; identiteOuverture = null; if (a === null) { const x = champsIdentite(null); await fenetre('Présentation du plan', () => [el('p', { style: 'margin:0 0 10px', textContent: 'Noms écrits sur le plan, avec le logo et la date du jour :' }), ...lignesIdentite(x)], [['Continuer', true, true]]); a = x.lire(); }
+    presenter(d, a); const net = await placerLibre(d, null); installer(d, null, null, nom); lien = null; fantome = true; sale = true; centrerDepart(); outilSelection();
     const c = r.comparer; comparer = { numero: numeroDessin, echelle: e, src: await new Promise(ok => c.canvas.toBlob(b => ok(b && URL.createObjectURL(b)), 'image/jpeg', 0.85)), x: X.x + c.x / e, y: X.y + c.y / e, l: c.l / e, h: c.h / e, vue: false }; placerPhoto();
-    if (petit.matches) { bt.classList.add('replie'); } ajuster(true); garderBrouillon(); dire('Plan transformé en dessin à 1:' + M.ecrireNombre(e) + ' : ' + d.objets.length + ' formes, toutes modifiables. Pour enlever ce qui est en trop, touchez le bouton bleu « Gomme ».'); return true;
+    if (petit.matches) { bt.classList.add('replie'); } ajuster(true); garderBrouillon(); dire('Plan transformé en dessin à 1:' + M.ecrireNombre(e) + ' : ' + d.objets.length + ' formes, toutes modifiables. Pour enlever ce qui est en trop, touchez le bouton bleu « Gomme ».' + (net ? '' : RECOUVRE)); return true;
   };
   /* ---------- Plan PDF transformé en dessin ---------- */
   function lirePlan(traces, dire2) { // à part, pour que l'écran reste vivant
@@ -7604,14 +7707,14 @@ void main() {
       const w = mesure.measureText(o.t).width / 100, h = o.haut / 0.72, taille = Math.max(h * 0.8, Math.min(h * 1.15, o.l / w)), r = o.a * Math.PI / 180, x = -taille * w / 2, y = -(o.haut + o.bas) / 2 + o.bas; return pose('texte', o.x + x * Math.cos(r) - y * Math.sin(r), o.y + x * Math.sin(r) + y * Math.cos(r), o.a, { texte: o.t, taille: Math.max(0.3, n2(taille)) }, { couleur: o.c });
     }).filter(o => !M.valider(o));
   }
-  async function transformerPdf(u, r, nom, [echelle, unite]) {
+  async function transformerPdf(u, r, nom, [echelle, unite], affaire) {
     let num = 1; if (r.pages.length > 1) { const x = el('input', { type: 'text', inputMode: 'numeric', value: '1', 'aria-label': 'Page à transformer', id: 'page-plan', style: 'width:70px' }), c = await fenetre('Quelle page ?', () => [el('p', { style: 'margin:0 0 10px', textContent: 'Ce PDF a ' + r.pages.length + ' pages. Une page devient un dessin.' }), rangee('Page', x, uni('sur ' + r.pages.length))], [['Annuler', null], ['Suivant', true, true]]); if (!c) return false; num = Math.min(r.pages.length, Math.max(1, Math.round(M.lireNombre(x.value)) || 1)); }
     const mot = el('p', { style: 'margin:0', id: 'plan-etape', textContent: 'Lecture des traits…' }); let clore = null, travail = null, arret = false; const dit = t => { mot.textContent = t; };
     const attente = fenetre('Lecture du plan', c => { clore = c; return [mot]; }, [['Annuler', 'non']]).then(v => { if (v !== 'fini') { arret = true; if (travail) travail.arreter(); } return v; }); let plan, traces;
     try {
       await new Promise(ok => setTimeout(ok, 50)); traces = await Pdf.traces(r.vue, num); if (arret) return false;
       if (traces.prims.length + traces.textes.length < 400 && traces.grande > 0.4) { // page scannée : une image, à lire comme une photo
-        clore('fini'); await attente; const c = document.createElement('canvas'), P = r.pages[num - 1]; await Pdf.peindre(r.vue, num, c, 4000 * Math.min(1, P.w / P.h)); const b = await new Promise(ok => c.toBlob(ok, 'image/png')); return ouvrirPhoto(new File([b], nom + '.png', { type: 'image/png' }), nom, [echelle, unite]);
+        clore('fini'); await attente; const c = document.createElement('canvas'), P = r.pages[num - 1]; await Pdf.peindre(r.vue, num, c, 4000 * Math.min(1, P.w / P.h)); const b = await new Promise(ok => c.toBlob(ok, 'image/png')); return ouvrirPhoto(new File([b], nom + '.png', { type: 'image/png' }), nom, [echelle, unite], affaire);
       }
       if (!traces.prims.length && !traces.textes.length) throw new Error('Cette page ne contient aucun trait à reprendre.');
       travail = lirePlan(traces, dit); plan = await Promise.race([travail.attente, attente.then(() => null)]); if (!plan || arret) return false;
@@ -7626,9 +7729,9 @@ void main() {
     maj(); const ok = await fenetre('Votre plan est devenu un dessin', c => { clore = c; return [el('p', { style: 'margin:0 0 10px', textContent: M.ecrireNombre(plan.objets.length) + ' formes, toutes modifiables.' }), rangee('Échelle 1 :', champ), rangee('Mesures en', lu), info, ...(plan.lu ? [] : [el('p', { className: 'info', textContent: 'Cet appareil ne sait pas lire les textes dessinés.' })])]; }, [['Annuler', null], ['Créer le dessin', () => { if (choix2.e > 0) clore('ok'); else champ.focus(); }, true]]);
     if (!ok) return false; dire('Création du dessin…'); await new Promise(f2 => setTimeout(f2, 60));
       const d = docNeuf(), P = r.pages[num - 1], fm = Object.keys(M.FORMATS).find(k => { const [a, b] = M.FORMATS[k]; return Math.abs(Math.min(P.w, P.h) - a) < 2 && Math.abs(Math.max(P.w, P.h) - b) < 2; }); d.unite = choix2.u; d.echelle = choix2.e; d.pages = [{ w: P.w, h: P.h }]; if (fm) d.format = fm; d.orientation = P.w > P.h ? 'paysage' : 'portrait'; if (plan.hautCote) d.tailleCote = Math.max(0.3, +(plan.hautCote / 0.72).toFixed(2));
-      d.objets = formesPlan(plan, d.echelle, d.unite); installer(d, null, null, nom); lien = null; fantome = true; sale = true; centrerDepart(); outilSelection(); if (petit.matches) bt.classList.add('replie'); ajuster(true);
+      d.objets = formesPlan(plan, d.echelle, d.unite); const net = await placerLibre(presenter(d, affaire), null); installer(d, null, null, nom); lien = null; fantome = true; sale = true; centrerDepart(); outilSelection(); if (petit.matches) bt.classList.add('replie'); ajuster(true);
       const c = document.createElement('canvas'), moi = numeroDessin; await Pdf.peindre(r.vue, num, c, 3500 * Math.min(1, P.w / P.h)); const src = await new Promise(f2 => c.toBlob(b => f2(b && URL.createObjectURL(b)), 'image/png')); if (moi === numeroDessin) { comparer = { numero: moi, echelle: d.echelle, src, x: 0, y: 0, l: P.w, h: P.h, vue: false, nom: 'le PDF' }; placerPhoto(); }
-      garderBrouillon(); dire('Plan transformé en dessin à 1:' + M.ecrireNombre(d.echelle, 1) + ' : ' + d.objets.length + ' formes, toutes modifiables.'); return true;
+      garderBrouillon(); dire('Plan transformé en dessin à 1:' + M.ecrireNombre(d.echelle, 1) + ' : ' + d.objets.length + ' formes, toutes modifiables.' + (net ? '' : RECOUVRE)); return true;
   }
   async function ouvrirFichier(file) { // vrai si quelque chose a été ouvert
     if (/^image\//.test(file.type) || /\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(file.name)) { const g = reglageOuverture || [doc.echelle, doc.unite]; reglageOuverture = null; return ouvrirPhoto(file, 'Plan ' + new Date().toLocaleDateString('fr-FR').replace(/\//g, '-'), g); }
@@ -7642,9 +7745,10 @@ void main() {
         if (!c) return false; if (c === 'dessin') { await ouvrirProjet(joint, nom); dire('Dessin repris : ' + file.name); return true; }
         voie = c; u = await Pdf.sansJoint(u); r = await Pdf.ouvrir(u);
       }
-      if (!voie) voie = await fenetre('Ouvrir ce PDF', 'Voulez-vous dessiner sur ce PDF en le gardant tel quel, ou transformer le plan en vrai dessin, avec des traits, des textes et des cotes que vous pourrez modifier ?', [['Dessiner par-dessus', 'pdf'], ['Transformer en dessin', 'plan', true]]);
-      if (!voie) return false; if (voie === 'plan') return transformerPdf(u, r, nom, reglage);
-      const d = docNeuf(); [d.echelle, d.unite] = reglage; d.pages = r.pages; installer(d, u, r.vue, nom + ' - dessin'); dire('PDF ouvert. Vérifiez que l’échelle choisie en haut est bien celle du plan.');
+      const deja = !!voie && !!(JSON.parse(joint).doc || {}).presentation, champs = champsIdentite(identiteOuverture); identiteOuverture = null; // un plan GeosCut porte déjà sa présentation
+      if (!voie) voie = await fenetre('Ouvrir ce PDF', () => [el('p', { style: 'margin:0', textContent: 'Voulez-vous dessiner sur ce PDF en le gardant tel quel, ou transformer le plan en vrai dessin, avec des traits, des textes et des cotes que vous pourrez modifier ?' }), el('h3', { textContent: 'Client et affaire' }), ...lignesIdentite(champs)], [['Dessiner par-dessus', 'pdf'], ['Transformer en dessin', 'plan', true]]);
+      if (!voie) return false; if (voie === 'plan') return transformerPdf(u, r, nom, reglage, champs.lire());
+      const d = docNeuf(); [d.echelle, d.unite] = reglage; d.pages = r.pages; const net = deja || await placerLibre(presenter(d, champs.lire()), r.vue); installer(d, u, r.vue, nom + ' - dessin'); dire('PDF ouvert. Vérifiez que l’échelle choisie en haut est bien celle du plan.' + (net ? '' : RECOUVRE));
     } else if (/^\s*\{\s*"logiciel":\s*"Geoscut",\s*"reglages"/.test(new TextDecoder().decode(u.subarray(0, 200)))) { dire(await recevoirReglages(new TextDecoder().decode(u)) ? 'Réglages reçus et repris sur cette feuille.' : 'Réglages reçus. Ils serviront au prochain nouveau dessin.');
     } else { await ouvrirProjet(new TextDecoder().decode(u), nom); dire('Dessin ouvert : ' + file.name); }
     return true;
@@ -7657,7 +7761,7 @@ void main() {
   }
   $('fichier').onchange = garder(async e => { const x = e.target.files[0]; e.target.value = ''; if (x) await ouvrirFichier(x); });
 
-  $('b-photo').hidden = !tactile; $('b-photo').onclick = async () => { if (await abandonOk()) $('appareil').click(); };
+  $('b-photo').hidden = !tactile; $('b-photo').onclick = async () => { if (await abandonOk()) { identiteOuverture = null; $('appareil').click(); } };
   $('appareil').onchange = garder(async e => { const x = e.target.files[0]; e.target.value = ''; if (x) await ouvrirFichier(x); });
 
   /* Impression : pages HTML en mm réels, tracé vectoriel, fond PDF en image à 200 points par pouce */
@@ -7670,13 +7774,13 @@ void main() {
       if (vue) { const c = document.createElement('canvas'); await Pdf.peindre(vue, i + 1, c, P.w / 25.4 * 200); const m = el('img', { src: c.toDataURL('image/jpeg', 0.92), alt: '', style: `width:${P.w}mm;height:${P.h}mm` }); await m.decode(); d.append(m); }
       const v = s('svg', { viewBox: `0 0 ${P.w} ${P.h}`, style: `width:${P.w}mm;height:${P.h}mm` }); M.elementsPage(doc, i).forEach(e => v.append(dessinerEl(e, P.h))); d.append(v); pages.push(d);
     }
-    $('css-page').textContent = css; $('impression').replaceChildren(...pages);
+    $('css-page').textContent = css; $('impression').replaceChildren(...pages); if (doc.presentation && doc.presentation.logo) { const i = new Image(); i.src = doc.presentation.logo.src; await i.decode().catch(() => {}); await new Promise(ok => setTimeout(ok, 50)); }
     dire('Dans la fenêtre d’impression, gardez l’échelle à 100 % (ou « Par défaut ») pour des mesures exactes.'); window.print();
   });
 
   /* ---------- Commandes ---------- */
   $('b-nouveau').onclick = async () => { if (await abandonOk()) accueil(false); };
-  $('b-ouvrir').onclick = async () => { if (await abandonOk()) $('fichier').click(); };
+  $('b-ouvrir').onclick = async () => { if (await abandonOk()) { identiteOuverture = null; $('fichier').click(); } };
   $('b-pdf').onclick = () => enregistrerPdf(); $('b-imprimer').onclick = imprimer;
   $('b-annuler').onclick = () => { restaurer(passe, futur); guider(); }; $('b-retablir').onclick = () => { restaurer(futur, passe); guider(); };
   $('b-moins').onclick = () => zoomer(zoom / 1.25); $('b-plus').onclick = () => zoomer(zoom * 1.25); $('b-ajuster').onclick = () => ajuster(true); $('b-largeur').onclick = () => ajuster();

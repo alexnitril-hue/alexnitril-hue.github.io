@@ -187,7 +187,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-photo" hidden>Photographier un plan</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" title="Envoyer le dessin sur un téléphone ou un autre PC">Envoyer</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">16</span></small></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">17</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
@@ -218,7 +218,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 16)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 17)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -313,7 +313,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 <section id="m-photo"><h3>13. Photographier un plan</h3>
 <p>GeosCut transforme la photo en <b>vrai dessin</b> : des traits, des cercles, des textes et des cotes que vous corrigez comme les autres. La photo n'est pas gardée dans le dessin.</p>
 <ol><li>Posez la feuille bien à plat. Sur le téléphone : <b>Menu</b>, puis <b>Photographier un plan</b>. Une photo déjà prise, ou reçue sur le PC : bouton <b>Ouvrir</b>.</li><li>Attendez la lecture : quelques secondes, parfois une minute sur un téléphone. Rien n'est envoyé sur Internet.</li><li><b>L'échelle se trouve toute seule</b> : GeosCut lit les cotes écrites sur le plan, les compare entre elles, puis corrige les plis de la feuille.</li><li>Regardez le résultat. <b>Voir la photo</b> la montre dessous, pour comparer. <b>Détails</b> garde plus ou moins de petits traits.</li><li>Touchez <b>Créer le dessin</b>.</li></ol>
-<ul><li><b>Enlever ce qui est en trop</b> : outil <b>Gomme</b>, puis touchez une forme ou passez sur plusieurs. <b>Annuler</b> les fait revenir.</li><li><b>Comparer plus tard</b> : bouton <b>Voir la photo</b> en bas (<b>Photo</b> sur le téléphone). Elle n'est ni imprimée ni envoyée, et disparaît quand vous fermez GeosCut ou changez l'échelle.</li><li><b>Échelle pas trouvée</b> : mettez les deux ronds aux deux bouts d'une cote et écrivez sa valeur. Sans cote, choisissez <b>Avec le format</b>.</li><li><b>Plan pris de biais</b> : <b>Corriger les coins</b> remet la feuille à plat.</li></ul>
+<ul><li><b>Enlever ce qui est en trop</b> : bouton bleu <b>Gomme</b> dans la boîte, ou outil <b>Gomme</b> en haut à côté de Sélectionner. Touchez une forme ou passez sur plusieurs, puis <b>Terminer la gomme</b>. <b>Annuler</b> les fait revenir.</li><li><b>Comparer plus tard</b> : bouton <b>Voir la photo</b> en bas (<b>Photo</b> sur le téléphone). Elle n'est ni imprimée ni envoyée, et disparaît quand vous fermez GeosCut ou changez l'échelle.</li><li><b>Échelle pas trouvée</b> : mettez les deux ronds aux deux bouts d'une cote et écrivez sa valeur. Sans cote, choisissez <b>Avec le format</b>.</li><li><b>Plan pris de biais</b> : <b>Corriger les coins</b> remet la feuille à plat.</li></ul>
 <p><b>Pour une bonne lecture</b> : photo de près, en face, sans reflet ni ombre forte. Un reflet cache les traits et les chiffres. Les hachures, les petites lettres et l'écriture à la main sont mal lues. <b>Contrôlez les cotes importantes</b> avant de vous en servir.</p>
 </section>
 
@@ -6386,10 +6386,10 @@ void main() {
   function panneau() {
     const ae = document.activeElement, actif = ae && ae.dataset ? ae.dataset.k : null;
     barres(); if (fige) { panneauBloc(); return reprendreChamp(actif); } const t = f.type, p = f.p[t], u = M.UNITES[doc.unite].nom, L = [], o = objSel(), vide = selection && !o;
-    $('titre-t').textContent = o ? 'Corriger : ' + NOMS[t].toLowerCase() : vide ? 'Sélection' : NOMS[t];
+    $('titre-t').textContent = o ? 'Corriger : ' + NOMS[t].toLowerCase() : gomme ? 'Gomme' : vide ? 'Sélection' : NOMS[t];
     const dim = (titre, k) => { const c = longueur(p, k), r = rangee(titre, c, uni(u)); r.classList.add('gros'); if (!L.length) c.dataset.k = 'principal'; L.push(r); };
 
-    if (vide) L.push(el('p', { className: 'info', textContent: doc.objets.length ? 'Cliquez sur une forme de la page pour voir et corriger ses mesures.' : 'Aucune forme pour l’instant. Choisissez un outil dans la barre du haut.' }));
+    if (vide) L.push(el('p', { className: 'info', textContent: gomme ? 'Touchez une forme pour l’effacer, ou glissez sur plusieurs. « Annuler », en haut, les fait revenir.' : doc.objets.length ? 'Cliquez sur une forme de la page pour voir et corriger ses mesures.' : 'Aucune forme pour l’instant. Choisissez un outil dans la barre du haut.' }));
     else {
       if (t === 'ligne' || t === 'fleche') {
         dim('Longueur', 'l'); const e = { dir: f.dir, a: f.oblique };
@@ -6448,7 +6448,7 @@ void main() {
     $('corps').replaceChildren(...L);
     const B = (t2, fn, cls) => el('button', { type: 'button', textContent: t2, onclick: fn, className: cls || '' });
     $('pied').replaceChildren(...(o ? [B('Terminé', () => { finCorrection(); tout(); guider(); }, 'principal'), B('Supprimer', supprimer, 'danger'), B('Copier', dupliquer), B('↺ 90°', () => tournerSel(90)), B('↻ 90°', () => tournerSel(-90))]
-      : vide ? [] : [B(clics ? 'Terminer la ligne' : t === 'texte' ? 'Placer le texte' : 'Tracer', tracerExact, 'principal')]));
+      : gomme ? [B('Terminer la gomme', outilSelection, 'principal')] : vide ? objs.length ? [B('Gomme : effacer des formes', outilGomme, 'principal')] : [] : [B(clics ? 'Terminer la ligne' : t === 'texte' ? 'Placer le texte' : 'Tracer', tracerExact, 'principal')]));
     if (!o && !vide) { const x = $('pied').firstChild; x.id = 'b-tracer'; x.onpointerenter = x.onfocus = () => { if (!fantome) { fantome = true; apercu(); } }; }
     reprendreChamp(actif);
   }
@@ -6916,7 +6916,7 @@ void main() {
       style: { couleur: o.couleur, epaisseur: o.type === 'fleche' ? 0.15 : +borne(o.epaisseur / e, 0.1, 5).toFixed(2), structure: o.structure, fond: null }, cote: o.cote, hauteur: d.general.hauteur, altitude: 0 })).filter(o => !M.valider(o));
     installer(d, null, null, nom); lien = null; fantome = true; sale = true; centrerDepart(); outilSelection();
     const c = r.comparer; comparer = { numero: numeroDessin, echelle: e, src: await new Promise(ok => c.canvas.toBlob(b => ok(b && URL.createObjectURL(b)), 'image/jpeg', 0.85)), x: X.x + c.x / e, y: X.y + c.y / e, l: c.l / e, h: c.h / e, vue: false }; placerPhoto();
-    if (petit.matches) { bt.classList.add('replie'); } ajuster(true); garderBrouillon(); dire('Plan transformé en dessin à 1:' + M.ecrireNombre(e) + ' : ' + d.objets.length + ' formes, toutes modifiables. La gomme efface ce qui est en trop.'); return true;
+    if (petit.matches) { bt.classList.add('replie'); } ajuster(true); garderBrouillon(); dire('Plan transformé en dessin à 1:' + M.ecrireNombre(e) + ' : ' + d.objets.length + ' formes, toutes modifiables. Pour enlever ce qui est en trop, touchez le bouton bleu « Gomme ».'); return true;
   };
   async function ouvrirFichier(file) { // vrai si quelque chose a été ouvert
     if (/^image\//.test(file.type) || /\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(file.name)) { const g = reglageOuverture || [doc.echelle, doc.unite]; reglageOuverture = null; return ouvrirPhoto(file, 'Plan ' + new Date().toLocaleDateString('fr-FR').replace(/\//g, '-'), g); }

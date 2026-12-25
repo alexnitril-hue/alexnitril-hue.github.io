@@ -37,6 +37,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .barre select{width:auto}.barre .t{color:var(--doux)}
 #outils{gap:4px}#proprietes .u:not(:first-child),#proprietes .case{margin-left:14px!important}
 #outils button{background:none;border-color:transparent;padding:4px 0 2px;width:72px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:1px}
+#outils button.long{width:104px}#proprietes[inert]{opacity:.45}
 #outils button:hover{background:#fff}
 #outils button[aria-pressed=true]{background:var(--pale);border-color:var(--accent)}
 #outils svg{width:25px;height:25px}
@@ -147,7 +148,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  #fichiers.ouvert .menu:nth-of-type(1){border-bottom:0;border-radius:0}
  #fichiers.ouvert .menu button{text-align:left;min-height:44px}
  #outils,#proprietes>div:not(.epais){overflow-x:auto;scrollbar-width:none}#outils::-webkit-scrollbar,#proprietes>div::-webkit-scrollbar{display:none}
- #outils button{flex:none;width:76px}
+ #outils button{flex:none;width:76px}#outils button.long{width:108px}
  #proprietes{flex-direction:column;align-items:stretch;gap:3px}#proprietes>div:not(.epais){display:flex;align-items:center;gap:8px;padding:2px}#proprietes>div>*{flex:none}#proprietes>.epais>input[type=range]{flex:1 1 60px;min-width:0}.epais input[type=range]{height:36px}.epais input[type=text]{height:36px;width:58px}#dq .epais{flex-wrap:wrap}#dq .epais input[type=range]{width:100%}.pastille{width:32px;height:32px}#proprietes .choix button{height:36px}
  #centre{display:flex;flex-direction:column}
  #vue{position:relative;inset:auto;flex:1;min-height:90px;padding:10px}
@@ -167,7 +168,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  #d3[open],#dp[open]{width:100vw;height:100dvh;border:0;border-radius:0}#dp button{min-height:42px}#dp .b{padding:8px 8px max(8px,env(safe-area-inset-bottom));gap:6px}#dp .b button{flex:1 1 auto;padding-inline:8px}#dp h2{padding:8px 14px}
 }
 @media (max-height:520px) and (pointer:coarse){#centre{flex-direction:row}#boite{width:300px;max-height:none;border-width:0 0 0 1px;overflow:auto}#boite.replie{width:120px}
- #outils button{width:46px;height:36px;font-size:0;padding:4px 0}#fichiers button{min-height:34px}#fichiers{padding-block:3px}#proprietes{padding-block:2px;flex-direction:row}#proprietes>div:not(.epais){flex:1 1 0;min-width:0}#proprietes>.epais{flex:0 0 330px}.pastille{width:28px;height:28px}#aide{padding:1px 10px}#titre{min-height:32px}#pied{padding:4px 10px}body:not(.pages) #etat{display:none}}
+ #outils button,#outils button.long{width:46px;height:36px;font-size:0;padding:4px 0}#fichiers button{min-height:34px}#fichiers{padding-block:3px}#proprietes{padding-block:2px;flex-direction:row}#proprietes>div:not(.epais){flex:1 1 0;min-width:0}#proprietes>.epais{flex:0 0 330px}.pastille{width:28px;height:28px}#aide{padding:1px 10px}#titre{min-height:32px}#pied{padding:4px 10px}body:not(.pages) #etat{display:none}}
 @media (max-width:560px){.qr,.deux{grid-template-columns:1fr;gap:12px}.qr>div:first-child{width:min(200px,60vw);margin:auto}}
 @media (max-width:349px){#b-menu span{display:none}}
 @media print{
@@ -187,7 +188,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-photo" hidden>Photographier un plan</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" title="Envoyer le dessin sur un téléphone ou un autre PC">Envoyer</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">19</span></small></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">20</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
@@ -218,7 +219,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 19)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 20)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -278,39 +279,47 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 
 <section id="m-corriger"><h3>7. Corriger, déplacer, copier, supprimer</h3>
 <ol><li>Cliquez sur le bord de la forme (ou prenez d'abord <span data-icone="selection"></span> <b>Sélectionner</b>). Elle devient bleue.</li><li>Changez une mesure ou une couleur : la forme se corrige aussitôt, et celles accrochées à sa suite suivent.</li><li>Cliquez sur <b>Terminé</b>.</li></ol>
-<ul><li><b>Déplacer</b> : glissez la forme choisie.</li><li><b>Tourner</b> : glissez le rond bleu, ou écrivez l'angle dans la boîte.</li><li><b>Effacer plusieurs formes</b> : outil <b>Gomme</b>, puis touchez-les ou passez dessus.</li><li><b>Copier</b>, <b>Supprimer</b>, <b>tourner de 90°</b> : boutons en bas de la boîte.</li><li>Une erreur ? <b>Annuler</b>, en haut, revient en arrière autant de fois que nécessaire.</li><li>Forme difficile à attraper ? Choisissez-la dans la liste « Formes tracées ».</li></ul>
+<ul><li><b>Déplacer</b> : glissez la forme choisie.</li><li><b>Tourner</b> : glissez le rond bleu, ou écrivez l'angle dans la boîte.</li><li><b>Plusieurs formes à la fois</b> : voyez le chapitre 8.</li><li><b>Effacer plusieurs formes</b> : outil <b>Gomme</b>, puis touchez-les ou passez dessus.</li><li><b>Copier</b>, <b>Supprimer</b>, <b>tourner de 90°</b> : boutons en bas de la boîte.</li><li>Une erreur ? <b>Annuler</b>, en haut, revient en arrière autant de fois que nécessaire.</li><li>Forme difficile à attraper ? Choisissez-la dans la liste « Formes tracées ».</li></ul>
 </section>
 
-<section id="m-figer"><h3>8. Déplacer ou tourner tout le dessin</h3>
+<section id="m-plusieurs"><h3>8. Choisir plusieurs formes</h3>
+<p>Pour déplacer, tourner, modifier ou supprimer <b>quelques formes de votre choix</b>, et laisser les autres en place.</p>
+<ol><li>Cliquez sur <span data-icone="plusieurs"></span> <b>Choisir plusieurs</b>, en haut, à côté de Sélectionner.</li><li>Cliquez ou touchez chaque forme voulue. Ou glissez la souris ou le doigt pour en <b>entourer</b> plusieurs : seules les formes entières dans le cadre sont prises.</li><li>Elles deviennent bleues. Touchez encore une forme pour la retirer du choix.</li><li>Agissez sur le groupe, puis cliquez sur <b>Terminé</b>.</li></ol>
+<svg viewBox="0 0 520 150" role="img" aria-label="Un cadre bleu entoure deux formes sur trois"><path d="M40 20H260V130H40z" fill="#0b5cad" fill-opacity=".1" stroke="#0b5cad" stroke-width="2"/><g fill="none" stroke="#0b5cad" stroke-width="4"><path d="M65 45H135V105H65z"/><circle cx="205" cy="75" r="30"/></g><path d="M330 45H400V105H330z" fill="none" stroke="#1c2733" stroke-width="3"/><g font-size="14" fill="#1c2733"><text x="95" y="147">Choisies</text><text x="318" y="130">Pas choisie</text></g></svg>
+<ul><li><b>Déplacer</b> : glissez depuis l'intérieur du cadre en pointillés. Les ronds s'accrochent aux autres formes si l'aimant est en marche.</li><li><b>Tourner</b> : glissez le rond bleu, ou écrivez l'angle dans la boîte.</li><li><b>Modifier</b> : couleur, épaisseur, type de trait et remplissage, dans la barre sous les outils.</li><li><b>Copier</b> et <b>Supprimer</b> : boutons de la boîte. <b>Annuler</b> revient en arrière.</li><li><b>Tout choisir</b> prend toute la page ; retirez ensuite ce que vous voulez garder en place.</li></ul>
+<p>Avec un clavier : <b>Maj + clic</b> ajoute une forme, <b>Maj + glisser</b> entoure encore, <b>Ctrl + A</b> choisit tout, <b>Suppr</b> supprime, <b>Échap</b> vide le choix.</p>
+</section>
+
+<section id="m-figer"><h3>9. Déplacer ou tourner tout le dessin</h3>
 <p>Cliquez sur <span data-icone="figer"></span> <b>Tout figer</b>, en haut. Toutes les formes de la page bougent alors d'un seul bloc, comme si elles étaient collées ensemble.</p>
 <svg viewBox="0 0 520 190" role="img" aria-label="Le dessin figé, entouré de pointillés, avec le rond bleu qui sert à le tourner, puis le même dessin tourné"><g fill="none" stroke="#1c2733" stroke-width="3"><path d="M60 80H180V150H60z"/><circle cx="150" cy="115" r="16"/><g transform="rotate(-30 390 112)"><path d="M330 77H450V147H330z"/><circle cx="420" cy="112" r="16"/></g></g><path d="M48 68H192V162H48zM120 68V40" fill="none" stroke="#0b5cad" stroke-width="2" stroke-dasharray="7 5"/><circle cx="120" cy="30" r="12" fill="#0b5cad"/><path d="M225 112H275M264 102l11 10-11 10" fill="none" stroke="#0b5cad" stroke-width="3"/><g font-size="14" fill="#1c2733"><text x="142" y="35">Rond bleu : tourner</text><text x="48" y="182">Dessin : déplacer</text></g></svg>
 <ul><li><b>Déplacer</b> : glissez le dessin sur la feuille.</li><li><b>Tourner</b> : glissez le rond bleu. L'angle s'affiche.</li><li><b>Valeur exacte</b> : dans la boîte, écrivez l'angle puis « ↺ Gauche » ou « ↻ Droite » ; ou écrivez la distance réelle, choisissez la direction, puis « Déplacer ».</li><li><b>Centrer sur la feuille</b> replace le dessin au milieu.</li></ul>
-<p>Les mesures et l'échelle ne changent pas, et le PDF du fond ne bouge pas. Pour modifier une seule forme, cliquez sur <b>Défiger</b>. <b>Annuler</b> revient en arrière.</p>
+<p>Les mesures et l'échelle ne changent pas, et le PDF du fond ne bouge pas. Pour ne bouger que quelques formes, voyez le chapitre 8. Pour modifier une seule forme, cliquez sur <b>Défiger</b>. <b>Annuler</b> revient en arrière.</p>
 </section>
 
-<section id="m-echelle"><h3>9. Échelle et unités</h3>
+<section id="m-echelle"><h3>10. Échelle et unités</h3>
 <p>Donnez toujours les mesures <b>réelles</b> : GeosCut calcule la taille sur la feuille.</p>
 <table><tr><th>Échelle</th><th>1 m réel mesure sur la feuille</th><th>Une feuille A4 en longueur représente</th></tr><tr><td>1:10</td><td>10 cm</td><td>2,97 m</td></tr><tr><td>1:25</td><td>4 cm</td><td>7,42 m</td></tr><tr><td>1:50</td><td>2 cm</td><td>14,85 m</td></tr><tr><td>1:100</td><td>1 cm</td><td>29,70 m</td></tr></table>
 <p>Si vous changez l'échelle en cours de route, les mesures réelles restent et le dessin change de taille sur la feuille. « ml » veut dire mètre linéaire.</p>
 </section>
 
-<section id="m-aspect"><h3>10. Couleur, épaisseur, sorte de trait</h3>
+<section id="m-aspect"><h3>11. Couleur, épaisseur, sorte de trait</h3>
 <ul><li>Sans forme choisie, la barre règle les <b>prochains</b> tracés. Avec une forme choisie, elle change <b>cette forme</b>.</li><li><b>Épaisseur</b> : glissez le curseur, de 0,1 à 5 mm. L'aperçu montre le trait. Pour une valeur précise, écrivez-la dans la case à côté, par exemple <b>0,35</b>.</li><li>« Remplir » colore l'intérieur des formes fermées.</li><li>Pour <b>tout le dessin d'un coup</b> : bouton <b>Feuille et réglages</b>, partie « Tout le dessin ». Vous pouvez aussi y choisir d'écrire ou non les mesures.</li></ul>
 <p><b>Quadrillage</b> : dans <b>Feuille et réglages</b>, écrivez la <b>taille des carreaux</b> en mm sur la feuille. La mesure réelle s'affiche dessous : à 1:10, un carreau de 10 mm vaut 10 cm. Le quadrillage ne s'imprime pas et n'est pas dans le PDF.</p>
 </section>
 
-<section id="m-reglages"><h3>11. Garder vos réglages de base</h3>
+<section id="m-reglages"><h3>12. Garder vos réglages de base</h3>
 <ol><li>Réglez GeosCut comme vous l'aimez : échelle, unité, feuille, couleur, épaisseur, trait, mesures, hauteur 3D, aimant, quadrillage.</li><li>Ouvrez <b>Feuille et réglages</b> (sur le téléphone : <b>Menu</b>, puis <b>Feuille et réglages</b>).</li><li>Cliquez sur <b>Sauvegarder</b>.</li></ol>
 <p>Ils reviennent à chaque ouverture et pour chaque nouveau dessin. Un dessin déjà enregistré garde ses propres réglages. <b>Réglages d'origine</b> remet GeosCut comme au premier jour.</p>
 <p><b>Autre PC ou téléphone</b> : les réglages restent sur l'appareil où vous les sauvegardez. Pour les transporter, ouvrez « Passer ces réglages à un autre appareil », cliquez sur <b>Envoyer</b>, puis sur l'autre appareil <b>Recevoir</b> et choisissez le fichier « Reglages GeosCut ». Gardez ce fichier : il sert aussi si le navigateur efface ses données.</p>
 </section>
 
-<section id="m-pdf"><h3>12. Dessiner sur un PDF</h3>
+<section id="m-pdf"><h3>13. Dessiner sur un PDF</h3>
 <ol><li>Cliquez sur <b>Ouvrir</b> et choisissez le PDF.</li><li>Réglez <b>Échelle</b> sur celle du plan. GeosCut ne peut pas la deviner.</li><li>Dessinez par-dessus. Les flèches ◀ ▶ en bas changent de page.</li></ol>
 <p>Votre PDF d'origine n'est jamais modifié tant que vous n'enregistrez pas à sa place.</p>
 </section>
 
-<section id="m-photo"><h3>13. Photographier un plan</h3>
+<section id="m-photo"><h3>14. Photographier un plan</h3>
 <p>GeosCut transforme la photo en <b>vrai dessin</b> : des traits, des cercles, des textes et des cotes que vous corrigez comme les autres. La photo n'est pas gardée dans le dessin.</p>
 <ol><li>Posez la feuille bien à plat. Sur le téléphone : <b>Menu</b>, puis <b>Photographier un plan</b>. Une photo déjà prise, ou reçue sur le PC : bouton <b>Ouvrir</b>.</li><li>Attendez la lecture : quelques secondes pour un petit plan, une demi-minute ou plus pour un plan chargé, surtout sur un téléphone. Rien n'est envoyé sur Internet.</li><li><b>L'échelle se trouve toute seule</b> : GeosCut lit les cotes écrites sur le plan et l'échelle du cartouche (1/50, ou règle graduée 0, 1, 2 m), les compare, puis corrige les plis de la feuille.</li><li>Choisissez la <b>Feuille</b> de votre plan : A4, A3… L'échelle du papier s'affiche à côté, par exemple « à 1:75 ». Les mesures réelles ne changent pas.</li><li>Regardez le résultat. <b>Voir la photo</b> la montre dessous, pour comparer. <b>Détails</b> garde plus ou moins de petits traits.</li><li>Touchez <b>Créer le dessin</b>.</li></ol>
 <p><b>Ce que GeosCut reconnaît</b> : les murs gris, hachurés ou noirs (dessinés pleins), les traits, les portes, les ronds, les textes imprimés, et les cotes, écrites à la même place que sur le plan.</p>
@@ -319,40 +328,40 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 <p><b>Pour une bonne lecture</b> : photo nette, de près, en face, sans reflet ni ombre forte. Un reflet cache les traits et les chiffres. Restent mal lus : les logos, les mots traversés par un trait et les très petits symboles. <b>Contrôlez les cotes importantes</b> avant de vous en servir.</p>
 </section>
 
-<section id="m-envoyer"><h3>14. Passer un dessin du PC au téléphone, et retour</h3>
+<section id="m-envoyer"><h3>15. Passer un dessin du PC au téléphone, et retour</h3>
 <p>Le fichier envoyé contient tout le dessin. À l'arrivée, chaque forme reste modifiable.</p>
 <ul><li><b>Du téléphone</b> : <b>Menu</b>, <b>Envoyer</b>, puis choisissez <b>Tailscale</b>, le courrier ou une autre application.</li><li><b>Du PC</b> : <b>Envoyer</b>, en haut, puis suivez les étapes affichées.</li><li><b>À l'arrivée</b> : dans GeosCut, <b>Ouvrir</b>, puis choisissez le fichier. Sur Android, vous pouvez aussi toucher <b>Partager</b> sur le fichier ou la photo, puis <b>GeosCut</b>.</li></ul>
 <p>Ce sont deux copies : si vous modifiez l'une, l'autre ne change pas. Renvoyez toujours la dernière.</p>
 </section>
 
-<section id="m-phrases"><h3>15. Écrire une commande</h3>
+<section id="m-phrases"><h3>16. Écrire une commande</h3>
 <p>Dans la case « Ou écrivez », tapez une phrase puis Entrée :</p>
 <ul class="phrases"><li>trait de 10 cm vers la droite</li><li>trait discontinu de 8 cm à 30° vers le haut à droite</li><li>cercle rouge de diamètre 20 cm</li><li>rectangle 4 m x 3 m</li><li>carré de 5 cm à 30°</li><li>ligne brisée 10 cm à droite puis 5 cm vers le haut puis 3 cm à gauche</li><li>triangle rectangle 30 cm sur 40 cm</li><li>texte "Cuisine"</li></ul>
 </section>
 
-<section id="m-enregistrer"><h3>16. Enregistrer, reprendre, imprimer</h3>
+<section id="m-enregistrer"><h3>17. Enregistrer, reprendre, imprimer</h3>
 <ul><li><b>Enregistrer</b> crée un PDF que tout le monde peut lire. GeosCut sait aussi le rouvrir pour modifier chaque forme : <b>Ouvrir</b>, puis <b>Reprendre le dessin</b>.</li><li>Le dessin en cours est gardé tout seul sur l'appareil. Si vous fermez par accident, l'accueil propose <b>Reprendre le dessin en cours</b>. Pensez quand même à enregistrer.</li><li><b>Imprimer</b> : gardez l'échelle à <b>100 %</b> dans la fenêtre d'impression, sans « ajuster à la page ».</li></ul>
 <p>Pour vérifier l'impression : <b>Feuille et réglages</b>, cochez la <b>règle témoin</b>, imprimez et mesurez-la. Elle doit faire <b>50 mm</b>.</p>
 </section>
 
-<section id="m-3d"><h3>17. Vue 3D</h3>
+<section id="m-3d"><h3>18. Vue 3D</h3>
 <p><b>Voir en 3D</b> élève chaque forme selon sa hauteur (2,50 m au départ). « Hauteur de tout » change l'ensemble ; pour une seule forme, utilisez « Hauteur 3D » dans « Plus d'options ». Les boutons de façade montrent les cotes d'ensemble.</p>
 </section>
 
-<section id="m-exemple"><h3>18. Exemple complet : une pièce de 4 m sur 3 m</h3>
+<section id="m-exemple"><h3>19. Exemple complet : une pièce de 4 m sur 3 m</h3>
 <ol><li><b>Nouveau</b>, échelle <b>1:50</b>, unité <b>cm</b>, feuille <b>A4</b>.</li><li>Outil <b>Rectangle</b>, longueur <b>400</b>, largeur <b>300</b>, <b>Tracer</b>.</li><li>La porte : outil <b>Trait</b>, couleur rouge, longueur <b>90</b>, flèche <b>↑</b>, <b>Tracer</b>. Elle part du coin en bas à droite de la pièce.</li><li>Outil <b>Texte</b>, écrivez <b>Cuisine</b>, puis cliquez au milieu de la pièce.</li><li><b>Voir en 3D</b>, puis <b>Enregistrer</b>.</li></ol>
 <svg viewBox="0 0 520 190" role="img" aria-label="La pièce terminée, avec sa porte rouge et le mot Cuisine"><path d="M150 10H350V160H150z" fill="none" stroke="#1c2733" stroke-width="3"/><path d="M350 160V115" stroke="#d00000" stroke-width="5"/><g font-size="15" fill="#1c2733"><text x="222" y="90" font-size="18">Cuisine</text><text x="225" y="180">400 cm</text><text x="140" y="110" transform="rotate(-90 140 110)">300 cm</text></g><text x="360" y="143" font-size="15" fill="#d00000">90 cm</text></svg>
 </section>
 
-<section id="m-mobile"><h3>19. Sur le téléphone</h3>
+<section id="m-mobile"><h3>20. Sur le téléphone</h3>
 <ul><li><b>Un doigt</b> trace. <b>Deux doigts</b> zooment et déplacent la feuille.</li><li>Avec <b>Sélectionner</b>, un doigt posé sur un endroit vide déplace aussi la feuille.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Photographier un plan, Enregistrer, Envoyer, Imprimer et la 3D. Le bouton bleu <b>Manuel</b> est toujours en haut à droite.</li><li><b>Mises à jour</b> : elles arrivent seules avec Internet. Si la bande verte « Nouvelle version » apparaît, touchez-la : votre dessin est gardé et repris. Le numéro de version est écrit dans la fenêtre de bienvenue et au bas du <b>Menu</b>.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir.</li><li><b>Installer sur un autre téléphone</b> : bouton <b>Téléphone</b>, en haut sur le PC, ou <b>Menu</b> puis <b>Installer sur un téléphone</b>. Il montre un QR code à viser et les étapes pour Android et iPhone.</li><li><b>iPhone</b> : « Enregistrer » ouvre la liste de partage. Choisissez <b>Enregistrer dans Fichiers</b>. « Imprimer » passe par la même liste. Un dessin commencé dans Safari ne se retrouve pas dans l'icône : dessinez toujours depuis l'icône.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
 </section>
 
-<section id="m-clavier"><h3>20. Raccourcis du clavier</h3>
-<table><tr><td>Entrée</td><td>Tracer, ou terminer la correction</td></tr><tr><td>Échap</td><td>Abandonner ou désélectionner</td></tr><tr><td>Suppr</td><td>Supprimer la forme choisie</td></tr><tr><td>Ctrl + Z, Ctrl + Y</td><td>Annuler, rétablir</td></tr><tr><td>Ctrl + S, Ctrl + P</td><td>Enregistrer, imprimer</td></tr><tr><td>Ctrl + molette</td><td>Zoomer</td></tr><tr><td>F1</td><td>Ce manuel</td></tr></table>
+<section id="m-clavier"><h3>21. Raccourcis du clavier</h3>
+<table><tr><td>Entrée</td><td>Tracer, ou terminer la correction</td></tr><tr><td>Échap</td><td>Abandonner ou désélectionner</td></tr><tr><td>Suppr</td><td>Supprimer la forme choisie, ou toutes les formes choisies</td></tr><tr><td>Maj + clic</td><td>Choisir une forme de plus</td></tr><tr><td>Ctrl + A</td><td>Choisir toutes les formes de la page</td></tr><tr><td>Ctrl + Z, Ctrl + Y</td><td>Annuler, rétablir</td></tr><tr><td>Ctrl + S, Ctrl + P</td><td>Enregistrer, imprimer</td></tr><tr><td>Ctrl + molette</td><td>Zoomer</td></tr><tr><td>F1</td><td>Ce manuel</td></tr></table>
 </section>
 
-<section id="m-aide"><h3>21. En cas de souci</h3>
+<section id="m-aide"><h3>22. En cas de souci</h3>
 <table><tr><th>Ce que vous voyez</th><th>Que faire</th></tr>
 <tr><td>Le trait est minuscule</td><td>L'échelle est trop petite pour cette mesure : prenez 1:10 au lieu de 1:100, ou zoomez.</td></tr>
 <tr><td>« La forme dépasse de la feuille »</td><td>Déplacez-la, changez d'échelle ou prenez une feuille plus grande.</td></tr>
@@ -6329,6 +6338,7 @@ void main() {
   const DESSINS = {
     figer: '<rect x="5" y="11" width="14" height="9.5" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     aimant: '<path d="M5 4v8a7 7 0 0 0 14 0V4h-4.5v8a2.5 2.5 0 0 1-5 0V4zM5 8h4.5M14.5 8H19"/>',
+    plusieurs: '<path d="M4 7V4h3M11 4h3M18 4h2v3M20 11v2M4 11v3M4 18v2h3" /><path d="M10 9 21 16.5 15.5 17.5 13 22z"/>',
     gomme: '<path d="M9 20 3.5 14.5 14 4l6.5 6.5L11 20zM8.5 9.5l6.5 6.5M9 20h11"/>',
     selection: '<path d="M6 3 19 13 12.5 14 9.5 20z"/>', ligne: '<path d="M4 20 20 4"/>', brisee: '<path d="M3 19 9 7 15 16 21 5"/>', fleche: '<path d="M4 20 20 4M11 4h9v9"/>', texte: '<path d="M5 6V4H19V6M12 4V20M9 20h6"/>',
     cercle: '<circle cx="12" cy="12" r="8.5"/>', carre: '<path d="M4 4H20V20H4z"/>', rectangle: '<path d="M2 6H22V18H2z"/>', triangle: '<path d="M12 4 21 20H3z"/>',
@@ -6365,6 +6375,7 @@ void main() {
   let aimante = true, survol = null; // aimant des ronds ; survol : rond où la souris va accrocher
   let gomme = false, numeroDessin = 0; // gomme : tout ce que touche le doigt ou la souris s'efface
   let fige = false, bloc = null; // « Tout figer » : les formes de la page bougent ensemble autour de bloc (centre, mm papier)
+  let choisies = null; // « Choisir plusieurs » : bloc limité aux formes dont l'identifiant est dans cet ensemble ; null = tout le dessin
   const PENCHEES = ['carre', 'rectangle', 'triangle', 'ovale', 'ellipse', 'texte']; // formes que l'on oriente avec les flèches et l'angle
   const parBloc = { a: 90, l: 100, dir: 'droite', oblique: 45 }; // valeurs de la boîte « Dessin figé »
   let fantome = true, enCours = false, glisse = null, clics = false, plus = false, listeOuverte = false;
@@ -6380,13 +6391,14 @@ void main() {
   const objSel = () => doc.objets.find(o => o.id === sel) || null;
   const nouvelId = () => Date.now() * 1000 + compteur++;
 
-  const etatJson = () => JSON.stringify({ doc, depart, lien, bloc: fige ? bloc : null, fond: iFond });
+  const enGroupe = () => fige && !!choisies;
+  const etatJson = () => JSON.stringify({ doc, depart, lien, bloc: fige ? bloc : null, choix: enGroupe() ? [...choisies] : [], fond: iFond });
   const rempli = () => !!(doc.objets.length || doc.photo); // un plan mis à l'échelle est déjà un travail à garder
   function memoriser() { passe.push(etatJson()); if (passe.length > 200) passe.shift(); futur = []; sale = true; }
   function restaurer(de, vers) {
     if (!de.length) return;
     finCorrection(); vers.push(etatJson()); const s = JSON.parse(de.pop());
-    doc = s.doc; depart = s.depart; lien = s.lien; bloc = s.bloc; sale = true; page = Math.min(page, doc.pages.length - 1); finBrisee(); fantome = false; taillerFeuille(); tout();
+    doc = s.doc; depart = s.depart; lien = s.lien; bloc = s.bloc; if (enGroupe()) choisies = new Set(s.choix); sale = true; page = Math.min(page, doc.pages.length - 1); finBrisee(); fantome = false; taillerFeuille(); tout();
     if (s.fond !== iFond && fonds[s.fond]) { iFond = s.fond; ({ octets, vue } = fonds[iFond]); ajuster(); peindreFond(); }
   }
   function suivreLien() { // le départ suit la forme à laquelle il est accroché
@@ -6439,6 +6451,8 @@ void main() {
   function dire(t, err, action) { const m = $('message'); m.className = err ? 'err' : ''; m.replaceChildren((t || '').replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»')); if (action) m.append(el('button', { type: 'button', textContent: action[0], onclick: action[1] })); }
   function guider() {
     if (gomme) return dire(tactile ? 'Touchez une forme pour l’effacer, ou passez le doigt sur plusieurs.' : 'Cliquez sur une forme pour l’effacer, ou glissez la souris sur plusieurs. Échap pour arrêter.');
+    if (enGroupe()) return dire(!duBloc().length ? (tactile ? 'Touchez les formes une par une, ou glissez le doigt pour les entourer.' : 'Cliquez les formes une par une, ou glissez la souris pour les entourer.')
+      : formesChoisies(duBloc().length) + (tactile ? '. Glissez-les pour les déplacer, ou le rond bleu pour les tourner.' : '. Glissez-les pour les déplacer, ou le rond bleu pour les tourner. Touche Maj enfoncée : entourer encore.'));
     if (fige) return dire(tactile ? 'Glissez le dessin pour le déplacer, ou le rond bleu pour le tourner.' : 'Glissez le dessin pour le déplacer, ou le rond bleu pour le tourner. Pour une valeur exacte, utilisez la boîte.');
     if (sel) return dire('Changez les valeurs dans la boîte : la forme se corrige aussitôt. Glissez-la pour la déplacer' + (f.type === 'cercle' ? '.' : ', ou le rond bleu pour la tourner.'));
     if (selection) return dire('Cliquez sur une forme pour la corriger, glissez-la pour la déplacer.');
@@ -6565,12 +6579,14 @@ void main() {
   function barres() {
     const o = objSel();
     $('outils').replaceChildren(bouton('fsel', icone(DESSINS.selection) + 'Sélectionner', 'Sélectionner, corriger ou déplacer une forme', !fige && !gomme && (selection || o), outilSelection),
+      bouton('plusieurs', icone(DESSINS.plusieurs) + 'Choisir plusieurs', 'Choisir plusieurs formes, une par une ou en les entourant, pour les déplacer, les tourner, les modifier ou les supprimer ensemble', enGroupe(), () => enGroupe() ? outilSelection() : grouper(), 'long'),
       bouton('gomme', icone(DESSINS.gomme) + 'Gomme', 'Effacer : cliquez sur une forme, ou glissez sur plusieurs', gomme, () => gomme ? outilSelection() : outilGomme()),
-      bouton('figer', icone(DESSINS.figer) + (fige ? 'Défiger' : 'Tout figer'), fige ? 'Défiger le dessin pour modifier une forme' : 'Figer tout le dessin pour le déplacer ou le tourner d’un bloc', fige, () => fige ? outilSelection() : figer()),
+      bouton('figer', icone(DESSINS.figer) + (fige && !choisies ? 'Défiger' : 'Tout figer'), fige && !choisies ? 'Défiger le dessin pour modifier une forme' : 'Figer tout le dessin pour le déplacer ou le tourner d’un bloc', fige && !choisies, () => fige && !choisies ? outilSelection() : figer()),
       bouton('aimant', icone(DESSINS.aimant) + (aimante ? 'Aimant : oui' : 'Aimant : non'), aimante ? 'Aimant en marche : les petits ronds attirent les formes proches. Cliquer pour le couper' : 'Aimant coupé. Cliquer pour le remettre', aimante, () => { aimante = !aimante; survol = null; barres(); apercu(); dire(aimante ? 'Aimant en marche : les petits ronds attirent les formes proches.' : 'Aimant coupé : les formes se posent librement.'); }, 'aimant'),
       ...Object.keys(NOMS).map(k => bouton('f' + k, icone(DESSINS[k]) + NOMS[k], M.FORMES[k], !selection && !o && k === f.type, () => choisirForme(k))));
-    $('feuille').classList.toggle('fleche', selection); $('feuille').classList.toggle('bloc', fige); $('feuille').classList.toggle('gomme', gomme);
-    if (fige) return $('proprietes').replaceChildren(el('div', {}, uni('Tout le dessin :'), pastilles(memes('couleur'), couleurPartout, 'gc'), uni('Trait'), boutonsTrait(memes('structure'), traitPartout, 'gs')), barreEpaisseur(memes('epaisseur'), epaisseurPartout, { couleur: memes('couleur'), structure: memes('structure') }));
+    $('feuille').classList.toggle('fleche', selection); $('feuille').classList.toggle('bloc', fige && !choisies); $('feuille').classList.toggle('gomme', gomme);
+    $('proprietes').inert = enGroupe() && !duBloc().length; // même hauteur avant et après le choix : la page ne saute pas sous le doigt
+    if (fige) return $('proprietes').replaceChildren(el('div', {}, uni(choisies ? 'Formes choisies :' : 'Tout le dessin :'), pastilles(memes('couleur'), couleurPartout, 'gc'), uni('Trait'), boutonsTrait(memes('structure'), traitPartout, 'gs'), ...(choisies ? remplissageGroupe() : [])), barreEpaisseur(memes('epaisseur'), epaisseurPartout, { couleur: memes('couleur'), structure: memes('structure') }));
     const L = [uni(o ? 'Forme choisie :' : 'Couleur'), pastilles(f.style.couleur, c => { f.style.couleur = c; refaire(); }, 'c')];
     if (f.type !== 'texte') L.push(uni('Trait'), boutonsTrait(f.style.structure, k => { f.style.structure = k; refaire(); }, 's'));
     if (M.estFerme(brouillon())) {
@@ -6578,6 +6594,11 @@ void main() {
       if (f.style.fond) { const k = el('input', { type: 'color', value: f.style.fond, 'aria-label': 'Couleur de remplissage' }); k.onchange = () => { f.style.fond = k.value; refaire(); }; L.push(k); }
     }
     $('proprietes').replaceChildren(el('div', {}, ...L), ...(f.type === 'texte' ? [] : [barreEpaisseur(f.style.epaisseur, v => { f.style.epaisseur = v; saisi(); }, f.style)]));
+  }
+  function remplissageGroupe() {
+    const F = duBloc().filter(o => o.type !== 'texte' && M.estFerme(o)); if (!F.length) return []; const poser = v => { const ids = new Set(F.map(o => o.id)); partout(o => { if (ids.has(o.id)) o.style.fond = v; }, 'Remplissage'); }, plein = F.find(o => o.style.fond);
+    const c = caseA('Remplir', F.every(o => o.style.fond), v => poser(v ? '#cfe2f5' : null)); c.style.margin = '0'; if (!plein) return [c];
+    const k = el('input', { type: 'color', value: plein.style.fond, 'aria-label': 'Couleur de remplissage' }); k.onchange = () => poser(k.value); return [c, k];
   }
   function outilSelection() { finCorrection(); finBrisee(); selection = true; fige = gomme = false; tout(); guider(); }
   function outilGomme() { outilSelection(); gomme = true; tout(); guider(); }
@@ -6667,6 +6688,7 @@ void main() {
       const d = el('details', { open: plus }, el('summary', { textContent: 'Plus d’options' }), ...X); d.ontoggle = () => { plus = d.open; }; L.push(d);
     }
     const objs = doc.objets.filter(q => q.page === page);
+    if (o && objs.length > 1) L.push(el('div', { className: 'rang' }, el('button', { type: 'button', textContent: '+ Choisir d’autres formes avec elle', onclick: () => grouper([sel]) })));
     if (objs.length) {
       const ul = el('ul', { id: 'liste' }, ...objs.map((q, i) => { const b = bouton('o' + q.id, '', resume(q), q.id === sel, () => choisir(q.id)); b.textContent = (i + 1) + '. ' + resume(q); return el('li', {}, b); }));
       const dl = el('details', { open: listeOuverte || (vide && objs.length <= 60) }, el('summary', { textContent: 'Formes tracées (' + objs.length + ')' }), ul); dl.ontoggle = () => { if (!vide || objs.length > 60) listeOuverte = dl.open; }; L.push(dl);
@@ -6674,62 +6696,97 @@ void main() {
     $('corps').replaceChildren(...L);
     const B = (t2, fn, cls) => el('button', { type: 'button', textContent: t2, onclick: fn, className: cls || '' });
     $('pied').replaceChildren(...(o ? [B('Terminé', () => { finCorrection(); tout(); guider(); }, 'principal'), B('Supprimer', supprimer, 'danger'), B('Copier', dupliquer), B('↺ 90°', () => tournerSel(90)), B('↻ 90°', () => tournerSel(-90))]
-      : gomme ? [B('Terminer la gomme', outilSelection, 'principal')] : vide ? objs.length ? [B('Gomme : effacer des formes', outilGomme, 'principal')] : [] : [B(clics ? 'Terminer la ligne' : t === 'texte' ? 'Placer le texte' : 'Tracer', tracerExact, 'principal')]));
+      : gomme ? [B('Terminer la gomme', outilSelection, 'principal')] : vide ? objs.length ? [B('Choisir plusieurs', () => grouper(), 'principal'), B('Gomme', outilGomme)] : [] : [B(clics ? 'Terminer la ligne' : t === 'texte' ? 'Placer le texte' : 'Tracer', tracerExact, 'principal')]));
     if (!o && !vide) { const x = $('pied').firstChild; x.id = 'b-tracer'; x.onpointerenter = x.onfocus = () => { if (!fantome) { fantome = true; apercu(); } }; }
     reprendreChamp(actif);
   }
   function reprendreChamp(k) { const x = k && document.querySelector(`[data-k="${CSS.escape(k)}"]`); if (x) x.focus({ preventScroll: true }); }
   function panneauBloc() {
-    $('titre-t').textContent = 'Dessin figé'; const B = (t, titre, fn) => el('button', { type: 'button', textContent: t, title: titre, onclick: fn }), objs = surPage(), L = [];
-    if (!objs.length) L.push(el('p', { className: 'info', textContent: 'Il n’y a aucune forme sur cette page.' }));
+    const nc = enGroupe() ? duBloc().length : 0; $('titre-t').textContent = nc ? formesChoisies(nc) : choisies ? 'Choisir plusieurs' : 'Dessin figé'; const B = (t, titre, fn) => el('button', { type: 'button', textContent: t, title: titre, onclick: fn }), objs = duBloc(), L = [];
+    if (enGroupe()) {
+      if (!nc) L.push(el('p', { className: 'info', textContent: !surPage().length ? 'Aucune forme pour l’instant. Choisissez un outil dans la barre du haut.' : (tactile ? 'Touchez chaque forme voulue, ou glissez le doigt pour en entourer plusieurs. Touchez-la encore pour la retirer.' : 'Cliquez chaque forme voulue, ou glissez la souris pour en entourer plusieurs. Cliquez-la encore pour la retirer.') }));
+      const R = [B('Tout choisir', 'Choisir toutes les formes de la page', () => choisirPlusieurs(surPage().map(o => o.id)))];
+      if (nc) R.push(B('Ne rien choisir', 'Vider le choix', () => choisirPlusieurs([])), B('Copier', 'Copier les formes choisies', copierGroupe)); if (nc === 1) R.push(B('Corriger ses mesures', 'Changer les mesures de cette forme', () => choisir(objs[0].id)));
+      if (surPage().length) L.push(el('div', { className: 'rang' }, ...R));
+    }
+    if (!objs.length) choisies || L.push(el('p', { className: 'info', textContent: 'Il n’y a aucune forme sur cette page.' }));
     else {
       const a = champNombre(() => parBloc.a, v => { parBloc.a = v; }, 2, () => {}); a.dataset.k = 'bloc-angle'; a.setAttribute('aria-label', 'Angle en degrés'); a.style.width = '58px';
       const l = longueur(parBloc, 'l'); l.oninput = () => { const v = M.lireNombre(l.value); l.classList.toggle('faux', isNaN(v)); parBloc.l = M.enMm(v, doc.unite); }; l.dataset.k = 'bloc-distance';
       const e = { dir: parBloc.dir, a: parBloc.oblique }, aller = () => {
         if (!(parBloc.l > 0)) return dire('Distance : indiquez un nombre supérieur à 0.', true); if (!isFinite(e.a)) return dire('Angle : indiquez un nombre.', true);
-        const d = M.tourner({ x: parBloc.l / doc.echelle, y: 0 }, M.angleDirection(e.dir, e.a)); bougerBloc(d.x, d.y, 0, 'Dessin déplacé de ' + M.ecrireCote(parBloc.l, doc.unite) + ' ' + VERS[e.dir].toLowerCase() + '.');
+        const d = M.tourner({ x: parBloc.l / doc.echelle, y: 0 }, M.angleDirection(e.dir, e.a)); bougerBloc(d.x, d.y, 0, quoi('déplacé') + ' de ' + M.ecrireCote(parBloc.l, doc.unite) + ' ' + VERS[e.dir].toLowerCase() + '.');
       };
-      const tourne = s => { if (!isFinite(parBloc.a)) return dire('Angle : indiquez un nombre.', true); bougerBloc(0, 0, s * parBloc.a, 'Dessin tourné de ' + M.ecrireNombre(Math.abs(parBloc.a), 2) + '° vers la ' + (s * parBloc.a > 0 ? 'gauche' : 'droite') + '.'); };
+      const tourne = s => { if (!isFinite(parBloc.a)) return dire('Angle : indiquez un nombre.', true); bougerBloc(0, 0, s * parBloc.a, quoi('tourné') + ' de ' + M.ecrireNombre(Math.abs(parBloc.a), 2) + '° vers la ' + (s * parBloc.a > 0 ? 'gauche' : 'droite') + '.'); };
       const r = rangee('Distance', l, uni(M.UNITES[doc.unite].nom)); r.classList.add('gros');
       L.push(el('h3', { textContent: 'Tourner' }), el('div', { className: 'tours' }, B('↺ Gauche', 'Tourner vers la gauche', () => tourne(1)), a, uni('°'), B('↻ Droite', 'Tourner vers la droite', () => tourne(-1))),
         el('h3', { textContent: 'Déplacer' }), r, directions(e, refaireBoite => { parBloc.dir = e.dir; parBloc.oblique = e.a; if (refaireBoite) panneau(); }),
-        el('div', { className: 'rang' }, B('Déplacer', 'Déplacer tout le dessin de cette distance', aller), B('Centrer sur la feuille', 'Centrer sur la feuille', () => { const b = M.emprise(objs, doc.echelle), P = doc.pages[page]; bougerBloc(P.w / 2 - b.cx, P.h / 2 - b.cy, 0, 'Dessin centré sur la feuille.'); })));
+        el('div', { className: 'rang' }, B('Déplacer', choisies ? 'Déplacer les formes choisies de cette distance' : 'Déplacer tout le dessin de cette distance', aller), B('Centrer sur la feuille', 'Centrer sur la feuille', () => { const b = M.emprise(objs, doc.echelle), P = doc.pages[page]; bougerBloc(P.w / 2 - b.cx, P.h / 2 - b.cy, 0, quoi('centré') + ' sur la feuille.'); })));
       l.onkeydown = x => { if (x.key === 'Enter') { x.preventDefault(); x.stopPropagation(); aller(); } };
     }
-    $('corps').replaceChildren(...L); $('pied').replaceChildren(el('button', { type: 'button', className: 'principal', textContent: 'Défiger', onclick: outilSelection }));
+    $('corps').replaceChildren(...L); const fin = el('button', { type: 'button', className: 'principal', textContent: choisies ? 'Terminé' : 'Défiger', onclick: outilSelection });
+    if (!nc) return $('pied').replaceChildren(fin); const x = B('Supprimer', 'Supprimer les formes choisies', supprimerGroupe); x.className = 'danger'; $('pied').replaceChildren(fin, x);
   }
 
   /* ---------- Tout le dessin d'un bloc ---------- */
   const surPage = () => doc.objets.filter(o => o.page === page);
+  const duBloc = () => enGroupe() ? surPage().filter(o => choisies.has(o.id)) : surPage(); // ce qui bouge ensemble
+  const formesChoisies = n => n > 1 ? n + ' formes choisies' : '1 forme choisie', quoi = verbe => !choisies ? 'Dessin ' + verbe : duBloc().length > 1 ? 'Formes ' + verbe + 'es' : 'Forme ' + verbe + 'e';
+  function grouper(ids) { finCorrection(); finBrisee(); selection = fige = true; gomme = false; choisies = new Set(); choisirPlusieurs(ids || []); }
+  function choisirPlusieurs(ids) { choisies = new Set(ids); bloc = null; tout(); guider(); }
+  function basculer(id) { if (!choisies.delete(id)) choisies.add(id); choisirPlusieurs(choisies); }
+  function entourees(c) { // les formes entièrement dans le cadre ; un petit débord est permis
+    const m = 3 / zoom, x0 = Math.min(c.a.x, c.b.x) - m, x1 = Math.max(c.a.x, c.b.x) + m, y0 = Math.min(c.a.y, c.b.y) - m, y1 = Math.max(c.a.y, c.b.y) + m;
+    return surPage().filter(o => { const b = M.emprise([o], doc.echelle); return b && b.x0 >= x0 && b.x1 <= x1 && b.y0 >= y0 && b.y1 <= y1; }).map(o => o.id);
+  }
+  function supprimerGroupe() {
+    const n = duBloc().length; if (!n) return dire('Choisissez d’abord une forme.', true); memoriser(); const partis = new Set(duBloc().map(o => o.id));
+    doc.objets = doc.objets.filter(o => !partis.has(o.id)); if (lien && partis.has(lien.id)) lien = null; choisies = new Set(); bloc = null; tout(); dire(n > 1 ? n + ' formes supprimées.' : 'Forme supprimée.', false, ['Annuler', () => restaurer(passe, futur)]);
+  }
+  function copierGroupe() {
+    memoriser(); const L = copie(duBloc()); for (const o of L) { o.id = nouvelId(); o.pos.x += 8; o.pos.y -= 8; } doc.objets.push(...L); choisirPlusieurs(L.map(o => o.id));
+    dire((L.length > 1 ? L.length + ' formes copiées' : 'Copie créée') + ' juste à côté : glissez pour placer.');
+  }
   function figer() {
     if (!surPage().length) return dire('Tracez d’abord une forme : il n’y a rien à figer sur cette page.', true);
-    finCorrection(); finBrisee(); selection = fige = true; gomme = false; bloc = null; tout(); guider();
+    finCorrection(); finBrisee(); selection = fige = true; gomme = false; choisies = bloc = null; tout(); guider();
   }
   function centreBloc() { // gardé d'une rotation à l'autre : tourner puis revenir ramène exactement au même endroit
-    if (!bloc || bloc.page !== page) { const b = M.emprise(surPage(), doc.echelle); bloc = b && { page, x: b.cx, y: b.cy }; } return bloc;
+    if (!bloc || bloc.page !== page) { const b = M.emprise(duBloc(), doc.echelle); bloc = b && { page, x: b.cx, y: b.cy }; } return bloc;
   }
-  const photoBloc = () => copie({ centre: centreBloc(), depart, objets: surPage().map(o => ({ id: o.id, pos: o.pos, angle: o.angle })) });
+  const photoBloc = () => copie({ centre: centreBloc(), depart, objets: duBloc().map(o => ({ id: o.id, pos: o.pos, angle: o.angle })) });
   function poserBloc(ph, dx, dy, a) { // toujours calculé depuis la position d'origine ; les mesures ne changent pas
     const c = ph.centre, t = p => { const r = M.tourner({ x: p.x - c.x, y: p.y - c.y }, a); return { x: c.x + r.x + dx, y: c.y + r.y + dy }; }, par = new Map(ph.objets.map(o => [o.id, o]));
     for (const o of doc.objets) { const d = par.get(o.id); if (d) { o.pos = t(d.pos); o.angle = M.normAngle(d.angle + a); } }
-    depart = t(ph.depart); bloc = { page, x: c.x + dx, y: c.y + dy }; suivreLien();
+    if (!choisies) depart = t(ph.depart); bloc = { page, x: c.x + dx, y: c.y + dy }; suivreLien();
   }
-  function direBloc(texte) { const h = horsPage(surPage()); dire(texte + (h ? ' Attention, il dépasse de la feuille.' : ''), h); }
+  function direBloc(texte) { const h = horsPage(duBloc()); dire(texte + (h ? choisies ? ' Attention, une forme dépasse de la feuille.' : ' Attention, il dépasse de la feuille.' : ''), h); }
   function bougerBloc(dx, dy, a, texte) { centreBloc(); memoriser(); poserBloc(photoBloc(), dx, dy, a); tout(); direBloc(texte); }
-  function poignee() { const b = M.emprise(surPage(), doc.echelle); return b && { b, x: b.cx, y: Math.min(b.y1 + 34 / zoom, doc.pages[page].h - 14 / zoom) }; }
+  function poignee() { // au-dessus du cadre ; dessous si la place manque pour un groupe
+    const b = M.emprise(duBloc(), doc.echelle), H = doc.pages[page].h - 14 / zoom; if (!b) return null; const haut = b.y1 + 34 / zoom;
+    return { b, x: b.cx, y: haut <= H || !choisies ? Math.min(haut, H) : Math.max(14 / zoom, b.y0 - 34 / zoom) };
+  }
   function priseBloc(q) { // ce que l'on saisit : la poignée ronde, le dessin, ou la feuille
     const p = poignee(), m = 12 / zoom; if (!p) return 'main'; if (Math.hypot(q.x - p.x, q.y - p.y) * zoom < (tactile ? 26 : 15)) return 'tourner';
     return q.x > p.b.x0 - m && q.x < p.b.x1 + m && q.y > p.b.y0 - m && q.y < p.b.y1 + m ? 'bloc' : 'main';
   }
+  function suivreBloc(dx, dy, a) { // pendant le geste, les formes déjà dessinées glissent telles quelles : fluide même sur un plan chargé
+    const c = glisse.photo.centre, H = doc.pages[page].h, t = `translate(${dx} ${-dy}) rotate(${-a} ${c.x} ${H - c.y})`; glisse.vues = glisse.vues || [...document.querySelectorAll('#svg > .objet')].filter(g => !choisies || choisies.has(+g.dataset.id));
+    for (const g of glisse.vues) g.setAttribute('transform', t); apercu();
+  }
   function glisserBloc(q) {
     const g = glisse, c = g.photo.centre;
-    if (g.mode === 'bloc') { const pas = M.pasSouris(doc.echelle) / doc.echelle, dx = Math.round((q.x - g.q.x) / pas) * pas, dy = Math.round((q.y - g.q.y) / pas) * pas, v = (d, p, n) => (d < 0 ? n : p) + ' ' + M.ecrireCote(Math.abs(d) * doc.echelle, doc.unite); poserBloc(g.photo, dx, dy, 0); g.texte = v(dx, '→', '←') + '  ' + v(dy, '↑', '↓'); }
+    if (g.mode === 'bloc' && choisies && aimante) { // les ronds du groupe s'accrochent à ceux des autres formes
+      const dx = q.x - g.q.x, dy = q.y - g.q.y; if (!g.miens) { g.miens = []; g.autres = []; for (const o of surPage()) if (!choisies.has(o.id)) g.autres.push(...M.pointsRaccord(o, doc.echelle)); else { const p0 = g.photo.objets.find(z => z.id === o.id); g.miens.push(...M.pointsRaccord(Object.assign({}, o, { pos: p0.pos, angle: p0.angle }), doc.echelle)); } if (g.miens.length * g.autres.length > 6e5) g.miens = []; }
+      let m = null, d = portee(); for (const a of g.miens) for (const b of g.autres) { const x = b.x - a.x - dx, y = b.y - a.y - dy; if (x < d && x > -d && y < d && y > -d && Math.hypot(x, y) < d) { d = Math.hypot(x, y); m = { dx: x, dy: y, x: b.x, y: b.y, titre: b.titre }; } }
+      montrerAccroche(m); if (m) { poserBloc(g.photo, dx + m.dx, dy + m.dy, 0); g.texte = 'accroché : ' + m.titre.toLowerCase(); return suivreBloc(dx + m.dx, dy + m.dy, 0); }
+    }
+    if (g.mode === 'bloc') { const pas = M.pasSouris(doc.echelle) / doc.echelle, dx = Math.round((q.x - g.q.x) / pas) * pas, dy = Math.round((q.y - g.q.y) / pas) * pas, v = (d, p, n) => (d < 0 ? n : p) + ' ' + M.ecrireCote(Math.abs(d) * doc.echelle, doc.unite); poserBloc(g.photo, dx, dy, 0); g.texte = v(dx, '→', '←') + '  ' + v(dy, '↑', '↓'); suivreBloc(dx, dy, 0); }
     else {
       const an = p => Math.atan2(p.y - c.y, p.x - c.x) * 180 / Math.PI; let a = Math.round(an(q) - an(g.q)); a = ((a + 540) % 360 + 360) % 360 - 180;
       const net = Math.round(a / 45) * 45; if (Math.abs(a - net) <= 3) a = net; if (a === -180) a = 180; // degrés entiers, un peu d'aimant aux multiples de 45°
-      poserBloc(g.photo, 0, 0, a); g.main = q; g.angle = a; g.texte = Math.abs(a) + '° ' + (a > 0 ? 'à gauche' : a < 0 ? 'à droite' : '');
+      poserBloc(g.photo, 0, 0, a); g.main = q; g.angle = a; g.texte = Math.abs(a) + '° ' + (a > 0 ? 'à gauche' : a < 0 ? 'à droite' : ''); suivreBloc(0, 0, a);
     }
-    rendre();
   }
   function saisi() { // une valeur a changé dans la boîte ou la barre de propriétés
     if (!sel) { fantome = true; return apercu(); }
@@ -6835,12 +6892,14 @@ void main() {
     depart = { x: Math.min(depart.x, P.w), y: Math.max(0, Math.min(depart.y + dy, P.h)) }; suivreLien(); tout(); ajuster();
     const h = horsPage(doc.objets); dire('Feuille ' + fm + '.' + (h ? ' Attention, le dessin dépasse de la feuille.' : ''), h);
   }
-  function partout(fn, quoi) { memoriser(); doc.objets.forEach(fn); tout(); dire(quoi + ' : appliqué à tout le dessin.'); }
-  const memes = k => { const v = new Set(doc.objets.map(o => o.style[k])); return v.size === 1 ? [...v][0] : null; };
+  const cibles = () => enGroupe() ? duBloc() : doc.objets, applique = () => enGroupe() ? (duBloc().length > 1 ? 'aux ' + formesChoisies(duBloc().length) : 'à la forme choisie') : 'à tout le dessin';
+  function partout(fn, quoi) { memoriser(); cibles().forEach(fn); tout(); dire(quoi + ' : appliqué ' + applique() + '.'); }
+  const memes = k => { const v = new Set(cibles().map(o => o.style[k])); return v.size === 1 ? [...v][0] : null; };
   const couleurPartout = c => { f.style.couleur = c; partout(o => { o.style.couleur = c; }, 'Couleur'); }, epaisseurPartout = v => { // pendant le glissement : la barre reste en place, une seule annulation
-    f.style.epaisseur = v; if (!enCours) { memoriser(); enCours = true; } doc.objets.forEach(o => { o.style.epaisseur = v; }); rendre(); dire('Épaisseur de ' + M.ecrireNombre(v) + ' mm : appliquée à tout le dessin.');
+    f.style.epaisseur = v; if (!enCours) { memoriser(); enCours = true; } cibles().forEach(o => { o.style.epaisseur = v; }); rendre(); dire('Épaisseur de ' + M.ecrireNombre(v) + ' mm : appliquée ' + applique() + '.');
   }, traitPartout = v => { f.style.structure = v; partout(o => { o.style.structure = v; }, 'Trait'); };
   $('b-reglages').onclick = async () => {
+    if (enGroupe()) outilSelection(); // ces réglages valent pour tout le dessin
     finCorrection(); tout(); let remplir = null;
     await fenetre('Feuille et réglages', clore => {
       const z = el('div', {}); remplir = info => {
@@ -6880,6 +6939,7 @@ void main() {
     const d = e.segs.map(q => q[0] + q.slice(1).map((v, i) => i % 2 ? H - v : v).join(' ')).join('');
     return s('path', { d, fill: e.fond || 'none', stroke: e.epaisseur ? e.couleur : 'none', 'stroke-width': e.epaisseur, 'stroke-dasharray': e.motif.length ? e.motif.join(' ') : 'none', 'stroke-miterlimit': 10 });
   }
+  const estChoisi = id => id === sel || (enGroupe() && choisies.has(id));
   function rendre() {
     const P = doc.pages[page], H = P.h, svg = $('svg'); svg.setAttribute('viewBox', `0 0 ${P.w} ${H}`); svg.replaceChildren();
     if (grille) {
@@ -6887,8 +6947,8 @@ void main() {
       svg.append(s('path', { class: 'grille', d, stroke: '#3b82c4', 'stroke-opacity': 0.2, 'stroke-width': 1 / zoom, fill: 'none', 'pointer-events': 'none' }));
     }
     for (const o of doc.objets) if (o.page === page) {
-      const g = s('g', { class: 'objet' + (o.id === sel ? ' choisi' : ''), 'data-id': o.id }), els = M.elements(o, doc);
-      if (o.type !== 'texte') { const c = dessinerEl(els[0], H), a = { class: 'touche', stroke: o.id === sel ? '#0b5cad40' : 'transparent', fill: 'none', 'stroke-dasharray': 'none', 'stroke-width': els[0].epaisseur + (tactile ? 24 : 11) / zoom, 'pointer-events': 'stroke' }; for (const k in a) c.setAttribute(k, a[k]); g.append(c); }
+      const g = s('g', { class: 'objet' + (estChoisi(o.id) ? ' choisi' : ''), 'data-id': o.id }), els = M.elements(o, doc);
+      if (o.type !== 'texte') { const c = dessinerEl(els[0], H), a = { class: 'touche', stroke: estChoisi(o.id) ? '#0b5cad40' : 'transparent', fill: 'none', 'stroke-dasharray': 'none', 'stroke-width': els[0].epaisseur + (tactile ? 24 : 11) / zoom, 'pointer-events': 'stroke' }; for (const k in a) c.setAttribute(k, a[k]); g.append(c); }
       els.forEach(e => { const n = dessinerEl(e, H); if (o.type === 'texte') n.setAttribute('class', 'touche'); g.append(n); }); svg.append(g);
     }
     if (doc.temoin) M.elementsPage(Object.assign({}, doc, { objets: [] }), page).forEach(e => svg.append(dessinerEl(e, H)));
@@ -6907,8 +6967,9 @@ void main() {
     const b = glisse && glisse.forme ? glisse.forme : !sel && !selection && fantome ? brouillon() : null;
     const dense = doc.objets.length > 60; if (!fige && !gomme) for (const o of doc.objets) if (o.page === page) { const fort = o.id === sel || (!sel && lien && o.id === lien.id); if (dense && !fort) continue; // sur un plan chargé, les ronds cacheraient le dessin ; l'aimant marche quand même
       const vus = []; for (const q of M.pointsRaccord(o, doc.echelle)) if (!(o.ecrit && !fort && q.nom === 'milieu') && !vus.some(v => Math.hypot(v.x - q.x, v.y - q.y) * zoom < 13)) vus.push(q); for (const q of vus) g.append(s('circle', { cx: q.x, cy: H - q.y, r: (fort ? 4.5 : 2.6) * px, fill: '#fff', stroke: '#0b5cad', 'stroke-opacity': fort ? 1 : 0.55, 'stroke-width': (fort ? 2 : 1.2) * px })); }
+    if (glisse && glisse.cadre) { const { a, b } = glisse.cadre; g.append(s('rect', { class: 'cadre', x: Math.min(a.x, b.x), y: H - Math.max(a.y, b.y), width: Math.abs(a.x - b.x), height: Math.abs(a.y - b.y), fill: '#0b5cad', 'fill-opacity': 0.1, stroke: '#0b5cad', 'stroke-width': 1.6 * px })); }
     const ac = glisse ? glisse.accroche : survol; if (ac) g.append(s('circle', { class: 'accroche', cx: ac.x, cy: H - ac.y, r: 11 * px, fill: '#00a050', 'fill-opacity': 0.25, stroke: '#00a050', 'stroke-width': 3 * px }));
-    const pf = glisse && (glisse.mode === 'deplacer' || glisse.forme) ? null : poigneeForme(), pg = fige ? poignee() : pf;
+    const pf = glisse && (glisse.mode === 'deplacer' || glisse.forme) ? null : poigneeForme(), pg = glisse && glisse.cadre ? null : fige ? poignee() : pf;
     if (pg) {
       const e = pg.b, tourne = glisse && glisse.main, c = fige ? centreBloc() : glisse && glisse.pivot, R = tourne ? glisse.main : pg, bleu = { stroke: '#0b5cad', 'stroke-width': 1.6 * px, fill: 'none' };
       if (!tourne) g.append(s('rect', Object.assign({ x: e.x0 - 8 * px, y: H - e.y1 - 8 * px, width: e.x1 - e.x0 + 16 * px, height: e.y1 - e.y0 + 16 * px, 'stroke-dasharray': `${6 * px} ${4 * px}` }, bleu)));
@@ -6954,7 +7015,7 @@ void main() {
     if (y < r.top + 20 || y > bas - 40) v.scrollTop += y - (r.top + bas) / 2;
   }
   const centrerDepart = () => { const P = doc.pages[page]; depart = { x: Math.round(P.w * 0.2), y: Math.round(P.h - Math.min(50, P.h * 0.3)) }; lien = null; };
-  function allerPage(n) { finCorrection(); finBrisee(); page = n; centrerDepart(); $('fondpdf').width = 1; tout(); ajuster(); }
+  function allerPage(n) { finCorrection(); finBrisee(); if (enGroupe()) choisies = new Set(); page = n; centrerDepart(); $('fondpdf').width = 1; tout(); ajuster(); }
 
   /* ---------- Souris ---------- */
   function mm(e) { const r = $('svg').getBoundingClientRect(), P = doc.pages[page]; return { x: (e.clientX - r.left) / r.width * P.w, y: P.h - (e.clientY - r.top) / r.height * P.h }; }
@@ -7009,6 +7070,7 @@ void main() {
     if (!glisse) { if (clics) { const s2 = segmentVers(q, e.shiftKey), b = brouillon(); if (s2) b.p.segments.push(s2); if (b.p.segments.length) { glisse = { forme: b, accroche: s2 && pointArrivee(q, f.p.brisee.segments.length ? boutBrisee() : depart) }; apercu(); glisse = null; } } else if (!tactile && !selection && !sel && f.type !== 'texte') { const v = aimante && doc.objets.length ? aimant(q, portee()) : null; if ((v && v.x + ' ' + v.y) !== (survol && survol.x + ' ' + survol.y)) { survol = v; apercu(); } } return; }
     if (!glisse.bouge) {
       if (Math.hypot(e.clientX - glisse.cx, e.clientY - glisse.cy) < 6) return;
+      if (enGroupe() && (e.shiftKey || priseBloc(glisse.q) === 'main')) { glisse.mode = 'cadre'; glisse.cadre = { a: glisse.q, b: q }; glisse.bouge = true; return apercu(); }
       const prise = fige ? priseBloc(glisse.q) : null; if (fige) { glisse.id = null; if (prise !== 'main') { centreBloc(); memoriser(); glisse.mode = prise; glisse.photo = photoBloc(); glisse.bouge = true; return glisserBloc(q); } }
       if (glisse.prise) { const o = objSel(); memoriser(); enCours = false; glisse.mode = 'orienter'; glisse.o0 = copie(o); glisse.pivot = M.pivot(o, doc.objets, doc.echelle); glisse.bouge = true; return tournerForme(q); }
       if (selection && glisse.id !== null && glisse.id !== sel) choisir(glisse.id);
@@ -7017,7 +7079,7 @@ void main() {
       if (selection && glisse.id === null) { glisse.mode = 'main'; glisse.sx = $('vue').scrollLeft; glisse.sy = $('vue').scrollTop; }
       glisse.bouge = true;
     }
-    if (glisse.photo) return glisserBloc(q); if (glisse.pivot) return tournerForme(q);
+    if (glisse.cadre) { glisse.cadre.b = q; return apercu(); } if (glisse.photo) return glisserBloc(q); if (glisse.pivot) return tournerForme(q);
     if (glisse.mode === 'main') { $('vue').scrollLeft = glisse.sx - (e.clientX - glisse.cx); $('vue').scrollTop = glisse.sy - (e.clientY - glisse.cy); return; }
     if (glisse.mode === 'deplacer') {
       const o = objSel(), dx = q.x - glisse.q.x, dy = q.y - glisse.q.y;
@@ -7036,12 +7098,15 @@ void main() {
     if (leverDoigt(e)) return;
     if (gomme && glisse) { gommer(e); const n = glisse.efface; glisse = null; if (n) { tout(); dire(n > 1 ? n + ' formes effacées.' : 'Forme effacée.', false, ['Annuler', () => restaurer(passe, futur)]); } return; }
     const g = glisse; glisse = null; if (!g || !g.q || g.mode === 'main') return;
-    if (g.photo) { tout(); return direBloc(g.mode === 'bloc' ? 'Dessin déplacé : ' + g.texte + '.' : 'Dessin tourné de ' + g.texte.trim() + '.'); }
+    if (g.photo) { tout(); return direBloc(g.mode === 'bloc' ? quoi('déplacé') + ' : ' + g.texte + '.' : quoi('tourné') + ' de ' + g.texte.trim() + '.'); }
+    if (g.cadre) { const L = entourees(g.cadre), avant = choisies.size; choisirPlusieurs([...choisies, ...L]); if (choisies.size === avant) dire(L.length ? 'Ces formes étaient déjà choisies.' : 'Aucune forme entière dans ce cadre : entourez-la complètement, ou touchez-la.'); return; }
+    if (enGroupe()) return g.id !== null ? basculer(g.id) : guider();
     if (fige) return guider();
     if (g.pivot) { tout(); const h = horsPage([objSel()]); return dire('Forme orientée à ' + g.texte + '.' + (h ? ' Attention, elle dépasse de la feuille.' : ''), h); }
     if (g.prise) return guider();
     if (g.mode === 'deplacer') { tout(); return dire(g.accroche ? 'Forme déplacée et accrochée : ' + g.accroche.titre.toLowerCase() + '.' : 'Forme déplacée.'); }
     if (g.mode === 'tracer') { if (!g.forme) return apercu(); Object.assign(f.p[f.type], copie(g.forme.p)); if (f.type === 'ligne' || f.type === 'fleche') poserAngle(g.forme.angle); return ajouter(g.forme); }
+    if (selection || sel) if (g.id !== null && (e.shiftKey || e.ctrlKey)) return grouper([...new Set([sel, g.id])].filter(Boolean));
     if (selection) { if (g.id !== null) { if (g.id !== sel) choisir(g.id); } else { finCorrection(); tout(); guider(); } return; }
     if (sel) { if (g.id !== null && g.id !== sel) return choisir(g.id); if (g.id === sel) return; finCorrection(); tout(); return guider(); }
     if (f.type === 'brisee') { // un clic par angle, double-clic pour finir
@@ -7265,18 +7330,19 @@ void main() {
     if (document.querySelector('dialog[open]')) return; const champ = /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.type !== 'range', k = e.key.toLowerCase();
     if (e.ctrlKey && k === 's') { e.preventDefault(); enregistrerPdf(); } else if (e.ctrlKey && k === 'p') { e.preventDefault(); imprimer(); }
     else if (k === 'escape' && gomme) { if (glisse) abandonnerGeste(); else outilSelection(); }
-    else if (k === 'escape' && fige) { if (glisse && glisse.photo) abandonnerGeste(); else outilSelection(); }
+    else if (k === 'escape' && fige) { if (glisse && (glisse.photo || glisse.cadre)) abandonnerGeste(); else if (enGroupe() && duBloc().length) choisirPlusieurs([]); else outilSelection(); }
     else if (k === 'escape') { glisse = null; finCorrection(); finBrisee(); tout(); guider(); }
     else if (champ) return;
     else if (e.ctrlKey && k === 'z') { e.preventDefault(); restaurer(passe, futur); } else if (e.ctrlKey && k === 'y') { e.preventDefault(); restaurer(futur, passe); }
-    else if (k === 'delete') supprimer(); else if (k === 'enter' && clics && f.p.brisee.segments.length) { e.preventDefault(); tracer(); }
+    else if (e.ctrlKey && k === 'a') { e.preventDefault(); if (surPage().length) grouper(surPage().map(o => o.id)); }
+    else if (k === 'delete') enGroupe() ? supprimerGroupe() : supprimer(); else if (k === 'enter' && clics && f.p.brisee.segments.length) { e.preventDefault(); tracer(); }
   });
   window.addEventListener('beforeunload', e => { if (sale && rempli() && !enMiseAJour) e.preventDefault(); });
   document.addEventListener('dragover', e => e.preventDefault());
   document.addEventListener('drop', garder(async e => { e.preventDefault(); const x = e.dataTransfer.files[0]; if ($('dq').open) $('dq').close(); if (x && await abandonOk()) await ouvrirFichier(x); }));
 
   tout(); ajuster(); guider(); accueil(true);
-  window.Geoscut = { etat: () => ({ doc, depart, lien, sel, page, zoom, f, fige }) };
+  window.Geoscut = { etat: () => ({ doc, depart, lien, sel, page, zoom, f, fige, choix: enGroupe() ? [...choisies] : null }) };
 })();
 </script>
 </body>

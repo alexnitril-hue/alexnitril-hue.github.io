@@ -48,7 +48,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #feuille canvas,#feuille svg{position:absolute;inset:0;width:100%;height:100%;display:block}#photo-plan{position:absolute;opacity:.45;pointer-events:none;max-width:none}#photo-plan[hidden]{display:none}
 #feuille svg{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #feuille.fleche svg{cursor:default}#feuille.gomme svg{cursor:cell}
-.objet .touche{cursor:pointer}.objet:hover .touche{stroke:#0b5cad33!important}.objet.choisi .touche{cursor:move}
+.objet .touche{cursor:pointer}.objet:hover .touche{stroke:#0b5cad33!important}.objet.choisi path.touche{stroke:#0b5cad40}.objet.choisi .touche{cursor:move}
 #invite{position:absolute;left:8%;right:8%;text-align:center;color:var(--doux);pointer-events:none;font-size:15px}
 #invite b{display:block;font-size:18px;color:var(--encre)}
 #boite{position:absolute;top:14px;right:22px;width:284px;max-height:calc(100% - 28px);display:flex;flex-direction:column;background:#fff;border:1px solid #9aa7b4;border-radius:8px;box-shadow:0 8px 28px #0003}
@@ -188,7 +188,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-photo" hidden>Photographier un plan</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" title="Envoyer le dessin sur un téléphone ou un autre PC">Envoyer</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">20</span></small></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">21</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
@@ -219,7 +219,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 20)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 21)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -315,11 +315,18 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 </section>
 
 <section id="m-pdf"><h3>13. Dessiner sur un PDF</h3>
-<ol><li>Cliquez sur <b>Ouvrir</b> et choisissez le PDF.</li><li>Réglez <b>Échelle</b> sur celle du plan. GeosCut ne peut pas la deviner.</li><li>Dessinez par-dessus. Les flèches ◀ ▶ en bas changent de page.</li></ol>
+<ol><li>Cliquez sur <b>Ouvrir</b>, choisissez le PDF, puis <b>Dessiner par-dessus</b>.</li><li>Réglez <b>Échelle</b> sur celle du plan.</li><li>Dessinez par-dessus. Les flèches ◀ ▶ en bas changent de page.</li></ol>
 <p>Votre PDF d'origine n'est jamais modifié tant que vous n'enregistrez pas à sa place.</p>
 </section>
 
-<section id="m-photo"><h3>14. Photographier un plan</h3>
+<section id="m-plan"><h3>14. Transformer un plan PDF en dessin</h3>
+<p>Le plan devient un <b>vrai dessin à la bonne échelle</b> : murs, hachures, traits, textes et cotes se modifient comme si vous les aviez tracés.</p>
+<ol><li>Cliquez sur <b>Ouvrir</b>, choisissez le PDF, puis <b>Transformer en dessin</b>. S'il a plusieurs pages, indiquez laquelle.</li><li>Attendez la lecture : une dizaine de secondes sur un PC pour un grand plan, plus sur un téléphone. Rien n'est envoyé sur Internet.</li><li>Vérifiez l'<b>échelle</b>. GeosCut la calcule avec les cotes écrites sur le plan. Elle peut différer du cartouche : un plan au 1/50 imprimé en plus petit n'est plus au 1/50.</li><li>Cliquez sur <b>Créer le dessin</b>.</li></ol>
+<ul><li><b>Comparer</b> : bouton <b>Voir le PDF</b>, en bas. Il montre l'original dessous.</li><li><b>Modifier une partie</b> : <b>Choisir plusieurs</b>, puis entourez-la (chapitre 8).</li><li><b>Hachures</b> : celles d'un mur forment une seule forme.</li><li><b>PDF scanné</b> : c'est une image. GeosCut la lit comme une photo (chapitre 15).</li></ul>
+<p>Les logos et les images ne sont pas repris. Le PDF d'origine n'est pas modifié. <b>Contrôlez les cotes importantes</b> : un chiffre très petit peut être mal lu.</p>
+</section>
+
+<section id="m-photo"><h3>15. Photographier un plan</h3>
 <p>GeosCut transforme la photo en <b>vrai dessin</b> : des traits, des cercles, des textes et des cotes que vous corrigez comme les autres. La photo n'est pas gardée dans le dessin.</p>
 <ol><li>Posez la feuille bien à plat. Sur le téléphone : <b>Menu</b>, puis <b>Photographier un plan</b>. Une photo déjà prise, ou reçue sur le PC : bouton <b>Ouvrir</b>.</li><li>Attendez la lecture : quelques secondes pour un petit plan, une demi-minute ou plus pour un plan chargé, surtout sur un téléphone. Rien n'est envoyé sur Internet.</li><li><b>L'échelle se trouve toute seule</b> : GeosCut lit les cotes écrites sur le plan et l'échelle du cartouche (1/50, ou règle graduée 0, 1, 2 m), les compare, puis corrige les plis de la feuille.</li><li>Choisissez la <b>Feuille</b> de votre plan : A4, A3… L'échelle du papier s'affiche à côté, par exemple « à 1:75 ». Les mesures réelles ne changent pas.</li><li>Regardez le résultat. <b>Voir la photo</b> la montre dessous, pour comparer. <b>Détails</b> garde plus ou moins de petits traits.</li><li>Touchez <b>Créer le dessin</b>.</li></ol>
 <p><b>Ce que GeosCut reconnaît</b> : les murs gris, hachurés ou noirs (dessinés pleins), les traits, les portes, les ronds, les textes imprimés, et les cotes, écrites à la même place que sur le plan.</p>
@@ -328,40 +335,42 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 <p><b>Pour une bonne lecture</b> : photo nette, de près, en face, sans reflet ni ombre forte. Un reflet cache les traits et les chiffres. Restent mal lus : les logos, les mots traversés par un trait et les très petits symboles. <b>Contrôlez les cotes importantes</b> avant de vous en servir.</p>
 </section>
 
-<section id="m-envoyer"><h3>15. Passer un dessin du PC au téléphone, et retour</h3>
+<section id="m-envoyer"><h3>16. Passer un dessin du PC au téléphone, et retour</h3>
 <p>Le fichier envoyé contient tout le dessin. À l'arrivée, chaque forme reste modifiable.</p>
 <ul><li><b>Du téléphone</b> : <b>Menu</b>, <b>Envoyer</b>, puis choisissez <b>Tailscale</b>, le courrier ou une autre application.</li><li><b>Du PC</b> : <b>Envoyer</b>, en haut, puis suivez les étapes affichées.</li><li><b>À l'arrivée</b> : dans GeosCut, <b>Ouvrir</b>, puis choisissez le fichier. Sur Android, vous pouvez aussi toucher <b>Partager</b> sur le fichier ou la photo, puis <b>GeosCut</b>.</li></ul>
 <p>Ce sont deux copies : si vous modifiez l'une, l'autre ne change pas. Renvoyez toujours la dernière.</p>
 </section>
 
-<section id="m-phrases"><h3>16. Écrire une commande</h3>
+<section id="m-phrases"><h3>17. Écrire une commande</h3>
 <p>Dans la case « Ou écrivez », tapez une phrase puis Entrée :</p>
 <ul class="phrases"><li>trait de 10 cm vers la droite</li><li>trait discontinu de 8 cm à 30° vers le haut à droite</li><li>cercle rouge de diamètre 20 cm</li><li>rectangle 4 m x 3 m</li><li>carré de 5 cm à 30°</li><li>ligne brisée 10 cm à droite puis 5 cm vers le haut puis 3 cm à gauche</li><li>triangle rectangle 30 cm sur 40 cm</li><li>texte "Cuisine"</li></ul>
 </section>
 
-<section id="m-enregistrer"><h3>17. Enregistrer, reprendre, imprimer</h3>
+<section id="m-enregistrer"><h3>18. Enregistrer, reprendre, imprimer</h3>
 <ul><li><b>Enregistrer</b> crée un PDF que tout le monde peut lire. GeosCut sait aussi le rouvrir pour modifier chaque forme : <b>Ouvrir</b>, puis <b>Reprendre le dessin</b>.</li><li>Le dessin en cours est gardé tout seul sur l'appareil. Si vous fermez par accident, l'accueil propose <b>Reprendre le dessin en cours</b>. Pensez quand même à enregistrer.</li><li><b>Imprimer</b> : gardez l'échelle à <b>100 %</b> dans la fenêtre d'impression, sans « ajuster à la page ».</li></ul>
+<p><b>Choisir le dossier d'enregistrement</b> : <b>Feuille et réglages</b>, puis <b>Choisir le dossier</b>, sous « Dossier d'enregistrement des plans ». Prenez un dossier du PC, de la clef USB ou du NAS.</p>
+<ul><li><b>Enregistrer</b> demande seulement le nom du plan. Les fois suivantes, le même dessin est mis à jour sans question. Un autre plan qui porte déjà ce nom n'est jamais remplacé sans votre accord.</li><li>Le navigateur peut demander l'autorisation d'écrire dans ce dossier : répondez <b>Autoriser à chaque visite</b>, ou <b>Autoriser</b>.</li><li>Clef retirée ou NAS éteint : GeosCut le dit et propose d'enregistrer ailleurs.</li><li>Chaque appareil garde son propre dossier. L'iPhone ne le permet pas ; sur Android, il faut Chrome à jour.</li></ul>
 <p>Pour vérifier l'impression : <b>Feuille et réglages</b>, cochez la <b>règle témoin</b>, imprimez et mesurez-la. Elle doit faire <b>50 mm</b>.</p>
 </section>
 
-<section id="m-3d"><h3>18. Vue 3D</h3>
+<section id="m-3d"><h3>19. Vue 3D</h3>
 <p><b>Voir en 3D</b> élève chaque forme selon sa hauteur (2,50 m au départ). « Hauteur de tout » change l'ensemble ; pour une seule forme, utilisez « Hauteur 3D » dans « Plus d'options ». Les boutons de façade montrent les cotes d'ensemble.</p>
 </section>
 
-<section id="m-exemple"><h3>19. Exemple complet : une pièce de 4 m sur 3 m</h3>
+<section id="m-exemple"><h3>20. Exemple complet : une pièce de 4 m sur 3 m</h3>
 <ol><li><b>Nouveau</b>, échelle <b>1:50</b>, unité <b>cm</b>, feuille <b>A4</b>.</li><li>Outil <b>Rectangle</b>, longueur <b>400</b>, largeur <b>300</b>, <b>Tracer</b>.</li><li>La porte : outil <b>Trait</b>, couleur rouge, longueur <b>90</b>, flèche <b>↑</b>, <b>Tracer</b>. Elle part du coin en bas à droite de la pièce.</li><li>Outil <b>Texte</b>, écrivez <b>Cuisine</b>, puis cliquez au milieu de la pièce.</li><li><b>Voir en 3D</b>, puis <b>Enregistrer</b>.</li></ol>
 <svg viewBox="0 0 520 190" role="img" aria-label="La pièce terminée, avec sa porte rouge et le mot Cuisine"><path d="M150 10H350V160H150z" fill="none" stroke="#1c2733" stroke-width="3"/><path d="M350 160V115" stroke="#d00000" stroke-width="5"/><g font-size="15" fill="#1c2733"><text x="222" y="90" font-size="18">Cuisine</text><text x="225" y="180">400 cm</text><text x="140" y="110" transform="rotate(-90 140 110)">300 cm</text></g><text x="360" y="143" font-size="15" fill="#d00000">90 cm</text></svg>
 </section>
 
-<section id="m-mobile"><h3>20. Sur le téléphone</h3>
+<section id="m-mobile"><h3>21. Sur le téléphone</h3>
 <ul><li><b>Un doigt</b> trace. <b>Deux doigts</b> zooment et déplacent la feuille.</li><li>Avec <b>Sélectionner</b>, un doigt posé sur un endroit vide déplace aussi la feuille.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Photographier un plan, Enregistrer, Envoyer, Imprimer et la 3D. Le bouton bleu <b>Manuel</b> est toujours en haut à droite.</li><li><b>Mises à jour</b> : elles arrivent seules avec Internet. Si la bande verte « Nouvelle version » apparaît, touchez-la : votre dessin est gardé et repris. Le numéro de version est écrit dans la fenêtre de bienvenue et au bas du <b>Menu</b>.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir.</li><li><b>Installer sur un autre téléphone</b> : bouton <b>Téléphone</b>, en haut sur le PC, ou <b>Menu</b> puis <b>Installer sur un téléphone</b>. Il montre un QR code à viser et les étapes pour Android et iPhone.</li><li><b>iPhone</b> : « Enregistrer » ouvre la liste de partage. Choisissez <b>Enregistrer dans Fichiers</b>. « Imprimer » passe par la même liste. Un dessin commencé dans Safari ne se retrouve pas dans l'icône : dessinez toujours depuis l'icône.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
 </section>
 
-<section id="m-clavier"><h3>21. Raccourcis du clavier</h3>
+<section id="m-clavier"><h3>22. Raccourcis du clavier</h3>
 <table><tr><td>Entrée</td><td>Tracer, ou terminer la correction</td></tr><tr><td>Échap</td><td>Abandonner ou désélectionner</td></tr><tr><td>Suppr</td><td>Supprimer la forme choisie, ou toutes les formes choisies</td></tr><tr><td>Maj + clic</td><td>Choisir une forme de plus</td></tr><tr><td>Ctrl + A</td><td>Choisir toutes les formes de la page</td></tr><tr><td>Ctrl + Z, Ctrl + Y</td><td>Annuler, rétablir</td></tr><tr><td>Ctrl + S, Ctrl + P</td><td>Enregistrer, imprimer</td></tr><tr><td>Ctrl + molette</td><td>Zoomer</td></tr><tr><td>F1</td><td>Ce manuel</td></tr></table>
 </section>
 
-<section id="m-aide"><h3>22. En cas de souci</h3>
+<section id="m-aide"><h3>23. En cas de souci</h3>
 <table><tr><th>Ce que vous voyez</th><th>Que faire</th></tr>
 <tr><td>Le trait est minuscule</td><td>L'échelle est trop petite pour cette mesure : prenez 1:10 au lieu de 1:100, ou zoomez.</td></tr>
 <tr><td>« La forme dépasse de la feuille »</td><td>Déplacez-la, changez d'échelle ou prenez une feuille plus grande.</td></tr>
@@ -926,6 +935,258 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
   G.Traceur = { analyser, preparer, vignette };
 })(typeof self !== 'undefined' ? self : globalThis);
 
+/* Plan PDF fait de vrais traits -> formes de GeosCut. Tout est en mm sur la feuille, y vers le haut. Entrée : Pdf.traces ; aucune dépendance. */
+(function (racine) {
+  'use strict';
+  const boite = p => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < p.length; i += 2) { if (p[i] < a) a = p[i]; if (p[i] > c) c = p[i]; if (p[i + 1] < b) b = p[i + 1]; if (p[i + 1] > d) d = p[i + 1]; } return { x0: a, y0: b, x1: c, y1: d }; };
+  const reunir = (a, b) => ({ x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) });
+  const mediane = T => { const s = T.slice().sort((a, b) => a - b); return s.length ? s[s.length >> 1] : 0; };
+  class Grille { // recherche par voisinage
+    constructor(pas) { this.pas = pas; this.m = new Map(); }
+    cases(b, fn) { const p = this.pas; for (let i = Math.floor(b.x0 / p); i <= Math.floor(b.x1 / p); i++) for (let j = Math.floor(b.y0 / p); j <= Math.floor(b.y1 / p); j++) fn(i * 100003 + j); }
+    mettre(b, o) { this.cases(b, k => { const c = this.m.get(k); if (c) c.push(o); else this.m.set(k, [o]); }); }
+    pres(b) { const s = new Set(); this.cases(b, k => { const c = this.m.get(k); if (c) for (const o of c) s.add(o); }); return s; }
+  }
+
+  /* ---------- Textes dessinés : mots, puis lecture ---------- */
+  /* Le logiciel de CAO dessine un texte lettre après lettre : l'ordre du fichier donne les mots, même quand deux nombres se chevauchent */
+  function voisins(a, b, d) { // deux morceaux d'une même lettre se touchent
+    const p = a.s, q = b.s; for (const [S, T] of [[p, q], [q, p]]) for (const u of S) for (let i = 0; i < u.length; i += 2) for (const v of T) for (let k = 0, n = v.length; k < n; k += 2) {
+      const l = (k + 2) % n, x = v[l] - v[k], y = v[l + 1] - v[k + 1], w = x * x + y * y, z = w ? Math.max(0, Math.min(1, ((u[i] - v[k]) * x + (u[i + 1] - v[k + 1]) * y) / w)) : 0; if (Math.abs(v[k] + z * x - u[i]) <= d && Math.abs(v[k + 1] + z * y - u[i + 1]) <= d) return true;
+    }
+    return false;
+  }
+  function mots(prims) {
+    const W = [], proche = (a, b, d) => b.x0 <= a.x1 + d && b.x1 >= a.x0 - d && b.y0 <= a.y1 + d && b.y1 >= a.y0 - d;
+    const ax = (s, z) => s === 0 ? [z.x0, z.x1, z.y0, z.y1] : s === 90 ? [z.y0, z.y1, -z.x1, -z.x0] : [-z.y1, -z.y0, z.x0, z.x1]; // le long du mot, puis en travers
+    function suite(Q) {
+      const tete = Q.map((_, i) => i), chef = i => { while (tete[i] !== i) i = tete[i] = tete[tete[i]]; return i; };
+      for (let i = 0; i < Q.length; i++) for (let j = i + 1; j < Math.min(Q.length, i + 11); j++) if (chef(i) !== chef(j) && proche(Q[i].b, Q[j].b, 0.05) && voisins(Q[i], Q[j], 0.05)) { const a = chef(i), b = chef(j); tete[Math.max(a, b)] = Math.min(a, b); }
+      const G = new Map(); Q.forEach((q, i) => { const c = chef(i), g = G.get(c); if (g) { g.P.push(q); g.b = reunir(g.b, q.b); } else G.set(c, { P: [q], b: q.b }); });
+      let g = null; const neuf = z => { if (g) W.push(g); g = z && { P: z.P.slice(), b: z.b, c: z.P[0].c, sens: null, fin: z.b, rang: z.P[0].rang }; };
+      for (const z of G.values()) {
+        if (!g) { neuf(z); continue; } let mieux = null;
+        for (const s of g.sens === null ? [0, 90, 270] : [g.sens]) {
+          const [u0, u1, v0, v1] = ax(s, z.b), [a0, a1] = ax(s, g.fin), [, e1, w0, w1] = ax(s, g.b), H = Math.max(w1 - w0, v1 - v0), commun = Math.min(u1, a1) - Math.max(u0, a0);
+          if (commun > 0.5 * Math.min(u1 - u0, a1 - a0) && Math.max(v0 - w1, w0 - v1) < 0.35 * H && Math.min(v1 - v0, w1 - w0) < 0.45 * H && (g.sens !== null || g.P.length < 4)) { mieux = mieux || { s: null, e: 9 }; continue; } // accent, point sur le i
+          if (u0 < a1 - 0.25 * H || u0 > e1 + 0.8 * H || v0 < w0 - 0.4 * H || v1 > w1 + 0.4 * H || Math.min(v1, w1) - Math.max(v0, w0) < -0.15 * H) continue;
+          const e = (Math.abs(v0 - w0) + Math.abs(v1 - w1)) / H + Math.max(0, u0 - e1) / H; if (!mieux || e < mieux.e) mieux = { s, e };
+        }
+        if (!mieux) { neuf(z); continue; } g.P.push(...z.P); g.b = reunir(g.b, z.b); if (mieux.s === null) g.fin = reunir(g.fin, z.b); else { g.sens = mieux.s; g.fin = z.b; }
+      }
+      neuf(null);
+    }
+    let Q = []; const finir = () => { if (Q.length) suite(Q); Q = []; };
+    for (const q of prims) { if (q.g !== 'f' || Math.max(q.b.x1 - q.b.x0, q.b.y1 - q.b.y0) > 9) finir(); else { if (Q.length && Q[0].c !== q.c) finir(); Q.push(q); } }
+    finir(); return W;
+  }
+  /* Image d'un mot remis à l'horizontale, noir sur blanc, h pixels de haut */
+  function dessinerMot(m, sens, haut, marge) {
+    const tr = (x, y) => sens === 90 ? [y, -x] : sens === 270 ? [-y, x] : sens === 180 ? [-x, -y] : [x, y], S = m.P.map(q => q.s.map(p => { const r = new Float32Array(p.length); for (let i = 0; i < p.length; i += 2) [r[i], r[i + 1]] = tr(p[i], p[i + 1]); return r; }));
+    let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const s of S) for (const p of s) { const z = boite(p); a = Math.min(a, z.x0); b = Math.min(b, z.y0); c = Math.max(c, z.x1); d = Math.max(d, z.y1); }
+    const k = haut / Math.max(0.2, d - b), w = Math.min(4000, Math.ceil((c - a) * k) + 2 * marge), h = haut + 2 * marge, D = new Uint8Array(w * h).fill(255), sur = 3, A = new Uint8Array(w * h);
+    for (const s of S) { // chaque morceau : remplissage pair-impair, 3 lignes par pixel
+      const y0 = Math.max(0, Math.floor((d - Math.max(...s.map(p => boite(p).y1))) * k + marge)), y1 = Math.min(h - 1, Math.ceil((d - Math.min(...s.map(p => boite(p).y0))) * k + marge));
+      for (let y = y0; y <= y1; y++) for (let u = 0; u < sur; u++) {
+        const Y = d - (y + (u + 0.5) / sur - marge) / k, X = []; for (const p of s) for (let i = 0, n = p.length; i < n; i += 2) { const j = (i + 2) % n, ya = p[i + 1], yb = p[j + 1]; if (ya > Y !== yb > Y) X.push((p[i] + (Y - ya) / (yb - ya) * (p[j] - p[i]) - a) * k + marge); }
+        X.sort((x, z) => x - z); for (let i = 0; i + 1 < X.length; i += 2) for (let x = Math.max(0, Math.round(X[i] - 0.15)); x <= Math.min(w - 1, Math.round(X[i + 1] - 0.85)); x++) A[y * w + x] |= 1 << u;
+      }
+    }
+    for (let i = 0; i < D.length; i++) D[i] = 255 - 85 * ((A[i] & 1) + (A[i] >> 1 & 1) + (A[i] >> 2 & 1)); return { w, h, d: D, k };
+  }
+  /* Lettres séparées d'une image de mot, et leur forme réduite à 10 x 14 cases */
+  function lettres(im, marge) {
+    const { w, h, d } = im, V = new Uint8Array(w), G = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[y * w + x] < 128) V[x] = 1;
+    for (let x = 0, s = -1; x <= w; x++) if (x < w && V[x]) { if (s < 0) s = x; } else if (s >= 0) { G.push([s, x]); s = -1; }
+    return G.map(([a, b]) => {
+      let y0 = h, y1 = 0; for (let y = 0; y < h; y++) for (let x = a; x < b; x++) if (d[y * w + x] < 128) { y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1); }
+      const L = 10, H = 14, f = new Uint8Array(L * H + 3); for (let j = 0; j < H; j++) for (let i = 0; i < L; i++) { let s = 0, n = 0; const xa = a + (b - a) * i / L, xb = a + (b - a) * (i + 1) / L, ya = y0 + (y1 - y0) * j / H, yb = y0 + (y1 - y0) * (j + 1) / H; for (let y = Math.floor(ya); y < Math.max(yb, ya + 0.5); y++) for (let x = Math.floor(xa); x < Math.max(xb, xa + 0.5); x++) { s += 255 - d[Math.min(h - 1, y) * w + Math.min(w - 1, x)]; n++; } f[j * L + i] = s / n; }
+      const T = h - 2 * marge; f[L * H] = Math.min(255, (b - a) / T * 128); f[L * H + 1] = (y1 - y0) / T * 200; f[L * H + 2] = (y0 - marge) / T * 200; return { a, b, y0, y1, f };
+    });
+  }
+  const ecart = (f, g) => { let s = 0; const n = 140; for (let i = 0; i < n; i++) s += Math.abs(f[i] - g[i]); return s / n + 0.9 * Math.abs(f[n] - g[n]); };
+
+  /* Un modèle par forme de lettre rencontrée : dès qu'une lettre a été lue dans un mot, elle est reconnue partout, sans relire */
+  function lireMots(W, lire, etape) {
+    const H = 34, m = 10, modeles = [], stats = { mots: W.length, lus: 0, devines: 0 };
+    const cas = (g, sens) => { const im = dessinerMot(g, sens, H, m), L = lettres(im, m); return { sens, im, L, trous: L.slice(1).map((z, i) => (z.a - L[i].b) / H) }; };
+    const reconnaitre = z => { // la lettre la plus ressemblante, et sa marge sur la suivante
+      if (z.r && z.r.vu === modeles.length) return z.r; const de = z.r ? z.r.vu : 0; const r = z.r || { e: 99, t: null, e2: 99 };
+      for (let i = de; i < modeles.length; i++) { const c = modeles[i]; if (Math.abs(c.f[140] - z.f[140]) > 34 || Math.abs(c.f[141] - z.f[141]) > 45) continue; const e = ecart(c.f, z.f) + 0.25 * Math.abs(c.f[142] - z.f[142]); if (c.t === r.t) r.e = Math.min(r.e, e); else if (e < r.e) { r.e2 = r.e; r.e = e; r.t = c.t; } else r.e2 = Math.min(r.e2, e); }
+      r.vu = modeles.length; return z.r = r;
+    };
+    const deviner = (c, large) => { let pire = 0; const s = c.L.map(z => { const r = reconnaitre(z); if (r.t === null || !large && /[35689]/.test(r.t) && r.e2 < r.e * 1.7 + 3 || r.e > (large ? 52 : 36) || r.e2 < r.e * (large ? 1.12 : 1.3) + (large ? 0 : 2)) pire = 1; return r.t; }); return pire || !s.length ? null : s.map((x, i) => x + (c.trous[i] > (/[\d.,]/.test(x) && /[\d.,]/.test(s[i + 1]) ? 0.45 : 0.24) ? ' ' : '')).join(''); };
+    const note = c => c.L.reduce((s, z) => s + reconnaitre(z).e, 0) / Math.max(1, c.L.length);
+    for (const g of W) g.cas = g.sens === null ? [cas(g, 0), cas(g, 90)] : [cas(g, g.sens)];
+    const propre = t => t.replace(/[|]/g, 'I').replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').replace(/(\d) ?m[?2]+$/, '$1 m²').trim();
+    const ordre = W.slice().sort((a, b) => (a.sens === null) - (b.sens === null) || (b.cas[0].L.length > 1) - (a.cas[0].L.length > 1) || b.cas[0].im.h / b.cas[0].im.k - a.cas[0].im.h / a.cas[0].im.k); let faits = 0;
+    for (const g of ordre) {
+      if (etape && ++faits % 60 === 0) etape('Lecture des textes… ' + Math.round(100 * faits / W.length) + ' %');
+      let c = g.cas[0]; if (g.cas.length > 1) { const [a, b] = g.cas.map(note); if (b < a) c = g.cas[1]; g.sens = c.sens; } g.im = c.im; g.L = c.L; if (!c.L.length || c.L.length > 70) continue;
+      const d = deviner(c, false); if (d !== null) { g.t = d; g.c = 95; stats.devines++; continue; }
+      if (!lire) continue; const r = lire(c.im), t = propre(r.t), s = [...t.replace(/ /g, '')]; g.t = t; g.c = r.c; stats.lus++;
+      const nombre = /^\d+([.,]\d+)?$/.test(t); if (s.length === c.L.length && r.c > (nombre ? 75 : 82) && (s.length > 1 || r.c > 90)) c.L.forEach((z, i) => { const q = reconnaitre(z); if (q.t === null || q.e > 14) modeles.push({ f: z.f, t: s[i] === '²' && z.f[141] > 120 ? '2' : s[i] }); /* un 2 de pleine hauteur, écrit « m2 », n'est pas un exposant */ }); else { const x = deviner(c, true); if (x !== null) { g.avant = g.t; g.t = x; g.c = 85; } }
+    }
+    for (const g of W) { delete g.cas; if (g.t) g.t = propre(g.t); } stats.modeles = modeles.length; return stats;
+  }
+  /* ---------- Traits ---------- */
+  const D = Math.hypot, sens180 = a => ((a % 180) + 180) % 180;
+  function rogner(x0, y0, x1, y1, C) { // partie d'un trait visible dans la zone C
+    let a = 0, b = 1; const dx = x1 - x0, dy = y1 - y0; for (const [p, q] of [[-dx, x0 - C[0]], [dx, C[2] - x0], [-dy, y0 - C[1]], [dy, C[3] - y0]]) { if (p === 0) { if (q < 0) return null; } else { const r = q / p; if (p < 0) a = Math.max(a, r); else b = Math.min(b, r); } }
+    return a >= b ? null : [x0 + a * dx, y0 + a * dy, x0 + b * dx, y0 + b * dy];
+  }
+  /* Traits d'une même droite et d'une même plume : ceux qui se touchent n'en font qu'un, et une suite régulière de petits bouts devient un trait en tirets */
+  function fusionner(S) {
+    const droites = new Map(), R = [];
+    for (const s of S) { s.l = D(s.x1 - s.x0, s.y1 - s.y0); if (s.l < 1e-6) continue; s.an = sens180(Math.atan2(s.y1 - s.y0, s.x1 - s.x0) * 180 / Math.PI); }
+    const G = new Map(); for (const s of S) if (s.l >= 1e-6) { const axe = s.an < 0.02 || s.an > 179.98 ? 0 : Math.abs(s.an - 90) < 0.02 ? 90 : null; s.axe = axe; const k = [s.c, s.e.toFixed(2), s.st, axe === null ? Math.round(s.an) : axe].join(); (G.get(k) || G.set(k, []).get(k)).push(s); }
+    for (const L of G.values()) {
+      const an = L[0].axe !== null ? L[0].axe : null, r = (an === null ? mediane(L.map(s => s.an)) : an) * Math.PI / 180;
+      /* tri par droite : distance à l'origine, puis position le long */
+      const cx = Math.cos(r), sx = Math.sin(r); for (const s of L) { const mx = (s.x0 + s.x1) / 2, my = (s.y0 + s.y1) / 2; s.d = -mx * sx + my * cx; }
+      const T = an === null ? L.length < 4000 ? chaines(L) : [L] : par(L, s => s.d, 0.03); for (const t of T) suite(t, an !== null ? [cx, sx] : null);
+    }
+    function par(L, f, tol) { const T = L.slice().sort((a, b) => f(a) - f(b)), R2 = []; let g = null, v0 = 0; for (const s of T) { if (g && f(s) - v0 < tol) g.push(s); else { g = [s]; R2.push(g); v0 = f(s); } } return R2; }
+    function chaines(L) { // droites obliques : même direction à peu près, et l'un dans le prolongement de l'autre
+      const libres = new Set(L), T = [], gr = new Grille(6); for (const s of L) gr.mettre({ x0: Math.min(s.x0, s.x1), y0: Math.min(s.y0, s.y1), x1: Math.max(s.x0, s.x1), y1: Math.max(s.y0, s.y1) }, s);
+      for (const s of L.slice().sort((a, b) => b.l - a.l)) { if (!libres.has(s)) continue; libres.delete(s); const g = [s], file = [s]; while (file.length) { const q = file.pop(), b = { x0: Math.min(q.x0, q.x1) - 1.5, y0: Math.min(q.y0, q.y1) - 1.5, x1: Math.max(q.x0, q.x1) + 1.5, y1: Math.max(q.y0, q.y1) + 1.5 }; for (const z of gr.pres(b)) if (libres.has(z)) { const ux = (s.x1 - s.x0) / s.l, uy = (s.y1 - s.y0) / s.l, d = (x, y) => Math.abs(-(x - s.x0) * uy + (y - s.y0) * ux), u = (x, y) => (x - s.x0) * ux + (y - s.y0) * uy, tol = 0.05; if (d(z.x0, z.y0) < tol && d(z.x1, z.y1) < tol) { const a = [u(q.x0, q.y0), u(q.x1, q.y1)].sort((i, j) => i - j), c = [u(z.x0, z.y0), u(z.x1, z.y1)].sort((i, j) => i - j); if (c[0] - a[1] < 1.6 && a[0] - c[1] < 1.6) { libres.delete(z); g.push(z); file.push(z); } } } } T.push(g); }
+      return T;
+    }
+    function suite(L, u) {
+      let a = L[0]; if (!u) { a = L.reduce((x, y) => y.l > x.l ? y : x); u = [(a.x1 - a.x0) / a.l, (a.y1 - a.y0) / a.l]; }
+      const o = [a.x0, a.y0], I = L.map(s => { const p = (s.x0 - o[0]) * u[0] + (s.y0 - o[1]) * u[1], q = (s.x1 - o[0]) * u[0] + (s.y1 - o[1]) * u[1]; return { a: Math.min(p, q), b: Math.max(p, q), r: s.rang }; }).sort((x, y) => x.a - y.a), J = [];
+      for (const i of I) { const z = J[J.length - 1]; if (z && i.a <= z.b + 0.06 + (a.k ? a.e : 0)) { z.b = Math.max(z.b, i.b); z.r = Math.max(z.r, i.r); } else J.push(i); }
+      const pose = (i, st) => R.push({ x0: o[0] + u[0] * i.a, y0: o[1] + u[1] * i.a, x1: o[0] + u[0] * i.b, y1: o[1] + u[1] * i.b, k: a.k, c: a.c, e: a.e, st, rang: i.r, per: i.per || a.per });
+      for (let i = 0; i < J.length;) { // tirets : au moins 4 bouts courts, trous réguliers
+        let j = i, court = Infinity; while (j + 1 < J.length && J[j].b - J[j].a < 3.5 && J[j + 1].b - J[j + 1].a < 3.5) { const v = J[j + 1].a - J[j].b; if (v > 2 || v > 2.2 * court || v < court / 2.2 && court < Infinity) break; court = Math.min(court, v); j++; }
+        if (j - i >= 3 && a.st === 'continu') { const l = J.slice(i, j + 1).map(z => z.b - z.a), m = mediane(l), mx = Math.max(...l.slice(1, -1)), mn = Math.min(...l.slice(1, -1)); pose({ a: J[i].a, b: J[j].b, r: J[j].r, per: (J[j].a - J[i].a) / (j - i) * (m >= 0.25 && mx > 2.5 * mn ? 2 : 1) }, m < 0.25 ? 'pointille' : mx > 2.5 * mn ? 'mixte' : 'tirets'); i = j + 1; } else { pose(J[i], a.st); i++; }
+      }
+    }
+    return R;
+  }
+  /* Hachures : des traits fins parallèles, au même écart. Chaque zone devient une seule ligne en va-et-vient, dont les retours suivent les bords */
+  function hachures(S) {
+    const pris = new Set(), R = [], G = new Map(); for (const s of S) { const l = D(s.x1 - s.x0, s.y1 - s.y0); s.l = l; if (s.st !== 'continu' || l < 0.25 || l > 40 || s.e > 0.2) continue; const an = sens180(Math.atan2(s.y1 - s.y0, s.x1 - s.x0) * 180 / Math.PI); if (an < 8 || an > 172 || Math.abs(an - 90) < 8) continue; s.an = an; const k = [s.c, s.e.toFixed(2)].join(); (G.get(k) || G.set(k, []).get(k)).push(s); }
+    for (const L of G.values()) {
+      if (L.length < 5) continue; const gr = new Grille(3); for (const s of L) { s.b = { x0: Math.min(s.x0, s.x1), y0: Math.min(s.y0, s.y1), x1: Math.max(s.x0, s.x1), y1: Math.max(s.y0, s.y1) }; if (s.x0 > s.x1) [s.x0, s.y0, s.x1, s.y1] = [s.x1, s.y1, s.x0, s.y0]; gr.mettre(s.b, s); }
+      const suiv = (s, cote) => { // la hachure voisine d'un côté
+        const ux = (s.x1 - s.x0) / s.l, uy = (s.y1 - s.y0) / s.l; let m = null, dm = 2.2; for (const z of gr.pres({ x0: s.b.x0 - 2.2, y0: s.b.y0 - 2.2, x1: s.b.x1 + 2.2, y1: s.b.y1 + 2.2 })) {
+          if (z === s || pris.has(z) || Math.abs(z.an - s.an) > (Math.min(z.l, s.l) < 1.5 ? 9 : 4)) continue; const mx = (z.x0 + z.x1) / 2 - s.x0, my = (z.y0 + z.y1) / 2 - s.y0, d = (-mx * uy + my * ux) * cote; if (d < 0.12 || d >= dm) continue;
+          const a = (z.x0 - s.x0) * ux + (z.y0 - s.y0) * uy, b = (z.x1 - s.x0) * ux + (z.y1 - s.y0) * uy; if (Math.min(b, s.l) - Math.max(a, 0) < -1.2 * d) continue; dm = d; m = z; } return m && { s: m, d: dm }; };
+      for (const s of L) {
+        if (pris.has(s)) continue; pris.add(s); const T = [s]; let pas = [];
+        for (const cote of [1, -1]) { let q = s; for (;;) { const n = suiv(q, cote); if (!n) break; const p = mediane(pas); if (pas.length > 1 && (n.d > 1.7 * p || n.d < 0.5 * p)) break; pas.push(n.d); pris.add(n.s); if (cote > 0) T.push(n.s); else T.unshift(n.s); q = n.s; } }
+        const p = mediane(pas); if (T.length < 5 || p > 2) { T.forEach(z => { if (z !== s) pris.delete(z); }); s.seul = true; continue; }
+        let P = [], envers = false, av = null; const finir = () => { if (P.length >= 4) R.push({ g: 'h', p: P, c: s.c, e: s.e, rang: s.rang }); P = []; };
+        for (const z of T) { let A = [z.x0, z.y0], B = [z.x1, z.y1]; if (av) { if (D(B[0] - av[0], B[1] - av[1]) < D(A[0] - av[0], A[1] - av[1])) [A, B] = [B, A]; if (D(A[0] - av[0], A[1] - av[1]) > 3.2 * p) finir(); } P.push(...A, ...B); av = B; }
+        finir(); T.forEach(z => { z.hache = true; });
+      }
+    }
+    return { zones: R, reste: S.filter(s => !s.hache) };
+  }
+  /* Tout petits traits voisins (motifs de matière, arcs en pointillés) : une seule forme, plume levée d'un trait à l'autre */
+  function grouperPetits(S) {
+    const P = [], reste = [], R = []; for (const s of S) (s.st === 'continu' && D(s.x1 - s.x0, s.y1 - s.y0) < 1 ? P : reste).push(s);
+    const gr = new Grille(1.2), libres = new Set(P), bt = s => ({ x0: Math.min(s.x0, s.x1), y0: Math.min(s.y0, s.y1), x1: Math.max(s.x0, s.x1), y1: Math.max(s.y0, s.y1) }); P.forEach(s => gr.mettre(s.b = bt(s), s));
+    for (const s of P) {
+      if (!libres.has(s)) continue; libres.delete(s); const G = [s]; let q = s, bout = [s.x1, s.y1];
+      while (G.length < 400) { // au plus proche
+        let m = null, dm = 1.1, env = false; for (const z of gr.pres({ x0: bout[0] - 1.1, y0: bout[1] - 1.1, x1: bout[0] + 1.1, y1: bout[1] + 1.1 })) if (libres.has(z) && z.c === s.c && Math.abs(z.e - s.e) < 0.02) { const a = D(z.x0 - bout[0], z.y0 - bout[1]), b = D(z.x1 - bout[0], z.y1 - bout[1]); if (Math.min(a, b) < dm) { dm = Math.min(a, b); m = z; env = b < a; } }
+        if (!m) break; libres.delete(m); if (env) [m.x0, m.y0, m.x1, m.y1] = [m.x1, m.y1, m.x0, m.y0]; G.push(m); q = m; bout = [q.x1, q.y1];
+      }
+      if (G.length < 4) { reste.push(...G); continue; } const p = [s.x0, s.y0], v = [0]; let a = [s.x0, s.y0]; for (const z of G) { if (D(z.x0 - a[0], z.y0 - a[1]) > 0.03 + (z.k ? z.e : 0)) { if (p.length > 2 || z !== s) { p.push(z.x0, z.y0); v.push(1); } } p.push(z.x1, z.y1); v.push(0); a = [z.x1, z.y1]; }
+      R.push({ g: 'b', p, v, f: false, c: s.c, e: s.e, st: 'continu', rang: s.rang });
+    }
+    return { groupes: R, reste };
+  }
+  function rond(p) { // cercle complet ?
+    const b = boite(p), l = b.x1 - b.x0, h = b.y1 - b.y0, n = p.length / 2; if (n < 7 || Math.abs(l - h) > 0.06 * Math.max(l, h) + 0.05) return null; const x = (b.x0 + b.x1) / 2, y = (b.y0 + b.y1) / 2, r = (l + h) / 4; let tour = 0;
+    for (let i = 0; i < n; i++) { if (Math.abs(D(p[2 * i] - x, p[2 * i + 1] - y) - r) > 0.03 * r + 0.045) return null; const j = (i + 1) % n; let a = Math.atan2(p[2 * j + 1] - y, p[2 * j] - x) - Math.atan2(p[2 * i + 1] - y, p[2 * i] - x); while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; tour += a; }
+    return Math.abs(Math.abs(tour) - 2 * Math.PI) < 0.01 && r > 0.1 ? { x, y, r } : null;
+  }
+  function alleger(p, tol) { // points inutiles d'une ligne
+    const n = p.length / 2, g = new Uint8Array(n); g[0] = g[n - 1] = 1; const pile = [[0, n - 1]]; while (pile.length) { const [a, b] = pile.pop(); let m = -1, d = tol; const x = p[2 * b] - p[2 * a], y = p[2 * b + 1] - p[2 * a + 1], w = x * x + y * y; for (let i = a + 1; i < b; i++) { const z = w ? Math.max(0, Math.min(1, ((p[2 * i] - p[2 * a]) * x + (p[2 * i + 1] - p[2 * a + 1]) * y) / w)) : 0, e = D(p[2 * a] + z * x - p[2 * i], p[2 * a + 1] + z * y - p[2 * i + 1]); if (e > d) { d = e; m = i; } } if (m > 0) { g[m] = 1; pile.push([a, m], [m, b]); } }
+    const R = []; for (let i = 0; i < n; i++) if (g[i]) R.push(p[2 * i], p[2 * i + 1]); return R;
+  }
+
+  /* ---------- Cotes et échelle ---------- */
+  function coter(T, S, reperes) {
+    const gr = new Grille(4), rep = new Grille(1); S.forEach(s => { s.b = { x0: Math.min(s.x0, s.x1), y0: Math.min(s.y0, s.y1), x1: Math.max(s.x0, s.x1), y1: Math.max(s.y0, s.y1) }; if (D(s.x1 - s.x0, s.y1 - s.y0) > 0.6) gr.mettre(s.b, s); }); reperes.forEach(r => rep.mettre({ x0: r.x, y0: r.y, x1: r.x, y1: r.y }, r));
+    const marques = s => { // positions des repères le long d'un trait de cote
+      if (s.marques) return s.marques; const l = D(s.x1 - s.x0, s.y1 - s.y0), ux = (s.x1 - s.x0) / l, uy = (s.y1 - s.y0) / l, M = [];
+      for (const r of rep.pres({ x0: s.b.x0 - 0.5, y0: s.b.y0 - 0.5, x1: s.b.x1 + 0.5, y1: s.b.y1 + 0.5 })) { const x = r.x - s.x0, y = r.y - s.y0, d = Math.abs(-x * uy + y * ux), u = x * ux + y * uy; if (d < 0.14 && u > -0.4 && u < l + 0.4) M.push(u); }
+      M.push(0, l); M.sort((a, b) => a - b); const R = []; for (const u of M) { const z = R[R.length - 1]; if (z !== undefined && u - z < 0.22) { if (z !== 0 && u !== l) continue; if (u === l) { R[R.length - 1] = l; } } else R.push(u); } s.ul = [ux, uy, l]; return s.marques = R;
+    };
+    const N = []; for (const t of T) { const m = /^\d+([.,]\d+)?$/.test(t.t || '') && t.c > 55; if (!m) continue; const v = +t.t.replace(',', '.'); if (!(v > 0)) continue; N.push({ t, v, dec: (t.t.split(/[.,]/)[1] || '').length }); }
+    for (const n of N) { // traits parallèles tout près, et couples de repères autour du nombre
+      const { t } = n, a = t.a * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a), h = t.haut; n.essais = []; const m = { x0: t.x - 2.6 * h, y0: t.y - 2.6 * h, x1: t.x + 2.6 * h, y1: t.y + 2.6 * h };
+      for (const s of gr.pres(m)) { const l = D(s.x1 - s.x0, s.y1 - s.y0), px = (s.x1 - s.x0) / l, py = (s.y1 - s.y0) / l; if (Math.abs(px * uy - py * ux) > 0.02) continue; const x = t.x - s.x0, y = t.y - s.y0, d = -x * py + y * px, u = x * px + y * py; if (Math.abs(d) > 1.9 * h || u < -2 * h || u > l + 2 * h) continue;
+        const M = marques(s); for (let i = 0; i < M.length; i++) for (let j = i + 1; j < M.length; j++) { const g = M[j] - M[i], c = (M[i] + M[j]) / 2; if (g < 0.15) continue; const e = Math.abs(u - c); if (e > Math.max(0.35 * g, 1.6 * t.l)) continue; n.essais.push({ s, i: M[i], j: M[j], g, e: e / Math.max(g, t.l) + Math.abs(Math.abs(d) - 1.1 * h) / h * 0.4 + (j - i - 1) * 0.15, u, d }); }
+      }
+      n.essais.sort((p, q) => p.e - q.e); n.essais.length = Math.min(n.essais.length, 12);
+    }
+    const V = []; for (const n of N) if (n.essais.length) { const e = n.essais.slice(0, 3); e.forEach((q, i) => { if (q.g > 1.5) V.push([Math.log(n.v / q.g), Math.min(4, Math.sqrt(q.g)) / (1 + i)]); }); }
+    V.sort((a, b) => a[0] - b[0]); let mieux = 0, k = 0; for (let i = 0, j = 0, w = 0; i < V.length; i++) { w += V[i][1]; while (V[i][0] - V[j][0] > 0.02) w -= V[j++][1]; if (w > mieux) { mieux = w; k = (V[i][0] + V[j][0]) / 2; } }
+    if (!V.length) return { cotes: [], k: 0 }; k = Math.exp(k); // unités écrites par mm de feuille
+    for (let tour = 0; tour < 2; tour++) { const B = []; for (const n of N) { const q = n.essais.find(q => q.g > 8 && Math.abs(q.g * k / n.v - 1) < 0.012); if (q) B.push([n.v / q.g, q.g]); } if (B.length > 2) { B.sort((a, b) => a[0] - b[0]); const s = B.reduce((x, y) => x + y[1], 0); let w = 0; for (const [r, g] of B) { w += g; if (w >= s / 2) { k = r; break; } } } }
+    const C = [], pas = 0.09; for (const n of N) { const q = n.essais.filter(q => Math.abs(q.g - n.v / k) <= pas + 0.004 * q.g + 0.5 * Math.pow(10, -n.dec) / k).sort((a, b) => a.e - b.e || Math.abs(a.g - n.v / k) - Math.abs(b.g - n.v / k))[0]; if (!q) continue; C.push(Object.assign({ n, v: n.v, dec: n.dec }, q)); }
+    /* Un chiffre mal lu (3 pour 5, 8 pour 6…) : la longueur du trait donne le bon */
+    const semblables = { 0: '689', 1: '74', 2: '7', 3: '589', 4: '1', 5: '369', 6: '580', 7: '12', 8: '3690', 9: '380' }, dit = new Set(C.map(c => c.n));
+    for (const n of N) { if (dit.has(n) || !n.essais.length || n.t.sur) continue; const s = n.t.t, V2 = []; for (let i = 0; i < s.length; i++) for (const x of semblables[s[i]] || '') { if (!i && x === '0') continue; const t2 = s.slice(0, i) + x + s.slice(i + 1), v = +t2.replace(',', '.'); for (const q of n.essais.slice(0, 4)) if (q.g > 3 && q.e < 0.6 && Math.abs(q.g - v / k) <= pas) V2.push({ q, v, t2, d: q.e + Math.abs(q.g - v / k) }); } V2.sort((a, b) => a.d - b.d); if (!V2.length) continue; const m = V2[0]; n.t.t = m.t2; n.v = m.v; n.t.corrige = true; C.push(Object.assign({ n, v: m.v, dec: n.dec }, m.q)); }
+    const unique = []; C.sort((a, b) => a.e - b.e); for (const c of C) { if (unique.some(z => z.s === c.s && Math.min(z.j, c.j) - Math.max(z.i, c.i) > 0.12)) continue; unique.push(c); c.n.t.cote = true; }
+    return { cotes: unique, k, lus: N.length, accord: C.length };
+  }
+
+  function analyser(E, lire, etape) {
+    const dit = etape || (() => {}), t0 = Date.now(), t1 = []; const temps = n => t1.push(n + ' ' + (Date.now() - t0));
+    E.prims.forEach((q, i) => { q.rang = i; q.b = q.g === 'f' ? q.s.map(boite).reduce(reunir) : boite(q.p); }); const total = E.l * E.h, aire = b => (b.x1 - b.x0) * (b.y1 - b.y0);
+    /* Traits dessinés comme des rectangles pleins très minces */
+    const minces = [], P = E.prims.filter(q => { if (q.g !== 'f') return true; if (q.c === '#ffffff' && aire(q.b) > 0.5 * total) return false; const p = q.s[0], n = p.length; if (q.s.length > 1 || n < 8 || n > 10 || Math.max(q.b.x1 - q.b.x0, q.b.y1 - q.b.y0) < 3) return true; const a = D(p[2] - p[0], p[3] - p[1]), b = D(p[4] - p[2], p[5] - p[3]), c = D(p[6] - p[4], p[7] - p[5]), d = D(p[0] - p[6], p[1] - p[7]); if (Math.abs(a - c) > 0.1 || Math.abs(b - d) > 0.1) return true; const [w, l] = a < b ? [a, b] : [b, a]; if (w > 0.9 || l < 8 * w) return true; const m = a < b ? [(p[0] + p[2]) / 2, (p[1] + p[3]) / 2, (p[4] + p[6]) / 2, (p[5] + p[7]) / 2] : [(p[0] + p[6]) / 2, (p[1] + p[7]) / 2, (p[2] + p[4]) / 2, (p[3] + p[5]) / 2]; minces.push({ x0: m[0], y0: m[1], x1: m[2], y1: m[3], c: q.c, e: Math.max(0.05, w), st: 'continu', rang: q.rang }); return false; });
+    dit('Recherche des textes…'); const W = mots(P); temps('mots'); const stats = lireMots(W, lire, dit); temps('lecture'); dit('Traits, murs et cotes…');
+    /* Ce qui n'est pas une lettre reste une forme pleine */
+    const T = [], F = []; for (const g of W) {
+      const w = g.b.x1 - g.b.x0, h = g.b.y1 - g.b.y0, [l, ht] = g.sens === 90 || g.sens === 270 ? [h, w] : [w, h], lu = g.t && /[\p{L}\d]/u.test(g.t) && g.c > (g.L.length > 1 ? 45 : 80) || g.t === '+' || g.t === '-'; if (!lu || g.L.length === 1 && l > 1.6 * ht && !'-—_'.includes(g.t)) { F.push(...g.P); continue; }
+      let bas = 0, haut = 0; const H = 34, im = g.im, pleines = [...g.t.replace(/ /g, '')]; if (pleines.length === g.L.length) { const B = [], A = []; g.L.forEach((z, i) => { if (/[A-Z0-9ÀÉÈbdfhklt]/.test(pleines[i])) { B.push(z.y1); A.push(z.y0); } }); if (B.length) { bas = (im.h - 10 - mediane(B)) / im.k; haut = (mediane(B) - mediane(A)) / im.k; } } if (!haut) { haut = /[gjpqy,;()]/.test(g.t) ? ht * 0.78 : ht; bas = /[gjpqy,;()]/.test(g.t) ? ht * 0.2 : 0; if (/^[acemnorsuvwxz.\- ]+$/.test(g.t)) haut = ht * 1.35; }
+      T.push({ t: g.t, c: g.c, a: g.sens || 0, x: (g.b.x0 + g.b.x1) / 2, y: (g.b.y0 + g.b.y1) / 2, l, haut, bas, b: g.b, couleur: g.c0 || g.P[0].c, rang: g.rang });
+    }
+    for (const t of E.textes) { const a = t.a * Math.PI / 180, h = t.taille * 0.72, x = t.x + Math.cos(a) * t.l / 2 - Math.sin(a) * h / 2, y = t.y + Math.sin(a) * t.l / 2 + Math.cos(a) * h / 2; T.push({ t: t.t, c: 100, a: t.a, x, y, l: t.l, haut: h, bas: 0, couleur: '#000000', rang: 1e9 }); }
+    F.push(...P.filter(q => q.g === 'f' && Math.max(q.b.x1 - q.b.x0, q.b.y1 - q.b.y0) > 9));
+    /* Repères des cotes : points noirs, petites croix, petites barres, petites flèches */
+    const reperes = [], grains = new Grille(0.6), petits = [], lignes = [], simples = minces.slice(), vus = new Set(); E.grains.forEach(([x, y]) => grains.mettre({ x0: x, y0: y, x1: x, y1: y }, [x, y]));
+    for (const q of P) if (q.g === 's') {
+      const m = Math.max(q.b.x1 - q.b.x0, q.b.y1 - q.b.y0), cle = q.e.toFixed(2) + q.c + q.p.map(v => v.toFixed(2)).join(); if (vus.has(cle)) continue; vus.add(cle);
+      if (m < 1.6) { q.cx = (q.b.x0 + q.b.x1) / 2; q.cy = (q.b.y0 + q.b.y1) / 2; petits.push(q); } else lignes.push(q);
+    }
+    for (const q of F) { const m = Math.max(q.b.x1 - q.b.x0, q.b.y1 - q.b.y0); if (m < 1.8) reperes.push({ x: (q.b.x0 + q.b.x1) / 2, y: (q.b.y0 + q.b.y1) / 2, f: q }); }
+    for (const q of petits) { reperes.push({ x: q.cx, y: q.cy, q }); let n = 0; for (const [x, y] of grains.pres({ x0: q.cx - 0.2, y0: q.cy - 0.2, x1: q.cx + 0.2, y1: q.cy + 0.2 })) if (D(x - q.cx, y - q.cy) < 0.2) n++; q.point = n > 1; }
+    /* Un petit signe posé sur un point noir est un repère de cote ; les autres petits traits font partie du dessin */
+    const points = petits.filter(q => q.point), gp = new Grille(1); points.forEach(q => gp.mettre({ x0: q.cx, y0: q.cy, x1: q.cx, y1: q.cy }, q)); for (const q of petits) if (!q.point) for (const z of gp.pres({ x0: q.cx - 0.1, y0: q.cy - 0.1, x1: q.cx + 0.1, y1: q.cy + 0.1 })) if (D(z.cx - q.cx, z.cy - q.cy) < 0.1) { q.point = true; break; }
+    const courbes = []; for (const q of [...lignes, ...petits.filter(z => !z.point)]) {
+      let p = q.p, C = q.h; if (p.length === 4 && !q.f) { const s = C ? rogner(...p, C) : p; if (s) simples.push({ x0: s[0], y0: s[1], x1: s[2], y1: s[3], k: q.k, c: q.c, e: q.e, st: q.st, per: q.per, rang: q.rang }); continue; }
+      if (C) { const f = q.f ? [...p, p[0], p[1]] : p; for (let i = 0; i + 3 < f.length; i += 2) { const s = rogner(f[i], f[i + 1], f[i + 2], f[i + 3], C); if (s) simples.push({ x0: s[0], y0: s[1], x1: s[2], y1: s[3], k: q.k, c: q.c, e: q.e, st: q.st, rang: q.rang }); } continue; }
+      courbes.push(q);
+    }
+    temps('tri'); const H = hachures(simples); temps('hachures'); let S = fusionner(H.reste); temps('fusion'); const K = coter(T, S, reperes); temps('cotes');
+    /* Le trait de cote est coupé aux cotes reconnues */
+    const parTrait = new Map(); for (const c of K.cotes) (parTrait.get(c.s) || parTrait.set(c.s, []).get(c.s)).push(c); const utilises = [];
+    const libre = S.filter(s => !parTrait.has(s)), micro = grouperPetits(libre), O = micro.groupes; S = [...micro.reste, ...S.filter(s => parTrait.has(s))];
+    for (const s of S) { const L = parTrait.get(s); if (!L) { O.push({ g: 'l', x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, c: s.c, e: s.e, st: s.st, per: s.per, rang: s.rang }); continue; }
+      const [ux, uy, l] = s.ul, pt = u => [s.x0 + ux * u, s.y0 + uy * u]; L.sort((a, b) => a.i - b.i); let u = 0; const reste = (a, b) => { if (b - a > 0.25) { const [A, B] = [pt(a), pt(b)]; O.push({ g: 'l', x0: A[0], y0: A[1], x1: B[0], y1: B[1], c: s.c, e: s.e, st: s.st, rang: s.rang }); } };
+      for (const c of L) { reste(u, c.i); const [A, B] = [pt(c.i), pt(c.j)]; utilises.push(A, B); O.push({ g: 'c', x0: A[0], y0: A[1], x1: B[0], y1: B[1], v: c.v, dec: c.dec, point: c.n.t.t.includes('.'), t: (c.u - c.i) / c.g, d: c.d, a: c.n.t.a - Math.atan2(uy, ux) * 180 / Math.PI, haut: c.n.t.haut, c: s.c, e: s.e, rang: s.rang }); u = Math.max(u, c.j); } reste(u, l); }
+    const gu = new Grille(1); utilises.forEach(([x, y]) => gu.mettre({ x0: x, y0: y, x1: x, y1: y }, [x, y])); const utile = (x, y) => { for (const [a, b] of gu.pres({ x0: x - 0.2, y0: y - 0.2, x1: x + 0.2, y1: y + 0.2 })) if (D(a - x, b - y) < 0.2) return true; return false; };
+    for (const q of petits) if (q.point && !utile(q.cx, q.cy)) { const r = rond(q.p); if (r) O.push({ g: 'o', x: r.x, y: r.y, r: r.r, c: q.c, e: q.e, fond: q.c, rang: q.rang }); else O.push({ g: 'b', p: q.p, f: q.f, c: q.c, e: q.e, st: q.st, rang: q.rang }); }
+    for (const q of courbes) { const r = q.f || D(q.p[0] - q.p[q.p.length - 2], q.p[1] - q.p[q.p.length - 1]) < 0.02 ? rond(q.f ? q.p : q.p.slice(0, -2)) : null; if (r) O.push({ g: 'o', x: r.x, y: r.y, r: r.r, c: q.c, e: q.e, st: q.st, rang: q.rang }); else { const p = alleger(q.f ? [...q.p, q.p[0], q.p[1]] : q.p, 0.03); if (p.length >= 4) O.push({ g: 'b', p: q.f ? p.slice(0, -2) : p, f: q.f && p.length > 6, c: q.c, e: q.e, st: q.st, per: q.per, rang: q.rang }); } }
+    for (const h of H.zones) O.push({ g: 'b', p: h.p, f: false, c: h.c, e: h.e, st: 'continu', rang: h.rang });
+    for (const q of F) if (!(reperes.length && Math.max(q.b.x1 - q.b.x0, q.b.y1 - q.b.y0) < 1.8 && utile((q.b.x0 + q.b.x1) / 2, (q.b.y0 + q.b.y1) / 2))) for (const s of q.s) { const p = alleger([...s, s[0], s[1]], 0.02); if (p.length > 6) O.push({ g: 'b', p: p.slice(0, -2), f: true, c: q.c, e: 0, st: 'continu', fond: q.c, rang: q.rang }); }
+    for (const t of T) if (!t.cote) O.push({ g: 't', t: t.t, x: t.x, y: t.y, a: t.a, l: t.l, haut: t.haut, bas: t.bas, c: t.couleur, rang: t.rang });
+    O.sort((a, b) => a.rang - b.rang); temps('fini'); const genres = {}; O.forEach(o => { genres[o.g] = (genres[o.g] || 0) + 1; });
+    const cart = T.map(t => /(?:^|[^\d])1 ?[\/:] ?(\d{1,4})$/.exec(t.t || '')).filter(Boolean).map(m => +m[1]).filter(v => v >= 1), rapport = cart.length ? cart[0] : null;
+    return { l: E.l, h: E.h, objets: O, k: K.k, cotes: K.cotes.length, nombres: K.lus || 0, rapport, images: E.images, stats: Object.assign(stats, { temps: t1, genres, accord: K.accord, hach: H.zones.length }), grande: E.grande, max: Math.max(0, ...K.cotes.map(c => c.v)), milieu: mediane(K.cotes.map(c => c.v)), hautCote: mediane(K.cotes.map(c => c.n.t.haut)), decimales: mediane(K.cotes.map(c => c.dec)) };
+  }
+  racine.Vecteur = { analyser, boite, reunir, mediane, Grille, mots, dessinerMot, lettres, lireMots, fusionner, hachures, coter };
+  if (typeof module !== 'undefined') module.exports = racine.Vecteur;
+})(typeof self !== 'undefined' ? self : globalThis);
+
 /* Travail à part : reconnaissance d'un plan photographié. Reçoit { rvba, w, h, ocr }, rend { etape } puis { plan } ou { erreur }. Suit traceur.js dans le même texte. */
 (function () {
   'use strict';
@@ -943,6 +1204,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
   }
   self.onmessage = async e => {
     try {
+      if (e.data.traces) { let lire = null; const etape = t => self.postMessage({ etape: t }); etape('Préparation…'); try { lire = await moteurTexte(e.data.ocr); } catch (x) { console.warn(x); } const plan = Vecteur.analyser(e.data.traces, lire, etape); plan.lu = !!lire; return self.postMessage({ plan }); }
       const { rvba, w, h, ocr } = e.data; let lire = null; self.postMessage({ etape: 'Préparation…' });
       try { lire = await moteurTexte(ocr); } catch (x) { console.warn(x); } // téléphone trop ancien : les traits restent reconnus, sans les textes
       const plan = Traceur.analyser(new Uint8ClampedArray(rvba), w, h, lire, t => self.postMessage({ etape: t })); delete plan.plat; plan.lu = !!lire; self.postMessage({ plan });
@@ -1076,7 +1338,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
     const pts = [{ x: 0, y: 0 }];
     for (const s of p.segments) {
       const d = tourner({ x: s.l, y: 0 }, s.a), q = pts[pts.length - 1];
-      pts.push({ x: q.x + d.x, y: q.y + d.y });
+      pts.push(s.v ? { x: q.x + d.x, y: q.y + d.y, v: true } : { x: q.x + d.x, y: q.y + d.y }); // v : plume levée
     }
     return pts;
   }
@@ -1090,7 +1352,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
   }
   const boite = o => o.type === 'carre' ? [o.p.c, o.p.c] : o.type === 'cercle' ? [o.p.d, o.p.d] : [o.p.l, o.p.h];
   const poly = (pts, ferme) => {
-    const s = pts.map((q, i) => [i ? 'L' : 'M', q.x, q.y]);
+    const s = pts.map((q, i) => [i && !q.v ? 'L' : 'M', q.x, q.y]);
     if (ferme) s.push(['Z']);
     return s;
   };
@@ -1123,6 +1385,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
     return [];
   }
 
+  const MAX_ANGLES = 60;
   function pointsLocaux(o) {
     const P = (nom, titre, x, y) => ({ nom, titre, x, y });
     switch (o.type) {
@@ -1130,7 +1393,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
         return [P('debut', 'Début', 0, 0), P('milieu', 'Milieu', o.p.l / 2, 0), P('fin', 'Bout', o.p.l, 0)];
       case 'texte': return [P('debut', 'Début du texte', 0, 0)];
       case 'brisee': {
-        const s = sommetsBrisee(o.p), n = s.length - 1;
+        const s = sommetsBrisee(o.p), n = s.length - 1; if (n > MAX_ANGLES) return [P('debut', 'Début', 0, 0), P('fin', 'Bout', s[n].x, s[n].y)]; // hachures, longues courbes : les bouts suffisent
         return s.map((q, i) => P(i === 0 ? 'debut' : i === n ? 'fin' : 's' + i, i === 0 ? 'Début' : i === n ? 'Bout' : 'Angle ' + i, q.x, q.y));
       }
       case 'triangle': {
@@ -1207,7 +1470,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
       if (pt === 'debut' || pt === 'deux') pointer(0, 1);
     }
     if (ecrit && ecrit.vide) { const [u, v] = segs, L = o.p.l / e, d = z => [ecrit.A.x + (ecrit.B.x - ecrit.A.x) * z / L, ecrit.A.y + (ecrit.B.y - ecrit.A.y) * z / L]; segs.splice(0, 2, u, ['L', ...d(ecrit.vide[0])], ['M', ...d(ecrit.vide[1])], v); } // le trait s'interrompt autour du nombre
-    res.push({ genre: 'trace', segs, couleur: st.couleur, epaisseur: st.epaisseur, motif: motif(st.structure, st.epaisseur), fond: ferme && st.fond ? st.fond : null });
+    res.push({ genre: 'trace', segs, couleur: st.couleur, epaisseur: st.epaisseur, motif: st.pas ? motif(st.structure, st.epaisseur).map(v => v * st.pas) : motif(st.structure, st.epaisseur), fond: ferme && st.fond ? st.fond : null });
     res.push(...pointes);
     if (ecrit) res.push(ecrit.texte); else if (o.cote) res.push(...cotes(o, doc));
     return res;
@@ -1215,7 +1478,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 
   /* Cote reprise d'un plan : o.ecrit = { t : place le long du trait (0 à 1), d : écart au trait en mm papier, a : angle du texte par rapport au trait, u : unité, dec : décimales, s : séparateur } */
   function coteEcrite(o, doc) {
-    const f = versFeuille(o, doc.echelle), A = f(0, 0), B = f(o.p.l, 0), k = o.ecrit, taille = doc.tailleCote || 2.5, L = o.p.l / doc.echelle, dedans = Math.abs(k.d) < 0.8 * taille;
+    const f = versFeuille(o, doc.echelle), A = f(0, 0), B = f(o.p.l, 0), k = o.ecrit, taille = (doc.tailleCote || 2.5) * (k.f || 1), L = o.p.l / doc.echelle, dedans = Math.abs(k.d) < 0.8 * taille;
     const mot = doc.unite === k.u ? depuisMm(o.p.l, k.u).toFixed(k.dec).replace('.', k.s || ',') : ecrireCote(o.p.l, doc.unite), large = taille * (0.556 * mot.length - 0.278 * (mot.match(/[ ,.]/g) || []).length), r = k.a * Math.PI / 180;
     const demi = (Math.abs(Math.cos(r)) * large + Math.abs(Math.sin(r)) * 0.72 * taille) / 2 + 0.25 * taille, bout = o.type === 'fleche' ? Math.min(o.p.pointe || 3, L / 2) : 0; let place = Math.max(0, Math.min(1, k.t)) * L, d = dedans ? 0 : k.d, vide = null;
     if (dedans) { if (L > 2 * (demi + bout)) { place = Math.max(bout + demi, Math.min(L - bout - demi, place)); vide = [place - demi, place + demi]; } else d = (Math.abs(Math.sin(r)) * large + Math.abs(Math.cos(r)) * 0.72 * taille) / 2 + 0.3 * taille; } // trop court : le nombre passe à côté
@@ -1599,7 +1862,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
       O(N.PopGraphicsState);
     }
     O(N.PopGraphicsState);
-    page.pushOperators(...op);
+    for (let i = 0; i < op.length; i += 5000) page.pushOperators(...op.slice(i, i + 5000));
   }
 
   /* Le PDF enregistré contient aussi le dessin modifiable, en pièce jointe */
@@ -1646,7 +1909,60 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
     return pdf.save();
   }
   async function annotations(vue) { let n = 0; for (let i = 1; i <= vue.numPages; i++) n += (await (await vue.getPage(i)).getAnnotations()).length; return n; }
-  window.Pdf = { poserPlan, annotations, ouvrir, peindre, produire, lireJoint, sansJoint };
+  /* Tout ce qui est tracé sur une page, en mm depuis le coin bas gauche : traits { g:'s', c, e, st, p, f }, aplats { g:'f', c, s }, textes, et grains (points minuscules que certains logiciels empilent) */
+  async function traces(vue, num) {
+    const page = await vue.getPage(num), v = page.getViewport({ scale: 1 }), k = (page.userUnit || 1) / PT, l = v.width * k, h = v.height * k, O = pdfjsLib.OPS;
+    const L = await page.getOperatorList(), calques = await vue.getOptionalContentConfig(), prims = [], grains = new Set(), textes = []; let images = 0, grande = 0;
+    const mul = (a, b) => [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]];
+    const hex = a => '#' + [0, 1, 2].map(i => Math.max(0, Math.min(255, Math.round(a[i]))).toString(16).padStart(2, '0')).join(''), T = v.transform;
+    let E = { m: [T[0] * k, -T[1] * k, T[2] * k, -T[3] * k, T[4] * k, h - T[5] * k], trait: '#000000', fond: '#000000', e: 1, bout: 0, tirets: [], clip: [0, 0, l, h] }, pile = [], chemin = [], coupe = false, cache = []; // coupe : le prochain tracé limite la zone visible
+    const pt = (x, y) => [E.m[0] * x + E.m[2] * y + E.m[4], E.m[1] * x + E.m[3] * y + E.m[5]], facteur = () => Math.sqrt(Math.abs(E.m[0] * E.m[3] - E.m[1] * E.m[2]));
+    const boite = p => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < p.length; i += 2) { a = Math.min(a, p[i]); c = Math.max(c, p[i]); b = Math.min(b, p[i + 1]); d = Math.max(d, p[i + 1]); } return [a, b, c, d]; };
+    const structure = () => { const t = E.tirets.map(x => x * facteur()).filter(x => x >= 0); if (!t.length || !t.some(x => x > 0.05)) return 'continu'; return t.length > 3 ? 'mixte' : t[0] < 0.6 && t[0] <= t[t.length - 1] ? 'pointille' : 'tirets'; };
+    let x = 0, y = 0, p = null; // un même chemin peut arriver en plusieurs morceaux
+    function construire(ops, a) {
+      let i = 0; const debut = (X, Y) => { p = { p: pt(X, Y), f: false, x: X, y: Y }; chemin.push(p); x = X; y = Y; }, vers = (X, Y) => { if (!p) debut(x, y); p.p.push(...pt(X, Y)); x = X; y = Y; };
+      const courbe = (x1, y1, x2, y2, x3, y3) => { const A = [x, y], r = facteur() * (Math.hypot(x1 - x, y1 - y) + Math.hypot(x2 - x1, y2 - y1) + Math.hypot(x3 - x2, y3 - y2)), n = Math.max(2, Math.min(24, Math.ceil(Math.sqrt(r) * 3))); for (let j = 1; j <= n; j++) { const t = j / n, u = 1 - t; vers(u * u * u * A[0] + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3, u * u * u * A[1] + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3); } };
+      for (const o of ops) {
+        if (o === O.moveTo) { debut(a[i], a[i + 1]); i += 2; } else if (o === O.lineTo) { vers(a[i], a[i + 1]); i += 2; }
+        else if (o === O.curveTo) { courbe(a[i], a[i + 1], a[i + 2], a[i + 3], a[i + 4], a[i + 5]); i += 6; } else if (o === O.curveTo2) { courbe(x, y, a[i], a[i + 1], a[i + 2], a[i + 3]); i += 4; } else if (o === O.curveTo3) { courbe(a[i], a[i + 1], a[i + 2], a[i + 3], a[i + 2], a[i + 3]); i += 4; }
+        else if (o === O.closePath) { if (p) { p.f = true; x = p.x; y = p.y; p = null; } }
+        else if (o === O.rectangle) { const [X, Y, W, H] = [a[i], a[i + 1], a[i + 2], a[i + 3]]; i += 4; debut(X, Y); vers(X + W, Y); vers(X + W, Y + H); vers(X, Y + H); p.f = true; p = null; x = X; y = Y; }
+      }
+    }
+    function peint(trait, fond) {
+      const C = E.clip, S = chemin; chemin = []; p = null; const zone = coupe; coupe = false;
+      if (!cache.includes(true)) {
+        const vus = S.map(q => ({ q, b: boite(q.p) })).filter(({ b }) => b[0] < C[2] && b[2] > C[0] && b[1] < C[3] && b[3] > C[1]);
+        if (fond && E.fond) {
+          const pleins = vus.filter(({ q, b }) => { if (b[2] - b[0] > 0.35 || b[3] - b[1] > 0.35 || Math.min(b[2] - b[0], b[3] - b[1]) > 0.065) return q.p.length >= 6; grains.add(Math.round((b[0] + b[2]) * 5) + ' ' + Math.round((b[1] + b[3]) * 5)); return false; });
+          if (pleins.length) prims.push({ g: 'f', c: E.fond, s: pleins.map(({ q }) => q.p) });
+        }
+        if (trait) for (const { q } of vus) if (q.p.length >= 4) prims.push({ g: 's', c: E.trait, e: Math.max(0.05, E.e * facteur()), st: structure(), per: E.tirets.length ? E.tirets.reduce((x, y) => x + y, 0) * facteur() * (E.tirets.length % 2 ? 2 : 1) : undefined, p: q.p, f: q.f, k: E.bout ? 1 : 0, h: b0(q.p, C) });
+      }
+      if (zone) limiter(S);
+    }
+    const b0 = (p, C) => { const b = boite(p); return b[0] < C[0] - 0.01 || b[2] > C[2] + 0.01 || b[1] < C[1] - 0.01 || b[3] > C[3] + 0.01 ? C.slice() : undefined; }; // zone visible, quand le trait en sort
+    function limiter(S) { if (!S.length) return; const b = boite(S.flatMap(q => q.p)), C = E.clip; E.clip = [Math.max(C[0], b[0]), Math.max(C[1], b[1]), Math.min(C[2], b[2]), Math.min(C[3], b[3])]; }
+    for (let i = 0; i < L.fnArray.length; i++) {
+      const f = L.fnArray[i], a = L.argsArray[i];
+      if (f === O.constructPath) construire(a[0], a[1]);
+      else if (f === O.save) pile.push(Object.assign({}, E)); else if (f === O.restore) { if (pile.length) E = pile.pop(); }
+      else if (f === O.transform) E.m = mul(E.m, a);
+      else if (f === O.stroke) peint(true, false); else if (f === O.closeStroke) { chemin.forEach(q => { q.f = true; }); peint(true, false); }
+      else if (f === O.fill || f === O.eoFill) peint(false, true); else if (f === O.fillStroke || f === O.eoFillStroke) peint(true, true); else if (f === O.closeFillStroke || f === O.closeEOFillStroke) { chemin.forEach(q => { q.f = true; }); peint(true, true); }
+      else if (f === O.clip || f === O.eoClip) coupe = true; else if (f === O.endPath) { if (coupe) limiter(chemin); coupe = false; chemin = []; p = null; }
+      else if (f === O.setLineWidth) E.e = a[0]; else if (f === O.setLineCap) E.bout = a[0]; else if (f === O.setDash) E.tirets = a[0];
+      else if (f === O.setStrokeRGBColor) E.trait = hex(a); else if (f === O.setFillRGBColor) E.fond = hex(a); else if (f === O.setFillColorN) E.fond = '#c8c8c8'; else if (f === O.setStrokeColorN) E.trait = '#808080';
+      else if (f === O.paintFormXObjectBegin) { pile.push(Object.assign({}, E)); if (a[0]) E.m = mul(E.m, a[0]); if (a[1]) { const [x0, y0, x1, y1] = a[1]; limiter([{ p: [...pt(x0, y0), ...pt(x1, y0), ...pt(x1, y1), ...pt(x0, y1)] }]); } } else if (f === O.paintFormXObjectEnd) { if (pile.length) E = pile.pop(); }
+      else if (f === O.beginMarkedContentProps) { let vu = true; try { vu = a[0] !== 'OC' || calques.isVisible(a[1]); } catch (e) { /* calque inconnu : visible */ } cache.push(!vu); } else if (f === O.beginMarkedContent) cache.push(false); else if (f === O.endMarkedContent) cache.pop();
+      else if ((f === O.paintImageXObject || f === O.paintInlineImageXObject || f === O.paintJpegXObject || f === O.paintImageMaskXObject) && !cache.includes(true)) { images++; const b = boite([...pt(0, 0), ...pt(1, 0), ...pt(1, 1), ...pt(0, 1)]); grande = Math.max(grande, Math.max(0, Math.min(l, b[2]) - Math.max(0, b[0])) * Math.max(0, Math.min(h, b[3]) - Math.max(0, b[1])) / (l * h)); }
+    }
+    const M0 = [T[0] * k, -T[1] * k, T[2] * k, -T[3] * k, T[4] * k, h - T[5] * k];
+    for (const t of (await page.getTextContent({ disableCombineTextItems: false })).items) if (t.str && t.str.trim()) { const m = mul(M0, t.transform), haut = Math.hypot(m[2], m[3]); if (haut > 0.3) textes.push({ t: t.str.trim(), x: m[4], y: m[5], a: Math.atan2(m[1], m[0]) * 180 / Math.PI, taille: haut, l: t.width * k }); }
+    return { l, h, prims, textes, grains: [...grains].map(g => g.split(' ').map(z => z / 10)), images, grande };
+  }
+  window.Pdf = { traces, poserPlan, annotations, ouvrir, peindre, produire, lireJoint, sansJoint };
 })();
 </script>
 <script>/* PLAN EN PHOTO : trouver la feuille, la redresser, reconnaître le dessin, le mettre à l'échelle. Rien ne quitte l'appareil. */
@@ -6394,10 +6710,16 @@ void main() {
   const enGroupe = () => fige && !!choisies;
   const etatJson = () => JSON.stringify({ doc, depart, lien, bloc: fige ? bloc : null, choix: enGroupe() ? [...choisies] : [], fond: iFond });
   const rempli = () => !!(doc.objets.length || doc.photo); // un plan mis à l'échelle est déjà un travail à garder
-  function memoriser() { passe.push(etatJson()); if (passe.length > 200) passe.shift(); futur = []; sale = true; }
+  let textes = new Map(); // une forme inchangée garde le même texte d'une étape à l'autre : l'historique d'un plan de 10 000 formes reste léger
+  function instantane() {
+    const T = new Map(), L = doc.objets.map(o => { const j = JSON.stringify(o), v = textes.get(o.id), q = v === j ? v : j; T.set(o.id, q); return q; }); textes = T;
+    const O = doc.objets; doc.objets = []; const tete = etatJson(); doc.objets = O; return { tete, L };
+  }
+  const relire = i => { const s = JSON.parse(i.tete); s.doc.objets = i.L.length ? JSON.parse('[' + i.L.join() + ']') : []; return s; };
+  function memoriser() { passe.push(instantane()); if (passe.length > 200) passe.shift(); futur = []; sale = true; }
   function restaurer(de, vers) {
     if (!de.length) return;
-    finCorrection(); vers.push(etatJson()); const s = JSON.parse(de.pop());
+    finCorrection(); vers.push(instantane()); const s = relire(de.pop());
     doc = s.doc; depart = s.depart; lien = s.lien; bloc = s.bloc; if (enGroupe()) choisies = new Set(s.choix); sale = true; page = Math.min(page, doc.pages.length - 1); finBrisee(); fantome = false; taillerFeuille(); tout();
     if (s.fond !== iFond && fonds[s.fond]) { iFond = s.fond; ({ octets, vue } = fonds[iFond]); ajuster(); peindreFond(); }
   }
@@ -6546,6 +6868,15 @@ void main() {
     if (!await garderReglages(r)) throw new Error(REFUS); return appliquerAuVide();
   }
   const REFUS = 'Ce navigateur refuse de garder les réglages. Vérifiez qu’il n’est pas en navigation privée.', NOM_REGLAGES = 'Reglages GeosCut';
+  function partieDossier() {
+    const zone = el('div', { id: 'zone-dossier' }), titre = el('h3', { textContent: 'Dossier d’enregistrement des plans' }), mot = (t, err) => el('p', { className: 'info' + (err ? ' err' : ''), id: 'note-dossier', textContent: t });
+    const montrer = (t, err) => {
+      if (!dossierPossible) return zone.replaceChildren(titre, mot(iphone ? 'L’iPhone ne permet pas de fixer un dossier. « Enregistrer » ouvre la liste de partage : touchez « Enregistrer dans Fichiers », il propose le dernier dossier utilisé.' : 'Le navigateur de cet appareil ne permet pas de fixer un dossier : les plans vont dans Téléchargements. Avec Chrome ou Edge à jour, le choix du dossier apparaît ici.'));
+      const B = (x, fn) => el('button', { type: 'button', textContent: x, onclick: async () => { try { await fn(); } catch (e) { montrer(e.message || String(e), true); } } });
+      zone.replaceChildren(titre, mot(t || (dossier ? 'Les plans s’enregistrent dans « ' + dossier.name + ' ».' : 'Aucun dossier choisi : GeosCut demande où enregistrer chaque plan.'), err), el('div', { className: 'rang' }, B(dossier ? 'Changer de dossier' : 'Choisir le dossier', async () => { if (await choisirDossier()) montrer('C’est retenu : les plans s’enregistrent dans « ' + dossier.name + ' ».'); }), ...(dossier ? [B('Ne plus utiliser ce dossier', async () => { await oublierDossier(); montrer(); })] : [])));
+    };
+    montrer(); return zone;
+  }
   function partieReglages(remplir, info) { // bas de « Feuille et réglages »
     const B = (t, fn, cls) => el('button', { type: 'button', textContent: t, onclick: garderIci(fn), className: cls || '' }), dit = (t, err, annuler) => remplir({ t, err, annuler });
     function garderIci(fn) { return async () => { try { await fn(); } catch (e) { dit(e.message || String(e), true); } }; }
@@ -6660,7 +6991,8 @@ void main() {
         L.push(a, rangee('Taille', champNombre(() => p.taille, v => { p.taille = v; }), uni('mm')));
       }
       if (PENCHEES.includes(t)) L.push(orientation());
-      if (t === 'brisee') {
+      if (t === 'brisee' && p.segments.length > 40) L.push(el('p', { className: 'info', textContent: 'Cette forme réunit ' + p.segments.length + ' petits traits (hachures ou courbe). Elle se déplace, se tourne, se colore, se copie et se supprime d’un bloc.' }));
+      else if (t === 'brisee') {
         p.segments.forEach((s, i) => {
           const e = M.directionAngle(s.a), lg = longueur(s, 'l'), maj = () => { s.a = M.normAngle(M.angleDirection(e.dir, e.a)); }, obl = OBLIQUES.includes(e.dir);
           const a = champNombre(() => obl ? e.a : 0, v => { e.a = v; maj(); }, 3); a.disabled = !obl; a.title = 'Angle en degrés'; a.setAttribute('aria-label', 'Angle du segment ' + (i + 1));
@@ -6690,8 +7022,8 @@ void main() {
     const objs = doc.objets.filter(q => q.page === page);
     if (o && objs.length > 1) L.push(el('div', { className: 'rang' }, el('button', { type: 'button', textContent: '+ Choisir d’autres formes avec elle', onclick: () => grouper([sel]) })));
     if (objs.length) {
-      const ul = el('ul', { id: 'liste' }, ...objs.map((q, i) => { const b = bouton('o' + q.id, '', resume(q), q.id === sel, () => choisir(q.id)); b.textContent = (i + 1) + '. ' + resume(q); return el('li', {}, b); }));
-      const dl = el('details', { open: listeOuverte || (vide && objs.length <= 60) }, el('summary', { textContent: 'Formes tracées (' + objs.length + ')' }), ul); dl.ontoggle = () => { if (!vide || objs.length > 60) listeOuverte = dl.open; }; L.push(dl);
+      const ul = el('ul', { id: 'liste' }), garnir = () => { if (ul.firstChild) return; const n = objs.length > 400 ? 300 : objs.length; ul.append(...objs.slice(0, n).map((q, i) => { const b = bouton('o' + q.id, '', resume(q), q.id === sel, () => choisir(q.id)); b.textContent = (i + 1) + '. ' + resume(q); return el('li', {}, b); }), ...(n < objs.length ? [el('li', {}, uni('… et ' + (objs.length - n) + ' autres : choisissez-les sur le plan.'))] : [])); };
+      const dl = el('details', { open: listeOuverte || (vide && objs.length <= 60) }, el('summary', { textContent: 'Formes tracées (' + objs.length + ')' }), ul); if (dl.open || objs.length <= 60) garnir(); dl.ontoggle = () => { if (dl.open) garnir(); if (!vide || objs.length > 60) listeOuverte = dl.open; }; L.push(dl);
     }
     $('corps').replaceChildren(...L);
     const B = (t2, fn, cls) => el('button', { type: 'button', textContent: t2, onclick: fn, className: cls || '' });
@@ -6737,7 +7069,7 @@ void main() {
   function basculer(id) { if (!choisies.delete(id)) choisies.add(id); choisirPlusieurs(choisies); }
   function entourees(c) { // les formes entièrement dans le cadre ; un petit débord est permis
     const m = 3 / zoom, x0 = Math.min(c.a.x, c.b.x) - m, x1 = Math.max(c.a.x, c.b.x) + m, y0 = Math.min(c.a.y, c.b.y) - m, y1 = Math.max(c.a.y, c.b.y) + m;
-    return surPage().filter(o => { const b = M.emprise([o], doc.echelle); return b && b.x0 >= x0 && b.x1 <= x1 && b.y0 >= y0 && b.y1 <= y1; }).map(o => o.id);
+    return surPage().filter(o => { const b = cadre(o); return b && b.x0 >= x0 && b.x1 <= x1 && b.y0 >= y0 && b.y1 <= y1; }).map(o => o.id);
   }
   function supprimerGroupe() {
     const n = duBloc().length; if (!n) return dire('Choisissez d’abord une forme.', true); memoriser(); const partis = new Set(duBloc().map(o => o.id));
@@ -6752,7 +7084,7 @@ void main() {
     finCorrection(); finBrisee(); selection = fige = true; gomme = false; choisies = bloc = null; tout(); guider();
   }
   function centreBloc() { // gardé d'une rotation à l'autre : tourner puis revenir ramène exactement au même endroit
-    if (!bloc || bloc.page !== page) { const b = M.emprise(duBloc(), doc.echelle); bloc = b && { page, x: b.cx, y: b.cy }; } return bloc;
+    if (!bloc || bloc.page !== page) { const b = emprise(duBloc()); bloc = b && { page, x: b.cx, y: b.cy }; } return bloc;
   }
   const photoBloc = () => copie({ centre: centreBloc(), depart, objets: duBloc().map(o => ({ id: o.id, pos: o.pos, angle: o.angle })) });
   function poserBloc(ph, dx, dy, a) { // toujours calculé depuis la position d'origine ; les mesures ne changent pas
@@ -6763,7 +7095,7 @@ void main() {
   function direBloc(texte) { const h = horsPage(duBloc()); dire(texte + (h ? choisies ? ' Attention, une forme dépasse de la feuille.' : ' Attention, il dépasse de la feuille.' : ''), h); }
   function bougerBloc(dx, dy, a, texte) { centreBloc(); memoriser(); poserBloc(photoBloc(), dx, dy, a); tout(); direBloc(texte); }
   function poignee() { // au-dessus du cadre ; dessous si la place manque pour un groupe
-    const b = M.emprise(duBloc(), doc.echelle), H = doc.pages[page].h - 14 / zoom; if (!b) return null; const haut = b.y1 + 34 / zoom;
+    const g = glisse && glisse.photo ? glisse : null, b0 = g ? g.b0 || (g.b0 = emprise(duBloc())) : emprise(duBloc()), dx = g && g.dx || 0, dy = g && g.dy || 0, b = b0 && { x0: b0.x0 + dx, x1: b0.x1 + dx, y0: b0.y0 + dy, y1: b0.y1 + dy, cx: b0.cx + dx, cy: b0.cy + dy }, H = doc.pages[page].h - 14 / zoom; if (!b) return null; const haut = b.y1 + 34 / zoom;
     return { b, x: b.cx, y: haut <= H || !choisies ? Math.min(haut, H) : Math.max(14 / zoom, b.y0 - 34 / zoom) };
   }
   function priseBloc(q) { // ce que l'on saisit : la poignée ronde, le dessin, ou la feuille
@@ -6772,12 +7104,12 @@ void main() {
   }
   function suivreBloc(dx, dy, a) { // pendant le geste, les formes déjà dessinées glissent telles quelles : fluide même sur un plan chargé
     const c = glisse.photo.centre, H = doc.pages[page].h, t = `translate(${dx} ${-dy}) rotate(${-a} ${c.x} ${H - c.y})`; glisse.vues = glisse.vues || [...document.querySelectorAll('#svg > .objet')].filter(g => !choisies || choisies.has(+g.dataset.id));
-    for (const g of glisse.vues) g.setAttribute('transform', t); apercu();
+    glisse.dx = dx; glisse.dy = dy; for (const g of glisse.vues) g.setAttribute('transform', t); apercu();
   }
   function glisserBloc(q) {
     const g = glisse, c = g.photo.centre;
     if (g.mode === 'bloc' && choisies && aimante) { // les ronds du groupe s'accrochent à ceux des autres formes
-      const dx = q.x - g.q.x, dy = q.y - g.q.y; if (!g.miens) { g.miens = []; g.autres = []; for (const o of surPage()) if (!choisies.has(o.id)) g.autres.push(...M.pointsRaccord(o, doc.echelle)); else { const p0 = g.photo.objets.find(z => z.id === o.id); g.miens.push(...M.pointsRaccord(Object.assign({}, o, { pos: p0.pos, angle: p0.angle }), doc.echelle)); } if (g.miens.length * g.autres.length > 6e5) g.miens = []; }
+      const dx = q.x - g.q.x, dy = q.y - g.q.y; if (!g.miens) { g.miens = []; g.autres = []; for (const o of surPage()) if (!choisies.has(o.id)) g.autres.push(...raccords(o)); else { const p0 = g.photo.objets.find(z => z.id === o.id); g.miens.push(...M.pointsRaccord(Object.assign({}, o, { pos: p0.pos, angle: p0.angle }), doc.echelle)); } if (g.miens.length * g.autres.length > 6e5) g.miens = []; }
       let m = null, d = portee(); for (const a of g.miens) for (const b of g.autres) { const x = b.x - a.x - dx, y = b.y - a.y - dy; if (x < d && x > -d && y < d && y > -d && Math.hypot(x, y) < d) { d = Math.hypot(x, y); m = { dx: x, dy: y, x: b.x, y: b.y, titre: b.titre }; } }
       montrerAccroche(m); if (m) { poserBloc(g.photo, dx + m.dx, dy + m.dy, 0); g.texte = 'accroché : ' + m.titre.toLowerCase(); return suivreBloc(dx + m.dx, dy + m.dy, 0); }
     }
@@ -6803,7 +7135,11 @@ void main() {
   function donnerAngle(a) { // une forme déjà tracée tourne sur place, ou autour du rond qui la tient à une autre
     const o = objSel(); if (o && isFinite(a)) Object.assign(f.pos, M.orienter(o, a, M.pivot(o, doc.objets, doc.echelle))); poserAngle(a);
   }
-  const horsPage = objs => objs.some(o => { const b = M.emprise([o], doc.echelle), p = doc.pages[o.page]; return b.x0 < -0.01 || b.y0 < -0.01 || b.x1 > p.w + 0.01 || b.y1 > p.h + 0.01; });
+  /* Position des formes déjà affichées, calculée une seule fois ; une forme en mouvement est recalculée */
+  const connue = (o, k, fn) => { const v = affiches.get(o.id); if (!v || v.o !== o || v.x !== o.pos.x || v.y !== o.pos.y || v.r !== o.angle || (glisse && o.id === sel)) return fn(); return v[k] || (v[k] = fn()); };
+  const raccords = o => connue(o, 'P', () => M.pointsRaccord(o, doc.echelle)), cadre = o => connue(o, 'b', () => M.emprise([o], doc.echelle));
+  const emprise = L => { let b = null; for (const o of L) { const c = cadre(o); if (!c) continue; if (!b) b = { x0: c.x0, y0: c.y0, x1: c.x1, y1: c.y1 }; else { b.x0 = Math.min(b.x0, c.x0); b.y0 = Math.min(b.y0, c.y0); b.x1 = Math.max(b.x1, c.x1); b.y1 = Math.max(b.y1, c.y1); } } return b && Object.assign(b, { cx: (b.x0 + b.x1) / 2, cy: (b.y0 + b.y1) / 2 }); };
+  const horsPage = objs => objs.some(o => { const b = cadre(o), p = doc.pages[o.page]; return b.x0 < -0.01 || b.y0 < -0.01 || b.x1 > p.w + 0.01 || b.y1 > p.h + 0.01; });
 
   /* ---------- Tracer, corriger ---------- */
   function ajouter(o) {
@@ -6926,7 +7262,7 @@ void main() {
             caseA('Écrire les mesures sur les formes', doc.objets.some(o => o.cote), v => { f.cote = v; partout(o => { o.cote = v; }, 'Mesures'); remplir(); }));
         }
         L.push(rangee('Taille des mesures', champNombre(() => doc.tailleCote || 2.5, v => { if (v > 0) { doc.tailleCote = v; sale = true; rendre(); } }, 2, () => {}), uni('mm')),
-          rangee('Hauteur 3D', champNombre(() => M.depuisMm(f.hauteur, doc.unite), v => { const h = M.enMm(v, doc.unite); if (h >= 0) f.hauteur = h; }, undefined, () => {}), uni(M.UNITES[doc.unite].nom)), ...partieReglages(remplir, info));
+          rangee('Hauteur 3D', champNombre(() => M.depuisMm(f.hauteur, doc.unite), v => { const h = M.enMm(v, doc.unite); if (h >= 0) f.hauteur = h; }, undefined, () => {}), uni(M.UNITES[doc.unite].nom)), partieDossier(), ...partieReglages(remplir, info));
         z.replaceChildren(...L); if (info) $('note-reglages').scrollIntoView({ block: 'nearest' });
       }; remplir(); return z;
     }, [['Sauvegarder', () => enregistrerReglages(remplir)], ['Fermer', true, true]]); tout();
@@ -6939,20 +7275,30 @@ void main() {
     const d = e.segs.map(q => q[0] + q.slice(1).map((v, i) => i % 2 ? H - v : v).join(' ')).join('');
     return s('path', { d, fill: e.fond || 'none', stroke: e.epaisseur ? e.couleur : 'none', 'stroke-width': e.epaisseur, 'stroke-dasharray': e.motif.length ? e.motif.join(' ') : 'none', 'stroke-miterlimit': 10 });
   }
+  let affiches = new Map(); // forme -> ce qui est à l'écran
   const estChoisi = id => id === sel || (enGroupe() && choisies.has(id));
   function rendre() {
-    const P = doc.pages[page], H = P.h, svg = $('svg'); svg.setAttribute('viewBox', `0 0 ${P.w} ${H}`); svg.replaceChildren();
+    const P = doc.pages[page], H = P.h, svg = $('svg'); svg.setAttribute('viewBox', `0 0 ${P.w} ${H}`); svg.style.setProperty('--doigt', (tactile ? 24 : 11) / zoom + 'px'); svg.querySelectorAll(':scope > .hors').forEach(n => n.remove());
     if (grille) {
       const pas = carreau() * lignesSautees(); let d = ''; for (let i = 1; i * pas < P.w; i++) d += `M${i * pas} 0V${H}`; for (let i = 1; i * pas < H; i++) d += `M0 ${H - i * pas}H${P.w}`;
-      svg.append(s('path', { class: 'grille', d, stroke: '#3b82c4', 'stroke-opacity': 0.2, 'stroke-width': 1 / zoom, fill: 'none', 'pointer-events': 'none' }));
+      svg.prepend(s('path', { class: 'hors grille', d, stroke: '#3b82c4', 'stroke-opacity': 0.2, 'stroke-width': 1 / zoom, fill: 'none', 'pointer-events': 'none' }));
     }
+    /* Seules les formes qui ont changé sont redessinées */
+    const commun = [H, doc.echelle, doc.unite, doc.tailleCote].join(), N = new Map(); let ici = grille ? svg.firstChild.nextSibling : svg.firstChild;
     for (const o of doc.objets) if (o.page === page) {
-      const g = s('g', { class: 'objet' + (estChoisi(o.id) ? ' choisi' : ''), 'data-id': o.id }), els = M.elements(o, doc);
-      if (o.type !== 'texte') { const c = dessinerEl(els[0], H), a = { class: 'touche', stroke: estChoisi(o.id) ? '#0b5cad40' : 'transparent', fill: 'none', 'stroke-dasharray': 'none', 'stroke-width': els[0].epaisseur + (tactile ? 24 : 11) / zoom, 'pointer-events': 'stroke' }; for (const k in a) c.setAttribute(k, a[k]); g.append(c); }
-      els.forEach(e => { const n = dessinerEl(e, H); if (o.type === 'texte') n.setAttribute('class', 'touche'); g.append(n); }); svg.append(g);
+      const k = JSON.stringify(o), pris = estChoisi(o.id); let v = affiches.get(o.id);
+      if (!v || v.k !== k || v.commun !== commun || !v.g.isConnected) {
+        const g = s('g', { class: 'objet', 'data-id': o.id }), els = M.elements(o, doc); if (v) { if (v.g === ici) ici = ici.nextSibling; v.g.remove(); }
+        if (o.type !== 'texte') { const c = dessinerEl(els[0], H), a = { class: 'touche', stroke: 'transparent', fill: 'none', 'stroke-dasharray': 'none', 'pointer-events': 'stroke' }; for (const n in a) c.setAttribute(n, a[n]); c.style.strokeWidth = `calc(${els[0].epaisseur}px + var(--doigt))`; g.append(c); }
+        els.forEach(e => { const n = dessinerEl(e, H); if (o.type === 'texte') n.setAttribute('class', 'touche'); g.append(n); }); v = { k, commun, g };
+      }
+      if (v.o !== o || v.x !== o.pos.x || v.y !== o.pos.y || v.r !== o.angle) { v.o = o; v.x = o.pos.x; v.y = o.pos.y; v.r = o.angle; v.P = v.b = null; }
+      if (v.pris !== pris) { v.g.classList.toggle('choisi', pris); v.pris = pris; } if (v.g.hasAttribute('transform')) v.g.removeAttribute('transform');
+      if (v.g === ici) ici = ici.nextSibling; else svg.insertBefore(v.g, ici); N.set(o.id, v);
     }
-    if (doc.temoin) M.elementsPage(Object.assign({}, doc, { objets: [] }), page).forEach(e => svg.append(dessinerEl(e, H)));
-    svg.append(s('g', { id: 'calque', 'pointer-events': 'none' })); apercu(); majBarre(); placerPhoto();
+    while (ici) { const n = ici.nextSibling; ici.remove(); ici = n; } affiches = N;
+    if (doc.temoin) M.elementsPage(Object.assign({}, doc, { objets: [] }), page).forEach(e => { const n = dessinerEl(e, H); n.classList.add('hors'); svg.append(n); });
+    svg.append(s('g', { id: 'calque', class: 'hors', 'pointer-events': 'none' })); apercu(); majBarre(); placerPhoto();
     clearTimeout(minuterie); minuterie = setTimeout(garderBrouillon, 700);
     $('zoom').textContent = Math.round(zoom / (96 / 25.4) * 100) + ' %'; $('position').textContent = dimsFeuille();
     $('invite').style.top = (H - depart.y) * zoom + 60 + 'px';
@@ -7022,7 +7368,7 @@ void main() {
   const portee = () => (tactile ? 20 : 14) / zoom; // même distance à l'écran quel que soit le zoom
   function aimant(q, d, eviter) { // rond le plus proche de q, à moins de d
     let m = null;
-    for (const o of doc.objets) if (o.page === page) for (const r of M.pointsRaccord(o, doc.echelle)) { const x = Math.hypot(r.x - q.x, r.y - q.y); if (x < d && !(eviter && Math.hypot(r.x - eviter.x, r.y - eviter.y) < 1e-6)) { d = x; m = { x: r.x, y: r.y, titre: r.titre, lien: { id: o.id, nom: r.nom } }; } }
+    for (const o of doc.objets) if (o.page === page) for (const r of raccords(o)) { const x = Math.hypot(r.x - q.x, r.y - q.y); if (x < d && !(eviter && Math.hypot(r.x - eviter.x, r.y - eviter.y) < 1e-6)) { d = x; m = { x: r.x, y: r.y, titre: r.titre, lien: { id: o.id, nom: r.nom } }; } }
     if (!sel && !selection && Math.hypot(depart.x - q.x, depart.y - q.y) < d) m = { x: depart.x, y: depart.y, titre: 'Départ', lien };
     return m;
   }
@@ -7030,7 +7376,7 @@ void main() {
   const pointArrivee = (q, A) => aimante ? aimant(q, Math.min(portee(), Math.max(4 / zoom, Math.hypot(q.x - A.x, q.y - A.y) * 0.4)), A) : null; // les petites formes restent possibles près d'un rond
   function attirer(o) { // décalage qui amène le rond le plus proche de la forme o sur celui d'une autre ; la forme garde ses mesures
     if (!aimante || o.type === 'texte') return null; let m = null, d = portee(); const P = M.pointsRaccord(o, doc.echelle);
-    for (const c of doc.objets) if (c.page === page && c.id !== o.id) for (const r of M.pointsRaccord(c, doc.echelle)) for (const p of P) { const x = Math.hypot(r.x - p.x, r.y - p.y); if (x < d) { d = x; m = { dx: r.x - p.x, dy: r.y - p.y, x: r.x, y: r.y, titre: r.titre }; } }
+    for (const c of doc.objets) if (c.page === page && c.id !== o.id) for (const r of raccords(c)) for (const p of P) { const x = Math.hypot(r.x - p.x, r.y - p.y); if (x < d) { d = x; m = { dx: r.x - p.x, dy: r.y - p.y, x: r.x, y: r.y, titre: r.titre }; } }
     return m;
   }
   function touche(o, c) { return M.pointsRaccord(o, doc.echelle).some(p => Math.hypot(p.x - c.x, p.y - c.y) < 1e-6) || (o.type === 'cercle' && Math.abs(Math.hypot(c.x - o.pos.x, c.y - o.pos.y) - o.p.d / 2 / doc.echelle) < 1e-6); }
@@ -7071,7 +7417,7 @@ void main() {
     if (!glisse.bouge) {
       if (Math.hypot(e.clientX - glisse.cx, e.clientY - glisse.cy) < 6) return;
       if (enGroupe() && (e.shiftKey || priseBloc(glisse.q) === 'main')) { glisse.mode = 'cadre'; glisse.cadre = { a: glisse.q, b: q }; glisse.bouge = true; return apercu(); }
-      const prise = fige ? priseBloc(glisse.q) : null; if (fige) { glisse.id = null; if (prise !== 'main') { centreBloc(); memoriser(); glisse.mode = prise; glisse.photo = photoBloc(); glisse.bouge = true; return glisserBloc(q); } }
+      const prise = fige ? priseBloc(glisse.q) : null; if (fige) { glisse.id = null; if (prise !== 'main') { centreBloc(); memoriser(); glisse.mode = prise; glisse.photo = photoBloc(); glisse.b0 = emprise(duBloc()); glisse.bouge = true; return glisserBloc(q); } }
       if (glisse.prise) { const o = objSel(); memoriser(); enCours = false; glisse.mode = 'orienter'; glisse.o0 = copie(o); glisse.pivot = M.pivot(o, doc.objets, doc.echelle); glisse.bouge = true; return tournerForme(q); }
       if (selection && glisse.id !== null && glisse.id !== sel) choisir(glisse.id);
       if (sel && glisse.id === sel) { memoriser(); glisse.mode = 'deplacer'; glisse.o0 = copie(objSel()); }
@@ -7151,7 +7497,37 @@ void main() {
       }
     }
   }
+  /* Dossier choisi dans « Feuille et réglages » : chaque plan y va directement. Chaque appareil garde le sien */
+  const dossierPossible = !!window.showDirectoryPicker && !iphone; let dossier = null, dejaEcrit = null; // dejaEcrit : le fichier de ce dessin, que l'on met à jour sans rien demander
+  magasin('readonly', s2 => s2.get('dossier')).then(h => { if (h && h.kind === 'directory' && !dossier) dossier = h; });
+  async function choisirDossier() {
+    let h; try { h = await window.showDirectoryPicker({ id: 'plans', mode: 'readwrite', startIn: dossier || 'documents' }); } catch (e) { if (e.name === 'AbortError') return false; throw new Error('Ce dossier ne peut pas être utilisé. Choisissez-en un autre, par exemple un sous-dossier de Documents.'); }
+    dossier = h; dejaEcrit = null; if (!await magasin('readwrite', s2 => s2.put(h, 'dossier'))) throw new Error('Dossier « ' + h.name + ' » choisi, mais ce navigateur ne peut pas le retenir après la fermeture.'); return true;
+  }
+  async function oublierDossier() { dossier = dejaEcrit = null; await magasin('readwrite', s2 => s2.delete('dossier')); }
+  const existe = async (d, n) => { try { await d.getFileHandle(n); return true; } catch (e) { if (e.name === 'NotFoundError') { for await (const k of d.keys()) return !k; return false; } if (e.name === 'TypeMismatchError') return true; throw e; } }; // un dossier disparu lève une erreur quand on le parcourt
+  const nomPropre = n => n.replace(/[\\/:*?"<>|\u0000-\u001f]/g, '-').replace(/^[. ]+|[. ]+$/g, '').slice(0, 120);
+  /* Rend le nom du fichier écrit, false si la personne renonce, 'ailleurs' pour passer par la fenêtre habituelle */
+  async function versDossier(produire, nom, ext) {
+    const d = dossier, cest = '« ' + d.name + ' »'; let n = nom, voulu = !!(dejaEcrit && dejaEcrit.numero === numeroDessin && dejaEcrit.dossier === d);
+    try {
+      if (await d.queryPermission({ mode: 'readwrite' }) !== 'granted' && await d.requestPermission({ mode: 'readwrite' }) !== 'granted') { const c = await fenetre('Dossier non autorisé', 'Le navigateur n’a pas l’autorisation d’écrire dans ' + cest + '. Recommencez et répondez « Autoriser », ou enregistrez ailleurs.', [['Annuler', false], ['Enregistrer ailleurs', 'ailleurs', true]]); return c || false; }
+      if (voulu) n = dejaEcrit.nom;
+      while (!voulu) {
+        const x = el('input', { type: 'text', value: n, id: 'nom-plan', autocomplete: 'off', 'aria-label': 'Nom du plan' }); let clore = null; x.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); clore('ok'); } };
+        const c = await fenetre('Enregistrer le plan', f2 => { clore = f2; setTimeout(() => x.select(), 0); return [rangee('Nom', x), el('p', { className: 'info', textContent: 'Dans le dossier ' + cest + '. Vous pouvez le changer dans « Feuille et réglages ».' })]; }, [['Annuler', false], ['Ailleurs…', 'ailleurs'], ['Enregistrer', 'ok', true]]);
+        if (c !== 'ok') return c || false; n = nomPropre(x.value.replace(/\.pdf$/i, '')) || 'Mon dessin';
+        if (await existe(d, n + ext)) { const q = await fenetre('Ce nom existe déjà', '« ' + n + ext + ' » est déjà dans ' + cest + '.', [['Changer de nom', 'nom'], ['Remplacer', 'oui', true]]); if (q !== 'oui') { if (!q) return false; continue; } } voulu = true;
+      }
+      const octets2 = await produire(); await existe(d, n + ext); const w = await (await d.getFileHandle(n + ext, { create: true })).createWritable(); await w.write(new Blob([octets2])); await w.close();
+      dejaEcrit = { numero: numeroDessin, dossier: d, nom: n }; dire('Enregistré dans ' + cest + ' : ' + n + ext); return n;
+    } catch (e) {
+      if (!(e instanceof DOMException)) throw e; console.warn(e);
+      const c = await fenetre('Dossier introuvable', e.name === 'NotFoundError' ? 'Le dossier ' + cest + ' ne répond pas : clef USB retirée, NAS éteint, ou dossier déplacé ? Votre dessin n’est pas perdu : rebranchez-le puis recommencez, ou enregistrez ailleurs.' : 'Le plan n’a pas pu être écrit dans ' + cest + '. Il est peut-être ouvert dans un autre logiciel, ou le dossier est protégé. Votre dessin n’est pas perdu.', [['Annuler', false], ['Enregistrer ailleurs', 'ailleurs', true]]); return c || false;
+    }
+  }
   async function enregistrer(produire, nom, type, ext, description) {
+    if (dossier && ext === '.pdf') { const n = await versDossier(produire, nom, ext); if (n !== 'ailleurs') return n; }
     if (iphone) { // un téléchargement bloquerait l'application installée sur l'écran d'accueil
       const x = new File([await produire()], nom + ext, { type });
       if (partageable(x)) { if (!await partagerFichier(x)) return false; dire('Fichier transmis : ' + nom + ext); return nom; }
@@ -7195,7 +7571,7 @@ void main() {
   /* Photo du plan sous le dessin, pour comparer : gardée le temps de la séance, jamais dans le dessin, ni imprimée ni envoyée */
   let comparer = null;
   function placerPhoto() {
-    const c = comparer, i = $('photo-plan'), b = $('b-comparer'), ok = !!(c && c.src && c.numero === numeroDessin && c.echelle === doc.echelle), v = ok && c.vue; b.hidden = !ok; b.setAttribute('aria-pressed', String(!!v)); b.textContent = petit.matches ? 'Photo' : v ? 'Cacher la photo' : 'Voir la photo'; b.setAttribute('aria-label', v ? 'Cacher la photo du plan' : 'Voir la photo du plan'); $('b-largeur').hidden = ok && petit.matches; i.hidden = !v; if (!v) return;
+    const c = comparer, i = $('photo-plan'), b = $('b-comparer'), ok = !!(c && c.src && c.numero === numeroDessin && c.echelle === doc.echelle), v = ok && c.vue; b.hidden = !ok; b.setAttribute('aria-pressed', String(!!v)); const quoi2 = c && c.nom || 'la photo'; b.textContent = petit.matches ? (c && c.nom ? 'PDF' : 'Photo') : (v ? 'Cacher ' : 'Voir ') + quoi2; b.setAttribute('aria-label', (v ? 'Cacher ' : 'Voir ') + (c && c.nom || 'la photo du plan')); $('b-largeur').hidden = ok && petit.matches; i.hidden = !v; if (!v) return;
     if (i.src !== c.src) i.src = c.src; const P = doc.pages[0], q = n => n * 100 + '%'; i.style.left = q(c.x / P.w); i.style.top = q(1 - (c.y + c.h) / P.h); i.style.width = q(c.l / P.w); i.style.height = q(c.h / P.h);
   }
   $('b-comparer').onclick = () => { comparer.vue = !comparer.vue; placerPhoto(); };
@@ -7208,18 +7584,66 @@ void main() {
     const c = r.comparer; comparer = { numero: numeroDessin, echelle: e, src: await new Promise(ok => c.canvas.toBlob(b => ok(b && URL.createObjectURL(b)), 'image/jpeg', 0.85)), x: X.x + c.x / e, y: X.y + c.y / e, l: c.l / e, h: c.h / e, vue: false }; placerPhoto();
     if (petit.matches) { bt.classList.add('replie'); } ajuster(true); garderBrouillon(); dire('Plan transformé en dessin à 1:' + M.ecrireNombre(e) + ' : ' + d.objets.length + ' formes, toutes modifiables. Pour enlever ce qui est en trop, touchez le bouton bleu « Gomme ».'); return true;
   };
+  /* ---------- Plan PDF transformé en dessin ---------- */
+  function lirePlan(traces, dire2) { // à part, pour que l'écran reste vivant
+    const T = id => $(id).textContent, u = URL.createObjectURL(new Blob([T('lib-lecteur')], { type: 'text/javascript' })), w = new Worker(u), fini = () => { w.terminate(); URL.revokeObjectURL(u); };
+    const attente = new Promise((ok, non) => { w.onerror = e => { fini(); non(new Error(e.message || 'arrêt')); }; w.onmessage = e => { const d = e.data; if (d.etape) return dire2(d.etape); fini(); if (d.plan) ok(d.plan); else non(new Error(d.erreur)); }; });
+    w.postMessage({ traces, ocr: { js: T('lib-texte-js'), wasm: T('lib-texte-wasm'), francais: T('lib-texte-francais') } }); return { attente, arreter: fini };
+  }
+  function formesPlan(plan, e, u) { // mm de la feuille -> formes en mesures réelles
+    const g = Object.assign({}, docNeuf().general), uni = M.UNITES[u].mm, n2 = v => +v.toFixed(2), n4 = v => +v.toFixed(4), hc = plan.hautCote ? plan.hautCote / 0.72 : 2.5, mesure = document.createElement('canvas').getContext('2d'); mesure.font = '100px Helvetica, Arial, sans-serif';
+    const pose = (type, x, y, angle, p, st, plus) => Object.assign({ id: nouvelId(), page: 0, type, p, ancre: M.ANCRE_DEFAUT[type], pos: { x: n4(x), y: n4(y) }, angle: M.normAngle(angle), style: Object.assign({ couleur: '#000000', epaisseur: 0.1, structure: 'continu', fond: null }, st), cote: false, hauteur: 0, altitude: 0 }, plus);
+    const style = o => { const st = { couleur: o.c, epaisseur: Math.max(0.05, n2(o.e || 0)), structure: o.st || 'continu', fond: o.fond || null }; if (o.per && st.structure !== 'continu') { const s = M.motif(st.structure, st.epaisseur).reduce((a, b) => a + b, 0); st.pas = Math.max(0.03, n2(o.per / s)); } return st; }, deg = (x, y) => n4(Math.atan2(y, x) * 180 / Math.PI);
+    return plan.objets.map(o => {
+      if (o.g === 'l' || o.g === 'c') {
+        const dx = o.x1 - o.x0, dy = o.y1 - o.y0, l = Math.hypot(dx, dy), haut3 = o.g === 'l' && o.e >= 0.28 ? g.hauteur : 0; if (o.g === 'l') return pose('ligne', o.x0, o.y0, deg(dx, dy), { l: n2(l * e), pointes: 'aucune', pointe: 3 }, style(o), { hauteur: haut3 });
+        return pose('fleche', o.x0, o.y0, deg(dx, dy), { l: n4(o.v * uni), pointes: 'deux', pointe: n2(Math.min(1.2, l / 4, 1.3 * o.haut)) }, style(o), { cote: true, ecrit: { t: n4(o.t), d: n4(o.d), a: Math.round(o.a), u, dec: o.dec, s: o.point ? '.' : ',', f: n2(o.haut / 0.72 / hc) } });
+      }
+      if (o.g === 'o') return pose('cercle', o.x, o.y, 0, { d: n2(2 * o.r * e), mode: 'diametre' }, style(o));
+      if (o.g === 'b') { const S = []; for (let i = 2; i < o.p.length; i += 2) { const dx = o.p[i] - o.p[i - 2], dy = o.p[i + 1] - o.p[i - 1], l = Math.hypot(dx, dy); if (l < 1e-6) continue; const s = { l: n2(l * e) || 0.01, a: M.normAngle(+(Math.atan2(dy, dx) * 180 / Math.PI).toFixed(3)) }; if (o.v && o.v[i / 2]) s.v = 1; S.push(s); } return pose('brisee', o.p[0], o.p[1], 0, { segments: S, ferme: !!o.f, pointes: 'aucune', pointe: 3 }, style(o), { hauteur: o.f && o.e >= 0.28 ? g.hauteur : 0 }); }
+      const w = mesure.measureText(o.t).width / 100, h = o.haut / 0.72, taille = Math.max(h * 0.8, Math.min(h * 1.15, o.l / w)), r = o.a * Math.PI / 180, x = -taille * w / 2, y = -(o.haut + o.bas) / 2 + o.bas; return pose('texte', o.x + x * Math.cos(r) - y * Math.sin(r), o.y + x * Math.sin(r) + y * Math.cos(r), o.a, { texte: o.t, taille: Math.max(0.3, n2(taille)) }, { couleur: o.c });
+    }).filter(o => !M.valider(o));
+  }
+  async function transformerPdf(u, r, nom, [echelle, unite]) {
+    let num = 1; if (r.pages.length > 1) { const x = el('input', { type: 'text', inputMode: 'numeric', value: '1', 'aria-label': 'Page à transformer', id: 'page-plan', style: 'width:70px' }), c = await fenetre('Quelle page ?', () => [el('p', { style: 'margin:0 0 10px', textContent: 'Ce PDF a ' + r.pages.length + ' pages. Une page devient un dessin.' }), rangee('Page', x, uni('sur ' + r.pages.length))], [['Annuler', null], ['Suivant', true, true]]); if (!c) return false; num = Math.min(r.pages.length, Math.max(1, Math.round(M.lireNombre(x.value)) || 1)); }
+    const mot = el('p', { style: 'margin:0', id: 'plan-etape', textContent: 'Lecture des traits…' }); let clore = null, travail = null, arret = false; const dit = t => { mot.textContent = t; };
+    const attente = fenetre('Lecture du plan', c => { clore = c; return [mot]; }, [['Annuler', 'non']]).then(v => { if (v !== 'fini') { arret = true; if (travail) travail.arreter(); } return v; }); let plan, traces;
+    try {
+      await new Promise(ok => setTimeout(ok, 50)); traces = await Pdf.traces(r.vue, num); if (arret) return false;
+      if (traces.prims.length + traces.textes.length < 400 && traces.grande > 0.4) { // page scannée : une image, à lire comme une photo
+        clore('fini'); await attente; const c = document.createElement('canvas'), P = r.pages[num - 1]; await Pdf.peindre(r.vue, num, c, 4000 * Math.min(1, P.w / P.h)); const b = await new Promise(ok => c.toBlob(ok, 'image/png')); return ouvrirPhoto(new File([b], nom + '.png', { type: 'image/png' }), nom, [echelle, unite]);
+      }
+      if (!traces.prims.length && !traces.textes.length) throw new Error('Cette page ne contient aucun trait à reprendre.');
+      travail = lirePlan(traces, dit); plan = await Promise.race([travail.attente, attente.then(() => null)]); if (!plan || arret) return false;
+    } catch (x) { if (!arret) clore('fini'); await attente; throw x; }
+    clore('fini'); await attente; if (!plan.objets.length) throw new Error('Aucun trait n’a pu être repris sur cette page.');
+    /* Échelle : les cotes du plan d'abord, puis le cartouche */
+    const parCotes = plan.cotes > 1, dUnite = k => k * plan.k, choix2 = { u: !parCotes ? unite : plan.decimales > 1 ? 'm' : plan.max >= 3000 || plan.milieu >= 900 ? 'mm' : plan.decimales === 1 && plan.max < 60 ? 'm' : 'cm' }; const joli = v => { const n = Math.round(v); return Math.abs(v / n - 1) < 0.0003 && n >= 5 ? n : +v.toFixed(1); };
+    const deduite = () => joli(dUnite(M.UNITES[choix2.u].mm)); choix2.e = parCotes ? deduite() : plan.rapport || echelle;
+    const champ = el('input', { type: 'text', inputMode: 'decimal', id: 'plan-echelle', 'aria-label': 'Échelle, 1 sur', value: M.ecrireNombre(choix2.e, 1), style: 'width:90px' }); champ.oninput = () => { choix2.e = M.lireNombre(champ.value); champ.classList.toggle('faux', !(choix2.e > 0)); maj(); };
+    const lu = liste({ mm: 'mm', cm: 'cm', m: 'm' }, choix2.u === 'ml' ? 'm' : choix2.u, v => { choix2.u = v; if (parCotes) { choix2.e = deduite(); champ.value = M.ecrireNombre(choix2.e, 1); } maj(); }), info = el('p', { className: 'info', id: 'plan-info' });
+    function maj() { const v = choix2.e > 0 ? ' La feuille représente ' + M.ecrireCote(Math.round(plan.l * choix2.e / 100) * 100, 'm') + ' × ' + M.ecrireCote(Math.round(plan.h * choix2.e / 100) * 100, 'm') + ' en vrai.' : ''; info.textContent = (parCotes ? plan.cotes + ' cotes du plan s’accordent.' + (plan.rapport && Math.abs(plan.rapport / choix2.e - 1) > 0.02 ? ' Le cartouche indique 1/' + plan.rapport + ', mais cette feuille a été réduite ou agrandie : les cotes donnent la bonne échelle.' : '') : plan.rapport ? 'Échelle lue sur le plan. Contrôlez une mesure connue.' : 'Aucune cote reconnue : écrivez l’échelle du plan.') + v; }
+    maj(); const ok = await fenetre('Votre plan est devenu un dessin', c => { clore = c; return [el('p', { style: 'margin:0 0 10px', textContent: M.ecrireNombre(plan.objets.length) + ' formes, toutes modifiables.' }), rangee('Échelle 1 :', champ), rangee('Mesures en', lu), info, ...(plan.lu ? [] : [el('p', { className: 'info', textContent: 'Cet appareil ne sait pas lire les textes dessinés.' })])]; }, [['Annuler', null], ['Créer le dessin', () => { if (choix2.e > 0) clore('ok'); else champ.focus(); }, true]]);
+    if (!ok) return false; dire('Création du dessin…'); await new Promise(f2 => setTimeout(f2, 60));
+      const d = docNeuf(), P = r.pages[num - 1], fm = Object.keys(M.FORMATS).find(k => { const [a, b] = M.FORMATS[k]; return Math.abs(Math.min(P.w, P.h) - a) < 2 && Math.abs(Math.max(P.w, P.h) - b) < 2; }); d.unite = choix2.u; d.echelle = choix2.e; d.pages = [{ w: P.w, h: P.h }]; if (fm) d.format = fm; d.orientation = P.w > P.h ? 'paysage' : 'portrait'; if (plan.hautCote) d.tailleCote = Math.max(0.3, +(plan.hautCote / 0.72).toFixed(2));
+      d.objets = formesPlan(plan, d.echelle, d.unite); installer(d, null, null, nom); lien = null; fantome = true; sale = true; centrerDepart(); outilSelection(); if (petit.matches) bt.classList.add('replie'); ajuster(true);
+      const c = document.createElement('canvas'), moi = numeroDessin; await Pdf.peindre(r.vue, num, c, 3500 * Math.min(1, P.w / P.h)); const src = await new Promise(f2 => c.toBlob(b => f2(b && URL.createObjectURL(b)), 'image/png')); if (moi === numeroDessin) { comparer = { numero: moi, echelle: d.echelle, src, x: 0, y: 0, l: P.w, h: P.h, vue: false, nom: 'le PDF' }; placerPhoto(); }
+      garderBrouillon(); dire('Plan transformé en dessin à 1:' + M.ecrireNombre(d.echelle, 1) + ' : ' + d.objets.length + ' formes, toutes modifiables.'); return true;
+  }
   async function ouvrirFichier(file) { // vrai si quelque chose a été ouvert
     if (/^image\//.test(file.type) || /\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(file.name)) { const g = reglageOuverture || [doc.echelle, doc.unite]; reglageOuverture = null; return ouvrirPhoto(file, 'Plan ' + new Date().toLocaleDateString('fr-FR').replace(/\//g, '-'), g); }
     let u = new Uint8Array(await file.arrayBuffer()); const nom = file.name.replace(/\.[^.]+$/, ''), reglage = reglageOuverture || [doc.echelle, doc.unite]; reglageOuverture = null;
     if (String.fromCharCode(...u.subarray(0, 1024)).includes('%PDF')) {
-      let r = await Pdf.ouvrir(u); const joint = await Pdf.lireJoint(r.vue);
+      let r = await Pdf.ouvrir(u), voie = null; const joint = await Pdf.lireJoint(r.vue);
       if (joint) {
         const j = JSON.parse(joint); // dessin envoyé par GeosCut et pas annoté depuis ailleurs : rien à demander
         if (j.envoi && await Pdf.annotations(r.vue) === (j.pdf ? await Pdf.annotations((await Pdf.ouvrir(deB64(j.pdf))).vue) : 0)) { await ouvrirProjet(joint, nom.replace(/( ?\(\d+\))+$/, '')); dire('Dessin reçu : vous pouvez continuer à y travailler.'); return true; }
         const c = await fenetre('Dessin GeosCut trouvé', 'Ce PDF a été fait avec GeosCut. « Reprendre le dessin » permet de modifier chaque forme, mais sans les annotations ajoutées depuis dans un autre logiciel. « Dessiner par-dessus » garde le PDF tel quel.', [['Dessiner par-dessus', 'pdf'], ['Reprendre le dessin', 'dessin', true]]);
         if (!c) return false; if (c === 'dessin') { await ouvrirProjet(joint, nom); dire('Dessin repris : ' + file.name); return true; }
-        u = await Pdf.sansJoint(u); r = await Pdf.ouvrir(u);
+        voie = c; u = await Pdf.sansJoint(u); r = await Pdf.ouvrir(u);
       }
+      if (!voie) voie = await fenetre('Ouvrir ce PDF', 'Voulez-vous dessiner sur ce PDF en le gardant tel quel, ou transformer le plan en vrai dessin, avec des traits, des textes et des cotes que vous pourrez modifier ?', [['Dessiner par-dessus', 'pdf'], ['Transformer en dessin', 'plan', true]]);
+      if (!voie) return false; if (voie === 'plan') return transformerPdf(u, r, nom, reglage);
       const d = docNeuf(); [d.echelle, d.unite] = reglage; d.pages = r.pages; installer(d, u, r.vue, nom + ' - dessin'); dire('PDF ouvert. Vérifiez que l’échelle choisie en haut est bien celle du plan.');
     } else if (/^\s*\{\s*"logiciel":\s*"Geoscut",\s*"reglages"/.test(new TextDecoder().decode(u.subarray(0, 200)))) { dire(await recevoirReglages(new TextDecoder().decode(u)) ? 'Réglages reçus et repris sur cette feuille.' : 'Réglages reçus. Ils serviront au prochain nouveau dessin.');
     } else { await ouvrirProjet(new TextDecoder().decode(u), nom); dire('Dessin ouvert : ' + file.name); }

@@ -1,7 +1,7 @@
-/* Garde GeosCut sur le téléphone pour l'ouvrir sans Internet. Aucun dessin ne passe par ici.
+/* Garde GeosCut sur le téléphone pour l'ouvrir sans Internet. Aucun dessin n'est envoyé sur Internet.
    Les fichiers sont rangés dans IndexedDB et non dans « caches » : d'autres applications publiées
    à la même adresse effacent tous les caches qui ne sont pas les leurs. */
-const V = '269236c091af/', FICHIERS = ['./', 'manifest.json', 'icone-192.png', 'icone-512.png'];
+const V = 'f7e4bed9f59f/', FICHIERS = ['./', 'manifest.json', 'icone-192.png', 'icone-512.png'];
 const attendre = r => new Promise((ok, non) => { r.onsuccess = () => ok(r.result); r.onerror = () => non(r.error); });
 const base = () => { const r = indexedDB.open('geoscut-hors-ligne', 1); r.onupgradeneeded = () => r.result.createObjectStore('fichiers'); return attendre(r); };
 async function ecrire(fn) {
@@ -40,8 +40,20 @@ async function repondre(q) {
   const f = FICHIERS.includes(nom) && await lire(V + nom).catch(() => null);
   return f ? new Response(f.octets, { headers: { 'content-type': f.type } }) : fetch(q);
 }
+/* « Partager » puis « GeosCut » dans une autre application : le fichier est rangé sur le téléphone, GeosCut l'ouvre au démarrage */
+async function recevoir(q) {
+  try {
+    const x = (await q.formData()).get('fichier');
+    if (x && x.size) {
+      const v = { nom: x.name, type: x.type, octets: new Uint8Array(await x.arrayBuffer()) }, r = indexedDB.open('geoscut', 1); r.onupgradeneeded = () => r.result.createObjectStore('encours'); const b = await attendre(r);
+      try { await new Promise((ok, non) => { const t = b.transaction('encours', 'readwrite'); t.objectStore('encours').put(v, 'recu'); t.oncomplete = ok; t.onerror = t.onabort = () => non(t.error); }); } finally { b.close(); }
+    }
+  } catch (e) { /* GeosCut s'ouvre quand même */ }
+  return Response.redirect('./', 303);
+}
 self.addEventListener('install', e => e.waitUntil(installer()));
 self.addEventListener('activate', e => { const p = nettoyer(); e.waitUntil(p); p.then(rechargerAnciennes); }); // le rechargement attend la fin de l'activation
 self.addEventListener('fetch', e => {
+  if (e.request.method === 'POST' && new URL(e.request.url).pathname.endsWith('/recevoir')) return e.respondWith(recevoir(e.request));
   if (e.request.method === 'GET' && new URL(e.request.url).origin === location.origin) e.respondWith(repondre(e.request));
 });

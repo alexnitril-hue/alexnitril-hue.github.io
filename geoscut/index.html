@@ -112,6 +112,9 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 #d3-h{width:80px}
 #scene{flex:1;min-height:0;overflow:hidden;position:relative}#scene canvas{display:block}
 #cotes3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#dp[open]{width:min(1100px,94vw);height:92vh;height:92dvh;max-width:none;max-height:none;display:flex;flex-direction:column}
+#dp .c{width:auto;max-width:none;max-height:none;overflow:visible;padding:10px 14px 6px;flex:none}#dp p{margin:0 0 7px}#dp-info{min-height:20px}#dp-zone{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}#dp-zone .rang{margin:0 0 6px;align-items:center}#dp-zone .choix{margin-bottom:6px}#dp-zone input{width:92px}#dp-zone select{width:auto}.dp-e{display:flex;align-items:center;gap:4px;white-space:nowrap}.rond{width:16px;height:16px;border-radius:50%;flex:none}
+#dp-vue{flex:1 1 0;min-height:0;width:100%;touch-action:none;cursor:crosshair}#dp .b{padding:10px 14px;flex:none}#dp .b button:disabled{opacity:.4}
 #impression{display:none}
 #fichiers .version{display:none}#maj{border-radius:0;padding:10px;white-space:normal;background:#007a3d;border-color:#007a3d;flex:none}#maj[hidden]{display:none}
 #b-installer i{display:none}#b-installer::first-letter{text-transform:uppercase}
@@ -161,7 +164,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  #zoom{min-width:44px}
  #dm[open]{width:100vw;height:100dvh;border:0;border-radius:0}.mt{border-radius:0;padding:4px 8px 4px 0}#dm-imprimer,#dm-nav{display:none}
  .mc{flex-direction:column}#dm-liste{display:block;margin:8px 12px;width:auto;height:44px;flex:none}#dm-texte{padding:0 16px 40px}
- #d3[open]{width:100vw;height:100dvh;border:0;border-radius:0}
+ #d3[open],#dp[open]{width:100vw;height:100dvh;border:0;border-radius:0}#dp button{min-height:42px}#dp .b{padding:8px 8px max(8px,env(safe-area-inset-bottom));gap:6px}#dp .b button{flex:1 1 auto;padding-inline:8px}#dp h2{padding:8px 14px}
 }
 @media (max-height:520px) and (pointer:coarse){#centre{flex-direction:row}#boite{width:300px;max-height:none;border-width:0 0 0 1px;overflow:auto}#boite.replie{width:120px}
  #outils button{width:46px;height:36px;font-size:0;padding:4px 0}#fichiers button{min-height:34px}#fichiers{padding-block:3px}#proprietes{padding-block:2px;flex-direction:row}#proprietes>div:not(.epais){flex:1 1 0;min-width:0}#proprietes>.epais{flex:0 0 330px}.pastille{width:28px;height:28px}#aide{padding:1px 10px}#titre{min-height:32px}#pied{padding:4px 10px}body:not(.pages) #etat{display:none}}
@@ -181,10 +184,10 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 <body>
 <div class="barre" id="fichiers">
  <button id="b-menu" aria-expanded="false">☰<span> Menu</span></button>
- <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" hidden>Partager</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
+ <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-photo" hidden>Photographier un plan</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" title="Envoyer le dessin sur un téléphone ou un autre PC">Envoyer</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">14</span></small></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">15</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
@@ -204,8 +207,10 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <div id="nav"><button id="b-prec" aria-label="Page précédente">◀</button><span id="numpage"></span><button id="b-suiv" aria-label="Page suivante">▶</button></div>
  <div><button id="b-ajuster">Page entière</button><button id="b-largeur">Largeur</button><button id="b-moins" aria-label="Zoom arrière">−</button><span id="zoom"></span><button id="b-plus" aria-label="Zoom avant">+</button></div>
 </div>
-<input type="file" id="fichier" accept=".pdf,.geoscut,.txt,application/pdf" hidden>
+<input type="file" id="fichier" accept=".pdf,.geoscut,.txt,application/pdf,image/*" hidden><input type="file" id="appareil" accept="image/*" capture="environment" hidden>
 <dialog id="dq"><h2 id="dq-t"></h2><div class="c" id="dq-c"></div><div class="b" id="dq-b"></div></dialog>
+<dialog id="dp" aria-labelledby="dp-t"><h2 id="dp-t"></h2><div class="c"><p id="dp-aide"></p><div id="dp-zone"></div><p class="info" id="dp-info" role="status"></p></div>
+ <canvas id="dp-vue"></canvas><div class="b" id="dp-b"></div></dialog>
 <dialog id="d3"><h2>Vue 3D</h2>
  <div class="outils"><button data-v="iso">Perspective</button><button data-v="face">Façade avant</button><button data-v="arriere">Arrière</button><button data-v="gauche">Gauche</button><button data-v="droite">Droite</button><button data-v="dessus">Dessus</button>
  <label for="d3-h">Hauteur de tout</label><input id="d3-h"><span class="u" id="d3-u"></span>
@@ -213,7 +218,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 14)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 15)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -305,34 +310,46 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 <p>Votre PDF d'origine n'est jamais modifié tant que vous n'enregistrez pas à sa place.</p>
 </section>
 
-<section id="m-phrases"><h3>13. Écrire une commande</h3>
+<section id="m-photo"><h3>13. Photographier un plan</h3>
+<ol><li>Posez la feuille à plat, sur un fond plus sombre. Sur le téléphone : <b>Menu</b>, puis <b>Photographier un plan</b>. Prenez la feuille entière, le plus en face possible.</li><li><b>Les coins</b> : les 4 ronds se placent seuls si la feuille est bien visible. Corrigez-les avec le doigt : une loupe montre l'endroit exact. Puis <b>Suivant</b>. Le plan est remis à plat.</li><li><b>L'échelle</b> : mettez les deux ronds rouges aux deux bouts d'une cote écrite sur le plan, et écrivez sa valeur, par exemple <b>8</b> m. Prenez la cote la plus longue.</li><li>Pour plus de précision, ajoutez une <b>cote dans l'autre sens</b>. Puis <b>Utiliser ce plan</b>.</li></ol>
+<ul><li>Pas de cote sur le plan ? <b>Avec le format</b> : choisissez A4, A3… et l'échelle imprimée. La feuille doit être entière.</li><li><b>Contrôlez toujours</b> : tracez un trait sur une autre cote du plan. GeosCut doit afficher la même valeur.</li><li>Changer l'échelle, en haut, change la taille du plan et du dessin ensemble.</li><li>Une photo déjà prise, ou reçue sur le PC : bouton <b>Ouvrir</b>.</li></ul>
+<p>Une photo reste moins précise qu'un PDF : une feuille pliée ou gondolée fausse les mesures.</p>
+</section>
+
+<section id="m-envoyer"><h3>14. Passer un dessin du PC au téléphone, et retour</h3>
+<p>Le fichier envoyé contient tout le dessin. À l'arrivée, chaque forme reste modifiable.</p>
+<ul><li><b>Du téléphone</b> : <b>Menu</b>, <b>Envoyer</b>, puis choisissez <b>Tailscale</b>, le courrier ou une autre application.</li><li><b>Du PC</b> : <b>Envoyer</b>, en haut, puis suivez les étapes affichées.</li><li><b>À l'arrivée</b> : dans GeosCut, <b>Ouvrir</b>, puis choisissez le fichier. Sur Android, vous pouvez aussi toucher <b>Partager</b> sur le fichier ou la photo, puis <b>GeosCut</b>.</li></ul>
+<p>Ce sont deux copies : si vous modifiez l'une, l'autre ne change pas. Renvoyez toujours la dernière.</p>
+</section>
+
+<section id="m-phrases"><h3>15. Écrire une commande</h3>
 <p>Dans la case « Ou écrivez », tapez une phrase puis Entrée :</p>
 <ul class="phrases"><li>trait de 10 cm vers la droite</li><li>trait discontinu de 8 cm à 30° vers le haut à droite</li><li>cercle rouge de diamètre 20 cm</li><li>rectangle 4 m x 3 m</li><li>carré de 5 cm à 30°</li><li>ligne brisée 10 cm à droite puis 5 cm vers le haut puis 3 cm à gauche</li><li>triangle rectangle 30 cm sur 40 cm</li><li>texte "Cuisine"</li></ul>
 </section>
 
-<section id="m-enregistrer"><h3>14. Enregistrer, reprendre, imprimer</h3>
+<section id="m-enregistrer"><h3>16. Enregistrer, reprendre, imprimer</h3>
 <ul><li><b>Enregistrer</b> crée un PDF que tout le monde peut lire. GeosCut sait aussi le rouvrir pour modifier chaque forme : <b>Ouvrir</b>, puis <b>Reprendre le dessin</b>.</li><li>Le dessin en cours est gardé tout seul sur l'appareil. Si vous fermez par accident, l'accueil propose <b>Reprendre le dessin en cours</b>. Pensez quand même à enregistrer.</li><li><b>Imprimer</b> : gardez l'échelle à <b>100 %</b> dans la fenêtre d'impression, sans « ajuster à la page ».</li></ul>
 <p>Pour vérifier l'impression : <b>Feuille et réglages</b>, cochez la <b>règle témoin</b>, imprimez et mesurez-la. Elle doit faire <b>50 mm</b>.</p>
 </section>
 
-<section id="m-3d"><h3>15. Vue 3D</h3>
+<section id="m-3d"><h3>17. Vue 3D</h3>
 <p><b>Voir en 3D</b> élève chaque forme selon sa hauteur (2,50 m au départ). « Hauteur de tout » change l'ensemble ; pour une seule forme, utilisez « Hauteur 3D » dans « Plus d'options ». Les boutons de façade montrent les cotes d'ensemble.</p>
 </section>
 
-<section id="m-exemple"><h3>16. Exemple complet : une pièce de 4 m sur 3 m</h3>
+<section id="m-exemple"><h3>18. Exemple complet : une pièce de 4 m sur 3 m</h3>
 <ol><li><b>Nouveau</b>, échelle <b>1:50</b>, unité <b>cm</b>, feuille <b>A4</b>.</li><li>Outil <b>Rectangle</b>, longueur <b>400</b>, largeur <b>300</b>, <b>Tracer</b>.</li><li>La porte : outil <b>Trait</b>, couleur rouge, longueur <b>90</b>, flèche <b>↑</b>, <b>Tracer</b>. Elle part du coin en bas à droite de la pièce.</li><li>Outil <b>Texte</b>, écrivez <b>Cuisine</b>, puis cliquez au milieu de la pièce.</li><li><b>Voir en 3D</b>, puis <b>Enregistrer</b>.</li></ol>
 <svg viewBox="0 0 520 190" role="img" aria-label="La pièce terminée, avec sa porte rouge et le mot Cuisine"><path d="M150 10H350V160H150z" fill="none" stroke="#1c2733" stroke-width="3"/><path d="M350 160V115" stroke="#d00000" stroke-width="5"/><g font-size="15" fill="#1c2733"><text x="222" y="90" font-size="18">Cuisine</text><text x="225" y="180">400 cm</text><text x="140" y="110" transform="rotate(-90 140 110)">300 cm</text></g><text x="360" y="143" font-size="15" fill="#d00000">90 cm</text></svg>
 </section>
 
-<section id="m-mobile"><h3>17. Sur le téléphone</h3>
-<ul><li><b>Un doigt</b> trace. <b>Deux doigts</b> zooment et déplacent la feuille.</li><li>Avec <b>Sélectionner</b>, un doigt posé sur un endroit vide déplace aussi la feuille.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Enregistrer, Partager, Imprimer et la 3D. Le bouton bleu <b>Manuel</b> est toujours en haut à droite.</li><li><b>Mises à jour</b> : elles arrivent seules avec Internet. Si la bande verte « Nouvelle version » apparaît, touchez-la : votre dessin est gardé et repris. Le numéro de version est écrit dans la fenêtre de bienvenue et au bas du <b>Menu</b>.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir.</li><li><b>Installer sur un autre téléphone</b> : bouton <b>Téléphone</b>, en haut sur le PC, ou <b>Menu</b> puis <b>Installer sur un téléphone</b>. Il montre un QR code à viser et les étapes pour Android et iPhone.</li><li><b>iPhone</b> : « Enregistrer » ouvre la liste de partage. Choisissez <b>Enregistrer dans Fichiers</b>. « Imprimer » passe par la même liste. Un dessin commencé dans Safari ne se retrouve pas dans l'icône : dessinez toujours depuis l'icône.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
+<section id="m-mobile"><h3>19. Sur le téléphone</h3>
+<ul><li><b>Un doigt</b> trace. <b>Deux doigts</b> zooment et déplacent la feuille.</li><li>Avec <b>Sélectionner</b>, un doigt posé sur un endroit vide déplace aussi la feuille.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Photographier un plan, Enregistrer, Envoyer, Imprimer et la 3D. Le bouton bleu <b>Manuel</b> est toujours en haut à droite.</li><li><b>Mises à jour</b> : elles arrivent seules avec Internet. Si la bande verte « Nouvelle version » apparaît, touchez-la : votre dessin est gardé et repris. Le numéro de version est écrit dans la fenêtre de bienvenue et au bas du <b>Menu</b>.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir.</li><li><b>Installer sur un autre téléphone</b> : bouton <b>Téléphone</b>, en haut sur le PC, ou <b>Menu</b> puis <b>Installer sur un téléphone</b>. Il montre un QR code à viser et les étapes pour Android et iPhone.</li><li><b>iPhone</b> : « Enregistrer » ouvre la liste de partage. Choisissez <b>Enregistrer dans Fichiers</b>. « Imprimer » passe par la même liste. Un dessin commencé dans Safari ne se retrouve pas dans l'icône : dessinez toujours depuis l'icône.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
 </section>
 
-<section id="m-clavier"><h3>18. Raccourcis du clavier</h3>
+<section id="m-clavier"><h3>20. Raccourcis du clavier</h3>
 <table><tr><td>Entrée</td><td>Tracer, ou terminer la correction</td></tr><tr><td>Échap</td><td>Abandonner ou désélectionner</td></tr><tr><td>Suppr</td><td>Supprimer la forme choisie</td></tr><tr><td>Ctrl + Z, Ctrl + Y</td><td>Annuler, rétablir</td></tr><tr><td>Ctrl + S, Ctrl + P</td><td>Enregistrer, imprimer</td></tr><tr><td>Ctrl + molette</td><td>Zoomer</td></tr><tr><td>F1</td><td>Ce manuel</td></tr></table>
 </section>
 
-<section id="m-aide"><h3>19. En cas de souci</h3>
+<section id="m-aide"><h3>21. En cas de souci</h3>
 <table><tr><th>Ce que vous voyez</th><th>Que faire</th></tr>
 <tr><td>Le trait est minuscule</td><td>L'échelle est trop petite pour cette mesure : prenez 1:10 au lieu de 1:100, ou zoomez.</td></tr>
 <tr><td>« La forme dépasse de la feuille »</td><td>Déplacez-la, changez d'échelle ou prenez une feuille plus grande.</td></tr>
@@ -1046,7 +1063,215 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
     if (joint) await pdf.attach(new TextEncoder().encode(joint), JOINT, { mimeType: 'application/json', description: 'Dessin modifiable dans GeosCut' });
     return { octets: await pdf.save({ useObjectStreams: false }), manquants: [...manquants] };
   }
-  window.Pdf = { ouvrir, peindre, produire, lireJoint, sansJoint };
+  /* Plan photographié, posé sur une feuille P à l'endroit R (mm, depuis le bas gauche) */
+  async function poserPlan(P, R, plan, R0) { // plan : JPEG, ou PDF déjà fait dont on reprend la zone R0
+    const pdf = await PDFLib.PDFDocument.create(), page = pdf.addPage([P.w * PT, P.h * PT]), ou = { x: R.x * PT, y: R.y * PT, width: R.w * PT, height: R.h * PT };
+    if (!R0) page.drawImage(await pdf.embedJpg(plan), ou);
+    else page.drawPage(await pdf.embedPage((await PDFLib.PDFDocument.load(plan)).getPage(0), { left: R0.x * PT, bottom: R0.y * PT, right: (R0.x + R0.w) * PT, top: (R0.y + R0.h) * PT }), ou);
+    return pdf.save();
+  }
+  async function annotations(vue) { let n = 0; for (let i = 1; i <= vue.numPages; i++) n += (await (await vue.getPage(i)).getAnnotations()).length; return n; }
+  window.Pdf = { poserPlan, annotations, ouvrir, peindre, produire, lireJoint, sansJoint };
+})();
+</script>
+<script>/* PLAN EN PHOTO : trouver la feuille, la redresser, la mettre à l'échelle. Rien ne quitte l'appareil. */
+(function () {
+  'use strict';
+  const M = Moteur, $ = id => document.getElementById(id), RACINE2 = Math.SQRT2;
+  const MAX = 3400; // plus grand côté gardé, en pixels : net à l'impression sans alourdir le téléphone
+
+  /* ---------- Calculs, sans écran ---------- */
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const vect = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const scal = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  /* Coins dans l'ordre haut gauche, haut droite, bas droite, bas gauche */
+  function convexe(c) {
+    return c.every((p, i) => { const q = c[(i + 1) % 4], r = c[(i + 2) % 4]; return (q.x - p.x) * (r.y - q.y) - (q.y - p.y) * (r.x - q.x) > 1; });
+  }
+  /* Largeur / hauteur réelles d'un rectangle photographié de biais (Zhang et He), l'axe de l'appareil passant au centre de la photo */
+  function proportion(c, W, H) {
+    const v = p => [p.x - W / 2, p.y - H / 2, 1], [m1, m2, m4, m3] = c.map(v), x14 = vect(m1, m4), k2 = scal(x14, m3) / scal(vect(m2, m4), m3), k3 = scal(x14, m2) / scal(vect(m3, m4), m2);
+    const n2 = m2.map((a, i) => k2 * a - m1[i]), n3 = m3.map((a, i) => k3 * a - m1[i]), diag = Math.hypot(W, H);
+    let f2 = -(n2[0] * n3[0] + n2[1] * n3[1]) / (n2[2] * n3[2]);
+    if (!(f2 > (0.45 * diag) ** 2 && f2 < (1.6 * diag) ** 2)) f2 = (0.62 * diag) ** 2; // photo prise presque de face : objectif de téléphone ordinaire
+    const long = n => Math.sqrt((n[0] * n[0] + n[1] * n[1]) / f2 + n[2] * n[2]); let r = long(n2) / long(n3);
+    for (const s of [RACINE2, 1 / RACINE2]) if (Math.abs(r / s - 1) < 0.04) r = s; // toutes les feuilles A4 à A0 ont exactement cette forme
+    return r;
+  }
+  /* Carré unité -> quadrilatère */
+  function homographie(c) {
+    const [a, b, d, e] = c, sx = a.x - b.x + d.x - e.x, sy = a.y - b.y + d.y - e.y, x1 = b.x - d.x, x2 = e.x - d.x, y1 = b.y - d.y, y2 = e.y - d.y, D = x1 * y2 - x2 * y1, g = (sx * y2 - x2 * sy) / D, h = (x1 * sy - sx * y1) / D;
+    return [b.x - a.x + g * b.x, e.x - a.x + h * e.x, a.x, b.y - a.y + g * b.y, e.y - a.y + h * e.y, a.y, g, h];
+  }
+  function redresser(src, c) { // src : ImageData ; rend un canvas à plat
+    const W = src.width, H = src.height, plein = c[0].x < 1 && c[0].y < 1 && c[2].x > W - 1 && c[2].y > H - 1 && c[1].x > W - 1 && c[1].y < 1 && c[3].x < 1 && c[3].y > H - 1;
+    const r = plein ? W / H : proportion(c, W, H); let w = Math.max(dist(c[0], c[1]), dist(c[3], c[2])), h = Math.max(dist(c[1], c[2]), dist(c[0], c[3]));
+    if (w / h > r) h = w / r; else w = h * r; const k = Math.min(1, MAX / Math.max(w, h)); w = Math.max(8, Math.round(w * k)); h = Math.max(8, Math.round(h * k));
+    const t = document.createElement('canvas'); t.width = w; t.height = h; const x = t.getContext('2d'), im = x.createImageData(w, h), o = im.data, s = src.data, [m0, m1, m2, m3, m4, m5, m6, m7] = homographie(c);
+    for (let j = 0, q = 0; j < h; j++) {
+      const v = (j + 0.5) / h;
+      for (let i = 0; i < w; i++, q += 4) {
+        const u = (i + 0.5) / w, z = 1 / (m6 * u + m7 * v + 1); let X = (m0 * u + m1 * v + m2) * z - 0.5, Y = (m3 * u + m4 * v + m5) * z - 0.5;
+        X = X < 0 ? 0 : X > W - 1.001 ? W - 1.001 : X; Y = Y < 0 ? 0 : Y > H - 1.001 ? H - 1.001 : Y;
+        const a = X | 0, b = Y | 0, dx = X - a, dy = Y - b, p = (b * W + a) * 4, p2 = p + W * 4, k1 = (1 - dx) * (1 - dy), k2 = dx * (1 - dy), k3 = (1 - dx) * dy, k4 = dx * dy;
+        o[q] = s[p] * k1 + s[p + 4] * k2 + s[p2] * k3 + s[p2 + 4] * k4; o[q + 1] = s[p + 1] * k1 + s[p + 5] * k2 + s[p2 + 1] * k3 + s[p2 + 5] * k4; o[q + 2] = s[p + 2] * k1 + s[p + 6] * k2 + s[p2 + 2] * k3 + s[p2 + 6] * k4; o[q + 3] = 255;
+      }
+    }
+    x.putImageData(im, 0, 0); return t;
+  }
+  /* Feuille claire sur un fond plus sombre : rend ses 4 coins, ou null si rien de net */
+  function trouverFeuille(canvas) {
+    const k = 240 / Math.max(canvas.width, canvas.height), w = Math.round(canvas.width * k), h = Math.round(canvas.height * k), t = document.createElement('canvas'); t.width = w; t.height = h;
+    const x = t.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(canvas, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data, g = new Uint8Array(w * h), hist = new Array(256).fill(0);
+    for (let i = 0; i < g.length; i++) hist[g[i] = Math.min(d[i * 4], d[i * 4 + 1], d[i * 4 + 2])]++;
+    let tot = 0, sb = 0, nb = 0, mieux = -1, seuil = 128; hist.forEach((n, i) => { tot += n * i; });
+    for (let i = 0; i < 256; i++) { nb += hist[i]; if (!nb || nb === g.length) continue; sb += i * hist[i]; const e = nb * (g.length - nb) * (sb / nb - (tot - sb) / (g.length - nb)) ** 2; if (e > mieux) { mieux = e; seuil = i; } }
+    const vu = new Uint8Array(w * h); let choisi = null; // plus grande tache claire
+    for (let i = 0; i < g.length; i++) if (!vu[i] && g[i] > seuil) {
+      const pile = [i], tache = []; vu[i] = 1;
+      while (pile.length) { const p = pile.pop(), a = p % w; tache.push(p); for (const q of [a ? p - 1 : -1, a < w - 1 ? p + 1 : -1, p - w, p + w]) if (q >= 0 && q < g.length && !vu[q] && g[q] > seuil) { vu[q] = 1; pile.push(q); } }
+      if (!choisi || tache.length > choisi.length) choisi = tache;
+    }
+    if (!choisi || choisi.length < g.length * 0.15) return null;
+    const pts = choisi.map(p => ({ x: p % w, y: (p / w) | 0 })), ext = f => pts.reduce((a, b) => f(b) > f(a) ? b : a);
+    const c = [ext(p => -p.x - p.y), ext(p => p.x - p.y), ext(p => p.x + p.y), ext(p => p.y - p.x)]; if (!convexe(c)) return null;
+    const aire = Math.abs(c.reduce((s, p, i) => { const q = c[(i + 1) % 4]; return s + p.x * q.y - q.x * p.y; }, 0)) / 2, bord = c.filter(p => p.x < 2 || p.y < 2 || p.x > w - 3 || p.y > h - 3).length;
+    if (aire < g.length * 0.15 || choisi.length > aire * 1.08 || choisi.length < aire * 0.6 || bord > 1) return null;
+    return affiner(canvas, c.map((p, i) => ({ x: (p.x + (i === 1 || i === 2 ? 1 : 0)) / k, y: (p.y + (i > 1 ? 1 : 0)) / k })), 2.5 / k);
+  }
+  /* Coins au pixel près : chaque bord est relevé en 40 endroits sur la photo entière, puis les droites sont croisées */
+  function affiner(canvas, c, marge) {
+    const W = canvas.width, H = canvas.height, d = canvas.getContext('2d').getImageData(0, 0, W, H).data, gris = (x, y) => { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= W || y >= H) return NaN; const i = (y * W + x) * 4; return d[i] + d[i + 1] + d[i + 2]; };
+    const droites = c.map((a, n) => {
+      const b = c[(n + 1) % 4], L = dist(a, b), u = { x: (b.x - a.x) / L, y: (b.y - a.y) / L }, v = { x: u.y, y: -u.x }, pts = []; // v : vers l'extérieur
+      for (let i = 0; i < 40; i++) {
+        const t = L * (0.08 + 0.84 * i / 39), o = { x: a.x + u.x * t, y: a.y + u.y * t }; let m = 60, s = null;
+        for (let e = -marge; e <= marge; e++) { let g = 0; for (let j = 1; j <= 4; j++) g += gris(o.x + v.x * (e - j), o.y + v.y * (e - j)) - gris(o.x + v.x * (e + j), o.y + v.y * (e + j)); if (g / 4 > m) { m = g / 4; s = e; } } // clair dedans, sombre dehors
+        if (s !== null) pts.push({ t, s });
+      }
+      let q = pts, k = 0, p = 0;
+      for (let tour = 0; tour < 4; tour++) { // droite s = p + k t, en écartant les relevés les plus éloignés
+        if (q.length < 12) return null; const n1 = q.length, mt = q.reduce((r, x) => r + x.t, 0) / n1, ms = q.reduce((r, x) => r + x.s, 0) / n1; k = q.reduce((r, x) => r + (x.t - mt) * (x.s - ms), 0) / q.reduce((r, x) => r + (x.t - mt) ** 2, 0); p = ms - k * mt;
+        const e = q.map(x => Math.abs(x.s - p - k * x.t)), lim = Math.max(1.5, 2.5 * [...e].sort((x, y) => x - y)[n1 >> 1]); q = q.filter((x, i) => e[i] <= lim);
+      }
+      const P = t => ({ x: a.x + u.x * t + v.x * (p + k * t), y: a.y + u.y * t + v.y * (p + k * t) }); return [P(0), P(L)];
+    });
+    return c.map((p, i) => {
+      const D = droites[(i + 3) % 4], E = droites[i]; if (!D || !E) return p; const l = ([a, b]) => vect([a.x, a.y, 1], [b.x, b.y, 1]), q = vect(l(D), l(E)), r = { x: q[0] / q[2], y: q[1] / q[2] }; return dist(r, p) < 3 * marge ? { x: Math.max(0, Math.min(W, r.x)), y: Math.max(0, Math.min(H, r.y)) } : p;
+    });
+  }
+  /* mesures : [{ a, b, mm }] en pixels du plan redressé -> mm réels par pixel, en largeur et en hauteur */
+  function etalonner(mesures) {
+    const [p, q] = mesures.map(m => ({ x: (m.a.x - m.b.x) ** 2, y: (m.a.y - m.b.y) ** 2, l: m.mm * m.mm })), seul = Math.sqrt(p.l / (p.x + p.y)); if (!q) return { x: seul, y: seul };
+    const D = p.x * q.y - q.x * p.y; if (Math.abs(D) < 0.5 * (p.x + p.y) * (q.x + q.y)) return { erreur: 'La deuxième cote doit être dans l’autre sens : une en largeur, une en hauteur.' };
+    const x = Math.sqrt((p.l * q.y - q.l * p.y) / D), y = Math.sqrt((p.x * q.l - q.x * p.l) / D);
+    return x / y > 0.85 && x / y < 1.18 ? { x, y } : { erreur: 'Les deux cotes ne s’accordent pas. Vérifiez les ronds et les valeurs.' };
+  }
+
+  /* ---------- Écran ---------- */
+  function el(nom, a, ...e) { const n = document.createElement(nom); for (const k in a) k.includes('-') || k === 'style' ? n.setAttribute(k, a[k]) : n[k] = a[k]; n.append(...e); return n; }
+  let V = null; // vue en cours : { im, W, H, pts, traits, k, x, y }
+  const surEcran = p => ({ x: p.x * V.k + V.x, y: p.y * V.k + V.y });
+  function cadrer() { const r = $('dp-vue').getBoundingClientRect(), m = 26; V.k = Math.min((r.width - 2 * m) / V.W, (r.height - 2 * m) / V.H); V.x = (r.width - V.W * V.k) / 2; V.y = (r.height - V.H * V.k) / 2; V.k0 = V.k; peindre(); }
+  let attente = 0;
+  function peindre() { if (!attente) attente = requestAnimationFrame(() => { attente = 0; if (V && $('dp').open) dessiner(); }); }
+  function scene(x, k, tx, ty, fin) {
+    x.drawImage(V.im, tx, ty, V.W * k, V.H * k); const P = p => [p.x * k + tx, p.y * k + ty];
+    for (const [i, j, coul] of V.traits) for (const [c, l] of [['#fff', 5], [coul, 2]]) { x.strokeStyle = c; x.lineWidth = fin ? l / 2 : l; x.beginPath(); x.moveTo(...P(V.pts[i])); x.lineTo(...P(V.pts[j])); x.stroke(); }
+  }
+  function dessiner() {
+    const c = $('dp-vue'), r = c.getBoundingClientRect(); if (V.h !== r.height && V.k === V.k0) { V.h = r.height; return cadrer(); } // les textes autour ont changé de hauteur
+    const d = window.devicePixelRatio || 1; if (c.width !== Math.round(r.width * d) || c.height !== Math.round(r.height * d)) { c.width = Math.round(r.width * d); c.height = Math.round(r.height * d); }
+    const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.fillStyle = '#39434e'; x.fillRect(0, 0, r.width, r.height); scene(x, V.k, V.x, V.y);
+    V.pts.forEach((p, i) => { const q = surEcran(p), coul = (V.traits.find(t => t[0] === i || t[1] === i) || [])[2]; x.beginPath(); x.arc(q.x, q.y, 13, 0, 7); x.fillStyle = coul + '40'; x.fill(); for (const [k, l] of [['#fff', 6], [coul, 3]]) { x.strokeStyle = k; x.lineWidth = l; x.stroke(); } });
+    if (V.tenu !== undefined) { // loupe, du côté opposé au doigt
+      const p = V.pts[V.tenu], q = surEcran(p), R = Math.min(70, r.height / 4), lx = q.x < r.width / 2 ? r.width - R - 10 : R + 10, ly = R + 10, z = Math.max(V.k * 3, 1); x.save(); x.beginPath(); x.arc(lx, ly, R, 0, 7); x.fillStyle = '#39434e'; x.fill(); x.clip(); scene(x, z, lx - p.x * z, ly - p.y * z, true); x.restore();
+      x.lineWidth = 3; x.strokeStyle = '#fff'; x.beginPath(); x.arc(lx, ly, R, 0, 7); x.stroke(); x.lineWidth = 1; x.strokeStyle = '#000'; x.beginPath(); x.moveTo(lx - 12, ly); x.lineTo(lx + 12, ly); x.moveTo(lx, ly - 12); x.lineTo(lx, ly + 12); x.stroke();
+    }
+  }
+  function brancher() { // un doigt : un rond, ou la photo ; deux doigts ou la molette : zoom
+    const c = $('dp-vue'), D = new Map(); let g = null;
+    const pos = e => { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }, zoom = (k, p) => { const n = Math.max(V.k0, Math.min(8, k)), f = n / V.k; V.x = p.x - (p.x - V.x) * f; V.y = p.y - (p.y - V.y) * f; V.k = n; peindre(); };
+    const deux = () => { const [a, b] = [...D.values()]; return { d: dist(a, b), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+    c.onpointerdown = e => {
+      if (!V) return; e.preventDefault(); if (document.activeElement) document.activeElement.blur(); c.setPointerCapture(e.pointerId); const p = pos(e); D.set(e.pointerId, p); V.tenu = undefined;
+      if (D.size === 2) { g = Object.assign(deux(), { k: V.k }); return peindre(); } if (D.size > 2) return;
+      let m = e.pointerType === 'touch' ? 40 : 22, i = -1; V.pts.forEach((q, n) => { const l = dist(surEcran(q), p); if (l < m) { m = l; i = n; } }); g = { p, i, q0: i < 0 ? { x: V.x, y: V.y } : { x: V.pts[i].x, y: V.pts[i].y } }; if (i >= 0) V.tenu = i; peindre();
+    };
+    c.onpointermove = e => {
+      if (!V || !D.has(e.pointerId) || !g) return; const p = pos(e); D.set(e.pointerId, p);
+      if (D.size === 2 && g.d) { const n = deux(); V.x += n.x - g.x; V.y += n.y - g.y; g.x = n.x; g.y = n.y; return zoom(g.k * n.d / Math.max(10, g.d), n); }
+      if (D.size > 1 || g.d) return; const dx = p.x - g.p.x, dy = p.y - g.p.y;
+      if (g.i < 0) { V.x = g.q0.x + dx; V.y = g.q0.y + dy; } else { const q = V.pts[g.i]; q.x = Math.max(0, Math.min(V.W, g.q0.x + dx / V.k)); q.y = Math.max(0, Math.min(V.H, g.q0.y + dy / V.k)); if (V.change) V.change(); } peindre();
+    };
+    c.onpointerup = c.onpointercancel = e => { D.delete(e.pointerId); if (!D.size) g = null; if (V) { V.tenu = undefined; peindre(); } };
+    c.onwheel = e => { e.preventDefault(); if (V) zoom(V.k * Math.exp(-e.deltaY * 0.0015), pos(e)); };
+    addEventListener('resize', () => { if (V && $('dp').open) cadrer(); });
+  }
+  async function charger(fichier) { // l'image est remise droite d'après l'appareil photo, et réduite si elle est immense
+    const u = URL.createObjectURL(fichier), i = new Image(); i.src = u;
+    try { await i.decode(); } catch (e) { throw new Error('Cette photo ne peut pas être lue ici. Enregistrez-la en JPEG ou en PNG, puis recommencez.'); } finally { setTimeout(() => URL.revokeObjectURL(u), 1000); }
+    const k = Math.min(1, MAX / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * k); c.height = Math.round(i.naturalHeight * k);
+    const x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); return c;
+  }
+  function quart(c) { const t = document.createElement('canvas'); t.width = c.height; t.height = c.width; const x = t.getContext('2d', { willReadFrequently: true }); x.translate(t.width, 0); x.rotate(Math.PI / 2); x.drawImage(c, 0, 0); return t; }
+  const tour = [[0, 1, '#d00000'], [1, 2, '#d00000'], [2, 3, '#d00000'], [3, 0, '#d00000']];
+  const image = (im, pts, traits) => { V = { im, W: im.width, H: im.height, pts, traits }; cadrer(); };
+
+  /* Rend { jpeg, l, h, unite, echelle } : dimensions réelles du plan en mm, échelle seulement si elle est connue ; ou null */
+  function importer(fichier, unite, echelle) {
+    return new Promise((fin, non) => {
+      const d = $('dp'), dit = (t, err) => { $('dp-info').textContent = t; $('dp-info').className = 'info' + (err ? ' err' : ''); peindre(); }, titre = (t, a) => { $('dp-t').textContent = t; $('dp-aide').textContent = a; };
+      const boutons = L => $('dp-b').replaceChildren(...L.map(([t, fn, p]) => el('button', { type: 'button', textContent: t, className: p ? 'principal' : '', onclick: fn })));
+      const occupe = fn => { dit('Un instant…'); $('dp-b').querySelectorAll('button').forEach(b => { b.disabled = true; }); setTimeout(() => { try { fn(); } catch (e) { rendre(null, e); } }, 40); }; // laisse l'écran afficher le message
+      let photo = null, coins = null, sortie = null;
+      const rendre = (r, e) => { sortie = r; V = null; d.onclose = null; if (d.open) d.close(); if (e) non(e); else fin(r); };
+      const choix = { mode: 'cote', format: null, unite, echelle, l: '', h: '', deux: false }; let plan = null, pts = null;
+
+      function etapeCoins(neuf) {
+        titre('1. Les coins du plan', 'Placez les 4 ronds sur les coins de la feuille, ou d’un cadre bien rectangulaire. Deux doigts ou la molette pour zoomer.'); let trouve = null;
+        const W = photo.width, H = photo.height, tout = () => [{ x: 0, y: 0 }, { x: W, y: 0 }, { x: W, y: H }, { x: 0, y: H }];
+        if (neuf) { trouve = trouverFeuille(photo); coins = trouve || [[0.1, 0.1], [0.9, 0.1], [0.9, 0.9], [0.1, 0.9]].map(([x, y]) => ({ x: x * W, y: y * H })); }
+        $('dp-zone').replaceChildren(); dit(trouve ? 'Feuille trouvée. Vérifiez chaque coin.' : ''); image(photo, coins, tour);
+        boutons([['Annuler', () => rendre(null)], ['↻ Tourner', () => { photo = quart(photo); etapeCoins(true); }], ['Toute la photo', () => { coins = tout(); image(photo, coins, tour); dit('Pour un plan déjà droit : une capture d’écran ou un scan.'); }],
+          ['Suivant', () => { if (!convexe(coins)) return dit('Les ronds sont croisés : remettez chacun à son coin.', true); occupe(() => { plan = redresser(photo.getContext('2d').getImageData(0, 0, W, H), coins); pts = null; etapeEchelle(); }); }, true]]);
+      }
+      function etapeEchelle() {
+        const W = plan.width, H = plan.height; pts = pts || [{ x: W * 0.25, y: H * 0.5 }, { x: W * 0.75, y: H * 0.5 }, { x: W * 0.5, y: H * 0.3 }, { x: W * 0.5, y: H * 0.7 }];
+        const cote = () => choix.mode === 'cote', bt = (t, on, fn) => el('button', { type: 'button', textContent: t, 'aria-pressed': String(on), onclick: fn });
+        const champ = (k, t) => { const i = el('input', { type: 'text', inputMode: 'decimal', autocomplete: 'off', value: k === 'echelle' ? M.ecrireNombre(choix[k]) : choix[k], id: 'dp-' + k, 'aria-label': t }); i.oninput = () => { choix[k] = k === 'echelle' ? M.lireNombre(i.value) : i.value; calcul(); }; i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); finir(); } }; return i; };
+        const unites = () => { const u = el('select', { 'aria-label': 'Unité', id: 'dp-unite' }, ...['mm', 'cm', 'm'].map(k => el('option', { value: k, textContent: k }))); u.value = choix.unite === 'ml' ? 'm' : choix.unite; u.onchange = () => { choix.unite = u.value; calcul(); }; return u; };
+        const pastille = c => el('i', { className: 'rond', style: 'background:' + c });
+        function calcul(dire) { // montre le résultat au fur et à mesure ; rend null tant qu'il manque quelque chose
+          if (!cote()) {
+            if (!choix.format || !(choix.echelle > 0)) { dit(dire ? !choix.format ? 'Choisissez le format de la feuille.' : 'Écrivez l’échelle du plan, par exemple 50.' : '', dire); return null; }
+            const [a, b] = M.FORMATS[choix.format], r = W > H ? [b, a] : [a, b]; return bilan(r[0] * choix.echelle, r[1] * choix.echelle, choix.echelle, Math.abs(W / H / (r[0] / r[1]) - 1) > 0.06);
+          }
+          const lire = k => M.enMm(M.lireNombre(choix[k]), choix.unite), l = lire('l'), h = choix.deux ? lire('h') : 0;
+          if (!(l > 0) || (choix.deux && !(h > 0))) { dit(dire ? 'Écrivez la valeur de la cote, par exemple 3,50.' : '', dire); return null; }
+          const m = [{ a: pts[0], b: pts[1], mm: l }]; if (choix.deux) m.push({ a: pts[2], b: pts[3], mm: h }); if (m.some(x => dist(x.a, x.b) < 12)) { dit('Écartez les deux ronds.', true); return null; }
+          const e = etalonner(m); if (e.erreur) { dit(e.erreur, true); return null; } return bilan(e.x * W, e.y * H, null, false);
+        }
+        function bilan(l, h, e, forme) { const u = choix.unite === 'mm' ? 'mm' : choix.unite === 'cm' ? 'cm' : 'm'; dit('La partie choisie mesure en vrai ' + M.ecrireCote(l, u) + ' × ' + M.ecrireCote(h, u) + '.' + (forme ? ' Attention, les coins choisis n’ont pas la forme d’une feuille A4, A3… : utilisez plutôt une cote.' : ''), forme); return { l, h, echelle: e }; }
+        function remplir() {
+          titre('2. L’échelle du plan', cote() ? 'Mettez les deux ronds aux deux bouts d’une cote écrite sur le plan, la plus longue possible, puis écrivez sa valeur.' : 'Pour une feuille entière dont vous connaissez l’échelle.');
+          const z = $('dp-zone'), modes = el('div', { className: 'choix' }, bt('Avec une cote', cote(), () => { choix.mode = 'cote'; remplir(); }), bt('Avec le format', !cote(), () => { choix.mode = 'format'; remplir(); }));
+          if (cote()) z.replaceChildren(modes, el('div', { className: 'rang' }, pastille('#d00000'), champ('l', 'Valeur de la cote rouge'), unites(), ...(choix.deux ? [pastille('#0b5cad'), champ('h', 'Valeur de la cote bleue')] : []), bt(choix.deux ? 'Une seule cote' : '+ Cote dans l’autre sens', false, () => { choix.deux = !choix.deux; remplir(); })));
+          else z.replaceChildren(modes, el('div', { className: 'rang' }, ...Object.keys(M.FORMATS).map(k => bt(k, choix.format === k, () => { choix.format = k; remplir(); })), el('span', { className: 'dp-e' }, 'Échelle 1:', champ('echelle', 'Échelle du plan, 1 sur'))));
+          const p = !cote() ? [] : choix.deux ? pts : pts.slice(0, 2); image(plan, p, !cote() ? [] : [[0, 1, '#d00000'], ...(choix.deux ? [[2, 3, '#0b5cad']] : [])]); V.change = () => calcul(); calcul();
+        }
+        function finir() {
+          const r = calcul(true); if (!r) return;
+          occupe(() => plan.toBlob(async b => { if (!b) return rendre(null, new Error('La photo n’a pas pu être préparée.')); rendre(Object.assign(r, { jpeg: new Uint8Array(await b.arrayBuffer()), unite: choix.unite })); }, 'image/jpeg', 0.86));
+        }
+        remplir(); boutons([['Annuler', () => rendre(null)], ['Retour', () => etapeCoins(false)], ['Utiliser ce plan', finir, true]]);
+      }
+      d.oncancel = e => { e.preventDefault(); rendre(null); }; d.onclose = () => rendre(null);
+      charger(fichier).then(c => { photo = c; d.showModal(); etapeCoins(true); }).catch(e => rendre(null, e));
+    });
+  }
+  if (typeof document !== 'undefined' && $('dp-vue')) brancher();
+  window.Photo = { vue: () => V && { W: V.W, H: V.H, k: V.k, tx: V.x, ty: V.y, pts: V.pts.map(p => ({ x: p.x, y: p.y })) }, importer, etalonner, proportion, trouverFeuille, redresser };
 })();
 </script>
 <script>(()=>{/**
@@ -5465,6 +5690,7 @@ void main() {
     for (const k of ['echelle', 'unite', 'format', 'orientation', 'temoin', 'tailleCote', 'carreau']) d[k] = b[k];
     d.general = copie(b.general); d.pages = [feuilleVierge(d.format, d.orientation)]; return d;
   }
+  let fonds = [{ octets: null, vue: null }], iFond = 0; // fonds successifs d'un plan photographié : « Annuler » les retrouve
   let doc = docNeuf(), octets = null, vue = null, page = 0, zoom = 1, nomFichier = 'Mon dessin';
   let depart = { x: 60, y: 200 }, lien = null; // lien : { id, nom } du point de raccord d'où repart le dessin
   let sel = null, passe = [], futur = [], sale = false, grille = true, compteur = 1;
@@ -5486,12 +5712,14 @@ void main() {
   const objSel = () => doc.objets.find(o => o.id === sel) || null;
   const nouvelId = () => Date.now() * 1000 + compteur++;
 
-  const etatJson = () => JSON.stringify({ doc, depart, lien, bloc: fige ? bloc : null });
+  const etatJson = () => JSON.stringify({ doc, depart, lien, bloc: fige ? bloc : null, fond: iFond });
+  const rempli = () => !!(doc.objets.length || doc.photo); // un plan mis à l'échelle est déjà un travail à garder
   function memoriser() { passe.push(etatJson()); if (passe.length > 200) passe.shift(); futur = []; sale = true; }
   function restaurer(de, vers) {
     if (!de.length) return;
     finCorrection(); vers.push(etatJson()); const s = JSON.parse(de.pop());
     doc = s.doc; depart = s.depart; lien = s.lien; bloc = s.bloc; sale = true; page = Math.min(page, doc.pages.length - 1); finBrisee(); fantome = false; taillerFeuille(); tout();
+    if (s.fond !== iFond && fonds[s.fond]) { iFond = s.fond; ({ octets, vue } = fonds[iFond]); ajuster(); peindreFond(); }
   }
   function suivreLien() { // le départ suit la forme à laquelle il est accroché
     const o = lien && doc.objets.find(q => q.id === lien.id); if (!o) { lien = null; return; }
@@ -5549,6 +5777,7 @@ void main() {
     if (f.type === 'texte') return dire('Écrivez le texte dans la boîte, puis cliquez sur la page à l’endroit voulu.');
     dire(tactile ? 'Glissez le doigt pour tracer, ou donnez la mesure puis « Tracer ».' : 'Glissez la souris sur la page pour tracer. Pour une mesure exacte, remplissez la boîte puis « Tracer ».');
   }
+  const garder = fn => async (...a) => { try { await fn(...a); } catch (e) { console.warn(e); dire(e.message || String(e), true); } };
   function fenetre(titre, contenu, boutons, aide) {
     return new Promise(ok => {
       const d = $('dq'); let rep = null; $('dq-t').textContent = titre; if (aide) $('dq-t').append(el('button', { type: 'button', id: 'dq-manuel', className: 'principal', textContent: 'Manuel', title: 'Manuel d’utilisation (F1)', onclick: () => $('b-manuel').click() }));
@@ -5560,7 +5789,7 @@ void main() {
     });
   }
   async function abandonOk() {
-    return !sale || !doc.objets.length || await fenetre('Dessin non enregistré', 'Le dessin en cours n’est pas enregistré. Voulez-vous l’abandonner ?', [['Abandonner le dessin', true], ['Revenir au dessin', false, true]]);
+    return !sale || !rempli() || await fenetre('Dessin non enregistré', 'Le dessin en cours n’est pas enregistré. Voulez-vous l’abandonner ?', [['Abandonner le dessin', true], ['Revenir au dessin', false, true]]);
   }
   function textEchelle(e, u) { const mm = u === 'mm' || u === 'cm' ? 100 : 1000; return 'À 1:' + M.ecrireNombre(e) + ', ' + M.ecrireCote(mm, u) + ' réels mesurent ' + M.ecrireNombre(mm / e, 2) + ' mm sur la feuille.'; }
 
@@ -5569,6 +5798,14 @@ void main() {
   async function accueil(premier) {
     if (premier) { deBase = lireReglages(await magasin('readonly', s2 => s2.get('reglages'))); if (deBase) { reprendreAides(); if (!doc.objets.length && !octets) installer(docNeuf(), null, null, 'Mon dessin'); } }
     let e = deBase ? deBase.echelle : doc.echelle, u = deBase ? deBase.unite : doc.unite; const enCoursGarde = premier ? await lireBrouillon() : null;
+    if (premier) { // fichier envoyé vers GeosCut depuis une autre application du téléphone
+      const x = await magasin('readonly', s2 => s2.get('recu'));
+      if (x) {
+        await magasin('readwrite', s2 => s2.delete('recu')); history.replaceState(null, '', './'); const fic = new File([x.octets], x.nom || 'Dessin reçu', { type: x.type || '' });
+        const c = !enCoursGarde || await fenetre('Fichier reçu : ' + fic.name, 'Un dessin en cours n’est pas enregistré : « ' + enCoursGarde.nom + ' ». Si vous ouvrez le fichier reçu, il le remplacera.', [['Reprendre le dessin en cours', false], ['Ouvrir le fichier reçu', true, true]]);
+        try { if (c === false) return await reprendreBrouillon(enCoursGarde); if (c && await ouvrirFichier(fic)) return; } catch (y) { dire(y.message, true); }
+      }
+    }
     let apresMaj = false; try { apresMaj = premier && !!sessionStorage.getItem('geoscut-maj'); sessionStorage.removeItem('geoscut-maj'); } catch (x) { /* stockage refusé */ }
     if (apresMaj && enCoursGarde) try { await reprendreBrouillon(enCoursGarde); return dire('GeosCut est à jour. Votre dessin est repris.'); } catch (x) { /* la fenêtre ci-dessous le propose encore */ }
     const r = await fenetre(premier ? 'Bienvenue dans GeosCut' : 'Nouveau dessin', clore => {
@@ -5587,10 +5824,11 @@ void main() {
       const cartesFeuilles = ['A4', 'A3', 'A0'], mien = deBase ? deBase.format : 'A4'; if (!cartesFeuilles.includes(mien)) cartesFeuilles.unshift(mien);
       return [...reprise, zone, note, el('h3', { textContent: '3. Sur quoi dessiner ?' }),
         el('div', { className: 'cartes' }, ...cartesFeuilles.map(k => carte(k, 'feuille vierge' + (deBase && k === mien ? ', ' + deBase.orientation : ''), k, k === mien && !enCoursGarde))),
-        el('div', { className: 'cartes', style: 'margin-top:8px' }, carte('Ouvrir un PDF', 'pour dessiner dessus, ou reprendre un dessin', 'ouvrir')), ...version];
+        el('div', { className: 'cartes', style: 'margin-top:8px' }, ...(tactile ? [carte('Photographier un plan', 'et le mettre à l’échelle', 'photo')] : []), carte('Ouvrir', 'un PDF, un dessin reçu ou la photo d’un plan', 'ouvrir')), ...version];
     }, premier ? [] : [['Annuler', null]], true);
     if (r === null && !premier) return;
     if (r === 'reprendre') { try { await reprendreBrouillon(enCoursGarde); } catch (x) { dire('Ce dessin en cours n’a pas pu être repris.', true); } return; }
+    if (r === 'photo') { reglageOuverture = [e, u]; $('appareil').click(); return; }
     if (r === 'ouvrir') { reglageOuverture = [e, u]; $('fichier').click(); return; }
     const d = docNeuf(); d.echelle = e; d.unite = u;
     if (M.FORMATS[r] && !(deBase && r === deBase.format)) { d.format = r; d.orientation = r === 'A4' ? 'portrait' : 'paysage'; d.pages = [feuilleVierge(d.format, d.orientation)]; }
@@ -5898,9 +6136,24 @@ void main() {
     if ($('echelle').value === 'autre') { const c = el('input', { value: M.ecrireNombre(doc.echelle) }); n = await fenetre('Autre échelle', rangee('1 sur', c), [['Annuler', false], ['Appliquer', true, true]]) ? M.lireNombre(c.value) : doc.echelle; }
     if (!(n > 0)) { majBarre(); return dire('Échelle : indiquez un nombre supérieur à 0.', true); }
     if (n === doc.echelle) return majBarre();
+    if (doc.photo && octets) return changerEchellePlan(n);
     finCorrection(); memoriser(); bloc = null; M.changerEchelle(doc, n, 'cotes'); suivreLien(); tout();
     const h = horsPage(doc.objets); dire(textEchelle(n, doc.unite) + (h ? ' Attention, le dessin dépasse de la feuille.' : doc.objets.length ? ' Les mesures réelles n’ont pas changé.' : ''), h);
   };
+  /* Plan photographié : dimensions réelles l x h en mm. Il est centré sur la plus petite feuille A4 à A0 qui le contient (à 3 % près), sinon la feuille prend sa taille */
+  function placerPlan(l, h, e) {
+    const w = l / e, t = h / e, tient = P => w <= P.w * 1.03 && t <= P.h * 1.03, P = Object.keys(M.FORMATS).map(k => feuilleVierge(k, w > t ? 'paysage' : 'portrait')).find(tient) || { w, h: t };
+    if (Math.max(P.w, P.h) > 5000) throw new Error('À 1:' + M.ecrireNombre(e) + ', ce plan ferait plus de 5 m sur le papier. Choisissez une échelle plus petite, par exemple 1:100.');
+    return { page: P, image: { x: (P.w - w) / 2, y: (P.h - t) / 2, w, h: t } };
+  }
+  const echelleA4 = (l, h) => { for (let k = 1; ; k *= 10) for (const e of [1, 2, 2.5, 5]) { const n = e * k, a = Math.max(l, h) / n, b = Math.min(l, h) / n; if (n !== 2.5 && a <= 297 * 1.03 && b <= 210 * 1.03) return n; } };
+  const changerEchellePlan = garder(async n => { // le plan et le dessin changent de taille ensemble
+    const R0 = doc.photo, e0 = doc.echelle; let L, o, v;
+    try { L = placerPlan(R0.w * e0, R0.h * e0, n); o = await Pdf.poserPlan(L.page, L.image, octets, R0); v = (await Pdf.ouvrir(o)).vue; } catch (x) { majBarre(); throw x; }
+    finCorrection(); memoriser(); bloc = null; const k = e0 / n, va = p => ({ x: L.image.x + (p.x - R0.x) * k, y: L.image.y + (p.y - R0.y) * k });
+    doc.objets.forEach(q => { q.pos = va(q.pos); }); depart = va(depart); doc.echelle = n; doc.pages = [L.page]; doc.photo = L.image; octets = o; vue = v; fonds.push({ octets, vue }); iFond = fonds.length - 1;
+    suivreLien(); tout(); ajuster(); peindreFond(); dire(textEchelle(n, doc.unite) + ' Le plan et le dessin ont changé de taille ensemble.');
+  });
   $('unite').onchange = () => { memoriser(); doc.unite = $('unite').value; tout(); };
   function changerFeuille(fm, or) {
     memoriser(); bloc = null; const [a, b] = M.FORMATS[fm], avant = doc.pages[0].h; doc.format = fm; doc.orientation = or; doc.pages = [or === 'portrait' ? { w: a, h: b } : { w: b, h: a }];
@@ -5918,7 +6171,7 @@ void main() {
     await fenetre('Feuille et réglages', clore => {
       const z = el('div', {}); remplir = info => {
         const L = [el('h3', { textContent: 'Feuille' })];
-        if (octets) L.push(el('p', { className: 'info', textContent: 'La feuille est celle du PDF ouvert : ' + dimsFeuille() + '.' }));
+        if (octets) L.push(el('p', { className: 'info', textContent: (doc.photo ? 'La feuille est celle du plan en photo : ' : 'La feuille est celle du PDF ouvert : ') + dimsFeuille() + '.' }));
         else L.push(rangee('Format', choix(...Object.keys(M.FORMATS).map(k => bouton('fm' + k, k, 'Format ' + k, doc.format === k, () => { changerFeuille(k, doc.orientation); remplir(); })))),
           rangee('Sens', choix(...[['portrait', 'Portrait'], ['paysage', 'Paysage']].map(([k, t]) => bouton('or' + k, t, t, doc.orientation === k, () => { changerFeuille(doc.format, k); remplir(); })))));
         const coche = caseA('Quadrillage à l’écran (non imprimé)', grille, v => { grille = v; rendre(); expliquer(); }), sens = el('p', { className: 'info', id: 'note-carreau' });
@@ -6131,7 +6384,7 @@ void main() {
   const magasin = async (mode, fn) => { const b = await base; if (!b) return null; return new Promise(ok => { try { const t = b.transaction('encours', mode), r = fn(t.objectStore('encours')); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => ok(null); } catch (e) { ok(null); } }); };
   let minuterie = 0, garde = '';
   function garderBrouillon() { // rien n'est écrit tant que rien n'a changé
-    clearTimeout(minuterie); if (!sale || !doc.objets.length) return; const j = etatJson(); if (j === garde) return; garde = j;
+    clearTimeout(minuterie); if (!sale || !rempli()) return; const j = etatJson(); if (j === garde) return; garde = j;
     return magasin('readwrite', s2 => s2.put({ json: j, octets, nom: nomFichier, page, quand: Date.now() }, 'dessin'));
   }
   const oublierBrouillon = () => { clearTimeout(minuterie); garde = ''; return magasin('readwrite', s2 => s2.delete('dessin')); };
@@ -6166,19 +6419,24 @@ void main() {
     const a = el('a', { href: URL.createObjectURL(blob), download: nom + ext }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     dire('Enregistré dans le dossier Téléchargements : ' + nom + ext); return nom;
   }
-  const garder = fn => async (...a) => { try { await fn(...a); } catch (e) { console.warn(e); dire(e.message || String(e), true); } };
-  const enregistrerPdf = garder(async () => {
+  const contenu = envoi => JSON.stringify({ logiciel: 'Geoscut', envoi, doc, pdf: octets ? b64(octets) : null });
+  const enregistrerPdf = garder(async envoi => {
     finCorrection(); tout(); Object.assign(doc.general, copie(f.style), { hauteur: f.hauteur, cote: f.cote }); let r;
-    const nom = await enregistrer(async () => { r = await Pdf.produire(doc, octets, JSON.stringify({ logiciel: 'Geoscut', doc, pdf: octets ? b64(octets) : null })); return r.octets; }, nomFichier, 'application/pdf', '.pdf', 'Document PDF');
+    const nom = await enregistrer(async () => { r = await Pdf.produire(doc, octets, contenu(envoi === true || undefined)); return r.octets; }, nomFichier, 'application/pdf', '.pdf', 'Document PDF');
     if (!nom) return; nomFichier = nom; sale = false; oublierBrouillon();
     if (r.manquants.length) dire('Enregistré, mais ces caractères n’existent pas dans la police du PDF et deviennent « ? » : ' + r.manquants.join(' '), true);
   });
-  const fichierPdf = async () => { const r = await Pdf.produire(doc, octets, JSON.stringify({ logiciel: 'Geoscut', doc, pdf: octets ? b64(octets) : null })); return new File([r.octets], nomFichier + '.pdf', { type: 'application/pdf' }); };
+  const fichierPdf = async () => { const r = await Pdf.produire(doc, octets, contenu(true)); return new File([r.octets], nomFichier + '.pdf', { type: 'application/pdf' }); };
   const partager = garder(async () => {
-    finCorrection(); tout(); if (!doc.objets.length) return dire('Tracez d’abord une forme.', true);
-    if (await partagerFichier(await fichierPdf())) dire('PDF partagé.');
+    finCorrection(); tout(); if (!rempli()) return dire('Tracez d’abord une forme.', true);
+    let direct = false; try { direct = partageable(new File(['x'], 'x.pdf', { type: 'application/pdf' })); } catch (e) { /* partage absent */ }
+    if (!(tactile && direct)) {
+      const c = await fenetre('Envoyer le dessin', [el('p', { style: 'margin:0 0 10px', textContent: 'GeosCut prépare un fichier PDF qui contient tout votre dessin, encore modifiable.' }), el('ol', { style: 'margin:0;padding-left:20px' }, ...(direct ? ['« Envoyer » ouvre la liste de Windows : courrier, appareil proche…', '« Enregistrer le fichier » le range où vous voulez : dossier partagé, Bureau… Avec Tailscale sur ce PC : clic droit sur le fichier, puis « Send with Tailscale ».'] : ['Enregistrez le fichier.', 'Joignez-le à un message, ou mettez-le dans un dossier partagé. Avec Tailscale sur ce PC : clic droit sur le fichier, puis « Send with Tailscale ».']).concat('Sur l’autre appareil, dans GeosCut : « Ouvrir », puis ce fichier.').map(t => el('li', { textContent: t })))],
+        [['Annuler', null], ['Enregistrer le fichier', 'fichier', !direct], ...(direct ? [['Envoyer', 'envoyer', true]] : [])]);
+      if (!c) return; if (c === 'fichier') return enregistrerPdf(true);
+    }
+    Object.assign(doc.general, copie(f.style), { hauteur: f.hauteur, cote: f.cote }); if (await partagerFichier(await fichierPdf())) dire('Dessin envoyé. Sur l’autre appareil : « Ouvrir », puis ce fichier.');
   });
-  try { $('b-partager').hidden = !(tactile && partageable(new File(['x'], 'x.pdf', { type: 'application/pdf' }))); } catch (e) { /* partage absent : le bouton reste caché */ }
   $('b-partager').onclick = partager;
   function validerProjet(d) {
     const n = v => typeof v === 'number' && isFinite(v), coul = c => /^#[0-9a-f]{6}$/i.test(c);
@@ -6190,26 +6448,38 @@ void main() {
     if (!validerProjet(j.doc)) throw new Error('Ce dessin est abîmé ou ne vient pas de GeosCut.');
     const o = j.pdf ? deB64(j.pdf) : null; installer(j.doc, o, o ? (await Pdf.ouvrir(o)).vue : null, nom);
   }
-  async function ouvrirFichier(file) {
+  const ouvrirPhoto = async (file, nom, [echelle, unite]) => {
+    const r = await Photo.importer(file, unite, echelle); if (!r) return false;
+    const d = docNeuf(); d.unite = r.unite; d.echelle = r.echelle || echelleA4(r.l, r.h); const L = placerPlan(r.l, r.h, d.echelle), o = await Pdf.poserPlan(L.page, L.image, r.jpeg); d.pages = [L.page]; d.photo = L.image;
+    installer(d, o, (await Pdf.ouvrir(o)).vue, nom); sale = true; garderBrouillon(); dire('Plan prêt à 1:' + M.ecrireNombre(d.echelle) + '. Pour contrôler, tracez un trait sur une autre cote du plan : sa mesure doit être la même.'); return true;
+  };
+  async function ouvrirFichier(file) { // vrai si quelque chose a été ouvert
+    if (/^image\//.test(file.type) || /\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(file.name)) { const g = reglageOuverture || [doc.echelle, doc.unite]; reglageOuverture = null; return ouvrirPhoto(file, 'Plan ' + new Date().toLocaleDateString('fr-FR').replace(/\//g, '-'), g); }
     let u = new Uint8Array(await file.arrayBuffer()); const nom = file.name.replace(/\.[^.]+$/, ''), reglage = reglageOuverture || [doc.echelle, doc.unite]; reglageOuverture = null;
     if (String.fromCharCode(...u.subarray(0, 1024)).includes('%PDF')) {
       let r = await Pdf.ouvrir(u); const joint = await Pdf.lireJoint(r.vue);
       if (joint) {
+        const j = JSON.parse(joint); // dessin envoyé par GeosCut et pas annoté depuis ailleurs : rien à demander
+        if (j.envoi && await Pdf.annotations(r.vue) === (j.pdf ? await Pdf.annotations((await Pdf.ouvrir(deB64(j.pdf))).vue) : 0)) { await ouvrirProjet(joint, nom.replace(/( ?\(\d+\))+$/, '')); dire('Dessin reçu : vous pouvez continuer à y travailler.'); return true; }
         const c = await fenetre('Dessin GeosCut trouvé', 'Ce PDF a été fait avec GeosCut. « Reprendre le dessin » permet de modifier chaque forme, mais sans les annotations ajoutées depuis dans un autre logiciel. « Dessiner par-dessus » garde le PDF tel quel.', [['Dessiner par-dessus', 'pdf'], ['Reprendre le dessin', 'dessin', true]]);
-        if (!c) return; if (c === 'dessin') { await ouvrirProjet(joint, nom); return dire('Dessin repris : ' + file.name); }
+        if (!c) return false; if (c === 'dessin') { await ouvrirProjet(joint, nom); dire('Dessin repris : ' + file.name); return true; }
         u = await Pdf.sansJoint(u); r = await Pdf.ouvrir(u);
       }
       const d = docNeuf(); [d.echelle, d.unite] = reglage; d.pages = r.pages; installer(d, u, r.vue, nom + ' - dessin'); dire('PDF ouvert. Vérifiez que l’échelle choisie en haut est bien celle du plan.');
     } else if (/^\s*\{\s*"logiciel":\s*"Geoscut",\s*"reglages"/.test(new TextDecoder().decode(u.subarray(0, 200)))) { dire(await recevoirReglages(new TextDecoder().decode(u)) ? 'Réglages reçus et repris sur cette feuille.' : 'Réglages reçus. Ils serviront au prochain nouveau dessin.');
     } else { await ouvrirProjet(new TextDecoder().decode(u), nom); dire('Dessin ouvert : ' + file.name); }
+    return true;
   }
   function installer(d, o, v, nom) {
-    finCorrection(); finBrisee(); doc = d; octets = o; vue = v; nomFichier = nom; page = 0; passe = []; futur = []; sale = false; selection = fige = false; bloc = null; fantome = true;
+    finCorrection(); finBrisee(); doc = d; octets = o; vue = v; fonds = [{ octets, vue }]; iFond = 0; nomFichier = nom; page = 0; passe = []; futur = []; sale = false; selection = fige = false; bloc = null; fantome = true;
     const g = d.general; Object.assign(f.style, { couleur: g.couleur, epaisseur: g.epaisseur, structure: g.structure, fond: g.fond || null }); f.hauteur = g.hauteur; f.cote = g.cote !== false;
     centrerDepart(); const der = d.objets.filter(q => q.page === 0).pop(); if (der) { fantome = false; lien = { id: der.id, nom: M.SORTIE_DEFAUT[der.type] }; suivreLien(); }
     tout(); ajuster(); peindreFond(); guider();
   }
   $('fichier').onchange = garder(async e => { const x = e.target.files[0]; e.target.value = ''; if (x) await ouvrirFichier(x); });
+
+  $('b-photo').hidden = !tactile; $('b-photo').onclick = async () => { if (await abandonOk()) $('appareil').click(); };
+  $('appareil').onchange = garder(async e => { const x = e.target.files[0]; e.target.value = ''; if (x) await ouvrirFichier(x); });
 
   /* Impression : pages HTML en mm réels, tracé vectoriel, fond PDF en image à 200 points par pouce */
   const imprimer = garder(async () => {
@@ -6228,7 +6498,7 @@ void main() {
   /* ---------- Commandes ---------- */
   $('b-nouveau').onclick = async () => { if (await abandonOk()) accueil(false); };
   $('b-ouvrir').onclick = async () => { if (await abandonOk()) $('fichier').click(); };
-  $('b-pdf').onclick = enregistrerPdf; $('b-imprimer').onclick = imprimer;
+  $('b-pdf').onclick = () => enregistrerPdf(); $('b-imprimer').onclick = imprimer;
   $('b-annuler').onclick = () => { restaurer(passe, futur); guider(); }; $('b-retablir').onclick = () => { restaurer(futur, passe); guider(); };
   $('b-moins').onclick = () => zoomer(zoom / 1.25); $('b-plus').onclick = () => zoomer(zoom * 1.25); $('b-ajuster').onclick = () => ajuster(true); $('b-largeur').onclick = () => ajuster();
   $('b-prec').onclick = () => allerPage(page - 1); $('b-suiv').onclick = () => allerPage(page + 1);
@@ -6280,13 +6550,13 @@ void main() {
   const sw = navigator.serviceWorker;
   async function mettreAJour() { // le dessin en cours est rangé, puis repris tout seul après le rechargement
     enMiseAJour = true; finCorrection();
-    if (doc.objets.length) { await magasin('readwrite', s2 => s2.put({ json: etatJson(), octets, nom: nomFichier, page, quand: Date.now() }, 'dessin')); try { sessionStorage.setItem('geoscut-maj', '1'); } catch (e) { /* la fenêtre de bienvenue proposera de reprendre */ } }
+    if (rempli()) { await magasin('readwrite', s2 => s2.put({ json: etatJson(), octets, nom: nomFichier, page, quand: Date.now() }, 'dessin')); try { sessionStorage.setItem('geoscut-maj', '1'); } catch (e) { /* la fenêtre de bienvenue proposera de reprendre */ } }
     location.reload();
   }
   $('maj').onclick = mettreAJour;
   if (sw) {
     let suivi = !!sw.controller; // la toute première installation n'est pas une mise à jour
-    sw.addEventListener('controllerchange', () => { if (!suivi) { suivi = true; return; } if ($('dq').open && !$('dm').open && !$('di').open && !doc.objets.length) mettreAJour(); else $('maj').hidden = false; });
+    sw.addEventListener('controllerchange', () => { if (!suivi) { suivi = true; return; } if ($('dq').open && !$('dm').open && !$('di').open && !$('dp').open && !rempli()) mettreAJour(); else $('maj').hidden = false; });
     let vu = Date.now(); const verifier = () => { if (document.hidden || Date.now() - vu < 20000) return; vu = Date.now(); sw.getRegistration().then(r => r && r.update()).catch(() => {}); };
     document.addEventListener('visibilitychange', verifier); addEventListener('online', verifier); addEventListener('pageshow', verifier);
   }
@@ -6310,7 +6580,7 @@ void main() {
     else if (e.ctrlKey && k === 'z') { e.preventDefault(); restaurer(passe, futur); } else if (e.ctrlKey && k === 'y') { e.preventDefault(); restaurer(futur, passe); }
     else if (k === 'delete') supprimer(); else if (k === 'enter' && clics && f.p.brisee.segments.length) { e.preventDefault(); tracer(); }
   });
-  window.addEventListener('beforeunload', e => { if (sale && doc.objets.length && !enMiseAJour) e.preventDefault(); });
+  window.addEventListener('beforeunload', e => { if (sale && rempli() && !enMiseAJour) e.preventDefault(); });
   document.addEventListener('dragover', e => e.preventDefault());
   document.addEventListener('drop', garder(async e => { e.preventDefault(); const x = e.dataTransfer.files[0]; if ($('dq').open) $('dq').close(); if (x && await abandonOk()) await ouvrirFichier(x); }));
 

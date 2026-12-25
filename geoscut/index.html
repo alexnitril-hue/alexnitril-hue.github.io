@@ -1673,7 +1673,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
         };
         const creer = () => {
           const e = parUnite(), entiere = force && force.feuille; let { x0, y0, x1, y1 } = C.cadre; if (entiere) { x0 = 0; x1 = R.w * e.x; y0 = -R.h * e.y; y1 = 0; } else { const m = Math.max(x1 - x0, y1 - y0) * 0.03; x0 -= m; y0 -= m; x1 += m; y1 += m; }
-          C.objets.forEach(o => { o.pos = { x: o.pos.x - x0, y: o.pos.y - y0 }; }); rendre({ objets: C.objets, hautCote: C.hautCote, l: x1 - x0, h: y1 - y0, unite: choix.unite, echelle: entiere ? force.echelle : null, comparer: { canvas: plat, x: -x0, y: -y0, l: R.w * e.x, h: R.h * e.y } });
+          C.objets.forEach(o => { o.pos = { x: o.pos.x - x0, y: o.pos.y - y0 }; }); rendre({ objets: C.objets, hautCote: C.hautCote, l: x1 - x0, h: y1 - y0, unite: choix.unite, echelle: entiere ? force.echelle : null, comparer: { canvas: plat, x: -x0, y: -y0 - R.h * e.y, l: R.w * e.x, h: R.h * e.y } });
         };
         maj(); boutons([['Annuler', () => rendre(null)], ['Corriger les coins', () => etapeCoins(false)], ['Donner l’échelle', etapeEchelle], ['Créer le dessin', creer, true]]);
       }

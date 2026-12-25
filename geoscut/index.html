@@ -187,7 +187,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-photo" hidden>Photographier un plan</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" title="Envoyer le dessin sur un téléphone ou un autre PC">Envoyer</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">18</span></small></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">19</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
@@ -218,7 +218,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 18)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 19)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -312,9 +312,11 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 
 <section id="m-photo"><h3>13. Photographier un plan</h3>
 <p>GeosCut transforme la photo en <b>vrai dessin</b> : des traits, des cercles, des textes et des cotes que vous corrigez comme les autres. La photo n'est pas gardée dans le dessin.</p>
-<ol><li>Posez la feuille bien à plat. Sur le téléphone : <b>Menu</b>, puis <b>Photographier un plan</b>. Une photo déjà prise, ou reçue sur le PC : bouton <b>Ouvrir</b>.</li><li>Attendez la lecture : quelques secondes, parfois une minute sur un téléphone. Rien n'est envoyé sur Internet.</li><li><b>L'échelle se trouve toute seule</b> : GeosCut lit les cotes écrites sur le plan, les compare entre elles, puis corrige les plis de la feuille.</li><li>Regardez le résultat. <b>Voir la photo</b> la montre dessous, pour comparer. <b>Détails</b> garde plus ou moins de petits traits.</li><li>Touchez <b>Créer le dessin</b>.</li></ol>
+<ol><li>Posez la feuille bien à plat. Sur le téléphone : <b>Menu</b>, puis <b>Photographier un plan</b>. Une photo déjà prise, ou reçue sur le PC : bouton <b>Ouvrir</b>.</li><li>Attendez la lecture : quelques secondes pour un petit plan, une demi-minute ou plus pour un plan chargé, surtout sur un téléphone. Rien n'est envoyé sur Internet.</li><li><b>L'échelle se trouve toute seule</b> : GeosCut lit les cotes écrites sur le plan et l'échelle du cartouche (1/50, ou règle graduée 0, 1, 2 m), les compare, puis corrige les plis de la feuille.</li><li>Choisissez la <b>Feuille</b> de votre plan : A4, A3… L'échelle du papier s'affiche à côté, par exemple « à 1:75 ». Les mesures réelles ne changent pas.</li><li>Regardez le résultat. <b>Voir la photo</b> la montre dessous, pour comparer. <b>Détails</b> garde plus ou moins de petits traits.</li><li>Touchez <b>Créer le dessin</b>.</li></ol>
+<p><b>Ce que GeosCut reconnaît</b> : les murs gris, hachurés ou noirs (dessinés pleins), les traits, les portes, les ronds, les textes imprimés, et les cotes, écrites à la même place que sur le plan.</p>
+<p><b>Ce que GeosCut retire</b> : les signatures, les paraphes, les tampons, les trous de classeur et ce qui entoure la feuille. Pour garder une note écrite à la main, recopiez-la avec l'outil <b>Texte</b>.</p>
 <ul><li><b>Enlever ce qui est en trop</b> : bouton bleu <b>Gomme</b> dans la boîte, ou outil <b>Gomme</b> en haut à côté de Sélectionner. Touchez une forme ou passez sur plusieurs, puis <b>Terminer la gomme</b>. <b>Annuler</b> les fait revenir.</li><li><b>Comparer plus tard</b> : bouton <b>Voir la photo</b> en bas (<b>Photo</b> sur le téléphone). Elle n'est ni imprimée ni envoyée, et disparaît quand vous fermez GeosCut ou changez l'échelle.</li><li><b>Échelle pas trouvée</b> : mettez les deux ronds aux deux bouts d'une cote et écrivez sa valeur. Sans cote, choisissez <b>Avec le format</b>.</li><li><b>Plan pris de biais</b> : <b>Corriger les coins</b> remet la feuille à plat.</li></ul>
-<p><b>Pour une bonne lecture</b> : photo de près, en face, sans reflet ni ombre forte. Un reflet cache les traits et les chiffres. Les hachures, les petites lettres et l'écriture à la main sont mal lues. <b>Contrôlez les cotes importantes</b> avant de vous en servir.</p>
+<p><b>Pour une bonne lecture</b> : photo nette, de près, en face, sans reflet ni ombre forte. Un reflet cache les traits et les chiffres. Restent mal lus : les logos, les mots traversés par un trait et les très petits symboles. <b>Contrôlez les cotes importantes</b> avant de vous en servir.</p>
 </section>
 
 <section id="m-envoyer"><h3>14. Passer un dessin du PC au téléphone, et retour</h3>
@@ -411,20 +413,41 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
     const T = somme(r, w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (r[i] < 84) e[i] = 1; else if (r[i] < 182) { const q = r[i] / (boite(T, w, h, x, y, r1) / aireBoite(w, h, x, y, r1)); e[i] = r[i] < 172 && q < 0.8 ? 1 : q < 0.89 ? 2 : 0; } }
     const pile = []; for (let i = 0; i < n; i++) if (e[i] === 1) pile.push(i); // trait pâle : gardé s'il prolonge de l'encre franche
     while (pile.length) { const i = pile.pop(), x = i % w; if (x < 1 || x > w - 2) continue; for (const d of [-w - 1, -w, -w + 1, -1, 1, w - 1, w, w + 1]) if (e[i + d] === 2) { e[i + d] = 1; pile.push(i + d); } } for (let i = 0; i < n; i++) if (e[i] === 2) e[i] = 0;
+    const hors = horsFeuille(g, w, h); if (hors) for (let i = 0; i < n; i++) if (hors[i]) { e[i] = 0; r[i] = 200; }
     /* Couleur de l'encre : 0 noir, 1 rouge, 2 bleu, 3 vert. Moyenne des pixels d'encre voisins */
     const pap = [0, 0, 0]; for (let i = 0; i < n; i += 7) if (m[i]) for (let k = 0; k < 3; k++) pap[k] += rvba[i * 4 + k]; const gain = pap.map(v => Math.max(...pap) / (v || 1));
     const c = new Uint8Array(n), co = [0, 1, 2].map(k => { const t = new Uint8Array(n); for (let i = 0; i < n; i++) if (e[i]) t[i] = Math.min(255, rvba[i * 4 + k] * gain[k]); return somme(t, w, h); }), E = somme(e, w, h);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (!e[i]) continue; const k = boite(E, w, h, x, y, 2), q = co.map(t => boite(t, w, h, x, y, 2) / k), M = Math.max(...q), d = M - Math.min(...q); if (d > 24 && d > M * 0.27) c[i] = q[0] === M ? 1 : q[2] === M ? 2 : 3; }
-    return { e, r, c };
+    /* Aplats gris ou teintés : zones unies entre papier et encre */
+    const te = new Uint8Array(n); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (e[i] || r[i] < 70 || r[i] > 180) continue; const v = boite(T, w, h, x, y, 2) / aireBoite(w, h, x, y, 2); if (v > 85 && v < 177) te[i] = 1; }
+    const u = new Uint32Array(n); for (let i = 0; i < n; i++) u[i] = Math.min(255, rvba[i * 4] * gain[0]) | Math.min(255, rvba[i * 4 + 1] * gain[1]) << 8 | Math.min(255, rvba[i * 4 + 2] * gain[2]) << 16;
+    const pa = new Uint8Array(n); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) pa[y * w + x] = boite(S3, w, h, x, y, R) > 40 ? Math.min(255, boite(S2, w, h, x, y, R) / boite(S3, w, h, x, y, R) * Math.max(...gain)) : 255;
+    return { e, r, c, te, u, pa };
+  }
+
+  /* Ce qui entoure la feuille (table, autres papiers) : on part du milieu du papier et on s'arrête aux bords francs */
+  function horsFeuille(g, w, h) {
+    const p = Math.max(6, Math.round(Math.max(w, h) / 400)), a = Math.floor(w / p), b = Math.floor(h / p), v = new Uint8Array(a * b); // le plus clair de chaque pavé : les traits disparaissent
+    for (let j = 0; j < b; j++) for (let i = 0; i < a; i++) { const H = []; for (let y = j * p; y < j * p + p; y += 2) for (let x = i * p; x < i * p + p; x += 2) H.push(g[y * w + x]); H.sort((q, r) => q - r); v[j * a + i] = H[Math.floor(H.length * 0.8)]; }
+    const vu = new Int32Array(a * b), large = Math.ceil(Math.max(a, b) * 0.025); let mieux = 0, taille = 0, id = 0; const med = mediane([...v].filter((_, i) => { const x = i % a, y = (i / a) | 0; return x > a * 0.2 && x < a * 0.8 && y > b * 0.2 && y < b * 0.8; }));
+    for (let s = 0; s < v.length; s++) { if (vu[s] || v[s] < med * 0.8) continue; id++; const pile = [s]; vu[s] = id; let k = 0; while (pile.length) { const q = pile.pop(), x = q % a; k++; for (const o of [x ? q - 1 : -1, x < a - 1 ? q + 1 : -1, q - a, q + a]) { if (o < 0 || o >= v.length || vu[o]) continue; if (v[o] > 40 && Math.abs(v[o] - v[q]) < 7 + 0.05 * v[q]) { vu[o] = id; pile.push(o); continue; }
+      let z = o; const pas = o - q; for (let m = 0; m < large && z >= 0 && z < v.length && v[z] < med * 0.75 && (Math.abs(pas) > 1 || (z / a | 0) === (q / a | 0)); m++) z += pas; // mur noir épais : on le traverse si le même papier reprend derrière
+      if (z !== o && z >= 0 && z < v.length && (Math.abs(pas) > 1 || (z / a | 0) === (q / a | 0)) && !vu[z] && v[z - pas] < med * 0.6 && Math.min(v[o], v[z - pas], v[o + pas] || 255) < med * 0.35 && Math.abs(v[z] - v[q]) < 0.12 * v[q]) { for (let y = o; y !== z; y += pas) if (!vu[y]) { vu[y] = id; k++; } vu[z] = id; pile.push(z); } } } if (k > taille) { taille = k; mieux = id; } }
+    if (taille < a * b * 0.3) return null; const d = new Uint8Array(a * b), pile = []; const pousser = q => { if (vu[q] !== mieux && !d[q]) { d[q] = 1; pile.push(q); } }; for (let i = 0; i < a; i++) { pousser(i); pousser((b - 1) * a + i); } for (let j = 0; j < b; j++) { pousser(j * a); pousser(j * a + a - 1); }
+    while (pile.length) { const q = pile.pop(), x = q % a; if (x) pousser(q - 1); if (x < a - 1) pousser(q + 1); if (q >= a) pousser(q - a); if (q < a * (b - 1)) pousser(q + a); }
+    const M = Math.ceil(Math.max(a, b) * 0.0125), W = a + 2 * M, H = b + 2 * M, D = new Uint8Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) D[y * W + x] = y >= M && x >= M && y < H - M && x < W - M ? d[(y - M) * a + x - M] : 0; const O2 = new Uint8Array(a * b), O = dilater(eroder(D, W, H, M), W, H, M); let k = 0; for (let y = 0; y < b; y++) for (let x = 0; x < a; x++) { const i = y * a + x; O2[i] = d[i] && !O[(y + M) * W + x + M] ? 1 : 0; d[i] &= O[(y + M) * W + x + M]; }
+    { const { L, num } = taches(O2, new Uint8Array(a * b), a, b, true); for (const t of L) { let m = 0, q = 0; for (let i = 0; i < num.length; i++) if (num[i] === t.id) { m += v[i]; q += v[i] * v[i]; } m /= t.n; const e = Math.sqrt(Math.max(0, q / t.n - m * m)); if (globalThis.DBG && t.n > 30) console.log('bord', t.x0, t.y0, t.w, t.h, t.n, (m / med).toFixed(2), (e / med).toFixed(2)); if (m < med * 0.55 || e > med * 0.14) for (let i = 0; i < num.length; i++) if (num[i] === t.id) d[i] = 1; } } for (const x of d) k += x; // un mur gris coupé par le bord de la photo, plus étroit, fait partie du plan
+    if (k < a * b * 0.004) return null; const m = dilater(d, a, b, 1), s = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) s[y * w + x] = m[Math.min(b - 1, (y / p) | 0) * a + Math.min(a - 1, (x / p) | 0)]; return s;
   }
 
   /* ---------- Taches d'encre ---------- */
-  function taches(e, c, w, h) { // une tache = une seule couleur
-    const n = w * h, num = new Int32Array(n), L = [], pile = new Int32Array(n);
+  function taches(e, c, w, h, droit) { // une tache = une seule couleur ; droit : voisins de côté seulement
+    const n = w * h, num = new Int32Array(n), L = [], pile = new Int32Array(n), V = droit ? [-w, -1, 1, w] : [-w - 1, -w, -w + 1, -1, 1, w - 1, w, w + 1];
     for (let i = 0; i < n; i++) if (e[i] && !num[i]) {
       const id = L.length + 1, t = { id, c: c[i], x0: w, y0: h, x1: 0, y1: 0, n: 0 }; let p = 0; pile[p++] = i; num[i] = id;
       while (p) { const q = pile[--p], x = q % w, y = (q / w) | 0; t.n++; if (x < t.x0) t.x0 = x; if (x > t.x1) t.x1 = x; if (y < t.y0) t.y0 = y; if (y > t.y1) t.y1 = y;
-        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const a = x + dx, b = y + dy, z = b * w + a; if (a >= 0 && b >= 0 && a < w && b < h && e[z] && !num[z] && c[z] === t.c) { num[z] = id; pile[p++] = z; } } }
+        if (x && y && x < w - 1 && y < h - 1) { for (let k = 0; k < V.length; k++) { const z = q + V[k]; if (e[z] && !num[z] && c[z] === t.c) { num[z] = id; pile[p++] = z; } } continue; }
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (droit && dx && dy) continue; const a = x + dx, b = y + dy, z = b * w + a; if (a >= 0 && b >= 0 && a < w && b < h && e[z] && !num[z] && c[z] === t.c) { num[z] = id; pile[p++] = z; } } }
       t.w = t.x1 - t.x0 + 1; t.h = t.y1 - t.y0 + 1; L.push(t);
     }
     return { num, L };
@@ -437,7 +460,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
       lettre.forEach((p, i) => { for (let j = i + 1; j < lettre.length; j++) { const q = lettre[j], hm = Math.max(p[H], q[H]); if (q[a + 0] - p[a + 1] > hm * 3) break; const ecart = q[a + 0] - p[a + 1]; if (ecart < hm * 0.95 && ecart > -hm * 0.5 && p.c === q.c && Math.abs(p[b + 1] - q[b + 1]) < hm * 0.42 && hm / Math.min(p[H], q[H]) < 1.75) pere.set(rac(q), rac(p)); } });
       const G = new Map(); lettre.forEach(t => { const r = rac(t); if (!G.has(r)) G.set(r, []); G.get(r).push(t); }); return [...G.values()].filter(g => g.length >= 2 && !g.every(t => Math.max(t.w, t.h) > 4 * Math.min(t.w, t.h))).map(g => ({ debout, g }));
     };
-    const tous = [...lier(false), ...lier(true)].sort((p, q) => q.g.length - p.g.length), pris = new Set();
+    const poids = ({ debout, g }) => { const a = debout ? 'y' : 'x', H = debout ? 'w' : 'h', o = [...g].sort((p, q) => p[a + 0] - q[a + 0]), e = o.slice(1).map((t, i) => (t[a + 0] - o[i][a + 1]) / t[H]); return g.length * (mediane(e) > 0.6 ? 0.15 : 1); }, tous = [...lier(false), ...lier(true)].map(o => Object.assign(o, { q: poids(o) })).sort((p, q) => q.q - p.q), pris = new Set();
     for (const { debout, g } of tous) {
       const l = g.filter(t => !pris.has(t.id)); if (l.length < 2 || l.length < g.length * 0.6) continue;
       const z = { x0: Math.min(...l.map(t => t.x0)), y0: Math.min(...l.map(t => t.y0)), x1: Math.max(...l.map(t => t.x1)), y1: Math.max(...l.map(t => t.y1)) }, ht = mediane(l.map(t => debout ? t.w : t.h)), m = ht * 0.45, mx = debout ? m * 0.6 : m, my = debout ? m : m * 0.6;
@@ -445,6 +468,9 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
       dedans.forEach(t => pris.add(t.id)); const o = { debout, ids: dedans.map(t => t.id), nb: l.length, haut: Math.max(...l.map(t => debout ? t.w : t.h)) };
       for (const k of ['x0', 'y0']) o[k] = Math.min(...dedans.map(t => t[k])); for (const k of ['x1', 'y1']) o[k] = Math.max(...dedans.map(t => t[k])); o.pied = mediane(l.map(t => debout ? t.x1 : t.y1)); res.push(o);
     }
+    /* petits nombres dont les chiffres se touchent : une seule tache, trop longue pour une lettre */
+    const hs = res.filter(o => o.haut < C * 0.012).map(o => o.haut), hm = hs.length ? mediane(hs) : C * 0.005; let nb = 0;
+    for (const t of L) { if (pris.has(t.id) || nb > 90) continue; const debout = t.h > t.w, a = Math.min(t.w, t.h), b = Math.max(t.w, t.h); if (a < 8 || a > C * 0.011 || a > hm * 2 || b < a * 1.25 || b > a * 4.2) continue; const d = t.n / (a * b); if (d < 0.3 || d > 0.85) continue; nb++; res.push({ debout, ids: [t.id], nb: 1, seul: true, haut: a, x0: t.x0, y0: t.y0, x1: t.x1, y1: t.y1, pied: debout ? t.x1 : t.y1 }); }
     return res;
   }
 
@@ -520,13 +546,13 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
   function segment(P, larg) { const m = moments(P), d = droite(m); let a = 1e9, b = -1e9; for (const p of [P[0], P[P.length - 1]]) { const t = sur(d, p); a = Math.min(a, t); b = Math.max(b, t); } return borner({ m, d, t0: a, t1: b, e: larg, pl: larg * P.length, pn: P.length }); }
   function fondre(s, o) { const pts = [s.a, s.b, o.a, o.b]; s.m = ajout(s.m, o.m); s.d = droite(s.m); const t = pts.map(p => sur(s.d, p)); s.t0 = Math.min(...t); s.t1 = Math.max(...t); s.pl += o.pl; s.pn += o.pn; s.e = s.pl / s.pn; return borner(s); }
   function prolonger(S, vide) { // morceaux alignés -> un seul trait
-    S.sort((a, b) => b.l - a.l);
+    S.sort((a, b) => b.l - a.l); for (const s of S) s.v = 0; // v : dernier tour où le trait a changé ; deux traits inchangés ne sont pas comparés deux fois
     for (let encore = true, tour = 0; encore && tour < 6; tour++) {
       encore = false;
       for (let i = 0; i < S.length; i++) { const s = S[i]; if (!s || s.l < 6) continue;
-        for (let j = i + 1; j < S.length; j++) { const o = S[j]; if (!o) continue; const ta = sur(s.d, o.a), tb = sur(s.d, o.b), g = Math.max(Math.min(ta, tb) - s.t1, s.t0 - Math.max(ta, tb)); if (g > vide(s, o)) continue;
+        for (let j = i + 1; j < S.length; j++) { const o = S[j]; if (!o || (s.v < tour && o.v < tour) || Math.abs(hors(s.d, o.a)) > Math.max(4, s.e * 0.45)) continue; const ta = sur(s.d, o.a), tb = sur(s.d, o.b), g = Math.max(Math.min(ta, tb) - s.t1, s.t0 - Math.max(ta, tb)); if (g > vide(s, o)) continue;
           const loin = Math.max(0, g) + o.l, tol = Math.max(1.5, Math.min(s.e, o.e) * 0.45, Math.min(4, (s.l + loin) * 0.0028)); if (Math.abs(hors(s.d, o.a)) > tol || Math.abs(hors(s.d, o.b)) > tol || (o.l > 12 && s.l > 12 && Math.max(s.e / o.e, o.e / s.e) > 1.9)) continue;
-          fondre(s, o); S[j] = null; encore = true; } }
+          fondre(s, o); s.v = tour + 1; S[j] = null; encore = true; } }
       S = S.filter(Boolean).sort((a, b) => b.l - a.l);
     }
     return S;
@@ -538,7 +564,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
       const trou = (a, b) => b.t - a.t - (a.q.l + b.q.l) / 2, max = Math.max(o.l * 1.3, 8 * o.e); let i = k, j = k; while (i > 0 && trou(al[i - 1], al[i]) < max) i--; while (j < al.length - 1 && trou(al[j], al[j + 1]) < max) j++;
       const G = al.slice(i, j + 1); if (G.length < 4) continue; const tr = G.slice(1).map((z, n) => trou(G[n], z)), moy = tr.reduce((a, b) => a + b, 0) / tr.length; if (moy < 1.5 * o.e || Math.sqrt(tr.reduce((a, b) => a + (b - moy) ** 2, 0) / tr.length) > moy * 0.45) continue;
       const pt = G.filter(z => z.q.l < 3 * z.q.e).length, D = G.filter(z => z.q.s), b = { s: Object.assign({}, D[0].q.s) }; for (const z of D.slice(1)) fondre(b.s, z.q.s); const T = G.map(z => sur(b.s.d, z.q)); b.s.t0 = Math.min(b.s.t0, ...T); b.s.t1 = Math.max(b.s.t1, ...T);
-      G.forEach(z => pris.add(z.q)); res.push(Object.assign(borner(b.s), { style: pt >= G.length * 0.8 ? 'pointille' : pt >= G.length * 0.3 ? 'mixte' : 'tirets', seul: false, e: mediane(G.map(z => z.q.e)) }));
+      const tons = [0, 0, 0, 0]; for (const z of D) tons[z.q.s.teinte || 0] += z.q.l; G.forEach(z => pris.add(z.q)); res.push(Object.assign(borner(b.s), { teinte: tons.indexOf(Math.max(...tons)), style: pt >= G.length * 0.8 ? 'pointille' : pt >= G.length * 0.3 ? 'mixte' : 'tirets', seul: false, e: mediane(G.map(z => z.q.e)) }));
     }
     const ote = new Set([...pris].filter(q => q.s).map(q => q.s)); return S.filter(s => !ote.has(s)).concat(res);
   }
@@ -561,7 +587,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
   function raccorder(S, u) { // bouts proches d'un autre trait : amenés exactement dessus
     const croix = (s, o) => { const x1 = s.b.x - s.a.x, y1 = s.b.y - s.a.y, x2 = o.b.x - o.a.x, y2 = o.b.y - o.a.y, D = x1 * y2 - y1 * x2; if (Math.abs(D) < 0.17 * hyp(x1, y1) * hyp(x2, y2)) return null; const t = ((o.a.x - s.a.x) * y2 - (o.a.y - s.a.y) * x2) / D; return { x: s.a.x + x1 * t, y: s.a.y + y1 * t }; };
     const dist = (p, s) => { const x = s.b.x - s.a.x, y = s.b.y - s.a.y, t = Math.max(0, Math.min(1, ((p.x - s.a.x) * x + (p.y - s.a.y) * y) / (x * x + y * y || 1))); return hyp(p.x - s.a.x - x * t, p.y - s.a.y - y * t); }, N = [];
-    for (const s of S) for (const k of ['a', 'b']) { let m = null, d = 1e9; for (const o of S) if (o !== s) { const R = u + (s.e + o.e) * 0.75; if (dist(s[k], o) > R) continue; const c = croix(s, o); if (!c || dist(c, o) > R || hyp(c.x - s[k].x, c.y - s[k].y) > Math.min(R * 1.5, s.l * 0.6)) continue; const e = hyp(c.x - s[k].x, c.y - s[k].y); if (e < d) { d = e; m = c; } } if (m) N.push([s, k, m]); }
+    for (const s of S) for (const k of ['a', 'b']) { let m = null, d = 1e9; for (const o of S) if (o !== s) { const R = u + (s.e + o.e) * 0.75, p = s[k]; if (p.x < Math.min(o.a.x, o.b.x) - R || p.x > Math.max(o.a.x, o.b.x) + R || p.y < Math.min(o.a.y, o.b.y) - R || p.y > Math.max(o.a.y, o.b.y) + R || dist(p, o) > R) continue; const c = croix(s, o); if (!c || dist(c, o) > R || hyp(c.x - s[k].x, c.y - s[k].y) > Math.min(R * 1.5, s.l * 0.6)) continue; const e = hyp(c.x - s[k].x, c.y - s[k].y); if (e < d) { d = e; m = c; } } if (m) N.push([s, k, m]); }
     for (const [s, k, m] of N) { s[k] = m; s['r' + k] = true; }
     const E = []; for (const s of S) for (const k of ['a', 'b']) E.push({ s, k }); // coins à plusieurs traits : un seul point
     const vu = new Set(); for (const e of E) { if (vu.has(e)) continue; const g = E.filter(q => !vu.has(q) && hyp(q.s[q.k].x - e.s[e.k].x, q.s[q.k].y - e.s[e.k].y) < u * 0.5); g.forEach(q => vu.add(q)); if (g.length < 2) continue; const v = g.find(q => q.s.axe === 'v'), z = g.find(q => q.s.axe === 'h'), p = { x: v ? v.s[v.k].x : g.reduce((r, q) => r + q.s[q.k].x, 0) / g.length, y: z ? z.s[z.k].y : g.reduce((r, q) => r + q.s[q.k].y, 0) / g.length };
@@ -573,11 +599,11 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
   }
 
   /* ---------- Préparation : encre, taches, textes possibles ---------- */
-  function preparer(rvba, w, h) { const { e, r, c } = encre(rvba, w, h), { num, L } = taches(e, c, w, h); return { e, r, c, num, L, w, h, groupes: groupesTexte(L, w, h) }; }
+  function preparer(rvba, w, h) { const { e, r, c, te, u, pa } = encre(rvba, w, h), { num, L } = taches(e, c, w, h); return { e, r, c, te, u, pa, num, L, w, h, groupes: groupesTexte(L, w, h) }; }
   /* Quart de tour à droite, q fois, pour que les textes se lisent à l'endroit */
   function tournerPlan(K, q) {
     for (; q > 0; q--) {
-      const { w, h } = K, n = w * h, T = { w: h, h: w }; for (const k of ['e', 'r', 'c', 'num']) { const a = K[k], b = new a.constructor(n); for (let y = 0; y < h; y++) for (let x = 0, i = y * w; x < w; x++, i++) b[x * h + h - 1 - y] = a[i]; T[k] = b; K[k] = null; }
+      const { w, h } = K, n = w * h, T = { w: h, h: w }; for (const k of ['e', 'r', 'c', 'num', 'te', 'u', 'pa']) { const a = K[k], b = new a.constructor(n); for (let y = 0; y < h; y++) for (let x = 0, i = y * w; x < w; x++, i++) b[x * h + h - 1 - y] = a[i]; T[k] = b; K[k] = null; }
       const z = t => Object.assign({}, t, { x0: h - 1 - t.y1, x1: h - 1 - t.y0, y0: t.x0, y1: t.x1, w: t.h, h: t.w }); T.L = K.L.map(z); T.groupes = groupesTexte(T.L, T.w, T.h); K = T;
     }
     return K;
@@ -595,22 +621,150 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
       if (!L.some(t => t.c === coul && !ote[t.id])) continue; const m = new Uint8Array(e.length); for (let i = 0; i < m.length; i++) m[i] = e[i] && c[i] === coul ? 1 : 0;
       const d = distances(m, w, h), sq = squelette(m, w, h), Q = chaines(sq, w), nb = new Map(); for (const q of Q) { const t = num[q.idx[0]]; nb.set(t, (nb.get(t) || 0) + 1); }
       for (const q of Q) { if (q.pts.length < 2) continue; const ds = q.idx.map(i => d[i] / 5), larg = Math.max(1, 2 * mediane(ds) - 0.6); if ((q.d0 === 1) !== (q.d1 === 1) && q.pts.length < Math.max(4, Math.max(ds[0], ds[ds.length - 1]) * 1.5)) continue; // barbe du squelette
-        F.push({ pts: q.pts, ds, larg, c: coul, d0: q.d0, d1: q.d1, boucle: !!q.boucle, seul: nb.get(num[q.idx[0]]) === 1 }); }
+        q.pts.forEach((p, i) => { p.la = ds[i]; }); F.push({ pts: q.pts, ds, larg, c: coul, d0: q.d0, d1: q.d1, boucle: !!q.boucle, seul: nb.get(num[q.idx[0]]) === 1 }); }
     }
     return { F, points };
   }
 
+  /* ---------- Zones pleines : murs grisés, barres noires, bandes à petit motif ---------- */
+  function dilater(m, w, h, R) { // carré de côté 2R+1, en deux passes
+    R = Math.round(R); if (R < 1) return Uint8Array.from(m); const a = new Uint8Array(m.length), s = new Uint8Array(m.length), H = new Int32Array(w).fill(-1);
+    for (let y = 0; y < h; y++) { const l = y * w; let fin = -1; for (let x = 0; x < w; x++) { if (m[l + x]) fin = x + R; if (x <= fin) a[l + x] = 1; } fin = w; for (let x = w - 1; x >= 0; x--) { if (m[l + x]) fin = x - R; if (x >= fin) a[l + x] = 1; } }
+    for (let y = 0; y < h; y++) { const l = y * w; for (let x = 0; x < w; x++) { if (a[l + x]) H[x] = y + R; if (y <= H[x]) s[l + x] = 1; } } H.fill(h); for (let y = h - 1; y >= 0; y--) { const l = y * w; for (let x = 0; x < w; x++) { if (a[l + x]) H[x] = y - R; if (y >= H[x]) s[l + x] = 1; } } return s;
+  }
+  function eroder(m, w, h, R) { const v = new Uint8Array(m.length); for (let i = 0; i < v.length; i++) v[i] = m[i] ^ 1; const d = dilater(v, w, h, R); for (let i = 0; i < d.length; i++) d[i] ^= 1; return d; }
+  function contourTache(num, t, w, h) { // suit le bord extérieur, l'intérieur à main droite ; rend des points de l'image
+    let x = t.x0, y = t.y0; while (num[y * w + x] !== t.id) x++; const D = [[1, 0], [0, 1], [-1, 0], [0, -1]], dans = (a, b) => a >= 0 && b >= 0 && a < w && b < h && num[b * w + a] === t.id, P = []; let d = 0; const x0 = x, y0 = y, max = 4 * (w + h) + 8 * t.n;
+    const cote = (x, y, d, s) => { const [a, b] = D[d]; return s ? [x + (a - b - 1) / 2, y + (b + a - 1) / 2] : [x + (a + b - 1) / 2, y + (b - a - 1) / 2]; }; // case à droite, case à gauche
+    for (let k = 0; k < max; k++) { P.push({ x: x - 0.5, y: y - 0.5 }); x += D[d][0]; y += D[d][1]; if (x === x0 && y === y0) break; const [ax, ay] = cote(x, y, d, 1), [bx, by] = cote(x, y, d, 0); if (dans(bx, by)) d = (d + 3) % 4; else if (!dans(ax, ay)) d = (d + 1) % 4; }
+    return P;
+  }
+  function troues(m, w, h) { // une zone qui fait le tour d'une pièce est coupée, car une forme GeosCut n'a pas de trou
+    const f = new Uint8Array(m.length); for (let i = 0; i < f.length; i++) f[i] = m[i] ? 0 : 1; const { L } = taches(f, new Uint8Array(m.length), w, h);
+    for (const t of L) { if (t.x0 === 0 || t.y0 === 0 || t.x1 === w - 1 || t.y1 === h - 1) continue; if (t.n < 150) { for (let y = t.y0; y <= t.y1; y++) for (let x = t.x0; x <= t.x1; x++) if (!m[y * w + x]) m[y * w + x] = 1; continue; } const x = (t.x0 + t.x1) >> 1; for (const s of [-1, 1]) { let y = s < 0 ? t.y0 : t.y1; while (y > 0 && y < h && !m[y * w + x]) y += s; while (y > 0 && y < h && m[y * w + x]) { m[y * w + x] = m[y * w + x + 1] = 0; y += s; } } }
+  }
+  function zones(K, F, textes) {
+    const { w, h, e, c, r, te, num, u, pa } = K, motif = [], n = w * h, C = Math.max(w, h), Z = [], masque = new Uint8Array(n), rien = new Uint8Array(n), mots = new Set(textes.flatMap(g => g.ids));
+    const teinte = t => { const q = [0, 0, 0]; let k = 0, p = Math.max(1, Math.round(Math.sqrt(t.n) / 60)); for (let y = t.y0; y <= t.y1; y += p) for (let x = t.x0; x <= t.x1; x += p) { const i = y * w + x; if (t.num[i] !== t.id) continue; k++; for (let z = 0; z < 3; z++) q[z] += (u[i] >> 8 * z & 255) / pa[i]; } return q.map(v => v / k); };
+    const ajouter = (genre, m, garde) => { const { num, L } = taches(m, rien, w, h); for (const t of L) { t.num = num; if (!garde(t)) continue; const P = contourTache(num, t, w, h); const rgb = teinte(t), rond = genre === 'noir' && Math.max(t.w, t.h) < 1.35 * Math.min(t.w, t.h) && Math.min(t.w, t.h) > C * 0.006 && t.n < 0.87 * t.w * t.h && t.n > 0.68 * t.w * t.h; if (globalThis.DBG && rond) console.log('rond', t.x0, t.y0, t.w, t.h, (t.n / t.w / t.h).toFixed(2), rgb.map(v => v.toFixed(2)).join()); Z.push({ genre: rond && (rgb[0] + rgb[1] + rgb[2] > 0.75 || Math.max(...rgb) - Math.min(...rgb) > 0.09) ? 'trou' : genre, P, n: t.n, rgb }); if (genre !== 'aplat') for (let y = t.y0; y <= t.y1; y++) for (let x = t.x0; x <= t.x1; x++) if (num[y * w + x] === t.id) masque[y * w + x] = genre === 'noir' ? 1 : 2; } };
+    /* barres et blocs noirs, bien plus épais que les traits */
+    const larg = F.filter(f => !f.c && f.pts.length > C * 0.015).map(f => ({ l: f.larg, n: f.pts.length })).sort((a, b) => a.l - b.l), tot = larg.reduce((s, f) => s + f.n, 0); let s = 0, normal = 3; for (const f of larg) { s += f.n; if (s >= tot / 2) { normal = f.l; break; } }
+    const gros = Math.max(11, 3 * normal), noir = new Uint8Array(n); for (let i = 0; i < n; i++) if (e[i] && !c[i] && !mots.has(num[i])) noir[i] = 1; const Tr = somme(r, w, h), sombre = i => { const x = i % w, y = (i / w) | 0; return boite(Tr, w, h, x, y, 8) / aireBoite(w, h, x, y, 8) < 112; }, plein = eroder(dilater(noir, w, h, 2), w, h, 2); for (let i = 0; i < n; i++) plein[i] = noir[i] || plein[i] && (r[i] < 135 || sombre(i)) ? 1 : 0; // barre d'aspect moucheté
+    { const { L, num } = taches(plein.map(v => v ^ 1), rien, w, h), petit = new Uint8Array(L.length + 1); for (const t of L) if (t.n < 14) petit[t.id] = 1; for (let i = 0; i < n; i++) if (!plein[i] && petit[num[i]]) plein[i] = 1; }
+    const demi = Math.floor((gros - 1) / 2), ouvert = dilater(eroder(plein, w, h, demi), w, h, demi + 1); for (let i = 0; i < n; i++) if (!plein[i]) ouvert[i] = 0; troues(ouvert, w, h);
+    ajouter('noir', ouvert, t => { if (t.n < gros * gros * 0.8 || t.x0 < 3 || t.y0 < 3 || t.x1 > w - 4 || t.y1 > h - 4 || t.n > n * 0.02) return false; if (Math.max(t.w, t.h) > C * 0.03) return true; const p = []; for (let y = t.y0; y <= t.y1; y++) for (let x = t.x0; x <= t.x1; x++) if (t.num[y * w + x] === t.id) p.push({ x, y }); const d = droite(moments(p)); let a = 1e9, b = -1e9, g = 1e9, k = -1e9; for (const q of p) { const s = sur(d, q), o = hors(d, q); a = Math.min(a, s); b = Math.max(b, s); g = Math.min(g, o); k = Math.max(k, o); } return Math.max(t.n / ((b - a + 1) * (k - g + 1)), t.n / (t.w * t.h)) > 0.76; }); // une pointe de flèche, elle, ne remplit pas son cadre
+    /* hachures et petits motifs répétés (isolant, nid d'abeille) : beaucoup de bouts de traits très courts, serrés sur toute la surface */
+    { const court = F.filter(f => f.pts.length > 2 && f.pts.length < C * 0.0105 && f.larg < 3 * normal && !mots.has(num[f.pts[0].y * w + f.pts[0].x])).map(f => ({ f, p: f.pts[f.pts.length >> 1] })).filter(o => !masque[o.p.y * w + o.p.x]), pas = Math.round(C * 0.0092), G = new Map(), cle = (x, y) => (x / pas | 0) * 4096 + (y / pas | 0);
+      for (const o of court) { const k = cle(o.p.x, o.p.y); if (!G.has(k)) G.set(k, []); G.get(k).push(o); }
+      for (const o of court) { const k = cle(o.p.x, o.p.y); let v = 0; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) for (const q of G.get(k + a * 4096 + b) || []) if (Math.abs(q.p.x - o.p.x) <= pas && Math.abs(q.p.y - o.p.y) <= pas) v++; if (v < 4) continue; const q = [0, 0, 0]; let k2 = 0; for (let y = Math.max(0, o.p.y - 8); y < Math.min(h, o.p.y + 9); y += 2) for (let x = Math.max(0, o.p.x - 8); x < Math.min(w, o.p.x + 9); x += 2) { const i = y * w + x; k2++; for (let z = 0; z < 3; z++) q[z] += (u[i] >> 8 * z & 255) / pa[i]; } motif.push({ p: o.p, c: o.f.c, rgb: q.map(v => v / k2) }); } }
+    /* murs et surfaces grisés ; un trait de couleur qui passe dessus ne les coupe pas */
+    const gris = dilater(eroder(te, w, h, 2), w, h, 2); for (let i = 0; i < n; i++) if (!te[i]) gris[i] = 0; let front = []; for (let y = 1; y < h - 1; y++) for (let x = 1, i = y * w + 1; x < w - 1; x++, i++) if (gris[i] && !(gris[i - 1] && gris[i + 1] && gris[i - w] && gris[i + w])) front.push(i); for (let k = 0; k < 9; k++) { const q = []; for (const i of front) for (const j of [i - 1, i + 1, i - w, i + w]) { const x = j % w; if (!gris[j] && x && x < w - 1 && j > w && j < n - w && (e[j] && c[j] || te[j])) { gris[j] = 1; q.push(j); } } front = q; }
+    const net = dilater(eroder(gris, w, h, 2), w, h, 2); for (let i = 0; i < n; i++) if (!gris[i]) net[i] = 0; troues(net, w, h);
+    ajouter('aplat', net, t => { if (t.n < C * C * 0.00006) return false; let z = 0; for (let y = t.y0; y <= t.y1; y += 2) for (let x = t.x0; x <= t.x1; x += 2) { const i = y * w + x; if (t.num[i] === t.id && masque[i]) z++; } if (z * 4 > t.n * 0.3) return false; const P = contourTache(t.num, t, w, h); let b = 0; for (const p of P) { const x = Math.round(p.x), y = Math.round(p.y); let ok = 0; for (const [a, d] of [[0, 0], [4, 0], [-4, 0], [0, 4], [0, -4]]) { const q = (y + d) * w + x + a; if (e[q]) ok = 1; } b += ok; } t.bord = b / P.length; return t.bord > 0.6; }); // une ombre n'est pas bordée de traits
+    return { Z, masque, normal, motif };
+  }
+  /* Bandes à motif : entre deux traits parallèles voisins, là où les petits bouts sont serrés d'un bord à l'autre */
+  function bandes(S, motif, C) {
+    const R = [], L = S.filter(s => s.l > C * 0.008 && s.c === 0 && s.style === undefined), pas = C * 0.0024, dir = s => { const l = s.l || 1; let ux = (s.b.x - s.a.x) / l, uy = (s.b.y - s.a.y) / l; if (ux < -0.001 || Math.abs(ux) <= 0.001 && uy < 0) { ux = -ux; uy = -uy; } return [ux, uy]; };
+    const G = L.map(s => { const [ux, uy] = dir(s), t = [s.a, s.b].map(p => p.x * ux + p.y * uy).sort((a, b) => a - b); return { s, ux, uy, t0: t[0], t1: t[1] }; });
+    for (const g of G) { const pres = []; // ce qui longe le trait, d'un seul côté
+      for (const q of motif) { const t = q.x * g.ux + q.y * g.uy, o = (q.y - g.s.a.y) * g.ux - (q.x - g.s.a.x) * g.uy; if (o > 0 && o < C * 0.0135 && t > g.t0 - C * 0.02 && t < g.t1 + C * 0.02) pres.push({ t, o, q }); } if (pres.length < 8) continue;
+      const vis = G.filter(k => k !== g && k.ux * g.ux + k.uy * g.uy > 0.9994).map(k => { const p = k.s.a, o = (p.y - g.s.a.y) * g.ux - (p.x - g.s.a.x) * g.uy; return { k, o, t0: Math.max(g.t0, k.t0), t1: Math.min(g.t1, k.t1), u0: Math.min(g.t0, k.t0), u1: Math.max(g.t1, k.t1) }; }).filter(k => k.o > C * 0.0035 && k.o < C * 0.0135 && k.t1 - k.t0 > k.o * 0.6).sort((a, b) => a.o - b.o);
+      const deja = []; for (const v of vis) { const P = pres.filter(p => p.o > v.o * 0.08 && p.o < v.o * 0.95 && p.t > v.u0 - 2 && p.t < v.u1 + 2).sort((a, b) => a.t - b.t); for (let i = 0; i < P.length;) { let j = i; while (j + 1 < P.length && P[j + 1].t - P[j].t < Math.max(C * 0.012, v.o * 1.1)) j++; const Q = P.slice(i, j + 1); i = j + 1; let a = Q[0].t, b = Q[Q.length - 1].t; const lo = Math.min(...Q.map(p => p.o)), hi = Math.max(...Q.map(p => p.o)); if (Q.length < 9 || b - a < v.o * 1.3 || Q.length < (b - a) * v.o / (C * C * 0.00004) || hi - lo < v.o * 0.45) continue;
+          const large = v.o * 1.15; for (const x of [v.t0, v.u0]) if (Math.abs(a - x) < large) a = Math.min(a, x); for (const x of [v.t1, v.u1]) if (Math.abs(b - x) < large) b = Math.max(b, x); if (deja.some(d => Math.min(d[1], b) - Math.max(d[0], a) > (b - a) * 0.5)) continue; deja.push([a, b]);
+          const at = g.s.a.x * g.ux + g.s.a.y * g.uy, pt = (t, o) => ({ x: g.s.a.x + g.ux * (t - at) - g.uy * o, y: g.s.a.y + g.uy * (t - at) + g.ux * o }); const rgb = [0, 1, 2].map(z => Q.reduce((r, p) => r + p.q.rgb[z], 0) / Q.length), noir = Q.filter(p => !p.q.c).length > 0.7 * Q.length && Math.max(...rgb) - Math.min(...rgb) < 0.1 && rgb[2] - rgb[0] < 0.028, moy = (rgb[0] + rgb[1] + rgb[2]) / 3; /* hachures noires : gris franc, sans la teinte de l'éclairage */ R.push({ g, a, b, o: v.o, pts: [pt(a, 0), pt(b, 0), pt(b, v.o), pt(a, v.o)], rgb: noir ? [moy, moy, moy] : rgb, n: (b - a) * v.o }); } }
+    }
+    for (const b of R) for (const s of S) { if (s.dans || s.l > Math.max(b.o * 2, C * 0.02)) continue; const marge = s.axe ? 0 : b.o * 1.2, f = p => { const x = p.x - b.pts[0].x, y = p.y - b.pts[0].y, t = x * b.g.ux + y * b.g.uy, o = y * b.g.ux - x * b.g.uy; return t > -4 - marge && t < b.b - b.a + 4 + marge && o > -4 && o < b.o + 4 ? o : null; }, p = f(s.a), q = f(s.b); if (p === null || q === null) continue; const m = (p + q) / 2; if (m > 2.6 && m < b.o - 2.6) s.dans = true; }
+    return R;
+  }
+  /* ---------- Finitions, avec l'encre de la photo mise à plat pour témoin ---------- */
+  function temoin(K, M, textes) { // 1 : encre, 2 : texte
+    const { w, h, e } = K, m = 300, W = w + 2 * m, H = h + 2 * m, T = new Uint8Array(W * H), poser = (x, y, v) => { x = Math.round(x) + m; y = Math.round(y) + m; if (x > 0 && y > 0 && x < W - 1 && y < H - 1) { const i = y * W + x; T[i] |= v; T[i + 1] |= v; T[i + W] |= v; } };
+    const p = 8, na = Math.ceil(w / p) + 1, nb = Math.ceil(h / p) + 1, X = new Float32Array(na * nb), Y = new Float32Array(na * nb); for (let j = 0; j < nb; j++) for (let i = 0; i < na; i++) { const q = M({ x: i * p, y: j * p }); X[j * na + i] = q.x; Y[j * na + i] = q.y; } // la mise à plat, lue dans une table
+    for (let y = 0; y < h; y++) { const j = (y / p) | 0, v = y / p - j; for (let x = 0; x < w; x++) if (e[y * w + x]) { const i = (x / p) | 0, u = x / p - i, k = j * na + i; poser((X[k] * (1 - u) + X[k + 1] * u) * (1 - v) + (X[k + na] * (1 - u) + X[k + na + 1] * u) * v, (Y[k] * (1 - u) + Y[k + 1] * u) * (1 - v) + (Y[k + na] * (1 - u) + Y[k + na + 1] * u) * v, 1); } }
+    for (const g of textes) { const a = M({ x: g.x0 - 6, y: g.y0 - 6 }), b = M({ x: g.x1 + 6, y: g.y1 + 6 }); for (let y = Math.max(-m, Math.floor(a.y)); y <= Math.min(h + m - 1, b.y); y++) for (let x = Math.max(-m, Math.floor(a.x)); x <= Math.min(w + m - 1, b.x); x++) T[(y + m) * W + x + m] |= 2; }
+    return { // part du chemin de a à b où la photo montre de l'encre (ou un texte posé par-dessus)
+      appui(a, b, t) { const l = hyp(b.x - a.x, b.y - a.y), n = Math.max(1, Math.round(l / 2)), nx = l ? -(b.y - a.y) / l : 0, ny = l ? (b.x - a.x) / l : 0; let k = 0; t = t || 2; for (let i = 0; i <= n; i++) { const x = a.x + (b.x - a.x) * i / n, y = a.y + (b.y - a.y) * i / n; for (let d = -t; d <= t; d++) { const u = Math.round(x + nx * d) + m, v = Math.round(y + ny * d) + m; if (u >= 0 && v >= 0 && u < W && v < H && T[v * W + u]) { k++; break; } } } return k / (n + 1); }
+    };
+  }
+  function finir(S, A, T, C) {
+    const pd = (p, q) => hyp(p.x - q.x, p.y - q.y), majl = s => { s.l = pd(s.a, s.b); return s; }, u = s => ({ x: (s.b.x - s.a.x) / (s.l || 1), y: (s.b.y - s.a.y) / (s.l || 1) });
+    /* 1. deux morceaux d'une même droite, quand la photo montre que le trait continue entre eux */
+    const joindre = () => { for (let encore = true, tour = 0; encore && tour < 4; tour++) { encore = false; S.sort((a, b) => b.l - a.l);
+      for (let i = 0; i < S.length; i++) { const s = S[i]; if (s.mort || s.l < 14 || s.style === 'tirets' || s.style === 'pointille') continue; let v = u(s);
+        for (let j = i + 1; j < S.length; j++) { const o = S[j]; if (o.mort || o.c !== s.c || o.style === 'tirets' || o.style === 'pointille' || o.l < 5) continue; const f = p => ({ t: (p.x - s.a.x) * v.x + (p.y - s.a.y) * v.y, o: (p.y - s.a.y) * v.x - (p.x - s.a.x) * v.y }), p = f(o.a), q = f(o.b), tol = s.axe && s.axe === o.axe ? 2.4 : 2.2 + Math.min(4, o.l * 0.012); if (Math.abs(p.o) > tol + 2 || Math.abs(q.o) > tol + 2 || Math.abs((p.o + q.o) / 2) > tol) continue;
+          const [n, m] = p.t < q.t ? [p, q] : [q, p], g = Math.max(n.t - s.l, -m.t); if (g > C * 0.05 || g < -Math.min(s.l, o.l) && Math.abs((p.o + q.o) / 2) > 2) continue; const bout = n.t > s.l / 2 ? [s.b, n === p ? o.a : o.b] : [m === p ? o.a : o.b, s.a];
+          if (g > 1 && !(g < Math.min(C * 0.004, o.l * 0.5) || T.appui(bout[0], bout[1]) > (g < C * 0.012 ? 0.7 : 0.88))) continue; if (Math.max(s.e, o.e) > 2.6 * Math.min(s.e, o.e) && o.l > 30) continue;
+          const pts = [{ p: s.a, t: 0 }, { p: s.b, t: s.l }, { p: o.a, t: p.t }, { p: o.b, t: q.t }].sort((a, b) => a.t - b.t), a = pts[0].p, b = pts[3].p; if (s.axe) { const k = s.axe === 'h' ? 'y' : 'x', c = (s.a[k] * s.l + o.a[k] * o.l * (o.axe === s.axe ? 1 : 0)) / (s.l + (o.axe === s.axe ? o.l : 0)); s.a = Object.assign({}, a, { [k]: c }); s.b = Object.assign({}, b, { [k]: c }); } else { s.a = Object.assign({}, a); s.b = Object.assign({}, b); }
+          s.e = (s.e * s.l + o.e * o.l) / (s.l + o.l); if (o.style === 'mixte') s.style = 'mixte'; o.mort = true; majl(s); v = u(s); encore = true; } }
+      S = S.filter(s => !s.mort); } };
+    joindre();
+    /* 2. bouts prolongés jusqu'au trait voisin : angles fermés, raccords en T */
+    for (const s of S) { if (s.l < 12 || s.style && s.style !== 'mixte') continue; for (const k of ['a', 'b']) { const v = u(s), sg = k === 'b' ? 1 : -1, p = s[k]; let m = null, d0 = C * 0.012; for (const o of S) { if (o === s || o.l < 10) continue; const w = u(o), det = v.x * w.y - v.y * w.x; if (Math.abs(det) < 0.25) continue; const t = ((o.a.x - p.x) * w.y - (o.a.y - p.y) * w.x) / det * sg, z = ((o.a.x - p.x) * v.y - (o.a.y - p.y) * v.x) / det; if (t < 0.6 || t > d0 || z < -C * 0.004 || z > o.l + C * 0.004) continue; d0 = t; m = { x: p.x + v.x * sg * t, y: p.y + v.y * sg * t }; }
+        if (m && (d0 < C * 0.0022 || T.appui(p, m) > 0.72)) { s[k] = m; majl(s); } } }
+    joindre();
+    /* 3. suites de petits traits qui tournent régulièrement : un arc */
+    const ob = S.filter(s => !s.style && s.l < C * 0.09 && s.l > 4 && s.c === 0), cle = p => Math.round(p.x / 5) + ' ' + Math.round(p.y / 5), G = new Map(); for (const s of ob) for (const k of ['a', 'b']) { const c = cle(s[k]); if (!G.has(c)) G.set(c, []); G.get(c).push([s, k]); }
+    const pres = p => { const r = []; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const q of G.get(Math.round(p.x / 5) + i + ' ' + (Math.round(p.y / 5) + j)) || []) if (pd(q[0][q[1]], p) < 7) r.push(q); return r; }, pris = new Set();
+    for (const s of ob.sort((a, b) => b.l - a.l)) { if (pris.has(s) || s.mort) continue; const L = [{ s, a: s.a, b: s.b }], vus = new Set([s]); for (const fin of [1, 0]) for (;;) { const e = fin ? L[L.length - 1] : L[0], p = fin ? e.b : e.a, d = Math.atan2(e.b.y - e.a.y, e.b.x - e.a.x); let m = null, t0 = 0.75; const sens = L.length > 1 ? L.tour : 0; for (const [o, k] of pres(p)) { if (vus.has(o) || pris.has(o)) continue; const q = o[k === 'a' ? 'b' : 'a'], n = fin ? { s: o, a: p, b: q } : { s: o, a: q, b: p }, z = Math.atan2(n.b.y - n.a.y, n.b.x - n.a.x); let t = fin ? z - d : d - z; t = Math.atan2(Math.sin(t), Math.cos(t)); if (sens && t * sens < -0.05 || Math.abs(t) > t0) continue; t0 = Math.abs(t); m = { n, t }; } if (!m) break; vus.add(m.n.s); if (!L.tour && Math.abs(m.t) > 0.03) L.tour = Math.sign(m.t); if (fin) L.push(m.n); else L.unshift(m.n); }
+      if (L.length < 4) continue; const P = []; for (const e of L) { const n = Math.max(2, Math.round(pd(e.a, e.b) / 6)); for (let i = 0; i < n; i++) P.push({ x: e.a.x + (e.b.x - e.a.x) * i / n, y: e.a.y + (e.b.y - e.a.y) * i / n }); } P.push(L[L.length - 1].b); const c = cercle(P); if (!c || c.r > C * 0.4 || c.r < 8) continue; let e = 0; for (const p of P) e = Math.max(e, Math.abs(pd(p, c) - c.r)); const l = P.length * 6, ouv = l / c.r; if (e > Math.max(2, c.r * 0.035) || ouv < 0.7 || ouv > 6.4) continue;
+      for (const q of L) { pris.add(q.s); q.s.mort = true; } const an = p => Math.atan2(c.y - p.y, p.x - c.x); let a0 = an(P[0]), a1 = an(P[P.length - 1]); const am = an(P[P.length >> 1]), nrm = (x, r) => ((x - r) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) + r; if (nrm(am, a0) > nrm(a1, a0)) [a0, a1] = [a1, a0]; A.push({ x: c.x, y: c.y, r: c.r, e: mediane(L.map(q => q.s.e)), c: s.c, a0, a1: nrm(a1, a0) }); }
+    S = S.filter(s => !s.mort);
+    /* 4. arcs d'un même cercle réunis */
+    for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) { const a = A[i], b = A[j]; if (a.mort || b.mort || a.tour || b.tour || a.c !== b.c || a.r < 10 || Math.abs(a.r - b.r) > Math.max(3, a.r * 0.09) || pd(a, b) > Math.max(4, a.r * 0.1)) continue; const n = x => ((x % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI), g1 = n(b.a0 - a.a1), g2 = n(a.a0 - b.a1), g = Math.min(g1, g2); if (g > 0.5) continue; const la = a.a1 - a.a0, lb = b.a1 - b.a0, pp = la / (la + lb); const a0 = g1 <= g2 ? a.a0 : b.a0; a.x = a.x * pp + b.x * (1 - pp); a.y = a.y * pp + b.y * (1 - pp); a.r = a.r * pp + b.r * (1 - pp); a.a0 = a0; a.a1 = a0 + la + lb + g; b.mort = true; if (a.a1 - a.a0 > 5.6) { a.tour = true; } j = i; }
+    A = A.filter(a => !a.mort);
+    /* 5. rond dans un carré : le tracé n'en garde que quatre petits traits en biais dans les angles */
+    const di = S.filter(s => !s.axe && s.l < C * 0.013 && s.l > 5 && Math.abs(Math.abs(u(s).x) - Math.SQRT1_2) < 0.2).map(s => ({ s, x: (s.a.x + s.b.x) / 2, y: (s.a.y + s.b.y) / 2, m: Math.sign(u(s).x * u(s).y) }));
+    for (const p of di) for (const q of di) { if (p.s.mort || q.s.mort || p === q || p.m !== q.m) continue; const D = pd(p, q); if (D < 14 || D > C * 0.03) continue; const dx = q.x - p.x, dy = q.y - p.y; if (Math.abs(Math.abs(dx) - Math.abs(dy)) > D * 0.25 || Math.sign(dx * dy) === p.m) continue; const c = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 }, R = di.filter(o => !o.s.mort && o !== p && o !== q && o.m !== p.m && Math.abs(pd(o, c) - D / 2) < D * 0.13); if (!R.length) continue; const r = [p, q, ...R].reduce((t, o) => t + pd(o, c), 0) / (2 + R.length); for (const o of di) if (Math.abs(pd(o, c) - r) < D * 0.2) o.s.mort = true; A.push({ x: c.x, y: c.y, r: r * 1.03, e: p.s.e, c: p.s.c, tour: true }); }
+    return { S: S.filter(s => !s.mort && s.l > 1), A };
+  }
+  /* Contour à plat : côtés droits, d'équerre quand ils le sont presque, calés sur les traits du plan */
+  function polygone(P, S, tol) {
+    const n = P.length; if (n < 8) return null; let a = 0, b = 0, m = -1; P.forEach((p, i) => { const d = hyp(p.x - P[0].x, p.y - P[0].y); if (d > m) { m = d; a = i; } }); m = -1; P.forEach((p, i) => { const d = hyp(p.x - P[a].x, p.y - P[a].y); if (d > m) { m = d; b = i; } }); if (a > b) [a, b] = [b, a];
+    const T = [], couper = (i, j) => { const p = P[i % n], q = P[j % n], L = hyp(q.x - p.x, q.y - p.y) || 1; let e = 0, k = 0; for (let z = i + 1; z < j; z++) { const o = P[z % n], d = Math.abs((o.x - p.x) * (q.y - p.y) - (o.y - p.y) * (q.x - p.x)) / L; if (d > e) { e = d; k = z; } } if (e > tol && k) { couper(i, k); couper(k, j); } else T.push([i, j]); }; couper(a, b); couper(b, a + n);
+    let E = T.map(([i, j]) => { const p = P[i % n], q = P[j % n], dx = Math.abs(q.x - p.x), dy = Math.abs(q.y - p.y), l = hyp(dx, dy), Q = []; for (let z = i; z <= j; z++) Q.push(P[z % n]); const s = Math.max(0.1, 3 / l), axe = dy < dx * s ? 'h' : dx < dy * s ? 'v' : ''; return { axe, l, Q, d: axe ? null : droite(moments(Q)), v: axe === 'h' ? mediane(Q.map(o => o.y)) : axe === 'v' ? mediane(Q.map(o => o.x)) : 0 }; });
+    for (let encore = true; encore && E.length > 3;) { encore = false; for (let i = 0; i < E.length; i++) { const p = E[i], j = (i + 1) % E.length, q = E[j]; if (p.axe && p.axe === q.axe && (Math.abs(p.v - q.v) < tol * 1.6 || Math.min(p.l, q.l) < tol * 1.5)) { const g = p.l >= q.l ? p : q; p.v = Math.abs(p.v - q.v) < tol * 1.6 ? (p.v * p.l + q.v * q.l) / (p.l + q.l) : g.v; p.l += q.l; p.Q = p.Q.concat(q.Q); E.splice(j, 1); encore = true; break; } if (!q.axe && q.l < tol * 2.6 || q.axe && q.l < tol * 0.9) { E.splice(j, 1); encore = true; break; } } }
+    if (E.length < 3) return null;
+    for (const s of E) if (s.axe) { const [X, Y] = s.axe === 'h' ? ['x', 'y'] : ['y', 'x'], t0 = Math.min(...s.Q.map(o => o[X])), t1 = Math.max(...s.Q.map(o => o[X])); let d = tol * 1.7, v = null; for (const o of S) if (o.axe === s.axe) { const u0 = Math.min(o.a[X], o.b[X]), u1 = Math.max(o.a[X], o.b[X]); if (Math.min(t1, u1) - Math.max(t0, u0) < (t1 - t0) * 0.3 || Math.abs(o.a[Y] - s.v) >= d) continue; d = Math.abs(o.a[Y] - s.v); v = o.a[Y]; } if (v !== null) s.v = v; }
+    const N = []; E.forEach((p, i) => { const q = E[(i + 1) % E.length], j = q.Q[0]; if (p.axe && p.axe === q.axe) { if (p.axe === 'h') N.push({ x: j.x, y: p.v }, { x: j.x, y: q.v }); else N.push({ x: p.v, y: j.y }, { x: q.v, y: j.y }); return; }
+      const D = s => s.axe === 'h' ? [0, s.v, 1, 0] : s.axe === 'v' ? [s.v, 0, 0, 1] : [s.d.x, s.d.y, s.d.ux, s.d.uy], [x1, y1, a1, b1] = D(p), [x2, y2, a2, b2] = D(q), det = a1 * b2 - b1 * a2; if (Math.abs(det) > 0.05) { const t = ((x2 - x1) * b2 - (y2 - y1) * a2) / det, r = { x: x1 + a1 * t, y: y1 + b1 * t }; if (hyp(r.x - j.x, r.y - j.y) < tol * 5) { N.push(r); return; } } N.push(j); });
+    return N.length > 2 ? N : null;
+  }
+
+  /* ---------- Écritures à la main et tampons : traits courts, tournant sans cesse, sans aucun aplomb ---------- */
+  function manuscrits(K, F, textes) {
+    const { w, h, num, L } = K, C = Math.max(w, h), lus = new Set(textes.filter(g => g.t.length > 2 || g.v).flatMap(g => g.ids)), T = new Map();
+    for (const f of F) { const id = num[f.pts[0].y * w + f.pts[0].x]; if (lus.has(id)) continue; if (!T.has(id)) T.set(id, { t: L[id - 1], l: 0, axe: 0, n: 0, max: 0, arc: 0 }); const m = T.get(id), s = [], a = []; if (f.pts.length > 3) decouper(f.pts, f.larg, s, a); m.l += f.pts.length; m.n += s.length + a.length;
+      for (const q of s) { const g = segment(q.P, f.larg); m.max = Math.max(m.max, g.l); if (g.l > C * 0.003) { const an = Math.abs((((Math.atan2(g.d.uy, g.d.ux) * 180 / Math.PI + 45) % 90) + 90) % 90 - 45); if (an < 7) m.axe += g.l; } } for (const q of a) { m.arc = Math.max(m.arc, q.P.length); if (q.ouv > 2.6 && q.P.length > C * 0.006) m.axe += q.P.length; } }
+    const grand = m => !m.t || Math.max(m.t.w, m.t.h) >= C * 0.16 || m.max >= C * 0.05 || m.axe >= m.l * 0.6, petit = [], e = new Uint8Array(w * h), reste = new Uint8Array(w * h);
+    for (const f of F) { const i = f.pts[0].y * w + f.pts[0].x, id = num[i]; if (lus.has(id)) continue; const m = T.get(id), g = grand(m), s = [], a = []; if (f.pts.length > 3) decouper(f.pts, f.larg, s, a); const o = { f, id, g, c: f.c, l: f.pts.length, n: Math.max(1, s.length + a.length), axe: 0, max: 0 };
+      for (const q of s) { const k = segment(q.P, f.larg); o.max = Math.max(o.max, k.l); if (k.l > C * 0.003 && Math.abs((((Math.atan2(k.d.uy, k.d.ux) * 180 / Math.PI + 45) % 90) + 90) % 90 - 45) < 7) o.axe += k.l; } for (const q of a) if (q.ouv > 2.6 && q.P.length > C * 0.006) o.axe += q.P.length;
+      if (g && (o.axe > o.l * 0.5 || o.max > C * 0.05 || o.l < 5)) { for (const p of f.pts) reste[p.y * w + p.x] = 1; continue; } petit.push(o); for (const p of f.pts) e[p.y * w + p.x] = 1; } // un manuscrit peut toucher un trait du plan
+    const am = taches(dilater(e, w, h, Math.round(C * 0.0032)), new Uint8Array(w * h), w, h), G = new Map(); for (const m of petit) { const p = m.f.pts[0], k = am.num[p.y * w + p.x]; if (!G.has(k)) G.set(k, []); G.get(k).push(m); }
+    const ote = new Set(), chutes = new Set(), zones = []; for (const [k, g] of G) { const t = am.L[k - 1], S = c => g.reduce((r, m) => r + m[c], 0), l = S('l'), n = S('n'), axe = S('axe'), coul = g.filter(m => m.c === 2).length > g.length * 0.5 && g.length > 7; if (Math.max(t.w, t.h) < C * 0.02 || l < C * 0.03 || n < 8) continue; const tient = g.some(m => m.g); if (tient) { if (l < C * 0.1 || Math.max(t.w, t.h) > C * (coul ? 0.3 : 0.16) || Math.min(t.w, t.h) < C * 0.02) continue; const K0 = []; for (const m of g) if (m.g) for (const p of [m.f.pts[0], m.f.pts[m.f.pts.length - 1]]) { let v = 0; for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) v |= reste[(p.y + y) * w + p.x + x]; if (v && !K0.some(q => hyp(q.x - p.x, q.y - p.y) < 14)) K0.push(p); } if (globalThis.DBG) console.log('tient', t.x0, t.y0, t.w, t.h, l, K0.length); if (K0.length > 1 + l / (C * 0.0125)) continue; t.tient = true; } // un dessin du plan, lui, tient aux autres traits par beaucoup d'endroits
+      if (globalThis.DBG) if (axe / l <= (coul ? 0.35 : t.tient ? 0.18 : 0.21) && l / n <= C * 0.009) console.log('MAIN', t.x0, t.y0, t.w + 'x' + t.h, 'l', l, 'n', n, 'axe', (axe / l).toFixed(2), 'moy', (l / n).toFixed(0), g.length, coul); if (axe / l > (coul ? 0.35 : t.tient ? 0.18 : 0.21) || l / n > C * 0.009) continue; g.forEach(m => { chutes.add(m.f); if (!m.g) ote.add(m.id); }); zones.push(t); }
+    for (const m of T.values()) if (m.t && !ote.has(m.t.id) && m.axe < m.l * 0.5) { const t = m.t, a = t.w * t.h; for (const z of zones) if (Math.max(0, Math.min(t.x1, z.x1) - Math.max(t.x0, z.x0)) * Math.max(0, Math.min(t.y1, z.y1) - Math.max(t.y0, z.y0)) > a * 0.4) ote.add(t.id); }
+    for (const f of F) if (ote.has(num[f.pts[0].y * w + f.pts[0].x]) || f.pts.length < C * 0.06 && zones.some(z => z.tient && f.pts.every(p => p.x >= z.x0 && p.x <= z.x1 && p.y >= z.y0 && p.y <= z.y1))) chutes.add(f); return { chutes, zones };
+  }
+
   /* ---------- Fils : longs traits à peu près droits, suivis à travers les plis ---------- */
   function fils(F, w, h, textes) {
-    const C = Math.max(w, h), P = []; for (const f of F) { const s = []; if (f.pts.length >= 8) decouper(f.pts, f.larg, s, []); for (const q of s) if (q.P.length >= 8) { const g = segment(q.P, f.larg); g.c = f.c; P.push(g); } }
+    const C = Math.max(w, h), P = []; for (const f of F) { const s = [], arcs = []; if (f.pts.length >= 8) decouper(f.pts, f.larg, s, arcs); for (const a of arcs) if (a.r > C * 0.1) { const n = Math.max(2, Math.ceil(a.P.length / 60)), l = a.P.length - 1; for (let i = 0; i < n; i++) s.push({ P: a.P.slice(Math.round(i * l / n), Math.round((i + 1) * l / n) + 1), courbe: true }); } // trait courbé par un pli, et non un arc
+      for (const q of s) if (q.P.length >= 8) { const g = segment(q.P, f.larg); g.c = f.c; g.courbe = !!q.courbe; P.push(g); } }
     const an = g => { let a = Math.atan2(g.d.uy, g.d.ux) * 180 / Math.PI; a = ((a + 45) % 90 + 90) % 90 - 45; return a; }, H = new Float64Array(91); for (const g of P) if (g.l > C * 0.02) for (let k = -2; k <= 2; k++) { const i = Math.round(an(g) + 45) + k; if (i >= 0 && i <= 90) H[i] += g.l * (3 - Math.abs(k)); } let biais = H.indexOf(Math.max(...H)) - 45; if (Math.abs(biais) > 20) biais = 0;
     const R = []; for (const deb of [false, true]) {
-      const X = deb ? 'y' : 'x', Y = deb ? 'x' : 'y', b = Math.tan((deb ? -biais : biais) * Math.PI / 180), S = P.filter(g => { const dx = Math.abs(g.d.ux), dy = Math.abs(g.d.uy); return (deb ? dy > dx : dx > dy) && Math.abs(an(g) - biais) < 11 + 90 / g.l; }).map(g => { const [a, z] = g.a[X] < g.b[X] ? [g.a, g.b] : [g.b, g.a]; return { a, z, l: g.l, c: g.c, e: g.e, pente: g.l > 25 ? (z[Y] - a[Y]) / (z[X] - a[X] || 1) : b }; }).sort((p, q) => p.a[X] - q.a[X]);
+      const X = deb ? 'y' : 'x', Y = deb ? 'x' : 'y', b = Math.tan((deb ? -biais : biais) * Math.PI / 180), S = P.filter(g => { const dx = Math.abs(g.d.ux), dy = Math.abs(g.d.uy); return (deb ? dy > dx : dx > dy) && Math.abs(an(g) - biais) < 15 + 90 / g.l; }).map(g => { const [a, z] = g.a[X] < g.b[X] ? [g.a, g.b] : [g.b, g.a]; return { a, z, l: g.l, c: g.c, e: g.e, pente: g.l > 25 ? (z[Y] - a[Y]) / (z[X] - a[X] || 1) : b }; }).sort((p, q) => p.a[X] - q.a[X]);
       const liens = []; S.forEach((p, i) => { for (let j = 0; j < S.length; j++) { const q = S[j]; if (i === j || q.c !== p.c) continue; const g = q.a[X] - p.z[X]; if (g > C * 0.06) break; if (g < -4) continue; const ec = Math.abs(q.a[Y] - p.z[Y] - g * (p.pente + q.pente) / 2); if (ec > 2.2 + Math.abs(g) * 0.05 || Math.abs(p.pente - q.pente) > (g < 6 ? 0.34 : 0.16)) continue; if (g > Math.max(7, C * 0.006)) { const mx = (p.z[X] + q.a[X]) / 2, my = (p.z[Y] + q.a[Y]) / 2; if (!textes.some(t => t[X + '0'] < q.a[X] + 3 && t[X + '1'] > p.z[X] - 3 && g < t[X + '1'] - t[X + '0'] + 60 && my > t[Y + '0'] - 4 && my < t[Y + '1'] + 4 && mx > t[X + '0'] && mx < t[X + '1'])) continue; } liens.push([ec * 3 + Math.abs(g), i, j]); } });
       const suiv = new Map(), prec = new Map(); for (const [, i, j] of liens.sort((p, q) => p[0] - q[0])) if (!suiv.has(i) && !prec.has(j)) { suiv.set(i, j); prec.set(j, i); }
       S.forEach((p, i) => { if (prec.has(i)) return; const g = []; for (let k = i; k !== undefined; k = suiv.get(k)) g.push(S[k]); const pts = g.flatMap(q => [q.a, q.z]), l = pts[pts.length - 1][X] - pts[0][X]; if (l > 6) R.push({ deb, X, Y, pts, l, c: p.c, encre: g.reduce((r, q) => r + q.l, 0), e: mediane(g.map(q => q.e)) }); });
     }
-    return { R, biais };
+    /* Longues obliques, pliées elles aussi : pentes d'une douche, vantaux ouverts */
+    const droites = P.filter(g => !g.courbe && g.l > C * 0.012 && Math.min(Math.abs(g.d.ux), Math.abs(g.d.uy)) > 0.1).sort((a, b) => b.l - a.l), ob = [], pris = new Set();
+    for (const g of droites) { if (pris.has(g)) continue; pris.add(g); let L = [g.a, g.b]; for (let encore = true; encore;) { encore = false; let m = null, d0 = 1e9; const lt = hyp(L[L.length - 1].x - L[0].x, L[L.length - 1].y - L[0].y);
+        for (const o of droites) { if (pris.has(o) || o.c !== g.c) continue; for (const fin of [0, 1]) { const p = fin ? L[L.length - 1] : L[0], q = fin ? L[L.length - 2] : L[1], ux = (p.x - q.x), uy = (p.y - q.y), n = hyp(ux, uy); for (const [a, b] of [[o.a, o.b], [o.b, o.a]]) { const e = hyp(a.x - p.x, a.y - p.y), t = ((b.x - a.x) * ux + (b.y - a.y) * uy) / n / o.l; if (e > C * 0.025 || t < 0.975 || e > d0) continue; if (e > 8 && Math.abs((a.x - p.x) * uy - (a.y - p.y) * ux) / n > 2 + e * 0.12) continue; if (e > 8 && (a.x - p.x) * ux + (a.y - p.y) * uy < 0) continue; if (lt + o.l < C * 0.04) continue; d0 = e; m = { o, fin, a, b }; } } }
+        if (m) { pris.add(m.o); L = m.fin ? [...L, m.a, m.b] : [m.b, m.a, ...L]; encore = true; } }
+      const a = L[0], b = L[L.length - 1], l = hyp(b.x - a.x, b.y - a.y); if (L.length > 2 && l > C * 0.05 && L.every(p => Math.abs((p.x - a.x) * (b.y - a.y) - (p.y - a.y) * (b.x - a.x)) / l < l * 0.075)) ob.push({ pts: L, l, c: g.c }); }
+    return { R, biais, ob };
   }
   const enY = (f, x) => { const { pts, X, Y } = f; if (x <= pts[0][X]) return pts[0][Y]; for (let i = 1; i < pts.length; i++) if (x <= pts[i][X]) { const a = pts[i - 1], b = pts[i], t = (x - a[X]) / (b[X] - a[X] || 1); return a[Y] + (b[Y] - a[Y]) * t; } return pts[pts.length - 1][Y]; };
 
@@ -627,59 +781,72 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
     for (const { f, m } of G) for (const a of fleches) if (a.c === f.c && a.p[f.X] > f.pts[0][f.X] - 12 && a.p[f.X] < f.pts[f.pts.length - 1][f.X] + 12 && Math.abs(enY(f, a.p[f.X]) - a.p[f.Y]) < 5 && Math.abs(a.p[f.X] - a.q[f.X]) > Math.abs(a.p[f.Y] - a.q[f.Y]) * 2) m.push({ x: a.p[f.X] + Math.sign(a.p[f.X] - a.q[f.X]) * a.l * 0.12, n: 4, sens: Math.sign(a.p[f.X] - a.q[f.X]) });
     for (const g of G) { g.m.sort((a, b) => a.x - b.x); const r = []; for (const z of g.m) { const u = r[r.length - 1]; if (u && z.x - u.x < 9) { if (z.n === 4 || u.n === 4) { u.sg = u.sg || u.sens || z.sens; if (u.sens && z.sens && u.sens !== z.sens) u.deux = true; if (z.n > 1.6 && z.n < 4 || (z.n === 1.5)) u.x = z.x; else if (u.n === 4 && z.n === 4) u.x = (u.x + z.x) / 2; u.n = 4; } else if (z.n > u.n) { u.x = z.x; u.n = z.n; } } else r.push(Object.assign({ sg: z.sens }, z)); } g.m = r; } return { G, fleches };
   }
-  function trouverCotes(nombres, G, w, h, plat) { // plat : première mise à plat, qui dit la vraie longueur de chaque intervalle
+  function trouverCotes(nombres, G, w, h, plat, attendus) { // plat : première mise à plat, qui dit la vraie longueur de chaque intervalle
     const V = [], C = Math.max(w, h); nombres.forEach((t, i) => { const cx = (t.x0 + t.x1) / 2, cy = (t.y0 + t.y1) / 2, ht = t.haut;
-      for (const { f, m } of G) { if (t.c && f.c !== t.c) continue; const X = f.X === 'x' ? cx : cy, Y = f.X === 'x' ? cy : cx, dem = (t[f.Y + '1'] - t[f.Y + '0']) / 2, l = f.pts; if (X < l[0][f.X] - 5 || X > l[l.length - 1][f.X] + 5) continue; const ec = Math.max(0, Math.abs(enY(f, X) - Y) - dem); if (ec > ht * 1.3) continue;
-        for (let a = 0; a < m.length; a++) for (let b = a + 1; b < m.length; b++) { const L = m[b].x - m[a].x; if (m[a].x > X || m[b].x < X || L < 12) continue; const cote = z => Math.min(4, z.n); let n = cote(m[a]) + cote(m[b]) + (f.c === t.c ? 1.5 : 0) - ec / ht * 1.5 - Math.min(3, Math.max(0, Math.abs(enY(f, X) - Y) / Math.max(dem, ht) - 1.5) * 2.5) - Math.abs((m[a].x + m[b].x) / 2 - X) / L * 1.5; if (m.length === 2 && Math.abs((m[a].x + m[b].x) / 2 - X) < L * 0.08) n += 1; /* trait seul, nombre au milieu */ if (m[a].n === 4 && m[a].sg < 0 || m[a].deux) n += 1; if (m[b].n === 4 && m[b].sg > 0 || m[b].deux) n += 1; for (let k = a + 1; k < b; k++) if (m[k].n === 4) n -= 3; if (n > 1) V.push({ i, t, f, a: m[a].x, b: m[b].x, L, n, k: Math.log((plat ? plat(f, m[a].x, m[b].x) : L) / t.v) }); } } });
+      for (const { f, m } of G) { if (t.debout && !f.deb || t.c && f.c !== t.c) continue; const X = f.X === 'x' ? cx : cy, Y = f.X === 'x' ? cy : cx, dem = (t[f.Y + '1'] - t[f.Y + '0']) / 2, l = f.pts; if (X < l[0][f.X] - 5 || X > l[l.length - 1][f.X] + 5) continue; const ec = Math.max(0, Math.abs(enY(f, X) - Y) - dem); if (ec > ht * 1.3) continue;
+        for (let a = 0; a < m.length; a++) for (let b = a + 1; b < m.length; b++) { const L = m[b].x - m[a].x; if (m[a].x > X || m[b].x < X || L < 12) continue; const cote = z => Math.min(4, z.n); let n = cote(m[a]) + cote(m[b]) + (f.c === t.c ? 1.5 : 0) - ec / ht * 1.5 - Math.min(3, Math.max(0, Math.abs(enY(f, X) - Y) / Math.max(dem, ht) - 1.5) * 2.5) - Math.abs((m[a].x + m[b].x) / 2 - X) / L * 1.5; if (m.length === 2 && Math.abs((m[a].x + m[b].x) / 2 - X) < L * 0.08) n += 1; /* trait seul, nombre au milieu */ if (m[a].n === 4 && m[a].sg < 0 || m[a].deux) n += 1; if (m[b].n === 4 && m[b].sg > 0 || m[b].deux) n += 1; for (let k = a + 1; k < b; k++) if (m[k].n === 4) n -= 3; if (n > 1) V.push({ i, t, f, a: m[a].x, b: m[b].x, L, n, mil: Math.max(0.25, 1 - 1.8 * Math.abs((m[a].x + m[b].x) / 2 - X) / L), k: Math.log((plat ? plat(f, m[a].x, m[b].x) : L) / t.v) }); } } });
     if (!V.length) return { cotes: [], k: 0 }; // échelle la plus souvent trouvée, chaque nombre ne votant qu'une fois
-    let mieux = 0, k0 = 0; for (const q of V) { const par = new Map(); for (const o of V) { const e = Math.abs(o.k - q.k); if (e < (plat ? 0.07 : 0.13)) par.set(o.i, Math.max(par.get(o.i) || 0, (o.n + 1) * (1 - e / (plat ? 0.08 : 0.15)))); } let s = 0; for (const x of par.values()) s += x; if (s > mieux) { mieux = s; k0 = q.k; } }
+    let mieux = 0, k0 = 0; for (const q of V) { if (attendus && !attendus.some(a => Math.abs(q.k - a) < 0.2)) continue; const par = new Map(); for (const o of V) { const e = Math.abs(o.k - q.k); if (e < (plat ? 0.07 : 0.13)) par.set(o.i, Math.max(par.get(o.i) || 0, (o.n + 1) * o.mil * (1 - e / (plat ? 0.08 : 0.15)))); } let s = 0; for (const x of par.values()) s += x; if (s > mieux) { mieux = s; k0 = q.k; } }
     const choix = k => { const Q = []; for (const o of V) { const e = Math.abs(o.k - k); if (e > (plat ? 0.1 + 4 / o.L : 0.17)) continue; const s = o.n - Math.max(0, e - 4 / o.L) * (plat ? 40 : 22); if (s > 0.5) Q.push(Object.assign({ s }, o)); } const B = new Map(); for (const o of Q.sort((p, q) => q.s - p.s)) if (!B.has(o.i) && ![...B.values()].some(u => u.f === o.f && Math.min(u.b, o.b) - Math.max(u.a, o.a) > 0.8 * Math.max(u.L, o.L))) B.set(o.i, o); return [...B.values()]; }; // une cote par intervalle : la mieux placée
     let R = choix(k0); if (R.length) R = choix(mediane(R.map(o => o.k))); return { V, cotes: R, k: R.length ? Math.exp(mediane(R.map(o => o.k))) : 0 };
   }
 
   /* ---------- Mise à plat : un maillage qui redresse les traits et donne à chaque cote sa vraie longueur ---------- */
-  function mailler(w, h, R, cotes, k, biais) {
-    const C = Math.max(w, h), p = C / 40, nx = Math.ceil(w / p) + 1, ny = Math.ceil(h / p) + 1, N = nx * ny, droits = R.filter(f => f.l > C * 0.025), nbInc = 2 * N + droits.length, co = Math.cos(-biais * Math.PI / 180), si = Math.sin(-biais * Math.PI / 180);
+  function mailler(w, h, R, cotes, k, biais, ob) {
+    const C = Math.max(w, h), p = C / 40, nx = Math.ceil(w / p) + 1, ny = Math.ceil(h / p) + 1, N = nx * ny, droits = R.filter(f => f.l > C * 0.025), nbInc = 2 * N + droits.length + ob.length, co = Math.cos(-biais * Math.PI / 180), si = Math.sin(-biais * Math.PI / 180);
     const x = new Float64Array(nbInc), poids = q => { const a = Math.max(0, Math.min(nx - 1.001, q.x / p)), b = Math.max(0, Math.min(ny - 1.001, q.y / p)), i = a | 0, j = b | 0, u = a - i, v = b - j, z = j * nx + i; return [[z, (1 - u) * (1 - v)], [z + 1, u * (1 - v)], [z + nx, (1 - u) * v], [z + nx + 1, u * v]]; };
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { x[j * nx + i] = (i * co - j * si) * p; x[N + j * nx + i] = (i * si + j * co) * p; }
     const L = [], eq = (t, v, q, seuil) => L.push({ t, v, q, seuil }), dec = (o, P, s) => P.map(([z, a]) => [o + z, a * s]);
     droits.forEach((f, n) => { const l = f.pts, a = l[0][f.X], b = l[l.length - 1][f.X], m = Math.max(3, Math.ceil((b - a) / p * 1.5)), o = f.deb ? 0 : N; let s = 0; for (let i = 0; i <= m; i++) { const u = a + (b - a) * i / m, y = enY(f, u), P = poids(f.deb ? { x: y, y: u } : { x: u, y }); eq([...dec(o, P, 1), [2 * N + n, -1]], 0, 1 * Math.min(1, f.encre / f.l * 1.3), 5); for (const [z, c] of P) s += x[o + z] * c; } x[2 * N + n] = s / (m + 1); });
+    const obliques = ob.map((f, n) => { const pt = [], l = f.pts; for (let i = 1; i < l.length; i++) { const d = hyp(l[i].x - l[i - 1].x, l[i].y - l[i - 1].y), m = Math.max(1, Math.ceil(d / p)); for (let k = i > 1 ? 1 : 0; k <= m; k++) pt.push(poids({ x: l[i - 1].x + (l[i].x - l[i - 1].x) * k / m, y: l[i - 1].y + (l[i].y - l[i - 1].y) * k / m })); } return { v: 2 * N + droits.length + n, pt, eqs: pt.map(P => { const e = { t: [...dec(0, P, 0), ...dec(N, P, 0), [2 * N + droits.length + n, -1]], v: 0, q: 0.8, seuil: 7, P }; L.push(e); return e; }) }; });
+    const viser = () => { for (const o of obliques) { const im = P => { let X = 0, Y = 0; for (const [z, a] of P) { X += x[z] * a; Y += x[N + z] * a; } return [X, Y]; }, a = im(o.pt[0]), b = im(o.pt[o.pt.length - 1]), n = hyp(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / n, ny = (b[0] - a[0]) / n; x[o.v] = nx * a[0] + ny * a[1]; for (const e of o.eqs) { const m = e.P.length; e.P.forEach(([, a], i) => { co2[deb[e.n] + i] = a * nx; co2[deb[e.n] + m + i] = a * ny; }); } } };
     for (const c of cotes) { const f = c.f, pt = u => { const y = enY(f, u); return poids(f.deb ? { x: y, y: u } : { x: u, y }); }, o = f.deb ? N : 0; c.eq = L.length; eq([...dec(o, pt(c.b), 1), ...dec(o, pt(c.a), -1)], c.t.v * k, 1.6, 5 + c.t.v * k * 0.02); }
     const I = (i, j) => j * nx + i; for (const o of [0, N]) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { if (i && i < nx - 1) eq([[o + I(i - 1, j), 1], [o + I(i, j), -2], [o + I(i + 1, j), 1]], 0, 0.5, 2.5); if (j && j < ny - 1) eq([[o + I(i, j - 1), 1], [o + I(i, j), -2], [o + I(i, j + 1), 1]], 0, 0.5, 2.5); if (i < nx - 1 && j < ny - 1) eq([[o + I(i, j), 1], [o + I(i + 1, j), -1], [o + I(i, j + 1), -1], [o + I(i + 1, j + 1), 1]], 0, 0.4, 2.5); }
+    for (const o of [0, N]) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { if (i && i < nx - 1 && j < ny - 1) eq([[o + I(i - 1, j), 1], [o + I(i, j), -2], [o + I(i + 1, j), 1], [o + I(i - 1, j + 1), -1], [o + I(i, j + 1), 2], [o + I(i + 1, j + 1), -1]], 0, 0.5, 3); if (j && j < ny - 1 && i < nx - 1) eq([[o + I(i, j - 1), 1], [o + I(i, j), -2], [o + I(i, j + 1), 1], [o + I(i + 1, j - 1), -1], [o + I(i + 1, j), 2], [o + I(i + 1, j + 1), -1]], 0, 0.5, 3); } // un pli continue d'une ligne à la suivante
     for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) { eq([[I(i + 1, j), 1], [I(i, j), -1], [N + I(i, j + 1), -1], [N + I(i, j), 1]], 0, 0.05); eq([[I(i, j + 1), 1], [I(i, j), -1], [N + I(i + 1, j), 1], [N + I(i, j), -1]], 0, 0.05); } for (let i = 0; i < 2 * N; i++) eq([[i, 1]], x[i], 0.0006);
-    const nl = L.length, deb = new Uint32Array(nl + 1); L.forEach((e, n) => { deb[n + 1] = deb[n] + e.t.length; }); const ix = new Uint32Array(deb[nl]), co2 = new Float64Array(deb[nl]), P = new Float64Array(nl); L.forEach((e, n) => e.t.forEach(([i, a], z) => { ix[deb[n] + z] = i; co2[deb[n] + z] = a; }));
+    const nl = L.length, deb = new Uint32Array(nl + 1); L.forEach((e, n) => { e.n = n; deb[n + 1] = deb[n] + e.t.length; }); const ix = new Uint32Array(deb[nl]), co2 = new Float64Array(deb[nl]), P = new Float64Array(nl); L.forEach((e, n) => e.t.forEach(([i, a], z) => { ix[deb[n] + z] = i; co2[deb[n] + z] = a; }));
     const val = n => { let s = -L[n].v; for (let z = deb[n]; z < deb[n + 1]; z++) s += co2[z] * x[ix[z]]; return s; }, A = (v, r) => { r.fill(0); for (let n = 0; n < nl; n++) { let s = 0; for (let z = deb[n]; z < deb[n + 1]; z++) s += co2[z] * v[ix[z]]; s *= P[n]; for (let z = deb[n]; z < deb[n + 1]; z++) r[ix[z]] += co2[z] * s; } };
     const g = new Float64Array(nbInc), D = new Float64Array(nbInc), z = new Float64Array(nbInc), d = new Float64Array(nbInc), q = new Float64Array(nbInc);
     for (let tour = 0; tour < 7; tour++) { // moindres carrés, en faisant taire peu à peu les traits réellement obliques, les cotes mal lues et les plis
-      g.fill(0); D.fill(1e-9); L.forEach((e, n) => { let p = e.q * e.q; const v = val(n); if (e.seuil && tour) { const r = v / (e.seuil * (tour < 3 ? 3 : 1)); p /= (1 + r * r) ** 2; } P[n] = p; for (let k = deb[n]; k < deb[n + 1]; k++) { g[ix[k]] -= co2[k] * v * p; D[ix[k]] += co2[k] * co2[k] * p; } });
+      viser(); g.fill(0); D.fill(1e-9); L.forEach((e, n) => { let p = e.q * e.q; const v = val(n); if (e.seuil && tour) { const r = v / (e.seuil * (tour < 3 ? 3 : 1)); p /= (1 + r * r) ** 2; } P[n] = p; for (let k = deb[n]; k < deb[n + 1]; k++) { g[ix[k]] -= co2[k] * v * p; D[ix[k]] += co2[k] * co2[k] * p; } });
       let rz = 0; for (let i = 0; i < nbInc; i++) { d[i] = z[i] = g[i] / D[i]; rz += g[i] * z[i]; } const but = rz * 1e-7; for (let it = 0; it < 220 && rz > but && rz > 1e-6; it++) { A(d, q); let dq = 0; for (let i = 0; i < nbInc; i++) dq += d[i] * q[i]; const al = rz / dq; let n2 = 0; for (let i = 0; i < nbInc; i++) { x[i] += al * d[i]; g[i] -= al * q[i]; z[i] = g[i] / D[i]; n2 += g[i] * z[i]; } const be = n2 / rz; rz = n2; for (let i = 0; i < nbInc; i++) d[i] = z[i] + be * d[i]; }
     }
     for (const c of cotes) c.ecart = val(c.eq); const F = q => { let X = 0, Y = 0; for (const [z, a] of poids(q)) { X += x[z] * a; Y += x[N + z] * a; } return { x: X, y: Y }; }; return F;
   }
   /* ---------- Du plan à plat aux formes ---------- */
-  function assembler(K, F, points, M, cotes, textes) { // M : photo -> plan à plat ; tout est rendu en pixels du plan à plat
+  function assembler(K, F, points, M, cotes, textes, zn) { // M : photo -> plan à plat ; tout est rendu en pixels du plan à plat
     const { w, h } = K, C = Math.max(w, h), S0 = [], A0 = [], mp = p => { const a = M(p), b = M({ x: p.x + 1, y: p.y }); return hyp(b.x - a.x, b.y - a.y); };
-    for (const f of F) {
-      if (f.larg > C * 0.02) continue; const P = f.pts.map(M), n = P.length, co = k => k > 2 ? Math.min(Math.round(f.larg * 0.6), Math.floor(n * 0.2)) : 0, coupe = f.boucle ? P : P.slice(co(f.d0), n - co(f.d1)), s = [], a = [];
+    const ronds = zn.Z.filter(z => z.genre === 'trou').map(z => { const X = z.P.map(p => p.x), Y = z.P.map(p => p.y); return [Math.min(...X) - 9, Math.min(...Y) - 9, Math.max(...X) + 9, Math.max(...Y) + 9]; }); F = F.filter(f => !ronds.some(r => f.pts.every(p => p.x > r[0] && p.y > r[1] && p.x < r[2] && p.y < r[3])));
+    const F2 = []; for (const f of F) { // sans ce qui est déjà rendu par une zone pleine
+      const v = f.pts.map(p => zn.masque[p.y * w + p.x]); if (!v.some(Boolean)) { F2.push(f); continue; } let i = 0; const mn = f.pts.length < C * 0.0105 ? f.pts.length * 0.7 : 5; while (i < v.length) { if (v[i]) { i++; continue; } let j = i; while (j + 1 < v.length && !v[j + 1]) j++; if (j - i + 1 >= mn) F2.push(Object.assign({}, f, { pts: f.pts.slice(i, j + 1), boucle: false, d0: i ? 1 : f.d0, d1: j < v.length - 1 ? 1 : f.d1, seul: false })); i = j + 1; } }
+    for (const f of F2) {
+      if (f.larg > C * 0.02) continue; const P = f.pts.map(p => Object.assign(M(p), { la: p.la })), n = P.length, co = k => k > 2 ? Math.min(Math.round(f.larg * 0.6), Math.floor(n * 0.2)) : 0, coupe = f.boucle ? P : P.slice(co(f.d0), n - co(f.d1)), s = [], a = [];
       if (f.boucle && n > 20) { const k = cercle(P); if (k && k.r > 4 && P.every(p => Math.abs(hyp(p.x - k.x, p.y - k.y) - k.r) < Math.max(2.5, k.r * 0.07))) { A0.push(Object.assign(k, { P, ouv: 7, e: f.larg, c: f.c })); continue; } }
-      decouper(coupe.length > 3 ? coupe : P, f.larg, s, a); for (const q of s) S0.push(Object.assign(segment(q.P, f.larg), { c: f.c, seul: f.seul && s.length + a.length === 1 })); for (const q of a) A0.push(Object.assign(q, { e: f.larg, c: f.c }));
+      decouper(coupe.length > 3 ? coupe : P, f.larg, s, a); const large = Q => { const z = mediane(Q.map(p => p.la || 0)) * 2 - 0.6; return z > 1 && (z < f.larg / 1.6 || z > f.larg * 1.6) ? z : f.larg; }; /* un trait fin au bout d'un mur garde sa finesse */ for (const q of s) S0.push(Object.assign(segment(q.P, large(q.P)), { c: f.c, teinte: f.teinte, seul: f.seul && s.length + a.length === 1 })); for (const q of a) A0.push(Object.assign(q, { e: large(q.P), c: f.c, teinte: f.teinte }));
     }
-    const lignesCote = cotes.map(c => { const f = c.f, pt = u => M(f.deb ? { x: enY(f, u), y: u } : { x: u, y: enY(f, u) }), a = pt(c.a), b = pt(c.b); if (f.deb) a.x = b.x = (a.x + b.x) / 2; else a.y = b.y = (a.y + b.y) / 2; return { a, b, v: c.t.v, dec: c.t.dec, c: f.c, deb: f.deb }; });
+    const lignesCote = cotes.map(c => { const f = c.f, pt = u => M(f.deb ? { x: enY(f, u), y: u } : { x: u, y: enY(f, u) }), a = pt(c.a), b = pt(c.b); if (f.deb) a.x = b.x = (a.x + b.x) / 2; else a.y = b.y = (a.y + b.y) / 2; return { a, b, v: c.t.v, dec: c.t.dec, c: f.c, deb: f.deb, m: M({ x: (c.t.x0 + c.t.x1) / 2, y: (c.t.y0 + c.t.y1) / 2 }), haut: c.t.haut, debout: !!c.t.debout }; });
     const plusLong = Math.max(0, ...cotes.map(c => c.t.dec)), queues = textes.filter(g => g.cote && g.dec < plusLong).map(g => { const u = g.haut * 1.1, z = g.debout ? { x0: g.x0, x1: g.x1, y0: g.y0 - u, y1: g.y0 } : { x0: g.x1, x1: g.x1 + u, y0: g.y0, y1: g.y1 }, a = M({ x: z.x0 - 4, y: z.y0 - 4 }), b = M({ x: z.x1 + 4, y: z.y1 + 4 }); return { a, b, c: g.c }; }), queue = (x, y, c) => queues.some(z => z.c === c && x > z.a.x && x < z.b.x && y > z.a.y && y < z.b.y);
     const surCote = q => lignesCote.some(c => { if (c.c !== q.c) return false; const [X, Y] = c.deb ? ['y', 'x'] : ['x', 'y'], m = (q.a[X] + q.b[X]) / 2; return Math.abs(q.a[Y] - c.a[Y]) < 9 && Math.abs(q.b[Y] - c.a[Y]) < 9 && m > c.a[X] - 6 && m < c.b[X] + 6 && Math.max(q.a[X], q.b[X]) < c.b[X] + 26 && Math.min(q.a[X], q.b[X]) > c.a[X] - 26; });
-    let S = [], A = []; for (let coul = 0; coul < 4; coul++) { let s = pointilles(S0.filter(q => q.c === coul && !surCote(q) && !queue((q.a.x + q.b.x) / 2, (q.a.y + q.b.y) / 2, coul)), points.filter(p => p.c === coul).map(p => Object.assign({}, p, M(p))), C); s = [...prolonger(s.filter(q => !q.style), (a, b) => Math.max(7, 2.2 * Math.max(a.e, b.e), C * 0.0045)), ...s.filter(q => q.style)]; s.forEach(q => { q.c = coul; }); S.push(...s); A.push(...rassemblerArcs(A0.filter(q => q.c === coul && !queue(q.x, q.y, coul))).map(q => Object.assign(q, { c: coul }))); }
-    const tourne = redresserAxes(S, w, h); for (const a of A) Object.assign(a, tourne(a)); for (const c of lignesCote) { c.a = tourne(c.a); c.b = tourne(c.b); }
+    let S = [], A = []; for (let coul = 0; coul < 4; coul++) { let s = pointilles(S0.filter(q => q.c === coul && !surCote(q) && !queue((q.a.x + q.b.x) / 2, (q.a.y + q.b.y) / 2, coul)), points.filter(p => p.c === coul).map(p => Object.assign({}, p, M(p))), C); s = [...prolonger(s.filter(q => !q.style), (a, b) => Math.max(7, 2.2 * Math.max(a.e, b.e), C * 0.0045)), ...s.filter(q => q.style)]; s.forEach(q => { q.c = q.teinte || coul; }); S.push(...s); A.push(...rassemblerArcs(A0.filter(q => q.c === coul && !queue(q.x, q.y, coul))).map(q => Object.assign(q, { c: q.teinte || coul }))); }
+    const tourne = redresserAxes(S, w, h); for (const a of A) Object.assign(a, tourne(a)); for (const c of lignesCote) { c.a = tourne(c.a); c.b = tourne(c.b); c.m = tourne(c.m); }
     S = reunirAxes(S.filter(q => q.l >= 3), C); S = reunirAxes(raccorder(S, Math.max(4, C * 0.003)), C); epaisseurs([...S, ...A]);
     const coins = [M({ x: 0, y: 0 }), M({ x: w, y: h })], large = Math.abs(coins[1].x - coins[0].x), haut = Math.abs(coins[1].y - coins[0].y);
     S = S.filter(q => q.l > 1); for (const [X, Y, total] of [['x', 'y', large], ['y', 'x', haut]]) { // bord de la feuille de papier : à lui seul ou en morceaux, il traverse toute la photo
       const L = S.filter(q => Math.abs(q.a[Y] - q.b[Y]) < 0.3 * Math.abs(q.a[X] - q.b[X])).sort((p, q) => p.a[Y] - q.a[Y]);
-      for (let i = 0; i < L.length; i++) { const Gr = L.filter(q => q.a[Y] >= L[i].a[Y] - 1 && q.a[Y] < L[i].a[Y] + C * 0.011 && q.c === L[i].c), I = Gr.map(q => [Math.min(q.a[X], q.b[X]), Math.max(q.a[X], q.b[X])]).sort((p, q) => p[0] - q[0]); let couvert = 0, fin = -1e9; for (const [u, v] of I) { couvert += Math.max(0, v - Math.max(u, fin)); fin = Math.max(fin, v); } if (couvert < total * 0.86 || Gr.length > 25) continue; const y0 = Math.min(...Gr.map(q => Math.min(q.a[Y], q.b[Y]))) - 8, y1 = Math.max(...Gr.map(q => Math.max(q.a[Y], q.b[Y]))) + 8, x0 = I[0][0] + 40, x1 = fin - 40; if (S.filter(q => !Gr.includes(q) && [q.a, q.b].some(p => p[Y] > y0 && p[Y] < y1 && p[X] > x0 && p[X] < x1)).length > 2) continue; // un mur, lui, porte d'autres traits
+      for (let i = 0; i < L.length; i++) { const Gr = L.filter(q => q.a[Y] >= L[i].a[Y] - 1 && q.a[Y] < L[i].a[Y] + C * 0.011 && q.c === L[i].c), I = Gr.map(q => [Math.min(q.a[X], q.b[X]), Math.max(q.a[X], q.b[X])]).sort((p, q) => p[0] - q[0]); let couvert = 0, fin = -1e9; for (const [u, v] of I) { couvert += Math.max(0, v - Math.max(u, fin)); fin = Math.max(fin, v); } if (couvert < total * 0.86 || Gr.length > 25 || Math.abs(L[i].a[Y] - (coins[0][Y] + coins[1][Y]) / 2) < Math.abs(coins[1][Y] - coins[0][Y]) * 0.35 /* au milieu, c'est un axe du plan */) continue; const y0 = Math.min(...Gr.map(q => Math.min(q.a[Y], q.b[Y]))) - 8, y1 = Math.max(...Gr.map(q => Math.max(q.a[Y], q.b[Y]))) + 8, x0 = I[0][0] + 40, x1 = fin - 40; if (S.filter(q => !Gr.includes(q) && [q.a, q.b].some(p => p[Y] > y0 && p[Y] < y1 && p[X] > x0 && p[X] < x1)).length > 2) continue; // un mur, lui, porte d'autres traits
         const y = L[i].a[Y], milieu = (coins[0][Y] + coins[1][Y]) / 2, s = y < milieu ? -1 : 1, dehors = q => s * (q.a[Y] - y) > -2 && s * (q.b[Y] - y) > -2; // et ce qui est au-delà ne fait pas partie du plan
-        for (const q of Gr) q.mort = true; if (Math.abs(y - milieu) > Math.abs(coins[1][Y] - coins[0][Y]) * 0.35) { for (const q of S) if (dehors(q)) q.mort = true; A = A.filter(a => s * (a[Y] - y) < 0); } }
+        for (const q of S) if (Gr.includes(q) || dehors(q)) q.mort = true; A = A.filter(a => s * (a[Y] - y) < 0); }
     } S = S.filter(q => !q.mort);
     const T = textes.map(g => { const p = tourne(M({ x: (g.x0 + g.x1) / 2, y: (g.y0 + g.y1) / 2 })), z = mp({ x: (g.x0 + g.x1) / 2, y: (g.y0 + g.y1) / 2 }); return { x: p.x, y: p.y, t: g.t, l: (g.debout ? g.y1 - g.y0 : g.x1 - g.x0) * z, haut: g.haut * z, angle: g.angle, c: g.c, v: g.v, cote: g.cote }; });
     const N = 40, grille = []; for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const p = tourne(M({ x: i * w / N, y: j * h / N })); grille.push(p.x, p.y); } // où va chaque point de la photo
-    return { N, grille, traits: S.map(q => ({ a: q.a, b: q.b, l: q.l, e: q.e, c: q.c, style: q.style || 'continu', tenu: (q.ra ? 1 : 0) + (q.rb ? 1 : 0) })), arcs: A.map(({ x, y, r, e, c, tour, a0, a1 }) => ({ x, y, r, e, c, tour, a0, a1 })), textes: T, cotes: lignesCote };
+    const motif = zn.motif.map(q => Object.assign(tourne(M(q.p)), { rgb: q.rgb, c: q.c })), B = bandes(S, motif, C); S = S.filter(q => !q.dans);
+    const dansB = p => B.some(b => { const x = p.x - b.pts[0].x, y = p.y - b.pts[0].y, t = x * b.g.ux + y * b.g.uy, o = y * b.g.ux - x * b.g.uy; return t > 0 && t < b.b - b.a && o > 0 && o < b.o; }); A = A.filter(a => a.r > C * 0.012 || !dansB(a));
+    const fini = finir(S, A, temoin(K, p => tourne(M(p)), textes), C); S = fini.S; A = fini.A; epaisseurs([...S, ...A]);
+    const tolZ = Math.max(4, C * 0.0016), fonds = []; for (const z of zn.Z) { if (z.genre === 'trou') continue; const p = polygone(z.P.map(q => tourne(M(q))), S, tolZ); if (p) fonds.push({ genre: z.genre, pts: p, rgb: z.rgb, n: z.n }); }
+    const gris = fonds.filter(z => z.genre === 'aplat' && Math.max(...z.rgb) - Math.min(...z.rgb) < 0.075).map(z => { z.v = (z.rgb[0] + z.rgb[1] + z.rgb[2]) / 3; return z; }).sort((a, b) => a.v - b.v); // les gris proches n'en font qu'un : seul l'éclairage les distingue
+    for (let i = 0; i < gris.length;) { let j = i; while (j + 1 < gris.length && gris[j + 1].v - gris[j].v < 0.05 && gris[j + 1].v - gris[i].v < 0.2) j++; const G = gris.slice(i, j + 1), v = G.reduce((s, z) => s + z.v * z.n, 0) / G.reduce((s, z) => s + z.n, 0); for (const z of G) z.rgb = [v, v, v]; i = j + 1; }
+    for (const b of B) fonds.push({ genre: 'trame', pts: b.pts, rgb: b.rgb, n: b.n });
+    return { fonds, N, grille, traits: S.map(q => ({ a: q.a, b: q.b, l: q.l, e: q.e, c: q.c, style: q.style || 'continu', tenu: (q.ra ? 1 : 0) + (q.rb ? 1 : 0) })), arcs: A.map(({ x, y, r, e, c, tour, a0, a1 }) => ({ x, y, r, e, c, tour, a0, a1 })), textes: T, cotes: lignesCote };
   }
 
   /* Traits à plat ou debout : morceaux bout à bout, petites marches laissées par un pli, traits d'axe interrompus */
@@ -700,24 +867,52 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
     return S.filter(s => !s.mort && s.l > Math.max(2, s.e * 1.05));
   }
 
+  /* ---------- Échelle écrite dans le cartouche : règle graduée (0, 1, 2 m) sous le mot « Échelle », ou rapport 1/50 ---------- */
+  function cartouche(K, textes, lireGroupe) {
+    const R = {}; for (const g of textes) { const m = /(?:^|[^\d.,\/])1 ?[\/:] ?(\d{1,3}(?:[ .]?\d{3})?)(?![\d\/])/.exec(g.t); if (m) { const v = +m[1].replace(/[ .]/g, ''); if ([1, 2, 5, 10, 15, 20, 25, 30, 33, 40, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 750, 1000, 1250, 2000, 2500, 5000, 10000].includes(v) && (v >= 10 || /ch/i.test(g.t))) R.rapport = R.rapport && R.rapport !== v ? -1 : v; } } if (R.rapport === -1) delete R.rapport;
+    for (const g of textes) { if (!/^.{0,2}[eéèEÉÈ]?chelle/i.test(g.t) || g.debout) continue; const H = g.haut, mx = (g.x0 + g.x1) / 2, B = K.L.filter(t => t.w > 4 * H && t.w > 2.4 * t.h && t.h < 3 * H && Math.abs((t.x0 + t.x1) / 2 - mx) < 14 * H + (g.x1 - g.x0) && t.y1 > g.y0 && t.y0 < g.y1 + 9 * H && !(t.x0 < g.x1 && t.x1 > g.x0 && t.y0 < g.y1)).sort((a, b) => b.w - a.w);
+      for (const b of B) { const mots = K.L.filter(t => t !== b && t.h > H * 0.35 && t.h < H * 1.7 && t.w < H * 2.5 && (t.y1 > b.y0 - 2.2 * H && t.y1 < b.y0 + 3 || t.y0 < b.y1 + 2.2 * H && t.y0 > b.y1 - 3) && !g.ids.includes(t.id)), lire = L => { if (!L.length) return ''; const o = { debout: false, ids: L.map(t => t.id), haut: Math.max(...L.map(t => t.h)) }; for (const k of ['x0', 'y0']) o[k] = Math.min(...L.map(t => t[k])); for (const k of ['x1', 'y1']) o[k] = Math.max(...L.map(t => t[k])); return lireGroupe(K, o, 0).t.replace(/\s+/g, ''); };
+        const droite = lire(mots.filter(t => (t.x0 + t.x1) / 2 > b.x1 - 1.6 * H && t.x0 < b.x1 + 4 * H)), gauche = lire(mots.filter(t => (t.x0 + t.x1) / 2 < b.x0 + 1.6 * H && t.x1 > b.x0 - 3 * H)), m = /^(\d+(?:[.,]\d+)?)(mm|cm|km|m)?/i.exec(droite); if (!m || +m[1].replace(',', '.') <= 0 || gauche && !/^[0oOQD]/.test(gauche)) continue;
+        R.regle = { px: b.x1 - b.x0 + 1, mm: +m[1].replace(',', '.') * ({ mm: 1, cm: 10, km: 1e6 }[(m[2] || 'm').toLowerCase()] || 1000), x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 }; return R; } }
+    return R;
+  }
+
+  function reduire(s, w, h, a, b) { // moyenne des pixels couverts
+    const d = new Uint8ClampedArray(a * b * 4), kx = w / a, ky = h / b, L = new Float32Array(a * 3); for (let i = 3; i < d.length; i += 4) d[i] = 255;
+    for (let y = 0; y < b; y++) { L.fill(0); const y0 = y * ky, y1 = Math.min(h, y0 + ky); for (let v = y0 | 0; v < y1; v++) { const py = Math.min(v + 1, y1) - Math.max(v, y0); for (let x = 0; x < a; x++) { const x0 = x * kx, x1 = Math.min(w, x0 + kx); for (let u = x0 | 0; u < x1; u++) { const p = py * (Math.min(u + 1, x1) - Math.max(u, x0)), i = (v * w + u) * 4; L[x * 3] += p * s[i]; L[x * 3 + 1] += p * s[i + 1]; L[x * 3 + 2] += p * s[i + 2]; } } }
+      for (let x = 0; x < a; x++) for (let z = 0; z < 3; z++) d[(y * a + x) * 4 + z] = L[x * 3 + z] / (kx * ky); }
+    return d;
+  }
+
   /* ---------- Tout l'enchaînement. lire(vignette, seulementChiffres) -> { t, c } ; dire(étape) ---------- */
   function analyser(rvba, w, h, lire, dire) {
     dire = dire || (() => {}); dire('Recherche des traits…'); let K = preparer(rvba, w, h), quart = 0;
-    const lireGroupe = (K, g, sens) => { const v = vignette(K, g, sens); return lire(v); };
+    { // grands textes : une image plus petite suffit, et le grain du papier y pèse moins. Un plan chargé, lui, garde tous ses pixels
+      const H = K.groupes.filter(g => g.nb >= 3).map(g => g.haut), C = Math.max(w, h); if (globalThis.DBG) console.log('textes', H.length, H.length && mediane(H)); if (C > 3500 && H.length > 5 && mediane(H) > 30) { const k = 3400 / C, a = Math.round(w * k), b = Math.round(h * k); K = null; rvba = reduire(rvba, w, h, a, b); w = a; h = b; K = preparer(rvba, w, h); }
+    } const C2 = Math.max(w, h);
+    const lireGroupe = (K, g, sens) => { const x = lire(vignette(K, g, sens)); if (x.c >= 60 || g.haut > C2 * 0.007 || g.nb > 5) return x; const y = lire(vignette(K, Object.assign({}, g, { haut: g.haut / 1.35 }), sens)); return y.c > x.c ? y : x; }; // petit mot : second essai, agrandi
     if (lire) { // sens de lecture : le meilleur des quatre, sur quelques mots
       dire('Lecture des cotes et des textes…'); const essai = K.groupes.filter(g => g.nb >= 3).sort((a, b) => b.nb - a.nb).filter((g, i, L) => i < 5 || i % Math.ceil(L.length / 9) === 0).slice(0, 14), P = [0, 0, 0, 0];
       for (const g of essai) for (const [sens, q] of g.debout ? [[90, 3], [-90, 1]] : [[0, 0], [180, 2]]) { const x = lireGroupe(K, g, sens); if (x.c > 55 && /[\dA-Za-zÀ-ÿ]{2}/.test(x.t)) P[q] += (x.c - 50) * Math.min(8, x.t.length); }
       // textes debout seulement lisibles tête en haut à droite : la photo est tournée ; un plan droit a aussi des cotes debout, lues de bas en haut
       const m = P.indexOf(Math.max(...P)); if (m === 2) quart = 2; else if (m === 3 && P[3] > P[0] * 1.5) quart = 3; else if (m === 1 && P[1] > P[0] * 1.5) quart = 1; if (quart) K = tournerPlan(K, quart);
     }
-    const nombres = [], textes = [], nonLus = []; for (const g of K.groupes) { g.c = K.L[g.ids[0] - 1].c; if (!lire) { if (g.nb >= 3) nonLus.push(g); continue; } let x = lireGroupe(K, g, g.debout ? -90 : 0); g.angle = g.debout ? 90 : 0; if (g.debout && x.c < 70) { const y = lireGroupe(K, g, 90); if (y.c > x.c + 8) { x = y; g.angle = -90; } } g.t = x.t.replace(/^[^\dA-Za-zÀ-ÿ+±Ø(]+|[ :;,|—–_'’-]+$/g, '').replace(/(\d):(\d)/g, '$1.$2').trim(); const v = valeurCote(g.t); if (v && x.c > 60) { g.v = v.v; g.dec = v.dec; g.t = g.t.replace(/[oO]/g, '0'); nombres.push(g); textes.push(g); } else if (x.c > 74 && /[\dA-Za-zÀ-ÿ]{2}/.test(g.t) && g.t.length >= g.nb * 0.6) textes.push(g); else if (g.nb >= 4 && x.c > 30) nonLus.push(g); }
-    dire('Recherche de l’échelle…'); const { F, points } = morceaux(K, textes), { R, biais } = fils(F, K.w, K.h, textes), { G } = reperes(R, F, K.w); let { cotes, k } = trouverCotes(nombres, G, K.w, K.h), M = null;
+    const nombres = [], textes = [], nonLus = []; for (const g of K.groupes) { g.c = K.L[g.ids[0] - 1].c; if (!lire) { if (g.nb >= 3) nonLus.push(g); continue; } let x = lireGroupe(K, g, g.debout ? -90 : 0); g.angle = g.debout ? 90 : 0; if (g.debout && x.c < 70) { const y = lireGroupe(K, g, 90); if (y.c > x.c + 8) { x = y; g.angle = -90; } } g.t = x.t.replace(/^[^\dA-Za-zÀ-ÿ+±Ø(]+|[ :;,|—–_'’-]+$/g, '').replace(/(\d):(\d)/g, '$1.$2').trim(); const v = valeurCote(g.t); if (g.seul && !(v && x.c > 72 && g.t.length > 1)) continue; if (v && x.c > 60) { g.v = v.v; g.dec = v.dec; g.t = g.t.replace(/[oO]/g, '0'); nombres.push(g); textes.push(g); } else if (x.c > 74 && /[\dA-Za-zÀ-ÿ]{2}/.test(g.t) && g.t.length >= g.nb * 0.6) textes.push(g); else if (g.nb >= 4 && x.c > 30) nonLus.push(g); }
+    if (lire) { // « ² » après un nombre de mètres, puis lettres seules : repères de coupe, indices
+      const pris = new Set(textes.flatMap(g => g.ids)); for (const g of textes) if (!g.debout && /\d ?m$/.test(g.t)) { const H = g.haut, z = K.L.find(t => !pris.has(t.id) && t.x0 > g.x1 - 2 && t.x0 < g.x1 + H * 0.5 && t.h < H * 0.75 && t.h > H * 0.25 && t.w < H * 0.6 && (t.y0 + t.y1) / 2 < (g.y0 + g.y1) / 2); if (z) { g.t += '²'; g.ids.push(z.id); pris.add(z.id); g.x1 = z.x1; const i = nombres.indexOf(g); if (i >= 0) nombres.splice(i, 1); delete g.v; } }
+      const seules = K.L.filter(t => !pris.has(t.id) && t.h > C2 * 0.0075 && t.h < C2 * 0.028 && t.w > t.h * 0.4 && t.w < t.h * 1.15 && t.n < t.w * t.h * 0.62 && t.n > t.w * t.h * 0.12); for (const t of seules.length > 60 ? [] : seules) { const o = { debout: false, ids: [t.id], nb: 1, haut: t.h, x0: t.x0, y0: t.y0, x1: t.x1, y1: t.y1, c: t.c, angle: 0 }, x = lire(vignette(K, o, 0), true), y = lire(vignette(K, Object.assign({}, o, { haut: t.h / 0.7 }), 0), true); if (globalThis.DBG) console.log('lettre', t.x0, t.y0, t.w, t.h, x.t, x.c, y.t, y.c); if (x.t === y.t && /^[A-HK-NP-Z]$/.test(x.t) && Math.min(x.c, y.c) > 78) { o.t = x.t; o.lettre = true; textes.push(o); } } }
+    dire('Recherche de l’échelle…'); let { F, points } = morceaux(K, textes); const mains = manuscrits(K, F, textes); const F0 = F; if (mains.chutes.size) { F = F.filter(f => !mains.chutes.has(f)); const dedans = p => mains.zones.some(z => p.x >= z.x0 && p.x <= z.x1 && p.y >= z.y0 && p.y <= z.y1); points = points.filter(p => !dedans(p)); for (const L of [textes, nombres]) for (let i = L.length - 1; i >= 0; i--) if (dedans({ x: (L[i].x0 + L[i].x1) / 2, y: (L[i].y0 + L[i].y1) / 2 }) && L[i].t.length < 9) L.splice(i, 1); }
+    const { R, biais, ob } = fils(F, K.w, K.h, textes), { G } = reperes(R, F, K.w); const cart = lire ? cartouche(K, textes, lireGroupe) : {}, attendus = cart.regle ? [1, 10, 1000].map(u => Math.log(cart.regle.px / cart.regle.mm * u)) : null; let { cotes, k } = trouverCotes(nombres, G, K.w, K.h, null, attendus), M = null;
     const plat = M => (f, a, b) => { const p = u => M(f.deb ? { x: enY(f, u), y: u } : { x: u, y: enY(f, u) }), A = p(a), B = p(b); return f.deb ? B.y - A.y : B.x - A.x; };
     const fiable = () => cotes.length >= 2 || (cotes.length === 1 && cotes[0].n > 5); if (!fiable()) { cotes = []; k = 0; }
-    dire('Correction des plis…'); M = mailler(K.w, K.h, R, cotes, k, biais);
-    for (let t = 0; t < 2 && cotes.length; t++) { const n = trouverCotes(nombres, G, K.w, K.h, plat(M)); if (n.cotes.length < cotes.length) break; const plus = n.cotes.length > cotes.length; cotes = n.cotes; M = mailler(K.w, K.h, R, cotes, k, biais); if (!plus) break; }
+    dire('Correction des plis…'); M = mailler(K.w, K.h, R, cotes, k, biais, ob);
+    for (let t = 0; t < 2 && cotes.length; t++) { const n = trouverCotes(nombres, G, K.w, K.h, plat(M), attendus); if (n.cotes.length < cotes.length) break; const plus = n.cotes.length > cotes.length; cotes = n.cotes; M = mailler(K.w, K.h, R, cotes, k, biais, ob); if (!plus) break; }
     const bonnes = cotes.filter(c => Math.abs(c.ecart) < Math.max(5, 0.03 * c.t.v * k)); bonnes.forEach(c => { c.t.cote = true; });
-    dire('Création des traits…'); return Object.assign(assembler(K, F, points, M, bonnes, textes), { w: K.w, h: K.h, quart, k, nombres: nombres.length, douteuses: cotes.length - bonnes.length, nonLus: nonLus.length, decimales: Math.max(0, ...bonnes.map(c => c.t.dec)), plat: { M } });
+    /* Traits pâles : leur couleur se juge sur toute la longueur */
+    const pale = I => { const A = [0, 0, 0]; for (const i of I) for (let z = 0; z < 3; z++) A[z] += 1 - (K.u[i] >> 8 * z & 255) / K.pa[i]; const M2 = Math.max(...A), m = Math.min(...A); return M2 / I.length < 0.5 && (M2 - m) / M2 > 0.17 ? [1, 3, 2][A.indexOf(m)] : 0; };
+    F = F.map(f => { if (f.c || f.pts.length < 40) return f; const c = pale(f.pts.map(p => p.y * K.w + p.x)); const a = f.pts[0], b = f.pts[f.pts.length - 1]; return !c ? f : f.seul && !f.boucle && hyp(b.x - a.x, b.y - a.y) > 0.95 * f.pts.length ? Object.assign({}, f, { teinte: c }) : Object.assign({}, f, { c }); }); // un tiret isolé attend ses voisins : c'est toute la ligne qui prend la couleur
+    for (const g of textes) if (g.lettre && !g.c) { const t = K.L[g.ids[0] - 1], I = []; for (let y = t.y0; y <= t.y1; y++) for (let x = t.x0; x <= t.x1; x++) if (K.num[y * K.w + x] === t.id) I.push(y * K.w + x); g.c = pale(I); }
+    dire('Création des traits…'); return Object.assign(assembler(K, F, points, M, bonnes, textes, zones(K, F0, textes)), { w: K.w, h: K.h, quart, k, cart, mains: mains.zones.length, nombres: nombres.length, douteuses: cotes.length - bonnes.length, nonLus: nonLus.length, decimales: Math.max(0, ...bonnes.map(c => c.t.dec)), point: textes.some(g => g.cote && /\d\.\d/.test(g.t)), plat: { M } });
   }
   G.Traceur = { analyser, preparer, vignette };
 })(typeof self !== 'undefined' ? self : globalThis);
@@ -730,9 +925,10 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
     const [js, wasm, fra] = await Promise.all([degonfler(o.js), degonfler(o.wasm), degonfler(o.francais)]);
     const Coeur = new Function(new TextDecoder().decode(js) + '\nreturn TesseractCore;')(), m = await Coeur({ wasmBinary: wasm, print() {}, printErr() {} });
     m.FS.writeFile('fra.traineddata', fra); const a = new m.TessBaseAPI(); if (a.Init(null, 'fra', 1)) throw new Error('lecture des textes'); a.SetPageSegMode(7);
-    return v => { // l'image d'un mot est donnée en BMP gris
+    return (v, lettre) => { // une ligne de texte, ou une seule lettre ; l'image d'un mot est donnée en BMP gris
       const l = (v.w * 3 + 3) & ~3, b = new Uint8Array(54 + l * v.h).fill(255), D = new DataView(b.buffer); b[0] = 66; b[1] = 77; D.setUint32(2, b.length, true); D.setUint32(6, 0, true); D.setUint32(10, 54, true); D.setUint32(14, 40, true); D.setInt32(18, v.w, true); D.setInt32(22, v.h, true); D.setUint16(26, 1, true); D.setUint16(28, 24, true); for (let i = 30; i < 54; i += 4) D.setUint32(i, 0, true);
       for (let y = 0; y < v.h; y++) for (let x = 0; x < v.w; x++) { const p = 54 + (v.h - 1 - y) * l + x * 3; b[p] = b[p + 1] = b[p + 2] = v.d[y * v.w + x]; }
+      a.SetPageSegMode(lettre ? 10 : 7); a.SetVariable('tessedit_char_whitelist', lettre ? 'ABCDEFGHKLMNPQRSTUVWXYZ' : '');
       m.FS.writeFile('/input', b); if (a.SetImageFile(1, 0) === 1) return { t: '', c: 0 }; a.Recognize(null); return { t: a.GetUTF8Text().trim(), c: a.MeanTextConf() };
     };
   }
@@ -985,7 +1181,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
       });
       return res;
     }
-    const segs = contour(o, e), ferme = estFerme(o);
+    const segs = contour(o, e), ferme = estFerme(o), ecrit = o.cote && o.ecrit && (o.type === 'ligne' || o.type === 'fleche') ? coteEcrite(o, doc) : null;
     const pointes = [];
     const pointer = (i, j) => { // pointe sur le sommet i, venant du sommet j
       const a = segs[i].slice(1), b = segs[j].slice(1), dx = a[0] - b[0], dy = a[1] - b[1], L = Math.hypot(dx, dy);
@@ -1001,12 +1197,22 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
       if (pt === 'fin' || pt === 'deux') pointer(n, n - 1);
       if (pt === 'debut' || pt === 'deux') pointer(0, 1);
     }
+    if (ecrit && ecrit.vide) { const [u, v] = segs, L = o.p.l / e, d = z => [ecrit.A.x + (ecrit.B.x - ecrit.A.x) * z / L, ecrit.A.y + (ecrit.B.y - ecrit.A.y) * z / L]; segs.splice(0, 2, u, ['L', ...d(ecrit.vide[0])], ['M', ...d(ecrit.vide[1])], v); } // le trait s'interrompt autour du nombre
     res.push({ genre: 'trace', segs, couleur: st.couleur, epaisseur: st.epaisseur, motif: motif(st.structure, st.epaisseur), fond: ferme && st.fond ? st.fond : null });
     res.push(...pointes);
-    if (o.cote) res.push(...cotes(o, doc));
+    if (ecrit) res.push(ecrit.texte); else if (o.cote) res.push(...cotes(o, doc));
     return res;
   }
 
+  /* Cote reprise d'un plan : o.ecrit = { t : place le long du trait (0 à 1), d : écart au trait en mm papier, a : angle du texte par rapport au trait, u : unité, dec : décimales, s : séparateur } */
+  function coteEcrite(o, doc) {
+    const f = versFeuille(o, doc.echelle), A = f(0, 0), B = f(o.p.l, 0), k = o.ecrit, taille = doc.tailleCote || 2.5, L = o.p.l / doc.echelle, dedans = Math.abs(k.d) < 0.8 * taille;
+    const mot = doc.unite === k.u ? depuisMm(o.p.l, k.u).toFixed(k.dec).replace('.', k.s || ',') : ecrireCote(o.p.l, doc.unite), large = taille * (0.556 * mot.length - 0.278 * (mot.match(/[ ,.]/g) || []).length), r = k.a * Math.PI / 180;
+    const demi = (Math.abs(Math.cos(r)) * large + Math.abs(Math.sin(r)) * 0.72 * taille) / 2 + 0.25 * taille, bout = o.type === 'fleche' ? Math.min(o.p.pointe || 3, L / 2) : 0; let place = Math.max(0, Math.min(1, k.t)) * L, d = dedans ? 0 : k.d, vide = null;
+    if (dedans) { if (L > 2 * (demi + bout)) { place = Math.max(bout + demi, Math.min(L - bout - demi, place)); vide = [place - demi, place + demi]; } else d = (Math.abs(Math.sin(r)) * large + Math.abs(Math.cos(r)) * 0.72 * taille) / 2 + 0.3 * taille; } // trop court : le nombre passe à côté
+    const ang = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI, n = tourner({ x: place, y: d }, ang); let ret = normAngle(ang + k.a); if (ret > 90.001 && ret <= 270.001) ret = normAngle(ret + 180); const bas = tourner({ x: 0, y: -0.36 * taille }, ret);
+    return { A, B, vide, texte: { genre: 'texte', x: A.x + n.x + bas.x, y: A.y + n.y + bas.y, angle: ret, taille, texte: mot, couleur: o.style.couleur, ancrage: 'milieu' } };
+  }
   function cotes(o, doc) {
     const f = versFeuille(o, doc.echelle), u = doc.unite, taille = doc.tailleCote || 2.5, res = [];
     const lib = (a, b, mm, cote, prefixe) => { // cote : +1 au-dessus du vecteur a->b, -1 en dessous
@@ -1438,7 +1644,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 (function () {
   'use strict';
   const M = Moteur, $ = id => document.getElementById(id), RACINE2 = Math.SQRT2;
-  const MAX = 3400; // plus grand côté gardé, en pixels : net à l'impression sans alourdir le téléphone
+  const MAX = 4000; // plus grand côté gardé, en pixels : net à l'impression sans alourdir le téléphone
 
   /* ---------- Calculs, sans écran ---------- */
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -1532,27 +1738,42 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
   }
 
   /* ---------- Du plan reconnu au dessin GeosCut ---------- */
+  /* Plus petite échelle usuelle à laquelle l x h mm réels tiennent sur la feuille */
+  function echellePour(l, h, fm) { const [b, a] = M.FORMATS[fm]; for (let k = 1; ; k *= 10) for (const e of [1, 2, 2.5, 5, 7.5]) { const n = e * k; if (n % 1 === 0 && Math.max(l, h) / n <= a && Math.min(l, h) / n <= b) return n; } }
   const COULEURS = ['#000000', '#d00000', '#0050c8', '#008040'];
   function trier(R, details, textes) { // details : 0 peu, 1 normal, 2 tout
     const C = Math.max(R.w, R.h), mn = [2.6, 1, 0][details] * Math.max(10, C * 0.006), bouts = new Map(), cle = (x, y) => Math.round(x / 6) + ' ' + Math.round(y / 6), grands = R.traits.filter(t => t.l >= 3 * mn);
     for (const t of grands) for (const p of [t.a, t.b]) for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) bouts.set(cle(p.x + 6 * i, p.y + 6 * j), 1); const tient = p => details > 0 && bouts.has(cle(p.x, p.y));
     const long = a => a.tour ? 2 * Math.PI * a.r : a.r * Math.abs(a.a1 - a.a0);
-    return { traits: R.traits.filter(t => t.l >= mn || tient(t.a) || tient(t.b)), arcs: R.arcs.filter(a => long(a) >= mn * (a.tour ? 1.6 : 1.9)), textes: textes ? R.textes.filter(t => !t.cote) : [], cotes: R.cotes, taille: textes ? 1 : 0 };
+    /* Petits amas isolés : restes de lettres illisibles, poussières */
+    const E = R.traits.map(t => ({ o: t, x0: Math.min(t.a.x, t.b.x), x1: Math.max(t.a.x, t.b.x), y0: Math.min(t.a.y, t.b.y), y1: Math.max(t.a.y, t.b.y) })).concat(R.arcs.filter(a => !a.tour).map(a => { const X = [], Y = []; for (let i = 0; i <= 6; i++) { const t = a.a0 + (a.a1 - a.a0) * i / 6; X.push(a.x + a.r * Math.cos(t)); Y.push(a.y - a.r * Math.sin(t)); } return { o: a, x0: Math.min(...X), x1: Math.max(...X), y0: Math.min(...Y), y1: Math.max(...Y) }; }));
+    const amas = new Set(), vus = new Set(), dm = C * 0.0035; if (details < 2) for (const e of E) { if (vus.has(e)) continue; const G = [e], b = { x0: e.x0, x1: e.x1, y0: e.y0, y1: e.y1 }; vus.add(e); for (const g of G) for (const q of E) if (!vus.has(q) && q.x0 < g.x1 + dm && q.x1 > g.x0 - dm && q.y0 < g.y1 + dm && q.y1 > g.y0 - dm) { vus.add(q); G.push(q); b.x0 = Math.min(b.x0, q.x0); b.x1 = Math.max(b.x1, q.x1); b.y0 = Math.min(b.y0, q.y0); b.y1 = Math.max(b.y1, q.y1); } const l = b.x1 - b.x0, h = b.y1 - b.y0, biais = G.length === 1 && e.o.a && Math.min(l, h) > 0.04 * Math.max(l, h); if (Math.max(l, h) < C * (biais ? 0.045 : 0.0165)) for (const g of G) if (!g.o.style || g.o.style === 'continu') amas.add(g.o); }
+    const seul = t => { const d = C * 0.006, x0 = Math.min(t.a.x, t.b.x) - d, x1 = Math.max(t.a.x, t.b.x) + d, y0 = Math.min(t.a.y, t.b.y) - d, y1 = Math.max(t.a.y, t.b.y) + d; return !R.traits.some(q => q !== t && Math.min(q.a.x, q.b.x) < x1 && Math.max(q.a.x, q.b.x) > x0 && Math.min(q.a.y, q.b.y) < y1 && Math.max(q.a.y, q.b.y) > y0) && !R.arcs.some(q => q.x - q.r < x1 && q.x + q.r > x0 && q.y - q.r < y1 && q.y + q.r > y0); };
+    const taille = z => { const X = z.pts.map(p => p.x), Y = z.pts.map(p => p.y); return Math.max(Math.max(...X) - Math.min(...X), Math.max(...Y) - Math.min(...Y)); }, mf = [0.02, 0.0065, 0][details] * C;
+    return { fonds: (R.fonds || []).filter(z => taille(z) >= mf), traits: R.traits.filter(t => !amas.has(t) && (t.l >= mn || tient(t.a) || tient(t.b)) && (details > 1 || t.l > C * 0.02 || t.style !== 'continu' || !seul(t))), arcs: R.arcs.filter(a => !amas.has(a) && long(a) >= mn * (a.tour ? 1.6 : 1.9)), textes: textes ? R.textes.filter(t => !t.cote) : [], cotes: R.cotes, taille: textes ? 1 : 0 };
   }
-  function uniteProbable(R) { const v = Math.max(...R.cotes.map(c => c.v)); return R.decimales > 1 && v < 200 ? 'm' : v >= 1000 ? 'mm' : R.decimales === 1 && v < 30 ? 'm' : R.decimales ? 'mm' : 'cm'; }
+  function uniteProbable(R) { // la règle graduée du cartouche tranche ; sinon, la taille des nombres
+    const q = R.cart && R.cart.regle; if (q && R.k) return ['mm', 'cm', 'm'].reduce((a, b) => Math.abs(Math.log(R.k / M.UNITES[b].mm / (q.px / q.mm))) < Math.abs(Math.log(R.k / M.UNITES[a].mm / (q.px / q.mm))) ? b : a);
+    const T = R.cotes.map(c => c.v).sort((a, b) => a - b), v = T[T.length - 1], milieu = T[T.length >> 1]; return R.decimales > 1 && v < 200 ? 'm' : milieu >= 900 || v >= 3000 ? 'mm' : R.decimales === 1 && v < 30 ? 'm' : R.decimales ? 'mm' : 'cm';
+  }
   const largeurTexte = (() => { let x; return t => { x = x || document.createElement('canvas').getContext('2d'); x.font = '100px Helvetica, Arial, sans-serif'; return x.measureText(t).width / 100; }; })();
   /* D : plan trié ; e : { x, y } mm réels par pixel ; u : unité des cotes. Rend des formes placées en mm réels, y vers le haut, et le cadre du dessin */
   function convertir(D, R, e, u, donnee) { // donnee : échelle donnée à la main, les cotes sont alors mesurées
     const uni = M.UNITES[u].mm, px = (e.x + e.y) / 2, joli = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50].find(p => p >= px * 0.7) || 100, pas = R.cotes.length ? Math.max(joli, Math.min(5, 0.5 * uni * Math.pow(10, -R.decimales))) : joli;
     const rond = v => Math.round(v / pas) * pas, P = (p, exact) => { const q = { x: p.x * e.x, y: -p.y * e.y }; return exact ? q : { x: rond(q.x), y: rond(q.y) }; }, dix = v => Math.round(v * 10) / 10, O = [], B = { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 }, vu = p => { B.x0 = Math.min(B.x0, p.x); B.x1 = Math.max(B.x1, p.x); B.y0 = Math.min(B.y0, p.y); B.y1 = Math.max(B.y1, p.y); };
     const trait = (type, a, b, l, c, ep, structure, plus) => { vu(a); vu(b); O.push(Object.assign({ type, pos: a, angle: M.normAngle(Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI), p: { l, pointes: type === 'ligne' ? 'aucune' : 'deux', pointe: 2 }, couleur: COULEURS[c], epaisseur: ep * px, structure, cote: type !== 'ligne' }, plus)); }, faits = new Set();
+    for (const z of D.fonds) { // murs et aplats, dessous
+      const Q = z.pts.map(p => P(p)).filter((p, i, T) => dist(p, T[(i + 1) % T.length]) >= pas / 2); if (Q.length < 3) continue; Q.forEach(vu);
+      const S = Q.slice(1).map((q, i) => ({ l: dist(Q[i], q), a: M.normAngle(Math.atan2(q.y - Q[i].y, q.x - Q[i].x) * 180 / Math.PI) })), hex = '#' + (z.genre === 'noir' ? [0.12, 0.12, 0.12] : z.rgb).map(v => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0')).join('');
+      O.push({ type: 'brisee', pos: Q[0], angle: 0, p: { segments: S, ferme: true, pointes: 'aucune', pointe: 3 }, couleur: hex, fond: hex, epaisseur: 0, structure: 'continu', cote: false });
+    }
     for (const t of D.traits) { const a = P(t.a), b = P(t.b), l = dist(a, b), c = [a.x, a.y, b.x, b.y], n = (a.x - b.x || a.y - b.y) > 0 ? [c[2], c[3], c[0], c[1]].join() : c.join(); if (l < pas / 2 || faits.has(n)) continue; faits.add(n); trait('ligne', a, b, dix(l), t.c, t.e, t.style || 'continu'); }
     for (const a of D.arcs) {
       if (a.tour) { const c = P(a, true), d = Math.max(pas, rond(2 * a.r * px)); vu({ x: c.x - d / 2, y: c.y - d / 2 }); vu({ x: c.x + d / 2, y: c.y + d / 2 }); O.push({ type: 'cercle', pos: c, angle: 0, p: { d, mode: 'diametre' }, couleur: COULEURS[a.c], epaisseur: a.e * px, structure: 'continu', cote: false }); continue; }
-      const n = Math.max(3, Math.min(24, Math.round(Math.abs(a.a1 - a.a0) * 180 / Math.PI / 6))), S = []; let p = null; for (let i = 0; i <= n; i++) { const t = a.a0 + (a.a1 - a.a0) * i / n, q = P({ x: a.x + a.r * Math.cos(t), y: a.y - a.r * Math.sin(t) }, true); vu(q); if (p) S.push({ l: dist(p, q), a: M.normAngle(Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI) }); else a.debut = q; p = q; }
+      const n = Math.max(3, Math.min(60, Math.round(Math.abs(a.a1 - a.a0) * 180 / Math.PI / 3))), S = []; let p = null; for (let i = 0; i <= n; i++) { const t = a.a0 + (a.a1 - a.a0) * i / n, q = P({ x: a.x + a.r * Math.cos(t), y: a.y - a.r * Math.sin(t) }, true); vu(q); if (p) S.push({ l: dist(p, q), a: M.normAngle(Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI) }); else a.debut = q; p = q; }
       O.push({ type: 'brisee', pos: a.debut, angle: 0, p: { segments: S, ferme: false, pointes: 'aucune', pointe: 3 }, couleur: COULEURS[a.c], epaisseur: a.e * px, structure: 'continu', cote: false });
     }
-    for (const c of D.cotes) { let a = P(c.a), b = P(c.b); if (c.deb ? a.y > b.y : a.x > b.x) [a, b] = [b, a]; const l = donnee ? dist(a, b) : c.v * uni; b = c.deb ? { x: a.x, y: a.y + l } : { x: a.x + l, y: a.y }; trait('fleche', a, b, l, c.c, 2, 'continu'); }
+    for (const c of D.cotes) { let a = P(c.a), b = P(c.b); if (c.deb ? a.y > b.y : a.x > b.x) [a, b] = [b, a]; const l = donnee ? dist(a, b) : c.v * uni; b = c.deb ? { x: a.x, y: a.y + l } : { x: a.x + l, y: a.y }; const n = Math.atan2(b.y - a.y, b.x - a.x), T = P(c.m, true), X = T.x - a.x, Y = T.y - a.y; trait('fleche', a, b, l, c.c, 2, 'continu', { ecrit: { t: (X * Math.cos(n) + Y * Math.sin(n)) / l, d: Y * Math.cos(n) - X * Math.sin(n), a: Math.round((c.debout ? 90 : 0) - n * 180 / Math.PI), u, dec: Math.max(0, R.decimales), s: R.point ? '.' : ',' } }); }
     for (const t of D.textes) { const w = largeurTexte(t.t), h = t.haut / 0.72, taille = Math.max(h * 0.8, Math.min(h * 1.15, t.l / w)), c = P(t, true), d = M.tourner({ x: -taille * w / 2 * px, y: -taille * 0.36 * px }, t.angle), a = { x: c.x + d.x, y: c.y + d.y }, f = M.tourner({ x: taille * w * px, y: taille * px }, t.angle); vu(a); vu({ x: a.x + f.x, y: a.y + f.y }); O.push({ type: 'texte', pos: a, angle: M.normAngle(t.angle), p: { texte: t.t, taille: taille * px }, couleur: COULEURS[t.c], epaisseur: 0, structure: 'continu', cote: false }); }
     const H = R.textes.filter(t => t.cote).map(t => t.haut * px / 0.72).sort((a, b) => a - b); return { objets: O, cadre: B, hautCote: H.length ? H[H.length >> 1] : 0 };
   }
@@ -1587,6 +1808,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
   }
   function peindrePlan(x, k, P) {
     const D = V.plan, fin = 1 / 1.6, t = (c, e) => { x.strokeStyle = COULEURS[c]; x.lineWidth = Math.max(fin, e * k); x.beginPath(); }, tirets = { continu: [], tirets: [9, 5], pointille: [2, 4], mixte: [12, 4, 2, 4] }; x.lineCap = 'butt';
+    for (const z of D.fonds) { x.beginPath(); z.pts.forEach((p, i) => x[i ? 'lineTo' : 'moveTo'](...P(p))); x.closePath(); x.fillStyle = z.genre === 'noir' ? '#1f1f1f' : 'rgb(' + z.rgb.map(v => Math.round(Math.max(0, Math.min(1, v)) * 255)) + ')'; x.fill(); }
     for (const q of D.traits) { t(q.c, q.e); x.setLineDash((tirets[q.style] || []).map(v => v * Math.max(0.4, k * 2))); x.moveTo(...P(q.a)); x.lineTo(...P(q.b)); x.stroke(); } x.setLineDash([]);
     for (const a of D.arcs) { t(a.c, a.e); x.arc(...P(a), a.r * k, a.tour ? 0 : -a.a1, a.tour ? 7 : -a.a0); x.stroke(); }
     const mot = (s, p, haut, angle, c, dy) => { x.save(); x.translate(...P(p)); x.rotate(-angle * Math.PI / 180); x.font = haut / 0.72 * k + 'px Helvetica, Arial, sans-serif'; x.textAlign = 'center'; x.fillStyle = COULEURS[c]; x.fillText(s, 0, haut * k / 2 - dy); x.restore(); };
@@ -1594,6 +1816,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
       t(c.c, 2); const [a, b] = [P(c.a), P(c.b)], L = dist({ x: a[0], y: a[1] }, { x: b[0], y: b[1] }), l = Math.min(12 * Math.max(0.5, k * 1.6), L / 3), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; x.moveTo(...a); x.lineTo(...b); x.stroke(); x.fillStyle = COULEURS[c.c];
       for (const [p, s] of [[a, 1], [b, -1]]) { x.beginPath(); x.moveTo(...p); x.lineTo(p[0] + s * (u[0] * l) - u[1] * l * 0.3, p[1] + s * (u[1] * l) + u[0] * l * 0.3); x.lineTo(p[0] + s * (u[0] * l) + u[1] * l * 0.3, p[1] + s * (u[1] * l) - u[0] * l * 0.3); x.fill(); }
     }
+    for (const c of D.cotes) { const [X, Y] = P(c.m), h = c.haut * k * 1.25, w = c.haut * k * 2.4, d = c.debout; x.fillStyle = '#fff'; x.fillRect(X - (d ? h : w) / 2, Y - (d ? w : h) / 2, d ? h : w, d ? w : h); }
     for (const q of V.nombres || []) mot(q.t, q, q.haut, q.angle, q.c, 0); for (const q of D.textes) mot(q.t, q, q.haut, q.angle, q.c, 0);
   }
   function dessiner() {
@@ -1643,7 +1866,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
       const occupe = fn => { dit('Un instant…'); $('dp-b').querySelectorAll('button').forEach(b => { b.disabled = true; }); setTimeout(() => { try { fn(); } catch (e) { rendre(null, e); } }, 40); }; // laisse l'écran afficher le message
       let photo = null, coins = null, sortie = null;
       const rendre = (r, e) => { sortie = r; V = null; arreter(); d.onclose = null; if (d.open) d.close(); if (e) non(e); else fin(r); };
-      const choix = { mode: 'cote', format: null, unite, echelle, l: '', h: '', deux: false, details: 1, textes: true, photo: false }; let plan = null, pts = null, R = null, plat = null, force = null;
+      const choix = { mode: 'cote', format: null, feuille: null, unite, echelle, l: '', h: '', deux: false, details: 1, textes: true, photo: false }; let plan = null, pts = null, R = null, plat = null, force = null;
 
       function etapeCoins(neuf) {
         titre('Les coins du plan', 'Placez les 4 ronds sur les coins de la feuille, ou d’un cadre bien rectangulaire. Deux doigts ou la molette pour zoomer.'); let trouve = null;
@@ -1656,24 +1879,27 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
       async function etapeLecture() { // tout seul : traits, textes, cotes, plis, échelle
         titre('Lecture du plan', 'GeosCut transforme la photo en dessin. Cela prend quelques secondes, parfois une minute sur un téléphone.'); $('dp-zone').replaceChildren(); image(plan, [], []); dit('Préparation…'); boutons([['Annuler', () => rendre(null)]]); pts = force = null; choix.details = 1;
         const moi = plan; let r; try { r = await reconnaitre(plan, t => { if (moi === plan && V) dit(t); }); } catch (e) { console.error(e); if (moi !== plan || !V) return; dit('Le plan n’a pas pu être lu. Reprenez la photo bien en face, avec une lumière régulière.', true); return boutons([['Annuler', () => rendre(null)], ['Corriger les coins', () => etapeCoins(false), true]]); }
-        if (moi !== plan || !V) return; for (let i = 0; i < r.quart; i++) plan = quart(plan); R = r; plat = aplatir(plan, R); if (R.k) choix.unite = uniteProbable(R);
-        if (R.traits.length < 3) { dit('Aucun trait net dans cette photo. Reprenez-la de plus près, bien en face.', true); return boutons([['Annuler', () => rendre(null)], ['Corriger les coins', () => etapeCoins(false), true]]); }
-        if (R.k) etapeResultat(); else etapeEchelle();
+        if (moi !== plan || !V) return; for (let i = 0; i < r.quart; i++) plan = quart(plan); if (plan.width !== r.w) { const c = document.createElement('canvas'); c.width = r.w; c.height = r.h; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(plan, 0, 0, r.w, r.h); plan = c; } /* lu en plus petit */ R = r; plat = aplatir(plan, R); if (R.k) choix.unite = uniteProbable(R);
+        choix.feuille = null; if (R.traits.length < 3) { dit('Aucun trait net dans cette photo. Reprenez-la de plus près, bien en face.', true); return boutons([['Annuler', () => rendre(null)], ['Corriger les coins', () => etapeCoins(false), true]]); }
+        const q = R.cart || {}; if (!R.k && q.regle) { const e = q.regle.mm / q.regle.px; force = { x: e, y: e, regle: true }; choix.unite = 'm'; } else if (!R.k && q.rapport) { choix.mode = 'format'; choix.echelle = q.rapport; }
+        if (R.k || force) etapeResultat(); else etapeEchelle();
       }
       const el2 = (t, on, fn) => el('button', { type: 'button', textContent: t, 'aria-pressed': String(on), onclick: fn });
       const listeUnites = change => { const u = el('select', { 'aria-label': 'Unité', id: 'dp-unite' }, ...['mm', 'cm', 'm'].map(k => el('option', { value: k, textContent: k }))); u.value = choix.unite === 'ml' ? 'm' : choix.unite; choix.unite = u.value; u.onchange = () => { choix.unite = u.value; change(); }; return u; };
       function etapeResultat() {
-        titre('Votre plan est devenu un dessin', 'Voici ce que GeosCut a reconnu. Après « Créer le dessin », chaque trait se corrige comme d’habitude. Deux doigts ou la molette pour zoomer.');
-        const parUnite = () => { const u = M.UNITES[choix.unite].mm; return force || { x: u / R.k, y: u / R.k }; }, ec = v => M.ecrireCote(v >= 1000 && choix.unite !== 'mm' ? Math.round(v / 10) * 10 : Math.round(v), choix.unite); let D, C;
+        titre('Votre plan est devenu un dessin', 'Après « Créer le dessin », chaque trait se corrige. Deux doigts ou la molette pour zoomer.');
+        const parUnite = () => { const u = M.UNITES[choix.unite].mm; return force || { x: u / R.k, y: u / R.k }; }, ec = v => M.ecrireCote(v >= 1000 && choix.unite !== 'mm' ? Math.round(v / 10) * 10 : Math.round(v), choix.unite), cart = R.cart || {}, fixe = force && force.feuille; let D, C, papier;
+        const mettre = (l, h) => { const F = Object.keys(M.FORMATS), t = (n, k) => { const [b, a] = M.FORMATS[k]; return Math.max(l, h) / n <= a && Math.min(l, h) / n <= b; }, q = cart.rapport, f = choix.feuille || (q && F.find(k => t(q, k))) || 'A4'; return { format: f, echelle: q && t(q, f) ? q : echellePour(l, h, f) }; };
         const maj = () => {
           D = trier(R, choix.details, choix.textes); C = convertir(D, R, parUnite(), choix.unite, !!force); image(plat, [], [], { plan: D, photo: choix.photo, nombres: R.textes.filter(t => t.cote) });
-          const b = C.cadre, n = R.cotes.length; dit((force ? 'Échelle donnée par vous.' : 'Échelle trouvée d’après ' + n + (n > 1 ? ' cotes lues sur le plan, qui s’accordent.' : ' seule cote lue sur le plan : contrôlez-la.')) + ' Le dessin mesure en vrai ' + ec(b.x1 - b.x0) + ' × ' + ec(b.y1 - b.y0) + '.' + (R.lu ? '' : ' Cet appareil ne sait pas lire les textes.'), !force && n < 2);
+          const b = C.cadre, n = R.cotes.length; papier = fixe ? null : mettre(b.x1 - b.x0, b.y1 - b.y0); dit((force ? force.regle ? 'Échelle trouvée d’après la règle graduée du cartouche. Contrôlez une mesure connue.' : 'Échelle donnée par vous.' : 'Échelle trouvée d’après ' + n + (n > 1 ? ' cotes lues sur le plan' + (cart.regle ? ' et la règle graduée du cartouche' : '') + ', qui s’accordent.' : ' seule cote lue sur le plan : contrôlez-la.')) + ' Le dessin mesure en vrai ' + ec(b.x1 - b.x0) + ' × ' + ec(b.y1 - b.y0) + '.' + (R.mains ? ' Ce qui ressemblait à une écriture à la main a été retiré.' : '') + (R.lu ? '' : ' Cet appareil ne sait pas lire les textes.'), !force && n < 2);
           $('dp-zone').replaceChildren(el('div', { className: 'rang' }, el('span', { className: 'dp-e' }, 'Détails'), el('div', { className: 'choix' }, ...['Peu', 'Normal', 'Tous'].map((t, i) => el2(t, choix.details === i, () => { choix.details = i; maj(); }))), el2('Textes', choix.textes, () => { choix.textes = !choix.textes; maj(); }), el2('Voir la photo', choix.photo, () => { choix.photo = !choix.photo; maj(); })),
+            ...(papier ? [el('div', { className: 'rang' }, el('span', { className: 'dp-e' }, 'Feuille'), el('div', { className: 'choix' }, ...Object.keys(M.FORMATS).map(k => el2(k, papier.format === k, () => { choix.feuille = k; maj(); }))), el('span', { className: 'dp-e', id: 'dp-papier' }, 'à 1:' + M.ecrireNombre(papier.echelle)))] : []),
             ...(force ? [] : [el('div', { className: 'rang' }, el('span', { className: 'dp-e' }, 'Les cotes du plan sont en', listeUnites(maj)))]));
         };
         const creer = () => {
-          const e = parUnite(), entiere = force && force.feuille; let { x0, y0, x1, y1 } = C.cadre; if (entiere) { x0 = 0; x1 = R.w * e.x; y0 = -R.h * e.y; y1 = 0; } else { const m = Math.max(x1 - x0, y1 - y0) * 0.03; x0 -= m; y0 -= m; x1 += m; y1 += m; }
-          C.objets.forEach(o => { o.pos = { x: o.pos.x - x0, y: o.pos.y - y0 }; }); rendre({ objets: C.objets, hautCote: C.hautCote, l: x1 - x0, h: y1 - y0, unite: choix.unite, echelle: entiere ? force.echelle : null, comparer: { canvas: plat, x: -x0, y: -y0 - R.h * e.y, l: R.w * e.x, h: R.h * e.y } });
+          const e = parUnite(), entiere = force && force.feuille; let { x0, y0, x1, y1 } = C.cadre; if (entiere) { x0 = 0; x1 = R.w * e.x; y0 = -R.h * e.y; y1 = 0; } else { const [q, g] = M.FORMATS[papier.format].map(v => v * papier.echelle), l = x1 - x0, h = y1 - y0, m = Math.min(Math.max(l, h) * 0.03, (g - Math.max(l, h)) / 2, (q - Math.min(l, h)) / 2); x0 -= m; y0 -= m; x1 += m; y1 += m; }
+          C.objets.forEach(o => { o.pos = { x: o.pos.x - x0, y: o.pos.y - y0 }; }); rendre({ objets: C.objets, hautCote: C.hautCote, l: x1 - x0, h: y1 - y0, unite: choix.unite, echelle: entiere ? force.echelle : papier.echelle, format: papier && papier.format, comparer: { canvas: plat, x: -x0, y: -y0 - R.h * e.y, l: R.w * e.x, h: R.h * e.y } });
         };
         maj(); boutons([['Annuler', () => rendre(null)], ['Corriger les coins', () => etapeCoins(false)], ['Donner l’échelle', etapeEchelle], ['Créer le dessin', creer, true]]);
       }
@@ -6509,7 +6735,7 @@ void main() {
     if (!sel) { fantome = true; return apercu(); }
     const o = objSel(), n = brouillon(), e = M.valider(n); if (e) return dire(e, true);
     if (!enCours) { memoriser(); enCours = true; }
-    n.id = o.id; n.page = o.page; doc.objets[doc.objets.indexOf(o)] = n; M.entrainer(doc.objets, o, n, doc.echelle); suivreLien(); rendre();
+    n.id = o.id; n.page = o.page; if (o.ecrit) n.ecrit = o.ecrit; doc.objets[doc.objets.indexOf(o)] = n; M.entrainer(doc.objets, o, n, doc.echelle); suivreLien(); rendre();
     const h = horsPage([n]); dire(resume(n) + '.' + (h ? ' Attention, la forme dépasse de la feuille.' : ''), h);
   }
   function brouillon() {
@@ -6590,12 +6816,11 @@ void main() {
     const h = horsPage(doc.objets); dire(textEchelle(n, doc.unite) + (h ? ' Attention, le dessin dépasse de la feuille.' : doc.objets.length ? ' Les mesures réelles n’ont pas changé.' : ''), h);
   };
   /* Plan photographié : dimensions réelles l x h en mm. Il est centré sur la plus petite feuille A4 à A0 qui le contient (à 3 % près), sinon la feuille prend sa taille */
-  function placerPlan(l, h, e) {
-    const w = l / e, t = h / e, tient = P => w <= P.w * 1.03 && t <= P.h * 1.03, P = Object.keys(M.FORMATS).map(k => feuilleVierge(k, w > t ? 'paysage' : 'portrait')).find(tient) || { w, h: t };
+  function placerPlan(l, h, e, fm) {
+    const w = l / e, t = h / e, tient = P => w <= P.w * 1.03 && t <= P.h * 1.03, P = (fm ? [fm] : Object.keys(M.FORMATS)).map(k => feuilleVierge(k, w > t ? 'paysage' : 'portrait')).find(tient) || { w, h: t };
     if (Math.max(P.w, P.h) > 5000) throw new Error('À 1:' + M.ecrireNombre(e) + ', ce plan ferait plus de 5 m sur le papier. Choisissez une échelle plus petite, par exemple 1:100.');
     return { page: P, image: { x: (P.w - w) / 2, y: (P.h - t) / 2, w, h: t } };
   }
-  const echelleA4 = (l, h) => { for (let k = 1; ; k *= 10) for (const e of [1, 2, 2.5, 5]) { const n = e * k, a = Math.max(l, h) / n, b = Math.min(l, h) / n; if (n !== 2.5 && a <= 297 * 1.03 && b <= 210 * 1.03) return n; } };
   const changerEchellePlan = garder(async n => { // le plan et le dessin changent de taille ensemble
     const R0 = doc.photo, e0 = doc.echelle; let L, o, v;
     try { L = placerPlan(R0.w * e0, R0.h * e0, n); o = await Pdf.poserPlan(L.page, L.image, octets, R0); v = (await Pdf.ouvrir(o)).vue; } catch (x) { majBarre(); throw x; }
@@ -6681,7 +6906,7 @@ void main() {
     const g = $('calque'); if (!g) return; const H = doc.pages[page].h, px = 1 / zoom; g.replaceChildren();
     const b = glisse && glisse.forme ? glisse.forme : !sel && !selection && fantome ? brouillon() : null;
     const dense = doc.objets.length > 60; if (!fige && !gomme) for (const o of doc.objets) if (o.page === page) { const fort = o.id === sel || (!sel && lien && o.id === lien.id); if (dense && !fort) continue; // sur un plan chargé, les ronds cacheraient le dessin ; l'aimant marche quand même
-      const vus = []; for (const q of M.pointsRaccord(o, doc.echelle)) if (!vus.some(v => Math.hypot(v.x - q.x, v.y - q.y) * zoom < 13)) vus.push(q); for (const q of vus) g.append(s('circle', { cx: q.x, cy: H - q.y, r: (fort ? 4.5 : 2.6) * px, fill: '#fff', stroke: '#0b5cad', 'stroke-opacity': fort ? 1 : 0.55, 'stroke-width': (fort ? 2 : 1.2) * px })); }
+      const vus = []; for (const q of M.pointsRaccord(o, doc.echelle)) if (!(o.ecrit && !fort && q.nom === 'milieu') && !vus.some(v => Math.hypot(v.x - q.x, v.y - q.y) * zoom < 13)) vus.push(q); for (const q of vus) g.append(s('circle', { cx: q.x, cy: H - q.y, r: (fort ? 4.5 : 2.6) * px, fill: '#fff', stroke: '#0b5cad', 'stroke-opacity': fort ? 1 : 0.55, 'stroke-width': (fort ? 2 : 1.2) * px })); }
     const ac = glisse ? glisse.accroche : survol; if (ac) g.append(s('circle', { class: 'accroche', cx: ac.x, cy: H - ac.y, r: 11 * px, fill: '#00a050', 'fill-opacity': 0.25, stroke: '#00a050', 'stroke-width': 3 * px }));
     const pf = glisse && (glisse.mode === 'deplacer' || glisse.forme) ? null : poigneeForme(), pg = fige ? poignee() : pf;
     if (pg) {
@@ -6911,9 +7136,9 @@ void main() {
   $('b-comparer').onclick = () => { comparer.vue = !comparer.vue; placerPhoto(); };
   const ouvrirPhoto = async (file, nom, [echelle, unite]) => {
     const r = await Photo.importer(file, unite, echelle); if (!r) return false;
-    const d = docNeuf(); d.unite = r.unite; d.echelle = r.echelle || echelleA4(r.l, r.h); const e = d.echelle, L = placerPlan(r.l, r.h, e), X = L.image, borne = (v, a, b) => Math.max(a, Math.min(b, v)); d.pages = [L.page]; if (r.hautCote) d.tailleCote = +borne(r.hautCote / e, 1, 6).toFixed(1);
+    const d = docNeuf(); d.unite = r.unite; d.echelle = r.echelle; const e = d.echelle, L = placerPlan(r.l, r.h, e, r.format), X = L.image, borne = (v, a, b) => Math.max(a, Math.min(b, v)); d.pages = [L.page]; if (r.format) { d.format = r.format; d.orientation = L.page.w > L.page.h ? 'paysage' : 'portrait'; } if (r.hautCote) d.tailleCote = +borne(r.hautCote / e, 1, 6).toFixed(1);
     d.objets = r.objets.map(o => Object.assign({ id: nouvelId(), page: 0, type: o.type, p: o.type === 'texte' ? { texte: o.p.texte, taille: +borne(o.p.taille / e, 0.8, 50).toFixed(2) } : o.type === 'fleche' ? Object.assign(o.p, { pointe: +borne(o.p.l / e / 4, 0.4, 2).toFixed(2) }) : o.p, ancre: M.ANCRE_DEFAUT[o.type], pos: { x: X.x + o.pos.x / e, y: X.y + o.pos.y / e }, angle: o.angle,
-      style: { couleur: o.couleur, epaisseur: o.type === 'fleche' ? 0.15 : +borne(o.epaisseur / e, 0.1, 5).toFixed(2), structure: o.structure, fond: null }, cote: o.cote, hauteur: d.general.hauteur, altitude: 0 })).filter(o => !M.valider(o));
+      style: { couleur: o.couleur, epaisseur: o.type === 'fleche' ? 0.15 : +borne(o.epaisseur / e, 0.1, 5).toFixed(2), structure: o.structure, fond: o.fond || null }, cote: o.cote, hauteur: d.general.hauteur, altitude: 0 }, o.ecrit && { ecrit: Object.assign(o.ecrit, { d: o.ecrit.d / e }) })).filter(o => !M.valider(o));
     installer(d, null, null, nom); lien = null; fantome = true; sale = true; centrerDepart(); outilSelection();
     const c = r.comparer; comparer = { numero: numeroDessin, echelle: e, src: await new Promise(ok => c.canvas.toBlob(b => ok(b && URL.createObjectURL(b)), 'image/jpeg', 0.85)), x: X.x + c.x / e, y: X.y + c.y / e, l: c.l / e, h: c.h / e, vue: false }; placerPhoto();
     if (petit.matches) { bt.classList.add('replie'); } ajuster(true); garderBrouillon(); dire('Plan transformé en dessin à 1:' + M.ecrireNombre(e) + ' : ' + d.objets.length + ' formes, toutes modifiables. Pour enlever ce qui est en trop, touchez le bouton bleu « Gomme ».'); return true;

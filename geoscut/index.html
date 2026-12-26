@@ -91,9 +91,10 @@ details[open] summary{margin-bottom:8px}
 #pied:empty{display:none}
 #liste{list-style:none;margin:0;padding:0}
 #liste button{width:100%;text-align:left;border-color:transparent;padding:3px 7px;overflow:hidden;text-overflow:ellipsis}
-#aide{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;background:#fff;border-top:1px solid var(--trait);padding:6px 12px}
+#aide{flex:none;display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;background:#fff;border-top:1px solid var(--trait);padding:6px 12px}
 #message{flex:1 1 380px;display:flex;gap:8px;align-items:center;min-height:30px}#message.err{color:var(--rouge);font-weight:600}
 #message button{padding:2px 10px;font-weight:400;color:var(--encre)}
+#b-voix{flex:none;display:flex;align-items:center;gap:6px;min-height:46px;min-width:98px;justify-content:center;border-radius:23px;padding:4px 14px 4px 10px}#b-voix[hidden]{display:none}#b-voix.ecoute{background:var(--rouge);border-color:var(--rouge);animation:ecoute 1.2s infinite}@keyframes ecoute{50%{box-shadow:0 0 0 6px #d0021b33}}
 #f-phrase{display:flex;gap:5px;margin:0;flex:0 1 430px}
 #etat{border:0;border-top:1px solid var(--trait);justify-content:space-between;padding:3px 12px;font-size:13px}
 #etat button{padding:2px 9px}#zoom{min-width:48px;text-align:center}
@@ -160,7 +161,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  .l{grid-template-columns:110px minmax(0,1fr)}.pad{grid-template-columns:repeat(3,50px)}.pad button{height:42px}
  .seg{grid-template-columns:12px 72px minmax(0,1fr) 58px 40px}.seg button{min-height:38px}
  summary{padding:8px 0}
- #aide{padding:4px 10px;gap:4px}#message{flex:1 1 100%;min-height:28px;font-size:14px;line-height:1.3}#f-phrase{display:none;flex:1 1 100%}
+ #aide{padding:4px 10px;gap:4px}#message{flex:1 1 0;min-width:0;min-height:28px;font-size:14px;line-height:1.3}#f-phrase{display:none;flex:1 1 100%}
  body.phrase #f-phrase{display:flex}
  #etat{padding:3px 8px max(3px,env(safe-area-inset-bottom))}#etat>div:first-child{display:none}#etat>div:last-child{min-width:0;margin-left:auto}#etat button{min-height:36px;min-width:36px}
  #zoom{min-width:44px}
@@ -189,7 +190,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-photo" hidden>Photographier un plan</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" title="Envoyer le dessin sur un téléphone ou un autre PC">Envoyer</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">24</span></small></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">25</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
@@ -203,6 +204,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  </section>
 </div>
 <div id="aide"><div id="message" role="status"></div>
+ <button id="b-voix" class="principal" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Parler</span></button>
  <form id="f-phrase"><input id="phrase" autocomplete="off" aria-label="Commande écrite" placeholder="Ou écrivez : trait de 10 cm vers la droite"><button>Tracer</button></form></div>
 <div class="barre" id="etat">
  <div><span id="position"></span></div>
@@ -220,7 +222,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 24)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 25)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -349,9 +351,14 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 <p>Ce sont deux copies : si vous modifiez l'une, l'autre ne change pas. Renvoyez toujours la dernière.</p>
 </section>
 
-<section id="m-phrases"><h3>18. Écrire une commande</h3>
-<p>Dans la case « Ou écrivez », tapez une phrase puis Entrée :</p>
-<ul class="phrases"><li>trait de 10 cm vers la droite</li><li>trait discontinu de 8 cm à 30° vers le haut à droite</li><li>cercle rouge de diamètre 20 cm</li><li>rectangle 4 m x 3 m</li><li>carré de 5 cm à 30°</li><li>ligne brisée 10 cm à droite puis 5 cm vers le haut puis 3 cm à gauche</li><li>triangle rectangle 30 cm sur 40 cm</li><li>texte "Cuisine"</li></ul>
+<section id="m-phrases"><h3>18. Parler ou écrire une commande</h3>
+<p><b>Parler</b>, sur le téléphone : touchez le bouton bleu <b>Parler</b>, en bas à droite, attendez « J'écoute », puis dites <b>une seule phrase</b>. GeosCut affiche ce qu'il a compris et trace. Si ce n'est pas bon, touchez <b>Annuler</b>, ou <b>Corriger</b> pour reprendre la phrase au clavier.</p>
+<p><b>Écrire</b> : tapez la même phrase dans la case « Ou écrivez », puis Entrée. Sur le téléphone, la case s'ouvre par <b>Menu</b>, puis <b>Écrire une commande</b>.</p>
+<p>Pour tracer :</p>
+<ul class="phrases"><li>trait de 10 cm vers la droite</li><li>trait discontinu de 8 cm à 30° vers le haut à droite</li><li>cercle rouge de diamètre 20 cm</li><li>rectangle de 4 mètres sur 3</li><li>carré de 5 cm à 30°</li><li>ligne brisée 10 cm à droite puis 5 cm vers le haut puis 3 cm à gauche</li><li>triangle rectangle 30 cm sur 40 cm</li><li>texte cuisine</li></ul>
+<p>Pour commander :</p>
+<ul class="phrases ordres"><li>annuler</li><li>rétablir</li><li>supprimer</li><li>supprimer le cercle</li><li>pivoter de 30 degrés vers la droite</li><li>zoomer</li><li>dézoomer</li><li>page entière</li><li>enregistrer</li></ul>
+<ul><li><b>Supprimer</b> et <b>pivoter</b> agissent sur la forme choisie. Si aucune n'est choisie, ils agissent sur la dernière tracée. Sans « droite » ni « gauche », la forme tourne vers la gauche.</li><li><b>Enregistrer</b> demande ensuite un toucher pour confirmer.</li><li>Dites l'unité : « 4 mètres », « 25 millimètres ». Sans unité, GeosCut prend celle du dessin.</li><li><b>La voix demande Internet</b>, et votre accord pour le micro la première fois. Elle est transmise au service de reconnaissance du téléphone : Google sur Android, Apple sur iPhone. GeosCut ne la garde pas. Sans Internet, le doigt et les commandes écrites marchent toujours.</li><li><b>iPhone</b> : le bouton <b>Parler</b> peut être refusé dans l'application installée. GeosCut ouvre alors la case : touchez-la, puis le micro du clavier, dites votre phrase et touchez <b>Tracer</b>.</li></ul>
 </section>
 
 <section id="m-enregistrer"><h3>19. Enregistrer, reprendre, imprimer</h3>
@@ -371,7 +378,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 </section>
 
 <section id="m-mobile"><h3>22. Sur le téléphone</h3>
-<ul><li><b>Un doigt</b> trace. <b>Deux doigts</b> zooment et déplacent la feuille.</li><li>Avec <b>Sélectionner</b>, un doigt posé sur un endroit vide déplace aussi la feuille.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Photographier un plan, Enregistrer, Envoyer, Imprimer et la 3D. Le bouton bleu <b>Manuel</b> est toujours en haut à droite.</li><li><b>Mises à jour</b> : elles arrivent seules avec Internet. Si la bande verte « Nouvelle version » apparaît, touchez-la : votre dessin est gardé et repris. Le numéro de version est écrit dans la fenêtre de bienvenue et au bas du <b>Menu</b>.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir.</li><li><b>Installer sur un autre téléphone</b> : bouton <b>Téléphone</b>, en haut sur le PC, ou <b>Menu</b> puis <b>Installer sur un téléphone</b>. Il montre un QR code à viser et les étapes pour Android et iPhone.</li><li><b>iPhone</b> : « Enregistrer » ouvre la liste de partage. Choisissez <b>Enregistrer dans Fichiers</b>. « Imprimer » passe par la même liste. Un dessin commencé dans Safari ne se retrouve pas dans l'icône : dessinez toujours depuis l'icône.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
+<ul><li>Le bouton <b>Parler</b>, en bas à droite, trace et commande à la voix : voir le chapitre 18.</li><li><b>Un doigt</b> trace. <b>Deux doigts</b> zooment et déplacent la feuille.</li><li>Avec <b>Sélectionner</b>, un doigt posé sur un endroit vide déplace aussi la feuille.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Photographier un plan, Enregistrer, Envoyer, Imprimer et la 3D. Le bouton bleu <b>Manuel</b> est toujours en haut à droite.</li><li><b>Mises à jour</b> : elles arrivent seules avec Internet. Si la bande verte « Nouvelle version » apparaît, touchez-la : votre dessin est gardé et repris. Le numéro de version est écrit dans la fenêtre de bienvenue et au bas du <b>Menu</b>.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir.</li><li><b>Installer sur un autre téléphone</b> : bouton <b>Téléphone</b>, en haut sur le PC, ou <b>Menu</b> puis <b>Installer sur un téléphone</b>. Il montre un QR code à viser et les étapes pour Android et iPhone.</li><li><b>iPhone</b> : « Enregistrer » ouvre la liste de partage. Choisissez <b>Enregistrer dans Fichiers</b>. « Imprimer » passe par la même liste. Un dessin commencé dans Safari ne se retrouve pas dans l'icône : dessinez toujours depuis l'icône.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
 </section>
 
 <section id="m-clavier"><h3>23. Raccourcis du clavier</h3>
@@ -1751,11 +1758,9 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
   function lireLongueurs(t, unite) {
     const r = [], x = /(\d+(?:[.,]\d+)?)\s*(mm|cm|ml|m|millimetres?|centimetres?|metres?(?:\s+lineaires?)?)?(?![\w°º])(?!\s*(?:°|º|degres?))/g;
     let m;
-    while ((m = x.exec(t))) {
-      const u = !m[2] ? unite : /^(mm|milli)/.test(m[2]) ? 'mm' : /^(cm|centi)/.test(m[2]) ? 'cm' : 'm';
-      r.push(enMm(lireNombre(m[1]), u));
-    }
-    return r;
+    while ((m = x.exec(t))) r.push([lireNombre(m[1]), !m[2] ? null : /^(mm|milli)/.test(m[2]) ? 'mm' : /^(cm|centi)/.test(m[2]) ? 'cm' : 'm']);
+    let u = (r.find(q => q[1]) || [0, unite])[1]; // « 4 mètres sur 3 » : l'unité dite une fois vaut pour les deux mesures
+    return r.map(q => enMm(q[0], u = q[1] || u));
   }
   function lirePhrase(phrase, unite) {
     const brut = String(phrase).trim();
@@ -1781,8 +1786,9 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
     if (res.type === 'brisee') {
       res.p.segments = [];
       let a = 0;
+      const toutes = lireLongueurs(t, unite);
       for (const bout of t.split(/\bpuis\b|\bensuite\b|;/)) {
-        const L = lireLongueurs(bout, unite);
+        const L = lireLongueurs(bout, unite).map(() => toutes.shift());
         if (L.length !== 1) return { erreur: 'Ligne brisée : une longueur par segment, séparés par « puis ». Exemple : ligne brisée 10 cm à droite puis 5 cm vers le haut.' };
         a = lireDirection(bout, a); res.p.segments.push({ l: L[0], a });
       }
@@ -1810,8 +1816,84 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
     return res;
   }
 
+  /* ---------- Phrase dictée (ou écrite librement) -> phrase simple ou commande ----------
+     La dictée écrit les nombres et les unités de bien des façons : « dix centimètres », « 4 mètres 50 », « 10 par 5 ». */
+  const CHIFFRES = { zero: 0, un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16 };
+  const DIZAINES = { vingt: 20, vingts: 20, trente: 30, quarante: 40, cinquante: 50, soixante: 60, septante: 70, huitante: 80, octante: 80, nonante: 90 };
+  const sansAccent = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’]/g, "'");
+  function chiffrer(t) { // « vingt et un » -> 21 ; « un trait » reste un article
+    const m = t.split(/\s+/), r = [], est = (o, k) => Object.prototype.hasOwnProperty.call(o, k), nombre = k => est(CHIFFRES, k) || est(DIZAINES, k) || /^(cents?|mille)$/.test(k);
+    for (let i = 0; i < m.length;) {
+      const seul = /^une?$/.test(m[i]) && !/^(m|cm|mm|ml|(centi|milli)?metres?|degres?|°|virgule|point|demi)$/.test(m[i + 1] || '') && !(/^(sur|par|fois|x|virgule|point)$/.test(m[i - 1] || '') && !m[i + 1]);
+      if (!nombre(m[i]) || seul) { r.push(m[i++]); continue; }
+      let total = 0, n = 0, fait = 0;
+      for (; i < m.length; i++, fait++) {
+        const k = m[i], reste = n % 100;
+        if (est(CHIFFRES, k)) { const v = CHIFFRES[k]; if (fait && (!v || m[i - 1] === 'zero' || !(reste === 0 || (reste % 20 === 0 && reste >= 60) || (reste % 10 === 0 && reste >= 20 && v < 10) || (reste === 10 && v >= 7 && v < 10)))) break; if (fait && n && reste === 0 && !/^(cents?|mille)$/.test(m[i - 1])) break; n += v; }
+        else if (/^vingts?$/.test(k) && reste === 4) n += 76;
+        else if (est(DIZAINES, k)) { if (fait && !/^(cents?|mille)$/.test(m[i - 1])) break; n += DIZAINES[k]; }
+        else if (/^cents?$/.test(k)) { if (!fait || (reste === 0 && n === 0)) n += 100; else if (reste >= 2 && reste <= 9 && n < 100) n = reste * 100; else break; }
+        else if (k === 'mille') { if (total) break; total = (n || 1) * 1000; n = 0; }
+        else if (k === 'et' && reste >= 20 && reste % 10 === 0 && /^(une?|onze)$/.test(m[i + 1] || '')) continue;
+        else break;
+      }
+      r.push(String(total + n));
+    }
+    return r.join(' ');
+  }
+  function lireVoix(dictee) {
+    const u = '(mm|cm|m)', N = '(\\d+(?:,\\d+)?)', x = (s, o) => new RegExp(s, o || 'g');
+    let t = ' ' + sansAccent(String(dictee)).replace(/[\u00a0\u202f]/g, ' ').replace(/([a-z])-(?=[a-z])/g, '$1 ').replace(/[!?…]|[.,](?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+    t = t.replace(/(\d)\.(?=\d)/g, '$1,').replace(/(\d) (?=\d{3}(?!\d))/g, '$1').replace(/(\d)(?=(mm|cm|ml|m|metres?|x)\b)/g, '$1 ').replace(/\bx(?=\d)/g, 'x ');
+    // mots que la dictée confond
+    t = t.replace(/\b(\w*?)(?:mettres?|maitres?|metres?)\b/g, (m, a) => a === 'centi' || a === 'cent' ? 'cm' : /^mill?i$/.test(a) ? 'mm' : a ? m : 'm').replace(/\bm lineaires?\b|\bml\b/g, 'm').replace(/\bde gres?\b/g, 'degres');
+    for (const [faux, v] of [['cet(?:te)?|set', 'sept'], ['saint|sain|sein', 'cinq'], ['sans|sang', 'cent'], ['vin|vain', 'vingt'], ['de', 'deux']]) t = t.replace(x('\\b(?:' + faux + ') (?=(?:cm|mm|m|degres?)\\b)'), v + ' ');
+    t = t.replace(/^ (?:un |une )?(?:tres|trais|traie|traits|traites?|tray|trey|pres) (?=de |\d|rouge|bleu|vert|noir|continu|discontinu|pointille|horizontal|vertical|vers )/, ' trait ')
+      .replace(/^ (?:un )?siecle /, ' cercle ').replace(/\b(cercle|rectangle|triangle|ovale|ellipse|fleche)s\b/g, '$1').replace(/\bcarre(?:s|e|es|r)\b/g, 'carre').replace(/\bviolett?es?\b/g, 'violet').replace(/\b(?:et )?(?:puits?|puis|apres|ensuite)\b/g, 'puis')
+      .replace(/\b(vers la|a) droit\b/g, '$1 droite').replace(/\badroite?\b/g, 'a droite').replace(/\bvers (?:l'eau|l'haut|lo|le eau)\b/g, 'vers le haut')
+      .replace(/\b(?:verts?|verres?) (?=(?:la (?:droite|gauche)|le (?:haut|bas))\b)/g, 'vers ').replace(/\b(?:vers|verre)\b(?! (?:la|le|l'|haut|bas|en|du|gauche|droite|\d))/g, 'vert');
+    t = ' ' + chiffrer(t.trim()) + ' ';
+    t = t.replace(/(\d+) (?:virgule|point) ((?:0 )*\d+)/g, (m, a, b) => a + ',' + b.replace(/ /g, '')).replace(/\bmoins (?=\d)/g, '-');
+    t = t.replace(x('\\b(?:1 |une? )?demi ' + u + '\\b'), '0,5 $1').replace(x('\\b(\\d+) ' + u + ' et demie?\\b'), '$1,5 $2').replace(x('\\b(\\d+) et demie?(?: ' + u + ')?\\b'), (m, a, b) => a + ',5' + (b ? ' ' + b : ''));
+    t = t.replace(/\b(\d+) m (?:et )?(\d{1,2}(?:,\d+)?) cm\b/g, (m, a, b) => String(+a + lireNombre(b) / 100).replace('.', ',') + ' m')
+      .replace(/\b(\d+) m (\d{1,2})(?![\d,])(?! ?(?:mm|cm|m|°|º|degres?)\b| ?[°º])/g, (m, a, b) => a + ',' + b.padStart(2, '0') + ' m') // « 4 mètres 50 »
+      .replace(/\b(\d+) cm (\d)(?![\d,])(?! ?(?:mm|cm|m|°|º|degres?)\b| ?[°º])/g, '$1,$2 cm');
+    t = t.replace(x(N + '( ' + u + ')? (?:par|fois|x|multiplie par) (?=\\d)'), '$1$2 sur ');
+    t = t.replace(x('\\b(trait|ligne|cercle|carre|diametre|rayon|longueur) 2 (?=\\d+(?:,\\d+)? ' + u + '\\b)'), '$1 de '); // « trait de » entendu « trait deux »
+    return t.trim();
+  }
+  const NOMMEES = [['cercle', /\b(cercle|rond)\b/], ['carre', /\bcarre\b/], ['triangle', /\btriangle\b/], ['rectangle', /\brectangle\b/], ['ovale', /\bovale\b/], ['ellipse', /\bellipse\b/], ['fleche', /\bfleche\b/], ['texte', /\btexte\b/], ['brisee', /\bbrisee?\b/], ['ligne', /\b(ligne|trait)\b/]];
+  function lireCommande(t) { // t : phrase déjà passée par lireVoix
+    t = t.replace(/\b(?:s'il (?:te|vous) plait|geos ?cut|geo ?s?cut|merci)\b/g, ' ').replace(/^\s*(?:(?:ok|alors|euh|bon|maintenant|je (?:veux|voudrais)|tu peux|peux tu|il faut|la|le) )*/, '').replace(/\s+/g, ' ').trim();
+    const c = NOMMEES.find(q => q[1].test(t)), type = c ? c[0] : null;
+    if (/^(annul|retour$|revenir en arriere)/.test(t)) return { commande: 'annuler' };
+    if (/^(retabli|refaire$)/.test(t)) return { commande: 'retablir' };
+    if (/^(supprim|effac|enlev)/.test(t) || /^tout (supprim|effac|enlev)/.test(t)) return /\btout\b/.test(t) ? { commande: 'supprimer tout' } : { commande: 'supprimer', type };
+    if (/^(pivot|tourn|rotation|demi tour|quart de tour|faire tourner)/.test(t)) {
+      const m = t.match(/(-?)(\d+(?:,\d+)?)/), a = /\bdemi tour\b/.test(t) ? 180 : /\bquart de tour\b/.test(t) ? 90 : m ? lireNombre(m[2]) : null;
+      const droite = /\bdroite\b/.test(t) || (/\b(horaire|aiguilles)\b/.test(t) && !/\b(inverse|contraire|anti)\b/.test(t));
+      return a === null || !(a > 0 && a <= 360) ? { erreur: 'Dites de combien tourner, par exemple : pivoter de 30 degrés vers la droite.' } : { commande: 'pivoter', angle: droite || (m && m[1]) ? -a : a, type };
+    }
+    if (/^(page entiere|toute la page|tout voir|voir tout|voir toute? la page|zoom page)/.test(t)) return { commande: 'page' };
+    if (/^(de ?zoom|des zoom|eloign|reduire$)/.test(t) || (/^zoom/.test(t) && /\b(arriere|moins|-)/.test(t))) return { commande: 'dezoomer' };
+    if (/^(zoom|agrandi|grossi|rapproch)/.test(t)) return { commande: 'zoomer' };
+    if (/^(enregistr|sauvegard)/.test(t)) return { commande: 'enregistrer' };
+    if (/^(aide|manuel|ouvrir le manuel)$/.test(t)) return { commande: 'manuel' };
+    if (/^(deplac|boug|gliss)/.test(t)) return { erreur: 'Pour déplacer une forme, touchez-la avec « Sélectionner » puis glissez-la.' };
+    return null;
+  }
+  function interpreter(phrase, unite) {
+    const brut = String(phrase).trim(); if (/["«“]/.test(brut)) return lirePhrase(brut, unite);
+    const x = brut.match(/^(?:(?:mets|mettre|ajoute|ajouter|place|placer|un|une|le) )*(?:textes?|[ée]cri(?:re|s|t|vez))(?:\s*:\s*|\s+)(.+)$/i);
+    if (x) return { type: 'texte', style: {}, p: { texte: x[1].charAt(0).toUpperCase() + x[1].slice(1) }, angle: 0 };
+    const t = lireVoix(brut), c = lireCommande(t); if (c) return c;
+    const r = lirePhrase(t, unite);
+    if (!r.erreur && (r.type === 'ligne' || r.type === 'fleche') && r.p.l === undefined && /\b(mm|cm|m)\b/.test(t)) return { erreur: 'Je n’ai pas compris la longueur.' };
+    return r;
+  }
+
   return { UNITES, FORMATS, STRUCTURES, FORMES, DIRECTIONS, COULEURS, ANCRE_DEFAUT, SORTIE_DEFAUT, angleDirection, directionAngle, normAngle, tourner, enMm, depuisMm,
-    lireNombre, ecrireNombre, ecrireCote, pointsLocaux, pointsRaccord, contour, estFerme, motif, elements, elementsPage, presentation, cadrePresentation, nomClient, nomAffaire, aplatir, emprise, changerEchelle, pivoter, valider, lirePhrase, pasSouris, depuisGlisse, pivot, orienter, entrainer };
+    lireNombre, ecrireNombre, ecrireCote, pointsLocaux, pointsRaccord, contour, estFerme, motif, elements, elementsPage, presentation, cadrePresentation, nomClient, nomAffaire, aplatir, emprise, changerEchelle, pivoter, valider, lirePhrase, lireVoix, interpreter, pasSouris, depuisGlisse, pivot, orienter, entrainer };
 });
 </script>
 <script>/* PDF : lecture (pdf.js), écriture à l'échelle exacte (pdf-lib). */
@@ -2304,6 +2386,31 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
   }
   if (typeof document !== 'undefined' && $('dp-vue')) brancher();
   window.Photo = { reconnaitre, trier, convertir, vue: () => V && { W: V.W, H: V.H, k: V.k, tx: V.x, ty: V.y, pts: V.pts.map(p => ({ x: p.x, y: p.y })) }, importer, etalonner, proportion, trouverFeuille, redresser };
+})();
+</script>
+<script>/* ÉCOUTE DE LA VOIX : reconnaissance du navigateur (Chrome sur Android l'envoie à Google, Internet nécessaire).
+   Rien n'est gardé. Voix.ecouter rend les façons possibles d'écrire ce qui a été dit, la plus probable d'abord. */
+(function () {
+  'use strict';
+  let r = null;
+  const api = () => window.SpeechRecognition || window.webkitSpeechRecognition;
+  const arreter = () => { if (r) r.stop(); }, abandonner = () => { if (r) { const x = r; r = null; x.abort(); } };
+  function ecouter({ pendant, fini, rate }) { // rate(code) : codes de la norme, ou « absent » si le service ne répond pas
+    const A = api(); if (!A) return rate('absent');
+    abandonner(); const x = r = new A(); let entendu = [], code = '', parti = false;
+    x.lang = 'fr-FR'; x.interimResults = true; x.continuous = false; x.maxAlternatives = 5;
+    const clore = fn => { clearTimeout(garde); clearTimeout(limite); if (r === x) { r = null; fn(); } };
+    const garde = setTimeout(() => { if (!parti) { clore(() => rate('absent')); try { x.abort(); } catch (e) { /* jamais parti */ } } }, 15000), limite = setTimeout(() => { if (r === x) x.stop(); }, 30000);
+    x.onstart = x.onaudiostart = () => { parti = true; };
+    x.onresult = e => {
+      const L = [...e.results], n = q => q.transcript.trim(), tout = L.map(q => n(q[0])).filter(Boolean).join(' ');
+      entendu = [...new Set(L.length === 1 ? [...L[0]].map(n) : [tout])].filter(Boolean); if (r === x && tout) pendant(tout);
+    };
+    x.onerror = e => { code = e.error; };
+    x.onend = () => clore(() => entendu.length ? fini(entendu) : rate(code || 'no-speech')); // une seule fois, à la fin : Android répète les résultats
+    try { x.start(); } catch (e) { clore(() => rate('absent')); }
+  }
+  window.Voix = { ecouter, arreter, abandonner, enCours: () => !!r };
 })();
 </script>
 <script>(()=>{/**
@@ -7291,10 +7398,62 @@ void main() {
     const net = Math.round(a / 15) * 15; if (Math.abs(a - net) <= 2) a = net; a = M.normAngle(a);
     poserForme(a, g.pivot); g.main = q; g.texte = M.ecrireNombre(a, 1) + '°'; rendre();
   }
-  function parPhrase() {
-    const r = M.lirePhrase($('phrase').value, doc.unite); if (r.erreur) return dire(r.erreur, true);
-    finCorrection(); finBrisee(); selection = fige = false; f.type = r.type; f.ancre = M.ANCRE_DEFAUT[r.type]; f.sortie = M.SORTIE_DEFAUT[r.type]; Object.assign(f.p[r.type], r.p); poserAngle(r.angle || 0);
-    const o = brouillon(); Object.assign(o.style, r.style); if (ajouter(o)) { montrerDepart(); $('phrase').select(); } else { const m = $('message').textContent; tout(); dire(m, true); }
+  function parPhrase(texte, dite) { // phrase écrite ou dictée : une forme à tracer ou une commande
+    const r = M.interpreter(texte, doc.unite), compris = dite ? '« ' + texte + ' ». ' : ''; if (r.erreur) return dire(compris + r.erreur, true, dite && ['Corriger', () => ecrirePhrase(texte)]);
+    if (r.commande) return commander(r, compris);
+    finCorrection(); finBrisee(); selection = fige = gomme = false; choisies = null; f.type = r.type; f.ancre = M.ANCRE_DEFAUT[r.type]; f.sortie = M.SORTIE_DEFAUT[r.type]; Object.assign(f.p[r.type], r.p); poserAngle(r.angle || 0);
+    const o = brouillon(); Object.assign(o.style, r.style); if (!ajouter(o)) { const m = $('message').textContent; tout(); return dire(compris + m, true, dite && ['Corriger', () => ecrirePhrase(texte)]); }
+    montrerDepart(); if (!dite) return $('phrase').select();
+    const h = horsPage([o]); dire(compris + resume(o) + (h ? ' : la forme dépasse de la feuille.' : ' : tracé.'), h, ['Annuler', () => restaurer(passe, futur)]);
+  }
+  function commander(r, compris) {
+    const non = t => dire(compris + t, true), annuler = ['Annuler', () => restaurer(passe, futur)], c = r.commande;
+    if (c === 'annuler') { if (!passe.length) return non('Il n’y a rien à annuler.'); restaurer(passe, futur); return dire(compris + 'Annulé.', false, ['Rétablir', () => restaurer(futur, passe)]); }
+    if (c === 'retablir') { if (!futur.length) return non('Il n’y a rien à rétablir.'); restaurer(futur, passe); return dire(compris + 'Rétabli.', false, annuler); }
+    if (c === 'zoomer' || c === 'dezoomer' || c === 'page') { if (c === 'page') ajuster(true); else zoomer(c === 'zoomer' ? zoom * 1.5 : zoom / 1.5); return dire(compris + (c === 'page' ? 'Page entière.' : 'Zoom ' + $('zoom').textContent + '.')); }
+    if (c === 'manuel') return $('b-manuel').click();
+    if (c === 'enregistrer') return fenetre('Enregistrer le dessin', compris + 'Touchez « Enregistrer » pour confirmer.', [['Annuler', null], ['Enregistrer', () => { $('dq').close(); enregistrerPdf(); }, true]]); // le navigateur exige un toucher
+    if (c === 'supprimer tout') { if (!surPage().length) return non('Il n’y a aucune forme sur cette page.'); grouper(surPage().map(o => o.id)); return dire(compris + formesChoisies(surPage().length) + '. Pour tout effacer, dites « supprimer » ou touchez « Supprimer ».'); }
+    const sens = c === 'pivoter' && M.ecrireNombre(Math.abs(r.angle), 2) + '° vers la ' + (r.angle > 0 ? 'gauche' : 'droite') + '.';
+    if (fige && !r.type) { // tout le dessin figé, ou les formes choisies
+      if (!duBloc().length) return non('Choisissez d’abord une forme.');
+      if (c === 'pivoter') return bougerBloc(0, 0, r.angle, compris + quoi('tourné') + ' de ' + sens);
+      if (enGroupe()) return supprimerGroupe(); return non('Le dessin est figé. Touchez d’abord « Défiger ».');
+    }
+    const x = objSel(), o = x && (!r.type || x.type === r.type) ? x : surPage().filter(q => !r.type || q.type === r.type).pop(); // la forme choisie, sinon la dernière tracée
+    if (!o) return non(r.type ? 'Je ne trouve pas cette forme sur la page.' : 'Il n’y a aucune forme sur cette page.'); const nom = resume(o);
+    if (c === 'pivoter' && o.type === 'cercle') return non('Un cercle reste le même en tournant.');
+    if (fige) { fige = false; choisies = null; } if (sel !== o.id) choisir(o.id);
+    if (c === 'supprimer') { supprimer(); return dire(compris + nom + ' : supprimé.', false, annuler); }
+    tournerSel(r.angle); const h = horsPage([objSel()]); dire(compris + nom + ' : tourné de ' + sens + (h ? ' Attention, la forme dépasse de la feuille.' : ''), h, annuler);
+  }
+
+  /* ---------- Parler ---------- */
+  let voixExpliquee = false;
+  function ecrirePhrase(texte) { document.body.classList.add('phrase'); if (texte !== undefined) $('phrase').value = texte; $('phrase').focus(); }
+  function parler() {
+    if (Voix.enCours()) return Voix.arreter();
+    const fin = () => { const b = $('b-voix'); b.classList.remove('ecoute'); b.lastChild.textContent = 'Parler'; b.setAttribute('aria-pressed', 'false'); };
+    const clavier = () => { ecrirePhrase(); dire('« Parler » ne marche pas ici. Touchez la case, puis le micro du clavier.', true); };
+    if (!navigator.onLine) return dire('Pas d’Internet : la voix ne marche pas pour le moment. Dessinez au doigt, ou écrivez la commande.', true, ['Écrire', () => ecrirePhrase()]);
+    const b = $('b-voix'); b.classList.add('ecoute'); b.lastChild.textContent = 'J’écoute'; b.setAttribute('aria-pressed', 'true'); dire('Je vous écoute. Par exemple : « cercle de 20 centimètres ».');
+    Voix.ecouter({
+      pendant: t => dire('« ' + t + ' »'),
+      fini: L => { fin(); if ($('dq').open || $('dp').open) return; parPhrase(L.find(t => !M.interpreter(t, doc.unite).erreur) || L[0], true); },
+      rate: code => {
+        fin(); if (code === 'aborted') return guider(); if (code === 'absent' || code === 'service-not-allowed' || code === 'language-not-supported') return clavier();
+        dire({ 'not-allowed': 'Le micro est bloqué. Autorisez le micro pour GeosCut (ou pour le navigateur) dans les réglages du téléphone, puis recommencez.', 'audio-capture': 'Le micro du téléphone ne répond pas. Une autre application l’utilise peut-être.', network: 'La voix a besoin d’Internet, et la connexion ne passe pas. Dessinez au doigt, ou écrivez la commande.' }[code] || 'Je n’ai rien entendu. Touchez « Parler » et recommencez.', true, code === 'network' ? ['Écrire', () => ecrirePhrase()] : undefined);
+      }
+    });
+  }
+  async function toucherParler() { // la première fois : quoi dire, et où va la voix
+    if (!voixExpliquee && !Voix.enCours() && (window.SpeechRecognition || window.webkitSpeechRecognition)) {
+      const ex = t => el('li', { textContent: t.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»') });
+      const oui = await fenetre('Parler à GeosCut', [el('p', { style: 'margin:0 0 6px', textContent: 'Touchez « Parler », dites une seule phrase, et GeosCut l’exécute :' }), el('ul', { style: 'margin:0;padding-left:20px' }, ex('« trait de 10 centimètres vers la droite »'), ex('« rectangle de 4 mètres sur 3 »'), ex('« pivoter de 30 degrés »'), ex('« annuler », « supprimer », « zoomer », « enregistrer »')),
+        el('p', { className: 'info', style: 'margin:10px 0 0', textContent: 'Il faut Internet : votre voix est transmise au service de reconnaissance du téléphone (Google sur Android, Apple sur iPhone). GeosCut ne la garde pas.' })], [['Annuler', null], ['Parler', true, true]]);
+      if (!oui) return; voixExpliquee = true; magasin('readwrite', s2 => s2.put(true, 'voix'));
+    }
+    parler();
   }
   function resume(o) {
     const c = v => M.ecrireCote(v, doc.unite), p = o.p, d = { ligne: () => c(p.l), fleche: () => c(p.l), brisee: () => p.segments.length + (p.segments.length > 1 ? ' segments' : ' segment'), cercle: () => p.mode === 'rayon' ? 'R ' + c(p.d / 2) : 'Ø ' + c(p.d), carre: () => c(p.c), rectangle: () => c(p.l) + ' × ' + c(p.h), ovale: () => c(p.l) + ' × ' + c(p.h), ellipse: () => c(p.l) + ' × ' + c(p.h), triangle: () => 'base ' + c(p.a), texte: () => '« ' + p.texte.split('\n')[0].slice(0, 24) + ' »' }[o.type]();
@@ -7800,7 +7959,9 @@ void main() {
   $('b-annuler').onclick = () => { restaurer(passe, futur); guider(); }; $('b-retablir').onclick = () => { restaurer(futur, passe); guider(); };
   $('b-moins').onclick = () => zoomer(zoom / 1.25); $('b-plus').onclick = () => zoomer(zoom * 1.25); $('b-ajuster').onclick = () => ajuster(true); $('b-largeur').onclick = () => ajuster();
   $('b-prec').onclick = () => allerPage(page - 1); $('b-suiv').onclick = () => allerPage(page + 1);
-  $('f-phrase').onsubmit = e => { e.preventDefault(); parPhrase(); };
+  $('f-phrase').onsubmit = e => { e.preventDefault(); parPhrase($('phrase').value); };
+  $('b-voix').onclick = garder(toucherParler); $('b-voix').hidden = !tactile; magasin('readonly', s2 => s2.get('voix')).then(v => { voixExpliquee = voixExpliquee || v === true; });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && Voix.enCours()) { Voix.abandonner(); $('b-voix').classList.remove('ecoute'); $('b-voix').lastChild.textContent = 'Parler'; guider(); } });
   for (const z of ['boite', 'proprietes']) for (const ev of ['focusin', 'pointerdown']) $(z).addEventListener(ev, () => { enCours = false; });
   $('corps').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type === 'text') { e.preventDefault(); if (fige) return; if (sel) { finCorrection(); tout(); guider(); } else tracerExact(); } });
 

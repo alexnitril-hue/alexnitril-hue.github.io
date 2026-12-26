@@ -34,7 +34,7 @@ canvas{display:block;touch-action:none}
 #spd[data-v='4']{background:#e88a1a;box-shadow:0 3px 0 #a35e0c}
 #spd[data-v='5']{background:#20a35a;box-shadow:0 3px 0 #136b3a}
 .ico:active{transform:translateY(2px);box-shadow:none}
-#toast{position:absolute;z-index:3;left:50%;top:34%;transform:translate(-50%,-50%);background:#fff;color:#3846a6;padding:12px 18px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.35);width:max-content;max-width:86%;text-align:center;font-size:18px;line-height:1.3;opacity:0;transition:opacity .25s;pointer-events:none;z-index:3}
+#toast{position:absolute;z-index:3;left:50%;top:auto;bottom:14px;transform:translateX(-50%);background:#fff;color:#3846a6;padding:12px 18px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.35);width:max-content;max-width:86%;text-align:center;font-size:18px;line-height:1.3;opacity:0;transition:opacity .25s;pointer-events:none;z-index:3}
 #toast.on{opacity:1}
 #splash{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(#5b2f4f,#1b1e27);color:#fff;font-size:36px}
 #splash span{font-size:18px;opacity:.85;animation:spl 1s ease-in-out infinite alternate}
@@ -200,7 +200,7 @@ details li{margin:6px 0}
 (()=>{'use strict';
 /* ---------- écran (à l'horizontale) : hauteur logique 384, largeur selon le téléphone (560 à 1000) ---------- */
 const H=384;let W=853,sc=1,dpr=1,ROT=false;
-const VER='19';
+const VER='20';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage'),UI=$('ui'),SHEET=$('sheet'),NEXTW=$('nextw'),FIXB=$('fix');
 const KEY='fort-assiege-td1';

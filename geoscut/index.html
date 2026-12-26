@@ -196,7 +196,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-photo" hidden>Photographier un plan</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" title="Envoyer le dessin sur un téléphone ou un autre PC">Envoyer</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">27</span></small></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">28</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
@@ -228,7 +228,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 27)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 28)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -368,6 +368,9 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 <p>Pour commander :</p>
 <ul class="phrases ordres"><li>annuler</li><li>rétablir</li><li>supprimer</li><li>supprimer le cercle</li><li>pivoter de 30 degrés vers la droite</li><li>zoomer</li><li>dézoomer</li><li>page entière</li><li>enregistrer</li></ul>
 <ul><li><b>Supprimer</b> et <b>pivoter</b> agissent sur la forme choisie. Si aucune n'est choisie, ils agissent sur la dernière tracée. Sans « droite » ni « gauche », la forme tourne vers la gauche.</li><li><b>Enregistrer</b> demande ensuite un toucher pour confirmer.</li><li>Dites l'unité : « 4 mètres », « 25 millimètres ». Sans unité, GeosCut prend celle du dessin.</li><li><b>La voix demande Internet</b>, et votre accord pour le micro la première fois. Elle est transmise au service de reconnaissance du téléphone : Google sur Android, Apple sur iPhone. GeosCut ne la garde pas. Sans Internet, le doigt et les commandes écrites marchent toujours.</li><li><b>iPhone</b> : le bouton <b>Parler</b> peut être refusé dans l'application installée. GeosCut ouvre alors la case : touchez-la, puis le micro du clavier, dites votre phrase et touchez <b>Tracer</b>.</li></ul>
+<p><b>Si « Parler » ne marche pas</b> : une fenêtre donne la cause et les étapes à suivre. Le plus souvent, sur Android :</p>
+<ul><li>le service vocal de Google est absent, désactivé ou trop ancien : la fenêtre ouvre sa page dans le Play Store ;</li><li>GeosCut a été installé depuis un navigateur qui ne sait pas écouter, comme Firefox : ouvrez-le dans Chrome ;</li><li>le micro est bloqué : autorisez-le pour GeosCut dans les réglages du téléphone.</li></ul>
+<p>En attendant, le bouton <b>Micro du clavier</b> ouvre la case : touchez-la, puis le micro dessiné sur le clavier, dites la phrase et touchez <b>Tracer</b>. Si la panne continue, notez la ligne « Pour le dépannage ».</p>
 </section>
 
 <section id="m-enregistrer"><h3>19. Enregistrer, reprendre, imprimer</h3>
@@ -2401,25 +2404,54 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
    Rien n'est gardé. Voix.ecouter rend les façons possibles d'écrire ce qui a été dit, la plus probable d'abord. */
 (function () {
   'use strict';
-  let r = null;
+  const ATTENTE = 12000, REPRISE = 400; // ms
+  let r = null; // écoute en cours
   const api = () => window.SpeechRecognition || window.webkitSpeechRecognition;
-  const arreter = () => { if (r) r.stop(); }, abandonner = () => { if (r) { const x = r; r = null; x.abort(); } };
-  function ecouter({ pendant, fini, rate }) { // rate(code) : codes de la norme, ou « absent » si le service ne répond pas
-    const A = api(); if (!A) return rate('absent');
-    abandonner(); const x = r = new A(); let entendu = [], code = '', parti = false;
-    x.lang = 'fr-FR'; x.interimResults = true; x.continuous = false; x.maxAlternatives = 5;
-    const clore = fn => { clearTimeout(garde); clearTimeout(limite); if (r === x) { r = null; fn(); } };
-    const garde = setTimeout(() => { if (!parti) { clore(() => rate('absent')); try { x.abort(); } catch (e) { /* jamais parti */ } } }, 15000), limite = setTimeout(() => { if (r === x) x.stop(); }, 30000);
-    x.onstart = x.onaudiostart = () => { parti = true; };
-    x.onresult = e => {
-      const L = [...e.results], n = q => q.transcript.trim(), tout = L.map(q => n(q[0])).filter(Boolean).join(' ');
-      entendu = [...new Set(L.length === 1 ? [...L[0]].map(n) : [tout])].filter(Boolean); if (r === x && tout) pendant(tout);
-    };
-    x.onerror = e => { code = e.error; };
-    x.onend = () => clore(() => entendu.length ? fini(entendu) : rate(code || 'no-speech')); // une seule fois, à la fin : Android répète les résultats
-    try { x.start(); } catch (e) { clore(() => rate('absent')); }
+  const arreter = () => { if (r) { r.fini = true; try { r.x.stop(); } catch (e) { /* pas encore parti */ } } }, abandonner = () => { if (r) { const e = r; r = null; clearTimeout(e.garde); clearTimeout(e.limite); try { e.x.abort(); } catch (y) { /* jamais parti */ } } };
+  async function micro() { try { return (await navigator.permissions.query({ name: 'microphone' })).state; } catch (e) { return 'inconnu'; } }
+  /* rate(code) : codes de la norme, ou « navigateur » (la voix n'existe pas dans ce navigateur),
+     « muet » (le téléphone n'a jamais répondu : Android ne prévient pas quand le service vocal manque), « refus » (démarrage impossible) */
+  function ecouter({ pendant, fini, rate }) {
+    const A = api(); if (!A) return rate('navigateur');
+    abandonner(); const moi = r = { fini: false }, L = [...new Set(['fr-FR', /^fr/i.test(navigator.language) ? navigator.language : 'fr', 'fr'])]; let essai = 0;
+    const clore = fn => { if (r !== moi) return; clearTimeout(moi.garde); clearTimeout(moi.limite); r = null; fn(); };
+    function lancer(langue) {
+      const x = moi.x = new A(); let entendu = [], code = '', parti = false, mort = false;
+      x.lang = langue; x.continuous = false; x.interimResults = !essai; x.maxAlternatives = essai ? 1 : 5; // au second essai, la demande la plus simple possible
+      const finir = async () => {
+        if (mort || r !== moi) return; mort = true; clearTimeout(moi.garde); clearTimeout(moi.limite);
+        if (entendu.length) return clore(() => fini(entendu));
+        if (code === 'language-not-supported' && !moi.fini) { const s = L[L.indexOf(langue) + 1]; if (s) return reprendre(s); }
+        else if (/^(service-not-allowed|not-allowed|audio-capture|aborted)$/.test(code) && !essai && !moi.fini && await micro() !== 'denied') return reprendre(langue); // micro encore occupé : Android le signale comme un refus
+        clore(() => rate(moi.fini ? 'no-speech' : code || 'no-speech'));
+      };
+      const reprendre = s => { essai++; setTimeout(() => { if (r === moi) lancer(s); }, REPRISE); };
+      const veiller = () => { moi.garde = setTimeout(async () => {
+        if (parti || mort || r !== moi) return; const m = await micro(); if (parti || mort || r !== moi) return;
+        if (m === 'prompt') return veiller(); // la question du téléphone sur le micro est encore affichée
+        mort = true; clore(() => rate(m === 'denied' ? 'not-allowed' : 'muet')); try { x.abort(); } catch (e) { /* jamais parti */ }
+      }, ATTENTE); };
+      x.onstart = x.onaudiostart = () => { if (parti) return; parti = true; moi.limite = setTimeout(() => { if (r === moi && !mort) try { x.stop(); } catch (e) { /* déjà fini */ } }, 30000); };
+      x.onresult = e => {
+        parti = true; const R = [...e.results], n = q => q.transcript.trim(), tout = R.map(q => n(q[0])).filter(Boolean).join(' ');
+        entendu = [...new Set(R.length === 1 ? [...R[0]].map(n) : [tout])].filter(Boolean); if (r === moi && tout) pendant(tout);
+      };
+      x.onerror = e => { code = e.error; setTimeout(finir, 1500); }; // certains navigateurs n'annoncent pas la fin après une erreur
+      x.onend = finir; // une seule fois, à la fin : Android répète les résultats
+      veiller(); try { x.start(); } catch (e) { mort = true; clore(() => rate('refus')); }
+    }
+    lancer(L[0]);
   }
-  window.Voix = { ecouter, arreter, abandonner, enCours: () => !!r };
+  /* Pour dire la cause d'une panne : navigateur, version d'Android, application installée ou non */
+  async function appareil() {
+    const u = navigator.userAgent, d = navigator.userAgentData, B = d && d.brands ? d.brands.map(b => b.brand).join(' ') : '', v = x => { const m = u.match(x); return m ? ' ' + m[1] : ''; };
+    const nom = /SamsungBrowser/.test(u) || /Samsung/.test(B) ? 'Samsung Internet' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /EdgA|EdgiOS/.test(u) || /Edge/.test(B) ? 'Edge' : /OPR|Opera/.test(u) || /Opera/.test(B) ? 'Opera' : /DuckDuckGo|Ddg/.test(u) ? 'DuckDuckGo' : navigator.brave || /Brave/.test(B) ? 'Brave' : /MiuiBrowser/.test(u) ? 'Mi Browser' : /HuaweiBrowser/.test(u) ? 'Huawei Browser' : /; wv\)/.test(u) ? 'une page ouverte dans une autre application' : /CriOS|Chrome/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : 'inconnu';
+    // « Android 10; K » : numéro figé par le navigateur, la vraie version n'est pas dite (99 : récente, sans doute)
+    let android = /Android 10; K\)/.test(u) ? '' : v(/Android (\d+)/).trim(), modele = ''; try { const h = await d.getHighEntropyValues(['platformVersion', 'model']); if (/Android/.test(u) && parseInt(h.platformVersion) > 0) android = String(parseInt(h.platformVersion)); modele = h.model || ''; } catch (e) { /* non communiqué */ }
+    const installee = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    return { nom, android: /Android/.test(u) ? +android || 99 : 0, installee, texte: [nom + v(/(?:SamsungBrowser|Firefox|EdgA|OPR|CriOS|Chrome|Version)\/(\d+)/), /Android/.test(u) ? 'Android ' + (android || '?') : '', modele, installee ? 'application installée' : 'page du navigateur', 'micro : ' + await micro()].filter(Boolean).join(', ') };
+  }
+  window.Voix = { ecouter, arreter, abandonner, appareil, possible: () => !!api(), enCours: () => !!r };
 })();
 </script>
 <script>(()=>{/**
@@ -7445,17 +7477,38 @@ void main() {
   function parler() {
     if (Voix.enCours()) return Voix.arreter();
     const fin = () => { const b = $('b-voix'); b.classList.remove('ecoute'); b.lastChild.textContent = 'Parler'; b.setAttribute('aria-pressed', 'false'); };
-    const clavier = () => { ecrirePhrase(); dire('« Parler » ne marche pas ici. Touchez la case, puis le micro du clavier.', true); };
     if (!navigator.onLine) return dire('Pas d’Internet : la voix ne marche pas pour le moment. Dessinez au doigt, ou écrivez la commande.', true, ['Écrire', () => ecrirePhrase()]);
     const b = $('b-voix'); b.classList.add('ecoute'); b.lastChild.textContent = 'J’écoute'; b.setAttribute('aria-pressed', 'true'); dire('Je vous écoute. Par exemple : « cercle de 20 centimètres ».');
     Voix.ecouter({
       pendant: t => dire('« ' + t + ' »'),
       fini: L => { fin(); if ($('dq').open || $('dp').open) return; parPhrase(L.find(t => !M.interpreter(t, doc.unite).erreur) || L[0], true); },
       rate: code => {
-        fin(); if (code === 'aborted') return guider(); if (code === 'absent' || code === 'service-not-allowed' || code === 'language-not-supported') return clavier();
-        dire({ 'not-allowed': 'Le micro est bloqué. Autorisez le micro pour GeosCut (ou pour le navigateur) dans les réglages du téléphone, puis recommencez.', 'audio-capture': 'Le micro du téléphone ne répond pas. Une autre application l’utilise peut-être.', network: 'La voix a besoin d’Internet, et la connexion ne passe pas. Dessinez au doigt, ou écrivez la commande.' }[code] || 'Je n’ai rien entendu. Touchez « Parler » et recommencez.', true, code === 'network' ? ['Écrire', () => ecrirePhrase()] : undefined);
+        fin(); if (code === 'network') return dire('La voix a besoin d’Internet, et la connexion ne passe pas. Dessinez au doigt, ou écrivez la commande.', true, ['Pourquoi ?', () => panneVoix(code)]);
+        if (code === 'no-speech') return dire('Je n’ai rien entendu. Touchez « Parler » et recommencez.', true); panneVoix(code);
       }
     });
+  }
+  async function panneVoix(code) { // la cause en mots simples, puis quoi faire
+    const a = await Voix.appareil(), google = !a.android || a.android >= 12 ? 'com.google.android.tts' : 'com.google.android.googlequicksearchbox', chrome = a.nom === 'Chrome', reglages = 'Réglages du téléphone, Applications, ';
+    const magasinGoogle = ['Ouvrir le Play Store', () => window.open('https://play.google.com/store/apps/details?id=' + google, '_blank')], versChrome = ['Ouvrir dans Chrome', () => { location.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end'; }];
+    const lie = t => t.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»');
+    const appli = google.endsWith('tts') ? 'l’application « Services vocaux Google » (ou « Speech Recognition & Synthesis »)' : 'l’application « Google »', B = []; let cause, faire;
+    if (iphone) { cause = a.installee ? 'Sur iPhone, l’application installée ne donne pas toujours accès à la voix.' : 'Cet iPhone n’a pas donné accès à la voix.'; faire = ['Réglages, Général, Clavier : activez « Dictée ».', a.installee ? 'Ouvrez GeosCut dans Safari et touchez « Parler ».' : 'Revenez ici et touchez « Réessayer ».']; }
+    else if (!a.android && code !== 'not-allowed' && code !== 'network' && code !== 'audio-capture') { cause = 'Cet appareil n’a pas de service vocal utilisable par GeosCut.'; faire = ['Essayez avec Chrome ou Edge à jour.']; }
+    else if (code === 'navigateur') { cause = 'Le navigateur qui ouvre GeosCut (' + a.nom + ') ne sait pas écouter la voix.'; faire = ['Touchez « Ouvrir dans Chrome ».', 'Dans Chrome, touchez « Parler ».', 'Si cela marche, installez GeosCut depuis Chrome et supprimez l’ancienne icône.', 'Votre dessin en cours reste ici : enregistrez-le avant de changer.']; B.push(versChrome); }
+    else if (code === 'not-allowed') { cause = 'Le micro est bloqué.'; faire = [reglages + (a.installee ? 'GeosCut' : a.nom) + ', Autorisations, Micro : choisissez « Autoriser ».', a.installee ? 'Faites la même chose pour ' + a.nom + '.' : 'Dans la page, touchez le signe à gauche de l’adresse, puis Autorisations, et autorisez le micro.', 'Revenez ici et touchez « Réessayer ».']; }
+    else if (code === 'audio-capture') { cause = 'Une autre application se sert du micro.'; faire = ['Fermez l’appel, l’enregistreur ou l’assistant vocal.', 'Revenez ici et touchez « Réessayer ».']; }
+    else if (code === 'network') { cause = 'Le service vocal n’arrive pas à joindre Internet.'; faire = ['Vérifiez le Wi-Fi ou les données mobiles.', 'Si un VPN est allumé, essayez sans lui.', 'Touchez « Réessayer ».']; }
+    else { // le navigateur sait écouter, mais le service vocal du téléphone manque, est désactivé ou n'a pas le français
+      cause = code === 'language-not-supported' ? 'Le service vocal du téléphone n’a pas le français.' : 'Le service vocal du téléphone ne répond pas. Il est sans doute absent, désactivé ou trop ancien.';
+      faire = ['Touchez « Ouvrir le Play Store » : installez, activez ou mettez à jour ' + appli + '.', ...(code === 'language-not-supported' ? ['Dans les réglages du téléphone, cherchez « vocal », puis ajoutez « Français (France) ».'] : [reglages + 'cette même application, Autorisations, Micro : « Autoriser ».']), 'Fermez GeosCut, ouvrez-le de nouveau et touchez « Parler ».', ...(chrome ? [] : ['Si rien ne change, touchez « Ouvrir dans Chrome » : la voix y est plus sûre qu’avec ' + a.nom + '.'])];
+      B.push(magasinGoogle, ...(chrome ? [] : [versChrome]));
+    }
+    if (B.length) B[0] = [...B[0], true];
+    const c = await fenetre('La voix ne marche pas encore', [el('p', { style: 'margin:0 0 8px;font-weight:600', textContent: lie(cause) }), el('ol', { style: 'margin:0;padding-left:20px' }, ...faire.map(t => el('li', { textContent: lie(t) }))),
+      el('p', { style: 'margin:10px 0 0', textContent: lie('Tout de suite : « Micro du clavier » ouvre une case. Touchez le micro dessiné sur le clavier, dites la phrase, puis touchez « Tracer ».') }),
+      el('p', { className: 'info', id: 'panne', style: 'margin:10px 0 0;user-select:text;-webkit-user-select:text', textContent: 'Pour le dépannage : ' + code + ', ' + a.texte + ', GeosCut ' + document.querySelector('.version').textContent.replace(/\D+/g, '') })], [...B, ['Micro du clavier', 'clavier'], ...(code === 'navigateur' ? [['Fermer', null]] : [['Réessayer', 'encore', !B.length]])]);
+    if (c === 'clavier') { ecrirePhrase(); dire('Touchez le micro du clavier, dites la phrase, puis touchez « Tracer ».'); } else if (c === 'encore') parler();
   }
   async function toucherParler() { // la première fois : quoi dire, et où va la voix
     if (!voixExpliquee && !Voix.enCours() && (window.SpeechRecognition || window.webkitSpeechRecognition)) {

@@ -87,6 +87,18 @@ details li{margin:6px 0}
 #nextw button{border:0;border-radius:999px;background:var(--green);box-shadow:0 3px 0 #22834a;color:#fff;font-size:15px;min-height:38px;padding:0 14px}
 #nextw button:active{transform:translateY(2px);box-shadow:none}
 #nextw[hidden]{display:none}
+/* « Tout réparer » : à gauche, sous la barre « Vague suivante » (ne la chevauche jamais), loin des emplacements */
+#fix{position:absolute;top:98px;left:8px;display:flex;align-items:center;gap:7px;min-height:52px;padding:4px 14px 4px 8px;border:0;border-radius:14px;background:#2f7fd8;box-shadow:0 3px 0 #1d5296;color:#fff;text-align:left;line-height:1.12}
+#fix svg{width:34px;height:34px;flex:none}
+#fix b{display:block;font-size:16px;white-space:nowrap}
+#fix small{display:flex;align-items:center;gap:3px;font-size:16px;color:#ffe14d;white-space:nowrap}
+#fix.part{background:#e88a1a;box-shadow:0 3px 0 #a35e0c}
+#fix:disabled{background:#6a707c;box-shadow:0 3px 0 #474c56;cursor:default}
+#fix:disabled small{color:#ffd0c0}
+#fix:not(:disabled):active{transform:translateY(2px);box-shadow:none}
+#fix[hidden]{display:none}
+.srule{margin:6px 0 0;text-align:center;font-size:12.5px;color:#6a5a30;font-weight:600}
+.srule b{color:#b07d00}
 #sheet{position:absolute;right:6px;top:48px;width:280px;max-height:calc(100% - 54px);overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:18px;padding:8px 8px 10px;box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:3}
 #sheet.left{right:auto;left:6px}
 #sheet[hidden]{display:none}
@@ -174,6 +186,7 @@ details li{margin:6px 0}
     <button class="ico" id="gear" aria-label="Réglages et pause"><svg viewBox="0 0 24 24" fill="none" stroke="#fff"><circle cx="12" cy="12" r="8" stroke-width="4" stroke-dasharray="3.2 3.08"/><circle cx="12" cy="12" r="5.2" stroke-width="2.6"/></svg></button>
     <button class="ico" id="spd" data-v="1" aria-label="Vitesse ×1">×1</button>
     <div id="nextw" role="status" hidden></div>
+    <button id="fix" hidden aria-label="Tout réparer"></button>
     <div id="sheet" hidden></div>
   </div>
   <div id="toast" role="status"></div>
@@ -187,9 +200,9 @@ details li{margin:6px 0}
 (()=>{'use strict';
 /* ---------- écran (à l'horizontale) : hauteur logique 384, largeur selon le téléphone (560 à 1000) ---------- */
 const H=384;let W=853,sc=1,dpr=1,ROT=false;
-const VER='17';
+const VER='18';
 const $=i=>document.getElementById(i);
-const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage'),UI=$('ui'),SHEET=$('sheet'),NEXTW=$('nextw');
+const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage'),UI=$('ui'),SHEET=$('sheet'),NEXTW=$('nextw'),FIXB=$('fix');
 const KEY='fort-assiege-td1';
 /* deux modes, chacun avec sa progression : 1 « Garder mes défenses » (camp : défenses et pièces au début du niveau en cours), 2 « Repartir de zéro » ;
    le trésor et les améliorations de la boutique sont communs aux deux modes */
@@ -262,6 +275,10 @@ const tierOf=(mode,L)=>mode===2?(L>=8?3:L>=5?2:L>=3?1:0):0;
 const GX=2.65,GEOC=[];
 /* plateformes d'extrémité : à PXO m au-delà des tours d'angle, en avant du rempart (visibles à côté des tours), dessus à PY m, rayon PR */
 const PXO=3.8,PZ=2.4,PY=4,PR=1.45;
+/* plateformes avancées (v18) : même tour, PZ2 m devant le rempart, sur le flanc, reliées à la première par une passerelle */
+const PZ2=7.2;
+/* prix de la super mitrailleuse selon le nombre déjà construites (1re, 2e, 3e, 4e) : la 3e coûte le double, la 4e le triple (réglé au simulateur : en mode 1, environ un niveau de mieux qu'avec deux, sans rendre le jeu facile) */
+const SMGF=[1,1,2,3];
 function geoOf(t){if(GEOC[t])return GEOC[t];const T=TIERS[t],FX=T.FX,MX=T.mid?(GX+FX)/2:0,sl=[],col=[];
   /* emplacements : tours d'angle, tours de porte, 1ers bastions (mêmes numéros qu'avant), puis tours du rempart, autres bastions, terrain */
   for(const s of[-1,1])sl.push({s:'t',x:s*FX,z:0,y:5,n:'Tour d\u2019angle'});for(const s of[-1,1])sl.push({s:'t',x:s*GX,z:0,y:4.4,n:'Tour de porte'});
@@ -271,9 +288,11 @@ function geoOf(t){if(GEOC[t])return GEOC[t];const T=TIERS[t],FX=T.FX,MX=T.mid?(G
   for(const [n,z] of[[T.r1,8.6],[T.r2,15.4]])for(let i=0;i<n;i++)sl.push({s:'c',x:(i-(n-1)/2)*3.6,z,y:0,hw:1.75,hd:1.25,n:'Terrain'});
   /* plateformes d'extrémité (super mitrailleuse) : en fin de liste, les numéros des autres emplacements (sauvegarde du mode 1) ne changent pas */
   for(const s of[-1,1])sl.push({s:'x',x:s*(FX+PXO),z:PZ,y:PY,n:'Plateforme d\u2019extrémité'});
+  /* v18 : plateformes avancées, tout à la fin (les numéros des sauvegardes v16 et v17 restent valables) */
+  for(const s of[-1,1])sl.push({s:'x',x:s*(FX+PXO),z:PZ2,y:PY,n:'Plateforme avancée'});
   sl.forEach((s,i)=>s.i=i);
   /* obstacles : tours (cercles) et bastions */
-  for(const s of[-1,1]){col.push({x:s*FX,z:0,r:1.75,f:1},{x:s*GX,z:0,r:1.35,f:1});if(MX)col.push({x:s*MX,z:0,r:1.15,f:1});for(const b of T.bas)col.push({x:s*b,z:4.3,r:1.55,f:1});col.push({x:s*(FX+PXO),z:PZ,r:PR+.05,f:1})}
+  for(const s of[-1,1]){col.push({x:s*FX,z:0,r:1.75,f:1},{x:s*GX,z:0,r:1.35,f:1});if(MX)col.push({x:s*MX,z:0,r:1.15,f:1});for(const b of T.bas)col.push({x:s*b,z:4.3,r:1.55,f:1});col.push({x:s*(FX+PXO),z:PZ,r:PR+.05,f:1},{x:s*(FX+PXO),z:PZ2,r:PR+.05})}
   /* soldats : places sur le chemin de ronde (rangée avant, puis arrière), entre les tours, y = haut du rempart */
   let xs;if(!t)xs=[0,-.95,.95,-5.4,5.4,-4.45,4.45,-6.35,6.35];
   else{xs=[0,-.95,.95];const segs=(MX?[[GX+1.35,MX-1.1],[MX+1.1,FX-1.75]]:[[GX+1.35,FX-1.75]]).map(([a,b])=>{a+=.45;b-=.1;const n=Math.max(1,Math.floor((b-a)/.95)+1),m=(a+b)/2,o=[];
@@ -300,18 +319,20 @@ function genLevel(L,fails,mode){mode=mode===2?2:1;const tier=tierOf(mode,L),geo=
     if(last)q.push({ty:'boss',t:D*.38,x:(R()-.5)*5});
     q.sort((a,b)=>a.t-b.t);waves.push({q,hm:G*(1+.06*w),sp:spd})}
   /* décor : arbres sur les côtés et au loin, touffes et rochers hors des chemins */
-  const E=FX-8.2,trees=[];for(const s of[-1,1])for(let z=-10;z<78;z+=3.5+R()*4){let x=s*(13.5+E+R()*9+Math.max(0,z-20)*.12);if(z<7&&Math.abs(x)<FX+7.4)x=s*(FX+7.4);trees.push({x,z,v:R(),s:.8+R()*.5})}
+  const E=FX-8.2,trees=[];for(const s of[-1,1])for(let z=-10;z<78;z+=3.5+R()*4){let x=s*(13.5+E+R()*9+Math.max(0,z-20)*.12);if(z<PZ2+3.5&&Math.abs(x)<FX+7.4)x=s*(FX+7.4);trees.push({x,z,v:R(),s:.8+R()*.5})}
   for(let x=-34-E;x<34+E;x+=4+R()*4)trees.push({x,z:66+R()*12,v:R(),s:.85+R()*.5});
   const okD=(x,z)=>!geo.slots.some(s=>Math.abs(x-s.x)<(s.hw||1.6)+.8&&Math.abs(z-s.z)<(s.hd||1.6)+.8)&&(z>7||Math.abs(x)>FX+2.3);
   const deco=[];for(let i=0,t=0;i<40+E*3&&t<500;t++){const x=(R()*2-1)*(15+E),z=-6+R()*60;if(!okD(x,z))continue;i++;deco.push({x,z,v:R(),r:R()})}
-  const obs=[];for(let i=0,t=0;i<6&&t<200;t++){const s=R()<.5?-1:1;let x=s*(FX+2.6+R()*3);const z=6+R()*40;if(z<9&&Math.abs(x)<FX+5.6)x=s*(FX+5.6);if(obs.some(o=>Math.hypot(o.x-x,o.z-z)<6))continue;i++;obs.push({x,z,yaw:R()*6.28})}
+  const obs=[];for(let i=0,t=0;i<6&&t<200;t++){const s=R()<.5?-1:1;let x=s*(FX+2.6+R()*3);const z=6+R()*40;if(z<PZ2+4.5&&Math.abs(x)<FX+7.4)x=s*(FX+7.4);if(obs.some(o=>Math.hypot(o.x-x,o.z-z)<6))continue;i++;obs.push({x,z,yaw:R()*6.28})}
   return{L,mode,tier,geo,FX,th,G,NW,waves,trees,deco,obs,boss:{hp:Math.round(450*G),c:80}};
 }
 
 /* ---------- état de la partie ---------- */
 let S=null,toastT=0,lv=null,SEL=null;
 const PM=()=>coinG(S.L)*engM();
-const price=k=>Math.max(5,Math.round(DF[k].p*PM()));
+const nSup=()=>{let n=0;for(const d of S.def)if(d.k==='smg')n++;return n};
+const smgP=i=>Math.max(5,Math.round(DF.smg.p*PM()*SMGF[Math.min(3,i)]));
+const price=k=>k==='smg'?smgP(nSup()):Math.max(5,Math.round(DF[k].p*PM()));
 const upPrice=d=>d.lv>=3?0:Math.max(5,Math.round(DF[d.k].p*PM()*LVC[d.lv-1]));
 const sellVal=d=>Math.round(d.inv*.6);
 const rearmPrice=d=>Math.max(3,Math.round(DF[d.k].p*PM()*(d.k==='mine'?.7:.4)*(1+.35*(d.lv-1))));
@@ -506,6 +527,7 @@ function updFlights(dt){if(S.cp>0)S.cp-=dt;for(let i=S.cn.length-1;i>=0;i--){con
 function updFx(dt){
   for(let i=S.fx.length-1;i>=0;i--){const f=S.fx[i];if(f.k===7){f.l-=dt;f.x+=f.vx*dt;f.z+=f.vz*dt;f.vx*=1-dt*1.5;f.vz*=1-dt*1.5;f.y+=dt*1.2;if(f.l<=0)S.fx.splice(i,1);continue}
     if(f.k){f.l-=dt;f.y+=f.vy*dt;if(f.l<=0)S.fx.splice(i,1);continue}f.l-=dt;f.x+=f.vx*dt;f.z+=f.vz*dt;f.vy-=260*dt;f.y=Math.max(0,f.y+f.vy*dt);if(f.l<=0)S.fx.splice(i,1)}
+  if(S.fixT>0)S.fixT-=dt*1.2;
   for(let i=S.pops.length-1;i>=0;i--){const p=S.pops[i];p.t+=dt;if(p.t>1.1)S.pops.splice(i,1)}
   for(let i=S.dead.length-1;i>=0;i--){const d=S.dead[i];d.t+=dt;if(d.t>1.7)S.dead.splice(i,1)}
   /* fort abîmé : fumée puis flammes */
@@ -522,8 +544,28 @@ function upgrade(d){const c=upPrice(d);if(!c||S.gold<c)return false;S.gold-=c;d.
   d.born=.4;SFX.build();ring(d.x,d.z,1.8,d.sl.y);pop(d.x,d.z,'Niveau '+d.lv+' !','#7dff7a',true,d.sl.y);return true}
 function sell(d){S.gold+=sellVal(d);d.s.d=null;S.def.splice(S.def.indexOf(d),1);for(const o of S.en)if(o.wl===d)o.wl=null;if(S.boss&&S.boss.wl===d)S.boss.wl=null;
   burst(d.x,d.z,'#c8b483',12,1.2);pop(d.x,d.z,'+'+fmt(sellVal(d)),'#ffe14d',false,d.sl.y);SFX.coin();return true}
-function repair(d){const c=d.k==='wal'?repairPrice(d):(d.k==='mine'&&d.used)||(d.k==='spk'&&d.dur<=0)?rearmPrice(d):0;if(!c||S.gold<c)return false;S.gold-=c;d.inv+=Math.round(c*.5);
-  if(d.k==='wal')d.hp=d.mx;else if(d.k==='mine')d.used=0;else d.dur=DF.spk.dur*LVU[d.lv-1];SFX.build();ring(d.x,d.z,1.8);return true}
+const fixPrice=d=>d.k==='wal'?repairPrice(d):(d.k==='mine'&&d.used)||(d.k==='spk'&&d.dur<=0)?rearmPrice(d):0;
+function repair(d,q){const c=fixPrice(d);if(!c||S.gold<c)return false;S.gold-=c;d.inv+=Math.round(c*.5);
+  if(d.k==='wal')d.hp=d.mx;else if(d.k==='mine')d.used=0;else d.dur=DF.spk.dur*LVU[d.lv-1];if(!q)SFX.build();ring(d.x,d.z,1.8,d.sl.y);return true}
+/* « Tout réparer » : murs abîmés ou détruits, mines explosées, pièges usés, puis la vie du fort, à FHP pièces par point de vie (× niveau, − Ingénieurs) ;
+   un mur coûte environ 0,25 pièce par point, le fort 0,35 (400 points = 140 pièces au niveau 1) ; au simulateur, réparer le fort sans compter n'aide pas plus que construire.
+   Pièces insuffisantes : on répare ce qu'on peut, dans l'ordre murs (les plus abîmés d'abord), mines, pièges, puis le fort avec le reste */
+let FHP=.35;const hpRate=()=>FHP*PM(),hpPrice=n=>n>0?Math.max(1,Math.ceil(n*hpRate())):0;
+function fixList(){const L=[],o={wal:0,mine:1,spk:2};for(const d of S.def){const c=fixPrice(d);if(c)L.push({d,c})}
+  L.sort((a,b)=>o[a.d.k]-o[b.d.k]||(a.d.k==='wal'?a.d.hp/a.d.mx-b.d.hp/b.d.mx:0));return L}
+function fixInfo(){const L=fixList(),F=S.fort,miss=F.hp>0?Math.max(0,Math.ceil(F.mx-F.hp-1e-6)):0,hp=hpPrice(miss);let tot=hp,g=S.gold,mn=hp?hpPrice(1):1e12;
+  for(const x of L){tot+=x.c;mn=Math.min(mn,x.c);if(x.c<=g)g-=x.c}
+  const h=Math.min(miss,Math.floor(g/hpRate()+1e-9)),fc=h>=miss?hp:h>0?Math.ceil(h*hpRate()-1e-9):0;g-=fc;
+  return{L,miss,hp,tot,can:S.gold-g,mn,n:L.length}}
+function repairAll(){if(!S||S.state!=='run')return 0;const I=fixInfo();if(!I.tot||!I.can)return 0;const g0=S.gold;let nd=0;
+  for(const x of I.L)if(x.c<=S.gold&&repair(x.d,1))nd++;
+  const F=S.fort,r=hpRate(),h=Math.min(I.miss,Math.floor(S.gold/r+1e-9));let hh=0;
+  if(h>0){const c=h>=I.miss?I.hp:Math.ceil(h*r-1e-9);if(c<=S.gold){S.gold-=c;hh=h>=I.miss?F.mx-F.hp:h;F.hp=h>=I.miss?F.mx:Math.min(F.mx,F.hp+h)}}
+  const sp=g0-S.gold;if(!sp)return 0;
+  /* effet : anneaux dorés sur chaque défense réparée, le long du rempart si le fort est soigné, jauge du fort qui brille en vert */
+  if(hh>0){for(let x=-S.FX;x<=S.FX+.01;x+=S.FX/4)ring(x,.3,1.5,3.2);pop(0,1,'+'+fmt(Math.round(hh))+' PV','#7dff7a',true,4);S.fixT=1}
+  SFX.fix();const all=sp>=I.tot;toast(all?'Tout est réparé ! (−'+fmt(sp)+' pièces)':'Réparé en partie (−'+fmt(sp)+') : il manque '+fmt(I.tot-sp)+' pièces pour le reste',all?1800:2600);
+  fixSig='';return sp}
 
 /* ---------- sons : synthèse Web Audio (aucun fichier), activables dans Réglages ---------- */
 const SFX=(()=>{let A=null,M=null,NB=null,act=0,fG=null,seed=987654321;const last={};
@@ -582,11 +624,14 @@ const SFX=(()=>{let A=null,M=null,NB=null,act=0,fG=null,seed=987654321;const las
   function nest(){if(!ok('N',.3))return;const t=A.currentTime+.01;boom(2.6);nz(t+.05,.7,'bandpass',600,90,2,.5,.02);tn(t+.05,.6,'sawtooth',160,40,.2,.02,500)}
   function roar(k){if(!ok('O',.4))return;const t=A.currentTime+.01,d=.9+k*.6;tn(t,d,'sawtooth',95,55,.32,.08,420);tn(t,d,'sawtooth',142,70,.2,.1,600);nz(t,d,'bandpass',380,160,3,.35,.1)}
   function hurt(){if(!ok('H',.09))return;const t=A.currentTime+.005;tn(t,.16,'square',420,140,.09,.003,1400);nz(t,.08,'highpass',2400,1800,.7,.18)}
+  /* « Tout réparer » : trois coups de marteau puis un carillon qui monte */
+  function fix(){if(!ok('F',.3))return;const t=A.currentTime+.01;for(let i=0;i<3;i++){nz(t+i*.09,.06,'bandpass',2400,1500,1.4,.4);tn(t+i*.09,.05,'square',300,160,.1,.002,1500)}
+    [659,784,988,1319].forEach((f,i)=>tn(t+.3+i*.06,.26,'triangle',f,f,.15))}
   function tick(){if(!ok('T',.07))return;const t=A.currentTime+.005;tn(t,.05,'sine',1500+R()*300,1400,.07)}
   /* corne de début de vague (plus grave pour la dernière), coup sourd contre le rempart */
   function horn(big){if(!ok('W',.5))return;const t=A.currentTime+.01,f=big?110:147;tn(t,.7,'sawtooth',f,f*.98,.16,.06,900);tn(t,.7,'sawtooth',f*1.5,f*1.48,.1,.06,1200);tn(t+.35,.5,'triangle',f*2,f*2,.08,.05)}
   function thud(big){if(!ok('U',big?.1:.3))return;const t=A.currentTime+.005,p=.9+R()*.2;tn(t,.22,'sine',big?70:95*p,35,big?.5:.28,.004);nz(t,.16,'lowpass',big?900:600,120,.8,big?.5:.25)}
-  return{unlock,set,vis,shot,die,build,rec,nest,roar,hurt,tick,coin,boom,crack,horn,thud,st:()=>A?A.state:"none"}})();
+  return{unlock,set,vis,shot,die,build,fix,rec,nest,roar,hurt,tick,coin,boom,crack,horn,thud,st:()=>A?A.state:"none"}})();
 
 /* ---------- dessin ---------- */
 function rr(x,y,w,h,r){ctx.beginPath();r=Math.min(r,w/2,h/2);ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
@@ -2054,7 +2099,16 @@ const fortK=t=>kind('fortW'+(t|0),()=>{const p=[],R=rng(41),P=(g,c,x,y,zw,sx,sy,
     for(let i=0;i<12;i++){const a=i/12*PI2+.3;P('rbxL',i%3?FST2:FST3,X+Math.cos(a)*(PR+.01),.5+(i%4)*(Y-1.2)/3,Z+Math.sin(a)*(PR+.01),.45,.26,.08,0,a+Math.PI/2,0)}
     for(let i=0;i<5;i++){const a=Math.PI*(1.15+i*.175);p.push(pt(0,'rbx',i%2?'#cdb683':'#b9a06c','Z',X+Math.cos(a)*(PR-.2),Y+.17,-Z+Math.sin(a)*(PR-.2),.58,.34,.4,0,-a+Math.PI/2,0))}
     for(const dx of[-.34,.34])P('box',FWD,X+dx,Y/2,Z-PR-.07,.08,Y,.08);for(let i=0;i<9;i++)P('box',FWD2,X,.3+i*.42,Z-PR-.08,.7,.06,.06);
-    const fx=X+s*(PR-.3);P('cyl','#5a4a3a',fx,Y+.9,Z-.5,.045,1.8,.045);P('box','#e8b830',fx+s*.36,Y+1.55,Z-.5,.72,.44,.04);P('box','#c8452e',fx+s*.36,Y+1.55,Z-.5,.74,.1,.05)}
+    const fx=X+s*(PR-.3);P('cyl','#5a4a3a',fx,Y+.9,Z-.5,.045,1.8,.045);P('box','#e8b830',fx+s*.36,Y+1.55,Z-.5,.72,.44,.04);P('box','#c8452e',fx+s*.36,Y+1.55,Z-.5,.74,.1,.05);
+    /* v18 : plateforme avancée (même tour, échelle côté extérieur) et passerelle crénelée qui la relie à la première */
+    const Z2=PZ2,bz=(Z+Z2)/2,bl=Z2-Z-2*PR+.5;P('box',FST,X,(Y-.5)/2,bz,1.5,Y-.5,bl);P('box',FST3,X,Y-.47,bz,1.62,.08,bl+.06);P('box',FSTD,X,.25,bz,1.7,.5,bl+.1);
+    for(const dx of[-.62,.62])P('box',FST3,X+dx,Y-.2,bz,.38,.5,.5);P('box','#2a2420',X+s*.76,2.2,bz,.06,.6,.18);
+    P('cyl',FSTD,X,.3,Z2,PR+.16,.6,PR+.16);P('cyl',FST,X,(Y-.1)/2,Z2,PR,Y-.1,PR);P('cyl',FST3,X,Y-.06,Z2,PR+.1,.12,PR+.1);
+    for(const y of[1.3,2.6])P('cyl',FST2,X,y,Z2,PR+.02,.05,PR+.02);P('box','#2a2420',X-s*.5,2.4,Z2+PR-.05,.18,.6,.06,0,s*.35,0);P('cyl','#e8b830',X,Y-.38,Z2,PR+.03,.12,PR+.03);
+    for(let i=0;i<12;i++){const a=i/12*PI2+.7;P('rbxL',i%3?FST2:FST3,X+Math.cos(a)*(PR+.01),.5+(i%4)*(Y-1.2)/3,Z2+Math.sin(a)*(PR+.01),.45,.26,.08,0,a+Math.PI/2,0)}
+    for(let i=0;i<5;i++){const a=Math.PI*(1.15+i*.175);p.push(pt(0,'rbx',i%2?'#cdb683':'#b9a06c','Z',X+Math.cos(a)*(PR-.2),Y+.17,-Z2+Math.sin(a)*(PR-.2),.58,.34,.4,0,-a+Math.PI/2,0))}
+    for(const dz of[-.34,.34])P('box',FWD,X+s*(PR+.07),Y/2,Z2+dz,.08,Y,.08);for(let i=0;i<9;i++)P('box',FWD2,X+s*(PR+.08),.3+i*.42,Z2,.06,.06,.7);
+    const f2=X+s*(PR-.3);P('cyl','#5a4a3a',f2,Y+.9,Z2+.55,.045,1.8,.045);P('box','#e8b830',f2+s*.36,Y+1.55,Z2+.55,.72,.44,.04);P('box','#c8452e',f2+s*.36,Y+1.55,Z2+.55,.74,.1,.05)}
   return[p,null]},1);
 /* bannière : flotte au vent */
 const flagK=()=>kind('flag',()=>[[pt(0,'box',FBL,'Z',.75,0,0,1.5,.95,.05),pt(0,'box','#ffffff','Z',.75,0,0,1.52,.16,.06),pt(0,'box','#ffd23f','Z',.75,0,0,.18,.97,.07)],null],2);
@@ -2137,7 +2191,7 @@ function camPlace(d,tz,p){cam.position.set(0,d*Math.sin(p),-tz+d*Math.cos(p));ca
 function camSolve(){const a=W/H,hw=geoOf(S?S.tier:0).FX+CAMP.hm,fr=Math.min(.94,CAMP.fr*hw/10.5);cam.aspect=a;cam.fov=CAMP.vf;let d=40,tz=12,p=.9;
   const pr=(x,z,y)=>{_v.set(x,y||0,-z).project(cam);return[(_v.x*.5+.5)*W,(-_v.y*.5+.5)*H]};
   const anchor=()=>{let lo=-30,hi=80;for(let k=0;k<26;k++){tz=(lo+hi)/2;camPlace(d,tz,p);if(pr(0,CAMP.zb)[1]>H-CAMP.yb)hi=tz;else lo=tz}};
-  const px=hw-CAMP.hm+PXO+PR+.15,edge=()=>Math.max(pr(px,PZ-PR,0)[0],pr(px,PZ+PR,PY+1.6)[0]);
+  const px=hw-CAMP.hm+PXO+PR+.15,edge=()=>Math.max(pr(px,PZ-PR,0)[0],pr(px,PZ+PR,PY+1.6)[0],pr(px,PZ2-PR,0)[0],pr(px,PZ2+PR,PY+1.6)[0]);
   const fitD=()=>{let lo=6,hi=220;for(let k=0;k<24;k++){d=(lo+hi)/2;anchor();if(pr(hw,0,CAMP.hy)[0]<=W/2*(1+fr)&&edge()<=W-CAMP.xm)hi=d;else lo=d}d=hi;anchor()};
   let lo=CAMP.pl,hi=CAMP.ph;for(let k=0;k<18;k++){p=(lo+hi)/2;fitD();if(pr(0,CAMP.zf)[1]>=CAMP.yt)lo=p;else hi=p}
   p=lo;fitD();CAMT=[d,tz,p];CAMD0=d;
@@ -2268,7 +2322,9 @@ function supMark(q,T){const p=price('smg'),ok=S.gold>=p,w=Math.sin(T*6),r=13*(ok
   ctx.fillStyle=ok?'#ffd23f':'rgba(160,164,172,.9)';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=ok?'#8c6206':'#555a64';ctx.stroke();
   if(ok){ctx.fillStyle='#fffbe6';ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr2=i%2?r*.3:r*.68;ctx.lineTo(x+Math.cos(a)*rr2,y+Math.sin(a)*rr2)}ctx.closePath();ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle='#b07d00';ctx.stroke()}
   else{ctx.fillStyle='#3a3e46';ctx.fillRect(x-r*.42,y-r*.08,r*.84,r*.6);ctx.lineWidth=2.2;ctx.strokeStyle='#3a3e46';ctx.beginPath();ctx.arc(x,y-r*.1,r*.27,Math.PI,0);ctx.stroke()}
-  tag('Super · '+fmt(p),clamp(x,44,W-44),y-r-13,12,ok?'#ffe14d':'#d4d8de',ok?'rgba(92,62,0,.88)':'rgba(30,32,40,.72)')}
+  /* étiquette au-dessus, ou dessous si elle passerait sous le bouton « Tout réparer » */
+  const tx=clamp(x,44,W-44);let ty=y-r-13;if(FIXR&&tx-52<FIXR[2]+3&&tx+52>FIXR[0]&&y-35<FIXR[3]+3&&y-17>FIXR[1])ty=y+r+13;
+  tag('Super'+(nSup()>=2?' '+(Math.min(3,nSup())+1)+'e':'')+' · '+fmt(p),tx,ty,12,ok?'#ffe14d':'#d4d8de',ok?'rgba(92,62,0,.88)':'rgba(30,32,40,.72)')}
 /* HUD : pièces, vague, niveau (en haut) ; vie du fort (en bas) ; jauge du colosse */
 function pill(x,y,w,h,bg){ctx.fillStyle=bg||'rgba(20,22,30,.8)';rr(x,y,w,h,h/2);ctx.fill()}
 /* paysage : tout le HUD tient sur une barre en haut (le bas de l'écran reste au fort) :
@@ -2284,6 +2340,7 @@ function drawHUD(){const y0=6,h=34;
   const F=S.fort,r=Math.max(0,F.hp/F.mx),fw=Math.min(330,xV-8-160),fx=clamp(W/2-fw/2,160,xV-8-fw),fy=y0,fh=h;pill(fx,fy,fw,fh,'rgba(20,22,30,.85)');
   ctx.fillStyle=r>.5?'#3fbf5f':r>.25?'#f2b022':'#e8434b';if(r>0){rr(fx+36,fy+5,Math.max(16,(fw-41)*r),fh-10,(fh-10)/2);ctx.fill()}
   if(F.fl>0){ctx.fillStyle='rgba(255,90,80,.35)';rr(fx,fy,fw,fh,fh/2);ctx.fill()}
+  if(S.fixT>0){ctx.fillStyle='rgba(140,255,150,'+(.5*Math.min(1,S.fixT)).toFixed(3)+')';rr(fx,fy,fw,fh,fh/2);ctx.fill()}
   /* petite tour crénelée */
   ctx.fillStyle='#e8dcc0';ctx.fillRect(fx+8,fy+12,22,16);for(let i=0;i<3;i++)ctx.fillRect(fx+8+i*8,fy+7,6,6);ctx.fillStyle='#6e4624';rr(fx+15,fy+19,8,9,4);ctx.fill();
   label((fw>=200?'Fort  ':'')+fmt(Math.ceil(F.hp))+' / '+fmt(F.mx),fx+36+(fw-41)/2,fy+fh/2+.5,fw>=200?16:14,'#fff')}
@@ -2363,12 +2420,13 @@ function rules(back){(save.h||(save.h={})).rules=1;persist();const R=(ic,t)=>'<d
   '<h3>🏗️ Construire</h3>'+R(plus,'<b>Touchez un emplacement « + »</b>, puis choisissez une défense. Le prix est en pièces ; grisé = pas assez de pièces.')+
   '<p style="margin:6px 0 2px"><b>Sur les tours et les bastions du fort :</b></p>'+
   R(ICO.mg,'<b>Mitrailleuse</b> : rafales très rapides, courte portée.')+R(ICO.tur,'<b>Tourelle</b> : équilibrée, tire loin.')+R(ICO.can,'<b>Canon</b> : lent, ses boulets explosent sur un groupe.')+R(ICO.fl,'<b>Lance-flammes</b> : cône de feu tout près du fort, brûle la foule.')+
-  '<p style="margin:6px 0 2px"><b>Aux deux extrémités du fort (plateformes dorées) :</b></p>'+
-  R(ICO.smg,'<b>Super mitrailleuse</b> : très chère, mais <b>tir dévastateur</b> et très longue portée, même sur le colosse. Économisez vos pièces !')+
+  '<p style="margin:6px 0 2px"><b>Aux extrémités du fort (4 plateformes dorées, 2 de chaque côté) :</b></p>'+
+  R(ICO.smg,'<b>Super mitrailleuse</b> : très chère, mais <b>tir dévastateur</b> et très longue portée, même sur le colosse. La <b>3e</b> coûte le double, la <b>4e</b> le triple. Économisez vos pièces !')+
   '<p style="margin:6px 0 2px"><b>Sur le terrain, devant le fort :</b></p>'+
   R(ICO.spk,'<b>Piège à pointes</b> : blesse ceux qui le traversent, <b>s\u2019use</b> (à réarmer).')+R(ICO.mine,'<b>Mine</b> : une grosse explosion, <b>une seule fois</b> (à réarmer).')+
   R(ICO.dit,'<b>Fossé</b> : ralentit fortement les zombies qui le traversent.')+R(ICO.wal,'<b>Mur</b> : bloque les zombies jusqu\u2019à ce qu\u2019ils le cassent. <b>Réparable.</b>')+
   R(up,'<b>Touchez une défense</b> : l\u2019améliorer (3 niveaux), la vendre, la réparer ou la réarmer. Le cercle jaune montre sa portée.')+
+  R('<rect width="42" height="42" rx="10" fill="#2f7fd8"/><g transform="translate(5 5)">'+ICOFIX+'</g>','<b>Tout réparer</b> (bouton bleu, à gauche) : d\u2019un seul coup, répare tous les murs, réarme mines et pièges usés et <b>soigne le fort</b>, contre des pièces (prix affiché). S\u2019il en manque, il répare ce qu\u2019il peut (orange) : murs d\u2019abord, puis mines, pièges, et le reste pour le fort.')+
   '<h3>⏱️ Les vagues</h3>'+R(clock,'Entre deux vagues, une <b>pause</b> avec compte à rebours pour construire. <b>« Vague suivante »</b> la lance plus tôt. On peut aussi construire pendant une vague ; le bouton <b>×1</b> (en haut à droite) accélère le jeu jusqu\u2019à <b>×5</b>.')+
   '<h3>🛒 Entre les niveaux</h3>'+R(shop,'Les pièces ramassées servent à construire <b>pendant</b> le niveau. À la fin, <b>'+Math.round(BANK*100)+'\u00a0% du butin</b> (et une prime si vous gagnez) vont au <b>trésor</b> de la boutique : <b>Soldats</b>, <b>Puissance</b>, <b>Rempart</b>, <b>Butin</b>, <b>Ingénieurs</b> (défenses moins chères).')+
   '<p style="margin:12px 0 4px"><b>Conseil :</b> fossés et murs au loin pour retenir la horde, tourelles et mitrailleuses sur le fort pour la finir.</p></div><div class="acts"><button class="big" data-a="ok">J\u2019ai compris</button></div>',{ok(){back()}},'rules')}
@@ -2393,9 +2451,10 @@ function statsOf(d,lv){const D=DF[d.k],df=dfG(S.L),f=v=>fmt(Math.round(v));
   return['Solidité',lv===d.lv?f(d.hp)+' / '+f(d.mx):f(DF.wal.hp*Math.pow(1.1,S.L-1)*LVH[lv-1])]}
 function renderSheet(){if(SEL===null||!S)return;const s=S.slots[SEL],d=s.d,G=S.gold;let sig,html;
   /* plateforme d'extrémité : une seule défense possible, la super mitrailleuse */
-  if(!d&&s.sl.s==='x'){const k='smg',p=price(k),ok=G>=p;sig='x'+p+(ok?'+':'-'+(p-G));
+  if(!d&&s.sl.s==='x'){const k='smg',p=price(k),ok=G>=p,ns=nSup();sig='x'+p+ns+(ok?'+':'-'+(p-G));
+    const rule=`<p class="srule">Prix de la 1re à la 4e : ${SMGF.map((f,i)=>i===Math.min(3,ns)?'<b>'+fmt(smgP(i))+'</b>':fmt(smgP(i))).join(' · ')}${ns?` (vous en avez ${ns})`:''}</p>`;
     html=`<div class="sh-h"><b>${s.sl.n} · construire</b><button class="x" data-b="x" aria-label="Fermer">✕</button></div><div class="supc${ok?'':' no'}">${svgI(k)}<div><b>${DF[k].n} ${pr$(p)}</b><small>${DF[k].e}</small></div></div>`+
-      (ok?`<button class="act bx" data-b="b" data-k="${k}">Construire ${pr$(p)}</button>`:`<button class="act bx" data-b="b" data-k="${k}" disabled>Pas assez de pièces</button><p class="need">Encore <b>${fmt(p-G)}</b> pièces à gagner</p>`)}
+      (ok?`<button class="act bx" data-b="b" data-k="${k}">Construire ${pr$(p)}</button>`:`<button class="act bx" data-b="b" data-k="${k}" disabled>Pas assez de pièces</button><p class="need">Encore <b>${fmt(p-G)}</b> pièces à gagner</p>`)+rule}
   else if(!d){const ks=DT[s.sl.s];sig='b'+ks.map(k=>price(k)+(G>=price(k)?'+':'-')).join()+SHV;
     html=`<div class="sh-h"><b>${s.sl.n} · construire</b><button class="x" data-b="x" aria-label="Fermer">✕</button></div><div class="opts">`+
       ks.map(k=>`<button class="opt${SHV===k?' on':''}" data-b="b" data-k="${k}"${G<price(k)?' disabled':''}>${svgI(k)}<b>${DF[k].n}</b>${pr$(price(k))}<small>${DF[k].e}</small></button>`).join('')+'</div>'}
@@ -2427,6 +2486,19 @@ function renderNext(){const on=S&&S.state==='run'&&S.ph==='build'&&M.hidden;if(!
   if(!NEXTW.firstChild)NEXTW.innerHTML='<span></span><button data-b="go">Vague suivante ▶</button>';
   NEXTW.firstChild.innerHTML=`Vague ${S.wave+1}/${S.NW} dans <b>${n}</b> s`;NEXTW.hidden=false}
 function closeNext(){NEXTW.hidden=true;nwSig=''}
+/* bouton « Tout réparer » : caché s'il n'y a rien à réparer ; bleu = tout, orange = en partie (pièces insuffisantes), gris = rien d'abordable */
+const ICOFIX='<path d="M5 28L18 15" stroke="#d99a55" stroke-width="4.4" stroke-linecap="round"/><path d="M16.9 7.6L25.4 16.1L21.1 20.4L12.6 11.9Z" fill="#eef1f6" stroke="#1d2533" stroke-width="1.6" stroke-linejoin="round"/><path d="M26 4l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#ffe14d"/>';
+let fixSig='',FIXR=null;
+function renderFix(){const on=S&&S.state==='run'&&M.hidden&&!(SEL!==null&&SHEET.classList.contains('left')),I=on?fixInfo():null;
+  if(!I||!I.tot){if(!FIXB.hidden){FIXB.hidden=true;fixSig=''}FIXR=null;return}
+  const full=I.can>=I.tot,part=!full&&I.can>0,sig=I.tot+'|'+I.can+'|'+(full||part?0:S.gold);
+  if(sig!==fixSig){fixSig=sig;FIXB.className=full?'':part?'part':'';FIXB.disabled=!full&&!part;
+    const sub=full?fmt(I.tot):part?fmt(I.can)+' / '+fmt(I.tot):'manque '+fmt(Math.max(1,I.tot-S.gold));
+    FIXB.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true">'+ICOFIX+'</svg><span><b>'+(part?'Réparer en partie':'Tout réparer')+'</b><small><i class="coin s"></i>'+sub+'</small></span>';
+    FIXB.setAttribute('aria-label',(part?'Réparer en partie, ':'Tout réparer, ')+sub+' pièces')}
+  FIXB.hidden=false;FIXR=[FIXB.offsetLeft,FIXB.offsetTop,FIXB.offsetLeft+FIXB.offsetWidth,FIXB.offsetTop+FIXB.offsetHeight]}
+FIXB.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!FIXB.disabled){repairAll();renderFix();if(SEL!==null){sheetSig='';renderSheet()}}});
+FIXB.addEventListener('click',e=>{if(e.detail===0&&!FIXB.disabled){repairAll();renderFix()}});
 NEXTW.addEventListener('click',e=>{if(e.target.closest('button')&&S&&S.ph==='build'){S.cd=0;startWave()}});
 
 /* ---------- toucher : choisir un emplacement ---------- */
@@ -2474,14 +2546,14 @@ function frame(t){if(!window.__noRAF)requestAnimationFrame(frame);const rd=(t-la
   if(S){if(M.hidden&&!ROT&&dt>0){const n=Math.min(6,Math.ceil(dt/.034)),h=dt/n;for(let i=0;i<save.speed;i++)for(let k=0;k<n;k++)update(h)}
     /* fenêtre ouverte (niveau, pause…) : le terrain, immobile derrière, n'est redessiné qu'une fois par seconde, pour laisser le téléphone libre de répondre aux touchers */
     if(M.hidden&&!ROT||t-lastD>1000){lastD=t;draw()}
-    if(t-uiT>200){uiT=t;renderNext();if(SEL!==null)renderSheet()}}}
+    if(t-uiT>200){uiT=t;renderNext();renderFix();if(SEL!==null)renderSheet()}}}
 addEventListener('pointerdown',SFX.unlock,true);addEventListener('pointerdown',lockLand,{capture:true,once:true});addEventListener('keydown',SFX.unlock,true);document.addEventListener('visibilitychange',()=>SFX.vis(!document.hidden));
 setShadows(save.shadows);applyQ();ui();lockLand();lobby();if(!(save.h&&save.h.rules))rules(lobby);{const sp=document.getElementById('splash');if(sp)sp.remove()}
 /* premier dessin 3D seulement quand les corps calculés en tâche de fond sont prêts (9 s au plus) : le téléphone n'est pas bloqué pendant l'accueil */
 {const t0=performance.now();(function w(){if(HBQ.size&&performance.now()-t0<9000)return setTimeout(w,120);requestAnimationFrame(()=>{last=performance.now();requestAnimationFrame(t=>{frame(t);setTimeout(readyUI,0)})})})()}
 window.__fa={SFX,get S(){return S},get SEL(){return SEL},get save(){return save},set save(v){save=v},get lv(){return lv},persist,update,draw,lobby,closeM,fit,setShadows,KINDS,startLevel,genLevel,UP,cost,EN,DF,DT,LVD,hpG,coinG,frame,
   get SLOTS(){return S?S.geo.slots:geoOf(0).slots},get W(){return W},get ROT(){return ROT},MP,geoOf,tierOf,campSnap,gold0,RENF,setMode,loadSave,FER,TIERS,
-  tune:o=>{Object.assign(CAMP,o);CAMK=''},build,upgrade,sell,repair,kill,hit,price,upPrice,rearmPrice,repairPrice,startWave,openSlot,closeSheet,PJ,slotAt,camSet,
+  tune:o=>{Object.assign(CAMP,o);CAMK=''},build,upgrade,sell,repair,repairAll,fixInfo,nSup,smgP,SMGF,hpPrice,setFHP:v=>{FHP=v},kill,hit,price,upPrice,rearmPrice,repairPrice,startWave,openSlot,closeSheet,PJ,slotAt,camSet,
   info:()=>({calls:R3.info.render.calls,tris:R3.info.render.triangles,geos:R3.info.memory.geometries,tex:R3.info.memory.textures}),R3,cam};
 })();
 </script>

@@ -44,7 +44,6 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #outils .aimant,#outils .aimant[aria-pressed=true]{background:none;border-color:transparent;box-shadow:none;color:var(--doux)}#outils .aimant[aria-pressed=true]{color:#007a3d;font-weight:600}#outils .aimant[aria-pressed=true] svg{fill:#00a05040}
 #centre{flex:1;position:relative;min-height:0}
 #vue{position:absolute;inset:0;overflow:auto scroll;display:flex;padding:18px 318px 18px 24px}
-#geste{position:absolute;top:7px;left:8px;z-index:3;display:flex;background:#fff;border:1px solid #9aa7b4;border-radius:21px;padding:2px;box-shadow:0 2px 8px #0003}#geste[hidden]{display:none}#geste button{display:flex;align-items:center;gap:5px;min-height:38px;border:0;border-radius:19px;background:none;padding:4px 12px 4px 9px;font-size:14px}#geste button[aria-pressed=true]{background:var(--accent);color:#fff;font-weight:600}#geste svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #feuille{position:relative;margin:auto;background:#fff;box-shadow:0 2px 12px #0004;flex:none}
 #feuille canvas,#feuille svg{position:absolute;inset:0;width:100%;height:100%;display:block}#photo-plan{position:absolute;opacity:.45;pointer-events:none;max-width:none}#photo-plan[hidden]{display:none}
 #feuille svg{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -56,6 +55,10 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #boite{position:absolute;top:14px;right:22px;width:284px;max-height:calc(100% - 28px);display:flex;flex-direction:column;background:#fff;border:1px solid #9aa7b4;border-radius:8px;box-shadow:0 8px 28px #0003}
 #titre{display:flex;justify-content:space-between;align-items:center;background:var(--encre);color:#fff;padding:5px 5px 5px 13px;border-radius:7px 7px 0 0;cursor:move;font-weight:600;touch-action:none}
 #titre button{background:none;border:0;color:#fff;padding:0 10px;font-size:18px}
+#titre{flex:none}#titre-t{flex:1;line-height:1.2;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#geste{display:flex;flex:none;border:1px solid #ffffff70;border-radius:9px;padding:2px;margin:0 10px 0 -7px}#geste[hidden]{display:none}
+#titre #geste button{display:flex;align-items:center;gap:5px;min-width:0;min-height:38px;border-radius:7px;padding:2px 8px 2px 6px;font-size:13px;line-height:1.15;text-align:left;white-space:normal}#titre #geste button[aria-pressed=true]{background:#fff;color:var(--encre);font-weight:600}
+#geste span{width:min-content}#geste svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #boite.replie>:not(#titre){display:none}#boite.replie #titre{border-radius:7px}
 #corps{overflow:auto;padding:12px 13px 4px;flex:1;min-height:0}
 .l{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:9px}
@@ -139,6 +142,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 .man .phrases{list-style:none;padding:0}.man .phrases li{background:var(--pale);border-radius:5px;padding:5px 10px}
 /* téléphone : tout tient dans la largeur, la boîte passe sous la page */
 @media (pointer:coarse){#vue{touch-action:none}}
+@media (max-width:349px){#geste svg{display:none}}
 @media (max-width:760px),(max-height:520px) and (pointer:coarse){
  body{height:100dvh;font-size:15px}
  input,select,textarea{font-size:16px}
@@ -171,7 +175,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  .mc{flex-direction:column}#dm-liste{display:block;margin:8px 12px;width:auto;height:44px;flex:none}#dm-texte{padding:0 16px 40px}
  #d3[open],#dp[open]{width:100vw;height:100dvh;border:0;border-radius:0}#dp button{min-height:42px}#dp .b{padding:8px 8px max(8px,env(safe-area-inset-bottom));gap:6px}#dp .b button{flex:1 1 auto;padding-inline:8px}#dp h2{padding:8px 14px}
 }
-@media (max-height:520px) and (pointer:coarse){#centre{flex-direction:row}#boite{width:300px;max-height:none;border-width:0 0 0 1px;overflow:auto}#boite.replie{width:120px}
+@media (max-height:520px) and (pointer:coarse){#centre{flex-direction:row}#boite{width:300px;max-height:none;border-width:0 0 0 1px;overflow:auto}#boite.replie{width:120px}#geste svg{display:none}#boite.replie #titre{flex-wrap:wrap;padding:5px}#boite.replie #geste{width:100%;flex-direction:column;margin:0 0 2px}#boite.replie #geste span{width:auto}#boite.replie #titre-t{flex:1 0 50px;max-width:62px;padding-left:4px;font-size:13px}
  #outils button,#outils button.long{width:46px;height:36px;font-size:0;padding:4px 0}#fichiers button{min-height:34px}#fichiers{padding-block:3px}#proprietes{padding-block:2px;flex-direction:row}#proprietes>div:not(.epais){flex:1 1 0;min-width:0}#proprietes>.epais{flex:0 0 330px}.pastille{width:28px;height:28px}#aide{padding:1px 10px}#titre{min-height:32px}#pied{padding:4px 10px}body:not(.pages) #etat{display:none}}
 @media (max-width:560px){.qr,.deux{grid-template-columns:1fr;gap:12px}.qr>div:first-child{width:min(200px,60vw);margin:auto}}
 @media (max-width:349px){#b-menu span{display:none}}
@@ -192,17 +196,16 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <div class="menu"><button id="b-nouveau">Nouveau</button><button id="b-ouvrir">Ouvrir</button><button id="b-photo" hidden>Photographier un plan</button><button id="b-pdf" title="Ctrl+S">Enregistrer</button><button id="b-partager" title="Envoyer le dessin sur un téléphone ou un autre PC">Envoyer</button><button id="b-imprimer" title="Ctrl+P">Imprimer</button></div>
  <div><button id="b-annuler" title="Ctrl+Z" aria-label="Annuler">↶<span> Annuler</span></button><button id="b-retablir" title="Ctrl+Y" aria-label="Rétablir">↷<span> Rétablir</span></button></div>
  <div><label class="t" for="echelle">Échelle</label><select id="echelle"></select><label class="t" for="unite">Unité</label><select id="unite"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ml">ml</option></select></div>
- <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">26</span></small></div>
+ <div class="menu"><button id="b-reglages">Feuille et réglages</button><button id="b-3d">Voir en 3D</button><button id="b-phrase">Écrire une commande</button><button id="b-installer" title="Installer GeosCut sur un téléphone"><i>Installer sur un </i>téléphone<i> (QR code)</i></button><small class="version">GeosCut version <span id="version">27</span></small></div>
  <button id="b-manuel" class="principal" title="Manuel d'utilisation (F1)">Manuel</button>
 </div>
 <div class="barre" id="outils" role="toolbar" aria-label="Outils de dessin"></div>
 <div class="barre" id="proprietes" role="toolbar" aria-label="Couleur et trait"></div>
 <button id="maj" class="principal" hidden>Nouvelle version : toucher pour mettre à jour</button>
 <div id="centre">
- <div id="geste" role="group" aria-label="Ce que fait un doigt sur la feuille" hidden><button id="g-vue" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M12 2.5l-3 3m3-3 3 3M12 21.5l-3-3m3 3 3-3M2.5 12l3-3m-3 3 3 3M21.5 12l-3-3m3 3-3 3"/></svg><span>Bouger la vue</span></button><button id="g-outil" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V4.5a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1a2 2 0 0 1 1.6 2.2l-.8 5.200a3 3 0 0 1-3 2.500H12a4 4 0 0 1-3-1.400L4.800 15a1.500 1.500 0 0 1 2.200-2L9 14.500z"/></svg><span>Dessiner au doigt</span></button></div>
  <div id="vue"><div id="feuille"><canvas id="fondpdf"></canvas><img id="photo-plan" alt="" hidden><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg><div id="invite"></div></div></div>
  <section id="boite" aria-label="Boîte de dialogue : mesures exactes">
-  <div id="titre"><span id="titre-t"></span><button id="b-replier" aria-label="Replier ou déplier la boîte">–</button></div>
+  <div id="titre"><div id="geste" role="group" aria-label="Ce que fait un doigt sur la feuille" hidden><button id="g-vue" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M12 2.5l-3 3m3-3 3 3M12 21.5l-3-3m3 3 3-3M2.5 12l3-3m-3 3 3 3M21.5 12l-3-3m3 3-3 3"/></svg><span>Bouger la&nbsp;vue</span></button><button id="g-outil" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V4.5a1.6 1.6 0 0 1 3.2 0V10l5.2 1.1a2 2 0 0 1 1.6 2.2l-.8 5.200a3 3 0 0 1-3 2.500H12a4 4 0 0 1-3-1.400L4.800 15a1.500 1.500 0 0 1 2.200-2L9 14.500z"/></svg><span>Dessiner au&nbsp;doigt</span></button></div><span id="titre-t"></span><button id="b-replier" aria-label="Replier ou déplier la boîte">–</button></div>
   <div id="corps"></div><div id="pied"></div>
  </section>
 </div>
@@ -225,7 +228,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
  <button id="d3-image">Enregistrer l'image</button><button id="d3-fermer" class="principal" style="margin-left:auto">Fermer</button></div>
  <p class="info" style="margin:8px 14px">Glissez pour tourner, molette pour zoomer, bouton droit pour déplacer.</p>
  <div id="scene"><svg id="cotes3d"></svg></div></dialog>
-<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 26)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
+<dialog id="dm" aria-label="Manuel d'utilisation"><div class="mt"><h2>Manuel d'utilisation <small>(version 27)</small></h2><button id="dm-imprimer">Imprimer le manuel</button><button id="dm-fermer" class="principal">Fermer</button></div>
  <div class="mc"><nav id="dm-nav" aria-label="Sommaire"></nav><select id="dm-liste" aria-label="Aller à"></select><div id="dm-texte" tabindex="0"><section id="m-debut"><h3>1. Votre premier trait en une minute</h3>
 <p>But : tracer un trait de 10 cm vers la droite, puis un trait de 5 cm vers le haut qui repart de son bout.</p>
 <ol>
@@ -244,7 +247,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 
 <section id="m-souris"><h3>3. Tracer à la souris ou au doigt</h3>
 <ol><li>Choisissez un outil en haut, par exemple <span data-icone="rectangle"></span> <b>Rectangle</b>.</li><li>Sur la feuille, appuyez, glissez, puis relâchez. La mesure s'affiche pendant le tracé.</li></ol>
-<p><b>Sur le téléphone</b>, un choix à deux boutons est toujours affiché en haut de la feuille :</p>
+<p><b>Sur le téléphone</b>, un choix à deux boutons est toujours affiché dans la bande noire de la boîte des mesures, à gauche du titre :</p>
 <ul><li><b>Bouger la vue</b> : un doigt déplace la feuille à l'écran, pour la recentrer. Rien n'est tracé ni modifié. C'est le réglage à l'ouverture.</li><li><b>Dessiner au doigt</b> : un doigt trace. Ce bouton s'allume tout seul quand vous choisissez une forme en haut. Pour bouger la feuille ensuite, touchez <b>Bouger la vue</b>.</li></ul>
 <p>Deux doigts zooment et bougent la feuille dans tous les cas. Selon l'outil, le second bouton devient <b>Sélectionner</b>, <b>Bouger la forme</b>, <b>Effacer</b>, <b>Entourer</b> ou <b>Bouger le dessin</b>.</p>
 <ul><li>Les mesures sont arrondies pour vous. Pour une valeur précise, cliquez ensuite sur <b>Corriger</b>.</li>
@@ -384,7 +387,7 @@ dialog .b{padding:0 18px 16px;display:flex;justify-content:flex-end;gap:8px;flex
 </section>
 
 <section id="m-mobile"><h3>22. Sur le téléphone</h3>
-<ul><li>Le bouton <b>Parler</b>, en bas à droite, trace et commande à la voix : voir le chapitre 18.</li><li><b>Un doigt</b> bouge la vue ou dessine, selon le bouton allumé en haut de la feuille : <b>Bouger la vue</b> ou <b>Dessiner au doigt</b> (chapitre 3). <b>Deux doigts</b> zooment et bougent la feuille.</li><li>À côté de la feuille, un doigt bouge toujours la vue.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Photographier un plan, Enregistrer, Envoyer, Imprimer et la 3D. Le bouton bleu <b>Manuel</b> est toujours en haut à droite.</li><li><b>Mises à jour</b> : elles arrivent seules avec Internet. Si la bande verte « Nouvelle version » apparaît, touchez-la : votre dessin est gardé et repris. Le numéro de version est écrit dans la fenêtre de bienvenue et au bas du <b>Menu</b>.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir.</li><li><b>Installer sur un autre téléphone</b> : bouton <b>Téléphone</b>, en haut sur le PC, ou <b>Menu</b> puis <b>Installer sur un téléphone</b>. Il montre un QR code à viser et les étapes pour Android et iPhone.</li><li><b>iPhone</b> : « Enregistrer » ouvre la liste de partage. Choisissez <b>Enregistrer dans Fichiers</b>. « Imprimer » passe par la même liste. Un dessin commencé dans Safari ne se retrouve pas dans l'icône : dessinez toujours depuis l'icône.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
+<ul><li>Le bouton <b>Parler</b>, en bas à droite, trace et commande à la voix : voir le chapitre 18.</li><li><b>Un doigt</b> bouge la vue ou dessine, selon le bouton allumé dans la bande noire : <b>Bouger la vue</b> ou <b>Dessiner au doigt</b> (chapitre 3). <b>Deux doigts</b> zooment et bougent la feuille.</li><li>À côté de la feuille, un doigt bouge toujours la vue.</li><li>Le bouton <b>Menu</b> regroupe Ouvrir, Photographier un plan, Enregistrer, Envoyer, Imprimer et la 3D. Le bouton bleu <b>Manuel</b> est toujours en haut à droite.</li><li><b>Mises à jour</b> : elles arrivent seules avec Internet. Si la bande verte « Nouvelle version » apparaît, touchez-la : votre dessin est gardé et repris. Le numéro de version est écrit dans la fenêtre de bienvenue et au bas du <b>Menu</b>.</li><li>La boîte des mesures est en bas : touchez son titre pour la replier ou l'ouvrir. Les boutons <b>Bouger la vue</b> et <b>Dessiner au doigt</b> restent visibles.</li><li><b>Installer sur un autre téléphone</b> : bouton <b>Téléphone</b>, en haut sur le PC, ou <b>Menu</b> puis <b>Installer sur un téléphone</b>. Il montre un QR code à viser et les étapes pour Android et iPhone.</li><li><b>iPhone</b> : « Enregistrer » ouvre la liste de partage. Choisissez <b>Enregistrer dans Fichiers</b>. « Imprimer » passe par la même liste. Un dessin commencé dans Safari ne se retrouve pas dans l'icône : dessinez toujours depuis l'icône.</li><li>Les dessins passent du PC au téléphone et inversement : ce sont les mêmes PDF.</li></ul>
 </section>
 
 <section id="m-clavier"><h3>23. Raccourcis du clavier</h3>
@@ -7618,7 +7621,7 @@ void main() {
   function tout() { panneau(); rendre(); montrerGeste(); }
   function montrerGeste() { // ce que fait un doigt sur la feuille : toujours affiché, un toucher pour changer
     const t = sel ? 'Bouger la forme' : gomme ? 'Effacer' : enGroupe() ? 'Entourer' : fige ? 'Bouger le dessin' : selection ? 'Sélectionner' : 'Dessiner au doigt';
-    $('g-outil').lastChild.textContent = t; $('g-vue').setAttribute('aria-pressed', String(vueLibre)); $('g-outil').setAttribute('aria-pressed', String(!vueLibre));
+    $('g-outil').lastChild.textContent = t.replace(/ (\S+)$/, '\u00a0$1'); $('g-vue').setAttribute('aria-pressed', String(vueLibre)); $('g-outil').setAttribute('aria-pressed', String(!vueLibre));
   }
   function changerGeste(v) { vueLibre = v; montrerGeste(); rendre(); guider(); }
 
@@ -7638,7 +7641,7 @@ void main() {
     rendre(); clearTimeout(timer); timer = setTimeout(peindreFond, 150);
   }
   function marges() { // place autour de la feuille ; au téléphone, le grand vide autour sert seulement à la bouger
-    const c = getComputedStyle($('vue')), m = k => parseFloat(c[k]); return petit.matches ? { g: 10, d: 10, h: 54, b: 6 } : { g: m('paddingLeft'), d: m('paddingRight'), h: m('paddingTop'), b: m('paddingBottom') };
+    const c = getComputedStyle($('vue')), m = k => parseFloat(c[k]); return petit.matches ? { g: 10, d: 10, h: 10, b: 10 } : { g: m('paddingLeft'), d: m('paddingRight'), h: m('paddingTop'), b: m('paddingBottom') };
   }
   function ajuster(entiere) { // en largeur par défaut, comme un lecteur PDF : le tracé reste assez grand
     const v = $('vue'), P = doc.pages[page], m = marges(), l = (v.clientWidth - m.g - m.d) / P.w;
@@ -7648,7 +7651,7 @@ void main() {
   function montrerDepart() { // fait défiler la page si le départ est caché
     const v = $('vue'), r = v.getBoundingClientRect(), a = $('feuille').getBoundingClientRect(), x = a.left + depart.x * zoom, y = a.top + (doc.pages[page].h - depart.y) * zoom, droite = r.left + v.clientWidth - marges().d + 18, bas = r.top + v.clientHeight;
     if (x < r.left + 20 || x > droite - 20) v.scrollLeft += x - (r.left + droite) / 2;
-    if (y < r.top + (tactile ? 60 : 20) || y > bas - 40) v.scrollTop += y - (r.top + bas) / 2;
+    if (y < r.top + 20 || y > bas - 40) v.scrollTop += y - (r.top + bas) / 2;
   }
   const centrerDepart = () => { const P = doc.pages[page]; depart = { x: Math.round(P.w * 0.2), y: Math.round(P.h - Math.min(50, P.h * 0.3)) }; lien = null; };
   function allerPage(n) { finCorrection(); finBrisee(); if (enGroupe()) choisies = new Set(); page = n; centrerDepart(); $('fondpdf').width = 1; tout(); ajuster(); }
@@ -8049,14 +8052,14 @@ void main() {
   }
 
   let tire = null; const bt = $('boite');
-  $('titre').addEventListener('pointerdown', e => { if (e.target.closest('button') || petit.matches) return; const r = bt.getBoundingClientRect(); tire = { x: e.clientX - r.left, y: e.clientY - r.top }; $('titre').setPointerCapture(e.pointerId); });
+  $('titre').addEventListener('pointerdown', e => { if (e.target.closest('button, #geste') || petit.matches) return; const r = bt.getBoundingClientRect(); tire = { x: e.clientX - r.left, y: e.clientY - r.top }; $('titre').setPointerCapture(e.pointerId); });
   $('titre').addEventListener('pointermove', e => {
     if (!tire) return; const c = $('centre').getBoundingClientRect(), y = Math.max(0, Math.min(c.height - 40, e.clientY - tire.y - c.top));
     bt.style.right = 'auto'; bt.style.left = Math.max(60 - bt.offsetWidth, Math.min(c.width - 60, e.clientX - tire.x - c.left)) + 'px'; bt.style.top = y + 'px'; bt.style.maxHeight = 'max(200px, calc(100% - ' + (y + 12) + 'px))';
   });
   $('titre').addEventListener('pointerup', () => { tire = null; });
   $('b-replier').onclick = () => { bt.classList.toggle('replie'); };
-  $('titre').addEventListener('click', e => { if (petit.matches && !e.target.closest('button')) bt.classList.toggle('replie'); });
+  $('titre').addEventListener('click', e => { if (petit.matches && !e.target.closest('button, #geste')) bt.classList.toggle('replie'); });
   petit.addEventListener('change', () => { bt.removeAttribute('style'); ajuster(); });
   document.addEventListener('keydown', e => {
     if (document.querySelector('dialog[open]')) return; const champ = /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.type !== 'range', k = e.key.toLowerCase();

@@ -1,8 +1,8 @@
 /* Fort Assiégé : tout est gardé sur le téléphone pour jouer sans connexion */
-const V='fort-assiege-v20';
+const V='fort-assiege-v21';
 const FILES=['./','index.html','manifest.webmanifest','fredoka.woff2','three.min.js','icon-192.png','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k.startsWith('fort-assiege-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const keep=r=>{if(r&&r.ok){const c=r.clone();caches.open(V).then(x=>x.put(r.url,c)).catch(()=>{})}return r};
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);

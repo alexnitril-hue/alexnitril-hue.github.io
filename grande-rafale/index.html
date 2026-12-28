@@ -95,7 +95,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='35';
+const VER='36';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -124,7 +124,7 @@ const WP=[{n:'Pistolet',m:1,c:'#fff36b',l:.7,sp:0},{n:'Mitraillette',m:1.45,c:'#
   {n:'Plasma',m:3.6,c:'#d07bff',l:1.1,sp:.006},{n:'Canon à rail',m:4.2,c:'#9fe8ff',l:3,sp:0,pr:1}];
 /* ---------- boutique : améliorations permanentes ---------- */
 const pcU=m=>m>=10?'×'+(m<100?m.toFixed(1).replace('.',','):fmt(m)):'+'+Math.round((m-1)*100)+'\u00a0%',nxU=(u,a,b)=>'<b class="bn">'+(u.mx&&save.up[u.k]>=u.mx?a:a+'\u00a0→ '+b)+'</b>';
-const UP=[{k:'pow',n:'Puissance',d:u=>'dégâts '+nxU(u,pcU(powM()),pcU(powM()*1.15)),b:60,g:1.3},{k:'rate',n:'Cadence',d:u=>'tirs '+nxU(u,pcU(rateM()),pcU(rateM()*1.08)),b:80,g:1.34,mx:30},{k:'men',n:'Renforts',d:u=>'tireurs au départ '+nxU(u,3+save.up.men,4+save.up.men),b:100,g:1.42,mx:40},{k:'loot',n:'Butin',d:u=>'pièces '+nxU(u,pcU(lootM()),pcU(lootM()+.1)),b:120,g:1.36,mx:50},{k:'arm',n:'Arsenal',d:()=>save.up.arm>=3?'départ au '+WP[3].n.toLowerCase():'départ avec : '+WP[save.up.arm+1].n.toLowerCase(),b:400,g:3.2,mx:3}];
+const UP=[{k:'pow',n:'Puissance',d:u=>'dégâts '+nxU(u,pcU(powM()),pcU(powM()*1.15)),b:60,g:1.3},{k:'rate',n:'Cadence',d:u=>'tirs '+nxU(u,pcU(rateM()),pcU(rateM()*1.08)),b:80,g:1.34,mx:60},{k:'men',n:'Renforts',d:u=>'tireurs au départ '+nxU(u,3+save.up.men,4+save.up.men),b:100,g:1.42,mx:80},{k:'loot',n:'Butin',d:u=>'pièces '+nxU(u,pcU(lootM()),pcU(lootM()+.1)),b:120,g:1.36,mx:100},{k:'arm',n:'Arsenal',d:()=>save.up.arm>=7?'départ au '+WP[7].n.toLowerCase():'départ avec : '+WP[save.up.arm+1].n.toLowerCase(),b:400,g:3.2,mx:7}];
 const cost=u=>Math.round(u.b*Math.pow(u.g,save.up[u.k]));
 const powM=()=>Math.pow(1.15,save.up.pow),rateM=()=>Math.pow(1.08,save.up.rate),lootM=()=>1+.1*save.up.loot;
 /* ---------- ennemis : points de vie, vitesse, largeur, tireurs perdus au contact, pièces ---------- */
@@ -327,7 +327,7 @@ function startLevel(){
   $('tap').classList.remove('on');
   lv=genLevel(save.level,save.fails||0);
   S={L:save.level,th:lv.th,len:lv.len,obj:lv.obj.map(o=>Object.assign({},o,{o:o.o&&o.o.map(x=>Object.assign({},x,x.cy?{cy:x.cy.map(c=>Object.assign({},c))}:{}))})),props:lv.props,edges:lv.edges,dist:0,t:0,
-     N:3+save.up.men,cx:0,tx:0,wp:Math.min(3,save.up.arm||0),bul:[],fx:[],pops:[],hz:[],dead:[],cn:[],jmp:[],fly:[],cm:1,fm:1,rf:0,cp:0,fa:0,boss:null,state:'ready',run:0,kills:0,soldiers:[],endT:0,shake:0};
+     N:3+save.up.men,cx:0,tx:0,wp:Math.min(7,save.up.arm||0),bul:[],fx:[],pops:[],hz:[],dead:[],cn:[],jmp:[],fly:[],cm:1,fm:1,rf:0,cp:0,fa:0,boss:null,state:'ready',run:0,kills:0,soldiers:[],endT:0,shake:0};
   syncSoldiers();
 }
 /* formation en tournesol : les nouveaux tireurs arrivent sur le pourtour */

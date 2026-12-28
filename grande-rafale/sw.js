@@ -1,5 +1,5 @@
 /* La Grande Rafale : tout est gardé sur le téléphone pour jouer sans connexion */
-const V='grande-rafale-v38';
+const V='grande-rafale-v39';
 const FILES=['./','index.html','manifest.webmanifest','fredoka.woff2','three.min.js','icon-192.png','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k.startsWith('grande-rafale-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

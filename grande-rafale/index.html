@@ -80,7 +80,7 @@ details li{margin:6px 0}
   <button class="ico" id="gear" aria-label="Réglages et pause"><svg viewBox="0 0 24 24" fill="none" stroke="#fff"><circle cx="12" cy="12" r="8" stroke-width="4" stroke-dasharray="3.2 3.08"/><circle cx="12" cy="12" r="5.2" stroke-width="2.6"/></svg></button>
   <button class="ico" id="spd" data-v="1" aria-label="Vitesse ×1">×1</button>
   <button class="ico" id="vue" aria-label="Changer de vue">Haut</button>
-  <div id="hdb"><div class="rgh">Difficulté <b id="hdbV">×1</b></div><input id="hdbI" type="range" min="1" max="10" step="1" value="1" aria-label="Difficulté : résistance des ennemis, obstacles et boss"><div class="rgt"><i class="l">1</i><i class="l">2</i><i class="l">3</i><i class="l">4</i><i class="l">5</i><i class="l">6</i><i class="l">7</i><i class="l">8</i><i class="l">9</i><i class="l">10</i></div></div>
+  <div id="hdb"><div class="rgh">Difficulté <b id="hdbV">×1</b></div><input id="hdbI" type="range" min="1" max="20" step="1" value="1" aria-label="Difficulté : résistance des ennemis, obstacles et boss"><div class="rgt"><i class="l">1</i><i></i><i></i><i></i><i class="l">5</i><i></i><i></i><i></i><i></i><i class="l">10</i><i></i><i></i><i></i><i></i><i class="l">15</i><i></i><i></i><i></i><i></i><i class="l">20</i></div></div>
   <div id="rgb"><div class="rgh">Portée <b id="rgbV">22 m</b></div><input id="rgbI" type="range" min="20" max="35" step="1" value="22" aria-label="Portée de tir en mètres"><div class="rgt"><i class="l">20</i><i></i><i></i><i></i><i></i><i class="l">25</i><i></i><i></i><i></i><i></i><i class="l">30</i><i></i><i></i><i></i><i></i><i class="l">35</i></div></div>
   <canvas id="cv" aria-label="Piste de jeu"></canvas>
   <div id="toast" role="status"></div>
@@ -96,7 +96,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='37';
+const VER='38';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -144,10 +144,10 @@ const RW=1.4,DIF=[{n:'Facile',h:.5,c:.75,off:1},{n:'Moyen',h:1,c:1,off:1},{n:'Di
 if(!(DIF[save.diff]&&!DIF[save.diff].off)){save.diff=DIF0;persist()}
 /* portée de tir choisie au curseur de l'écran de combat : 20 à 35 m (22 m par défaut) */
 const rgM=()=>Math.min(35,Math.max(20,+save.rg||22));
-/* difficulté choisie au curseur au-dessus de la portée : ×1 à ×10 sur la vie des ennemis, obstacles et boss (même en cours de partie) */
-const hdM=()=>Math.min(10,Math.max(1,Math.round(+save.hd)||1));
+/* difficulté choisie au curseur au-dessus de la portée : ×1 à ×20 sur la vie des ennemis, obstacles et boss (même en cours de partie) */
+const hdM=()=>Math.min(20,Math.max(1,Math.round(+save.hd)||1));
 function hdScale(r){if(!S||r===1)return;for(const o of S.boss?S.obj.concat(S.boss):S.obj){if(typeof o.hp==='number'&&o.hp>0){o.hp*=r;if(o.mx)o.mx*=r}}}
-function hdSet(v){const a=hdM();save.hd=Math.min(10,Math.max(1,Math.round(+v)||1));hdScale(save.hd/a);const I=document.getElementById('hdbI'),T=document.getElementById('hdbV');if(I&&+I.value!==save.hd)I.value=save.hd;if(T)T.textContent='×'+save.hd}
+function hdSet(v){const a=hdM();save.hd=Math.min(20,Math.max(1,Math.round(+v)||1));hdScale(save.hd/a);const I=document.getElementById('hdbI'),T=document.getElementById('hdbV');if(I&&+I.value!==save.hd)I.value=save.hd;if(T)T.textContent='×'+save.hd}
 function rgSet(v){save.rg=Math.min(35,Math.max(20,Math.round(+v)||22));const I=document.getElementById('rgbI'),T=document.getElementById('rgbV');if(I&&+I.value!==save.rg)I.value=save.rg;if(T)T.textContent=save.rg+' m'}
 const hpG=L=>Math.pow(1.22,Math.min(L,46)-1)*Math.pow(1.12,Math.max(0,L-46))*Math.min(1,.62+.075*(L-1)),coinG=L=>Math.pow(1.25,L-1);
 /* ---------- génération d'un niveau (toujours la même pour un numéro donné) ---------- */
@@ -2414,7 +2414,7 @@ function settings(){
   <li>Hordes : des foules d'ennemis plus faibles barrent toute la route. Mini-boss : une créature d'un autre univers surgit en cours de niveau, abattez-la avant qu'elle n'atteigne l'escouade.</li>
   <li>Bouton bleu « Haut / Sol » : change l'angle de vue (vue haute ou vue au sol derrière l'escouade).</li>
   <li>Au drapeau, le boss arrive. Il lance des projectiles : sortez vite du cercle rouge ! Abattez-le pour gagner le niveau. Plus aucun tireur = défaite, mais les pièces sont gardées.</li>
-  <li>Curseurs en bas à gauche : « Difficulté » (×1 à ×10) rend ennemis, obstacles et boss plus résistants, « Portée » (20 à 35 m) règle la distance de tir. Ils se règlent aussi pendant la partie.</li>
+  <li>Curseurs en bas à gauche : « Difficulté » (×1 à ×20) rend ennemis, obstacles et boss plus résistants, « Portée » (20 à 35 m) règle la distance de tir. Ils se règlent aussi pendant la partie.</li>
   <li>Boutique entre les niveaux : puissance, cadence, renforts au départ, butin, arsenal (meilleure arme dès le départ). Univers différent à chaque niveau.</li></ul></details>
   <div class="acts">${S&&S.state!=='done'?'<button class="big" data-a="x">Reprendre</button><button class="big alt" data-a="rs">Recommencer le niveau</button>':'<button class="big" data-a="x">Fermer</button>'}<button class="big gray" data-a="sh">Ombres réalistes : ${save.shadows?'oui':'non'}</button><button class="big gray" data-a="snd">Sons : ${save.snd!==false?'oui':'non'}</button><button class="big red" data-a="rz">Réinitialiser la partie</button></div><p class="ver">Version ${VER}</p>`,
   {x(){closeM()},rs(){lobby()},sh(){save.shadows=!save.shadows;persist();setShadows(save.shadows);settings()},snd(){save.snd=save.snd===false;persist();SFX.set(save.snd);settings()},

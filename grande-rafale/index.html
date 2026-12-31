@@ -28,7 +28,7 @@ canvas{display:block;touch-action:none}
 #gear{top:8px;left:8px}
 #spd{bottom:12px;right:10px;width:54px;background:#e8434b;box-shadow:0 3px 0 #9e2229;color:#fff;font-size:17px}
 #vue{bottom:12px;right:72px;width:58px;background:#2f6fd8;box-shadow:0 3px 0 #1d4a99;color:#fff;font-size:14px}
-#rgb,#hdb{position:absolute;left:8px;bottom:8px;z-index:2;width:min(176px,calc(100% - 156px));background:rgba(20,24,40,.62);border-radius:12px;padding:4px 8px 3px;color:#fff;touch-action:none}#rgb .rgh,#hdb .rgh{display:flex;justify-content:space-between;font-size:12px;font-weight:700;line-height:1.1;color:#fff}#rgb b{color:#ffd23f}#hdb{bottom:74px}#hdb b{color:#ff8a7a}#hdbI{display:block;width:100%;margin:2px 0 0;height:20px;accent-color:#ff5a4f;touch-action:none}#rgbI{display:block;width:100%;margin:2px 0 0;height:20px;accent-color:#ffd23f;touch-action:none}#rgb .rgt,#hdb .rgt{display:flex;justify-content:space-between;padding:0 7px}#rgb .rgt i,#hdb .rgt i{font-style:normal;position:relative;width:0;font-size:9.5px;color:#d5dae6;padding-top:5px;text-indent:-5px;white-space:nowrap}#rgb .rgt i::before,#hdb .rgt i::before{content:'';position:absolute;top:0;left:0;width:1.5px;height:3px;background:#aeb5c4}#rgb .rgt i.l::before,#hdb .rgt i.l::before{height:5px;background:#e6e9f0}#hdb .rgt i.n::before{display:none}
+#rgb,#hdb{position:absolute;left:8px;bottom:8px;z-index:2;width:min(176px,calc(100% - 156px));background:rgba(20,24,40,.62);border-radius:12px;padding:4px 8px 3px;color:#fff;touch-action:none}#rgb .rgh,#hdb .rgh{display:flex;justify-content:space-between;font-size:12px;font-weight:700;line-height:1.1;color:#fff}#rgb b{color:#ffd23f}#hdb{bottom:74px;width:calc(100% - 16px)}#hdb .rgh{align-items:center}#hdb .hdc{display:flex;align-items:center;gap:6px}#hdb .hdc b{min-width:92px;text-align:center}#hdbM,#hdbP{width:30px;height:22px;padding:0;border:0;border-radius:7px;background:#ff5a4f;color:#fff;font-weight:700;font-size:16px;line-height:22px;font-family:inherit;touch-action:manipulation;cursor:pointer}#hdbM:active,#hdbP:active{background:#c8382f}#hdb b{color:#ff8a7a}#hdbI{display:block;width:100%;margin:2px 0 0;height:20px;accent-color:#ff5a4f;touch-action:none}#rgbI{display:block;width:100%;margin:2px 0 0;height:20px;accent-color:#ffd23f;touch-action:none}#rgb .rgt,#hdb .rgt{display:flex;justify-content:space-between;padding:0 7px}#rgb .rgt i,#hdb .rgt i{font-style:normal;position:relative;width:0;font-size:9.5px;color:#d5dae6;padding-top:5px;text-indent:-5px;white-space:nowrap}#rgb .rgt i::before,#hdb .rgt i::before{content:'';position:absolute;top:0;left:0;width:1.5px;height:3px;background:#aeb5c4}#rgb .rgt i.l::before,#hdb .rgt i.l::before{height:5px;background:#e6e9f0}#hdb .rgt i.n::before{display:none}
 #spd[data-v='2']{background:#8e5bd8;box-shadow:0 3px 0 #5e3a99}
 .ico:active{transform:translateY(2px);box-shadow:none}
 #toast{position:absolute;z-index:3;left:50%;top:58%;transform:translate(-50%,-50%);background:#fff;color:#3846a6;padding:12px 18px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.35);width:max-content;max-width:86%;text-align:center;font-size:18px;line-height:1.3;opacity:0;transition:opacity .25s;pointer-events:none;z-index:3}
@@ -80,7 +80,7 @@ details li{margin:6px 0}
   <button class="ico" id="gear" aria-label="Réglages et pause"><svg viewBox="0 0 24 24" fill="none" stroke="#fff"><circle cx="12" cy="12" r="8" stroke-width="4" stroke-dasharray="3.2 3.08"/><circle cx="12" cy="12" r="5.2" stroke-width="2.6"/></svg></button>
   <button class="ico" id="spd" data-v="1" aria-label="Vitesse ×1">×1</button>
   <button class="ico" id="vue" aria-label="Changer de vue">Haut</button>
-  <div id="hdb"><div class="rgh">Difficulté <b id="hdbV">×1</b></div><input id="hdbI" type="range" min="1" max="50" step="1" value="1" aria-label="Difficulté : résistance des ennemis, obstacles et boss"><div class="rgt"><i class="l">1</i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="l">10</i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="l">20</i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="l">30</i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="l">40</i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="l">50</i></div></div>
+  <div id="hdb"><div class="rgh">Difficulté <span class="hdc"><button id="hdbM" type="button" aria-label="Difficulté moins 1">−</button><b id="hdbV">1</b><button id="hdbP" type="button" aria-label="Difficulté plus 1">+</button></span></div><input id="hdbI" type="range" min="1" max="100" step="1" value="1" aria-label="Difficulté : de 1 à 100, chaque cran rend ennemis, obstacles et boss plus résistants, et les ennemis plus nombreux et plus rapides"><div class="rgt"><i class="l">1</i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="l">10</i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="l">20</i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="l">30</i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="l">40</i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="l">50</i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="l">60</i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="l">70</i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="l">80</i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="l">90</i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="l">100</i></div></div>
   <div id="rgb"><div class="rgh">Portée <b id="rgbV">22 m</b></div><input id="rgbI" type="range" min="20" max="40" step="1" value="22" aria-label="Portée de tir en mètres"><div class="rgt"><i class="l">20</i><i></i><i></i><i></i><i></i><i class="l">25</i><i></i><i></i><i></i><i></i><i class="l">30</i><i></i><i></i><i></i><i></i><i class="l">35</i><i></i><i></i><i></i><i></i><i class="l">40</i></div></div>
   <canvas id="cv" aria-label="Piste de jeu"></canvas>
   <div id="toast" role="status"></div>
@@ -96,7 +96,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='41';
+const VER='42';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -144,10 +144,12 @@ const RW=1.4,DIF=[{n:'Facile',h:.5,c:.75,off:1},{n:'Moyen',h:1,c:1,off:1},{n:'Di
 if(!(DIF[save.diff]&&!DIF[save.diff].off)){save.diff=DIF0;persist()}
 /* portée de tir choisie au curseur de l'écran de combat : 20 à 40 m (22 m par défaut) */
 const rgM=()=>Math.min(40,Math.max(20,+save.rg||22));
-/* difficulté choisie au curseur au-dessus de la portée : ×1 à ×50 sur la vie des ennemis, obstacles et boss (même en cours de partie) */
-const hdM=()=>Math.min(50,Math.max(1,Math.round(+save.hd)||1));
-function hdScale(r){if(!S||r===1)return;for(const o of S.boss?S.obj.concat(S.boss):S.obj){if(typeof o.hp==='number'&&o.hp>0){o.hp*=r;if(o.mx)o.mx*=r}}}
-function hdSet(v){const a=hdM();save.hd=Math.min(50,Math.max(1,Math.round(+v)||1));hdScale(save.hd/a);const I=document.getElementById('hdbI'),T=document.getElementById('hdbV');if(I&&+I.value!==save.hd)I.value=save.hd;if(T)T.textContent='×'+save.hd}
+/* difficulté choisie au curseur au-dessus de la portée : crans 1 à 100 (même en cours de partie), chaque cran rend le jeu nettement plus dur :
+   hdL = vie des ennemis, obstacles et boss +8 %/cran (cran 100 : ×2 037) · hdQ = nombre d'ennemis +1 %/cran (cran 100 : ×2) · hdV = vitesse des ennemis +0,5 %/cran (cran 100 : ×1,5)
+   le nombre est pris en compte à la création du niveau ; la vie et la vitesse s'ajustent aussi tout de suite en cours de partie */
+const HDX=100,hdM=()=>Math.min(HDX,Math.max(1,Math.round(+save.hd)||1)),hdL=n=>Math.pow(1.08,n-1),hdQ=n=>1+.01*(n-1),hdV=n=>1+.005*(n-1);
+function hdScale(a,b,live){if(!S||a===b)return;const r=hdL(b)/hdL(a),v=hdV(b)/hdV(a);for(const o of S.boss?S.obj.concat(S.boss):S.obj){if(typeof o.hp==='number'&&o.hp>0){o.hp*=r;if(o.mx)o.mx*=r}if(live&&o.t==='en'&&o.sp)o.sp*=v}}
+function hdSet(v){const a=hdM();save.hd=Math.min(HDX,Math.max(1,Math.round(+v)||1));hdScale(a,save.hd,1);const I=document.getElementById('hdbI'),T=document.getElementById('hdbV'),x=hdL(save.hd);if(I&&+I.value!==save.hd)I.value=save.hd;if(T)T.textContent=save.hd+' · vie ×'+(x<10?x.toFixed(1).replace('.',','):fmt(x))}
 function rgSet(v){save.rg=Math.min(40,Math.max(20,Math.round(+v)||22));const I=document.getElementById('rgbI'),T=document.getElementById('rgbV');if(I&&+I.value!==save.rg)I.value=save.rg;if(T)T.textContent=save.rg+' m'}
 const hpG=L=>Math.pow(1.22,Math.min(L,46)-1)*Math.pow(1.12,Math.max(0,L-46))*Math.min(1,.62+.075*(L-1)),coinG=L=>Math.pow(1.25,L-1);
 /* ---------- génération d'un niveau (toujours la même pour un numéro donné) ---------- */
@@ -167,7 +169,7 @@ function pkForm(F,obj){for(const P of F){const M=obj.slice(P.i0,P.i0+P.n),n=M.le
   for(const [id,g] of G){g.s.cg=id;g.s.ctd=g.td;g.s.cb=g.cb;const C=M.filter(o=>!o.cg).sort((a,b)=>dd(a,g.s)-dd(b,g.s));
     for(let i=0;i<g.n-1&&i<C.length;i++){C[i].cg=id;C[i].ctd=g.td;C[i].cb=g.cb}}}}
 function genLevel(L,fails){
-  const R=rng(L*9973+7),th=themeOf(L),DF=dif(),DN=DF.q||1,lenE=44+12*(L>=6?9:8),G=hpG(L)*Math.max(DF.mf?.5:.55,Math.pow(DF.mf||.88,fails||0))*DF.h*(DF.er?Math.min(1,.6+.1*(L-1)):1),obj=[];
+  const R=rng(L*9973+7),th=themeOf(L),DF=dif(),DN=(DF.q||1)*hdQ(hdM()),lenE=44+12*(L>=6?9:8),G=hpG(L)*Math.max(DF.mf?.5:.55,Math.pow(DF.mf||.88,fails||0))*DF.h*(DF.er?Math.min(1,.6+.1*(L-1)):1),obj=[];
   const unlock=[['grunt',10],['brute',2],['runner',L>=2?4:0],['crawler',L>=3?3:0],['tank',L>=4?3:0],['shield',L>=5?3:0],['flyer',L>=6?3:0],['giant',L>=9?1:0]];
   const pickT=()=>{let s=0;for(const u of unlock)s+=u[1];let r=R()*s;for(const u of unlock){r-=u[1];if(r<0)return u[0]}return 'grunt'};
   const hordes=[],minis=[],ti=TH.indexOf(th);
@@ -285,7 +287,7 @@ function genLevel(L,fails){
   {const CH={grunt:1,runner:1,brute:1,dog:1},es=obj.filter(o=>o.t==='en'&&CH[o.ty]&&o.zw>40),fr=Math.min(.09,.035+L*.004);let cg=0;
    for(const s of es){if(s.cg||R()>fr)continue;const id=++cg,td=8+R()*9,cb=2.2+R()*.9,m=3+(R()*4|0),d=o=>Math.abs(o.zw-s.zw)+Math.abs(o.x-s.x)*4;
      for(const o of es.filter(o=>!o.cg&&Math.abs(o.zw-s.zw)<2.2&&Math.abs(o.x-s.x)<.28).sort((a,b)=>d(a)-d(b)).slice(0,m)){o.cg=id;o.ctd=td;o.cb=cb}}}
-  if(DF.s)for(const o of obj)if(o.t==='en')o.sp*=DF.s;
+  {const vs=(DF.s||1)*hdV(hdM());if(vs!==1)for(const o of obj)if(o.t==='en')o.sp*=vs}
   for(const o of obj)if(o.t==='en'||o.mv)o.zw*=1+o.sp/VS;pkForm(PKF,obj);
   /* piste élargie : tout s'écarte de RW, les cartes restent groupées derrière leur mur */
   {const WX=new Map();for(const o of obj)if(o.t==='wall')WX.set(o.gid,o.x);for(const o of obj)if(typeof o.x==='number')o.x=o.t==='card'?o.x+WX.get(o.gid)*(RW-1):o.x*RW}
@@ -333,7 +335,7 @@ function startLevel(){
   lv=genLevel(save.level,save.fails||0);
   S={L:save.level,th:lv.th,len:lv.len,obj:lv.obj.map(o=>Object.assign({},o,{o:o.o&&o.o.map(x=>Object.assign({},x,x.cy?{cy:x.cy.map(c=>Object.assign({},c))}:{}))})),props:lv.props,edges:lv.edges,dist:0,t:0,
      N:3+save.up.men,cx:0,tx:0,wp:Math.min(7,save.up.arm||0),bul:[],fx:[],pops:[],hz:[],dead:[],cn:[],jmp:[],fly:[],cm:1,fm:1,rf:0,cp:0,fa:0,boss:null,state:'ready',run:0,kills:0,soldiers:[],endT:0,shake:0};
-  hdScale(hdM());syncSoldiers();
+  hdScale(1,hdM(),0);syncSoldiers();
 }
 /* formation en tournesol : les nouveaux tireurs arrivent sur le pourtour */
 const SMAX=60;
@@ -577,7 +579,7 @@ function boostGate(o,x,z){o.b=(o.b||0)+1;o.fl=.15;
 function applyGate(o){const n0=S.N;
   if(o.op==='+')S.N+=o.v;else if(o.op==='×')S.N=Math.ceil(S.N*o.v);else if(o.op==='−')S.N=Math.max(0,S.N-o.v);else if(o.op==='%')S.N=Math.max(0,S.N-Math.ceil(S.N*o.v/100));else S.N=Math.ceil(S.N/o.v);
   syncSoldiers();const d=S.N-n0;if(d>0)glow();pop(S.cx,1,(d>=0?'+':'')+d,d>=0?'#7dff7a':'#ff6b6b',true)}
-function spawnBoss(){toast('Le boss arrive !',1400);S.boss={boss:1,x:S.cx*.5,zw:S.dist+18,w:.5,hp:lv.boss.hp*hdM(),mx:lv.boss.hp*hdM(),sp:1.5,hitT:0,smash:0,fl:0,atk:2.2,thr:0}}
+function spawnBoss(){toast('Le boss arrive !',1400);S.boss={boss:1,x:S.cx*.5,zw:S.dist+18,w:.5,hp:lv.boss.hp*hdL(hdM()),mx:lv.boss.hp*hdL(hdM()),sp:1.5,hitT:0,smash:0,fl:0,atk:2.2,thr:0}}
 /* projectiles des boss : couleur, lumineux, nombre par salve, rayon de la zone touchée */
 const BA={pine:{c:'#3f9be0',e:0,n:1,r:.21,s:.8},cactus:{c:'#a8875a',e:0,n:1,r:.2,s:.6},palm:{c:'#4a3a26',e:0,n:1,r:.22,s:.85},building:{c:'#ff7a1a',e:1,n:3,r:.15,s:.32},rock:{c:'#ff6a1a',e:1,n:2,r:.18,s:.5},crystal:{c:'#5ef0ff',e:1,n:2,r:.17,s:.42}};
 
@@ -2414,7 +2416,7 @@ function settings(){
   <li>Hordes : des foules d'ennemis plus faibles barrent toute la route. Mini-boss : une créature d'un autre univers surgit en cours de niveau, abattez-la avant qu'elle n'atteigne l'escouade.</li>
   <li>Bouton bleu « Haut / Sol » : change l'angle de vue (vue haute ou vue au sol derrière l'escouade).</li>
   <li>Au drapeau, le boss arrive. Il lance des projectiles : sortez vite du cercle rouge ! Abattez-le pour gagner le niveau. Plus aucun tireur = défaite, mais les pièces sont gardées.</li>
-  <li>Curseurs en bas à gauche : « Difficulté » (×1 à ×50) rend ennemis, obstacles et boss plus résistants, « Portée » (20 à 40 m) règle la distance de tir. Ils se règlent aussi pendant la partie.</li>
+  <li>Curseurs en bas : « Difficulté » (1 à 100, réglable cran par cran avec − et +) : à chaque cran, ennemis, obstacles et boss ont 8 % de vie en plus, et les ennemis sont un peu plus nombreux et plus rapides ; « Portée » (20 à 40 m) règle la distance de tir. Ils se règlent aussi pendant la partie.</li>
   <li>Boutique entre les niveaux : puissance, cadence, renforts au départ, butin, arsenal (meilleure arme dès le départ). Univers différent à chaque niveau.</li></ul></details>
   <div class="acts">${S&&S.state!=='done'?'<button class="big" data-a="x">Reprendre</button><button class="big alt" data-a="rs">Recommencer le niveau</button>':'<button class="big" data-a="x">Fermer</button>'}<button class="big gray" data-a="sh">Ombres réalistes : ${save.shadows?'oui':'non'}</button><button class="big gray" data-a="snd">Sons : ${save.snd!==false?'oui':'non'}</button><button class="big red" data-a="rz">Réinitialiser la partie</button></div><p class="ver">Version ${VER}</p>`,
   {x(){closeM()},rs(){lobby()},sh(){save.shadows=!save.shadows;persist();setShadows(save.shadows);settings()},snd(){save.snd=save.snd===false;persist();SFX.set(save.snd);settings()},
@@ -2424,7 +2426,7 @@ function settings(){
 /* ---------- commandes ---------- */
 let drag=null;
 {const rI=$('rgbI');rI.oninput=()=>rgSet(rI.value);rI.onchange=persist}
-{const hI=$('hdbI');hI.oninput=()=>hdSet(hI.value);hI.onchange=persist}
+{const hI=$('hdbI');hI.oninput=()=>hdSet(hI.value);hI.onchange=persist;$('hdbM').onclick=()=>{hdSet(hdM()-1);persist()};$('hdbP').onclick=()=>{hdSet(hdM()+1);persist()}}
 cv.addEventListener('pointerdown',e=>{if(!S)return;if(S.state==='ready'){if(!S.arm||!M.hidden)return;S.arm=0;S.state='run';$('tap').classList.remove('on');if(!save.tut){save.tut=true;persist();toast('Glissez le doigt à gauche ou à droite pour déplacer votre escouade.',3500)}}if(S.state!=='run')return;cv.setPointerCapture(e.pointerId);drag={x:e.clientX,cx:S.tx}});
 cv.addEventListener('pointermove',e=>{if(!drag||!S)return;S.tx=clamp(drag.cx+(e.clientX-drag.x)/sc/(XS*.95)*RW,-RW+S.r,RW-S.r)});
 const endDrag=()=>{drag=null};cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);

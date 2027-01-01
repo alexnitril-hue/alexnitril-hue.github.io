@@ -87,6 +87,7 @@ textarea{min-height:76px;resize:vertical}
 .mcard h2{text-align:center}
 .mcard .acts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
 .set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.set.acc{flex-wrap:wrap}.set.acc .seg{flex:1 1 100%}.set.acc .seg button{flex:1;padding:6px 4px}
 .seg{display:flex;background:#eef1f8;border-radius:10px;padding:3px}.seg button{padding:6px 10px;border-radius:8px;font-size:14px}.seg button.on{background:#fff;color:var(--pri);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 input[type=range]{width:130px;accent-color:var(--pri)}
 ul.g{padding-left:20px;margin:6px 0}ul.g li{margin:5px 0}
@@ -138,7 +139,7 @@ table.tv{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table
 <script>
 (()=>{'use strict';
 /* numéro de version affiché dans les réglages (même numéro que le cache hors ligne) */
-const VER='5';
+const VER='6';
 const $=i=>document.getElementById(i),V=$('view'),KEY='anglais.v1';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -147,11 +148,14 @@ const pick=a=>a[Math.random()*a.length|0];
 /* data.js donne 52 blocs de 5 mots ; avec 10 mots par semaine, une semaine réunit 2 blocs (un thème de vie quotidienne + un thème de voyage) */
 const BLK=WEEKS;
 const ALL=[];BLK.forEach((w,i)=>w.w.forEach(x=>ALL.push({en:x[0],fr:x[1],h:x[2],xe:x[3],xf:x[4],blk:i+1,wk:i+1})));
+/* semaine bonus Australie : numéro spécial AU, hors programme, ouverte à tout moment */
+const AU=99;BONUS.w.forEach(x=>ALL.push({en:x[0],fr:x[1],h:x[2],xe:x[3],xf:x[4],blk:0,wk:AU}));
+const WKO=n=>+n===AU?BONUS:WK[n-1];
 let G=1,WK=[],NW=0,PER=5;
 function group(){PER=save.per===5?5:10;G=PER/5;WK=[];
   for(let i=0;i<BLK.length;i+=G){const bs=BLK.slice(i,i+G);WK.push({t:bs.map(b=>b.t).join(' · '),k:bs.map(b=>b.k).join(''),w:[].concat(...bs.map(b=>b.w)),s:[].concat(...bs.map(b=>b.s)),b:bs.map((_,j)=>i+j+1)})}
-  NW=WK.length;ALL.forEach(x=>x.wk=Math.floor((x.blk-1)/G)+1)}
-const kindTxt=W=>W.k==='q'?'🏠 Vie de tous les jours':W.k==='v'?'✈️ Voyage':'🏠 Vie de tous les jours + ✈️ Voyage';
+  NW=WK.length;ALL.forEach(x=>{if(x.blk)x.wk=Math.floor((x.blk-1)/G)+1})}
+const kindTxt=W=>W.k==='au'?'🇦🇺 Semaine bonus · expressions australiennes':W.k==='q'?'🏠 Vie de tous les jours':W.k==='v'?'✈️ Voyage':'🏠 Vie de tous les jours + ✈️ Voyage';
 
 /* ---------- date du jour (jours comptés en heure locale) ---------- */
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -168,17 +172,18 @@ function setPer(np){const og=G,ng=np===5?1:2;if(og===ng){save.per=np;persist();r
   const bd=new Set(),bb={};
   for(const w in save.done)if(save.done[w])for(let j=0;j<og;j++)bd.add((w-1)*og+j+1);
   for(const w in save.best)for(let j=0;j<og;j++)bb[(w-1)*og+j+1]=save.best[w];
-  const cur=(save.week-1)*og+1;save.per=np;group();
+  const cur=(save.week-1)*og+1,ab=save.best[AU];save.per=np;group();
   save.week=Math.min(NW,Math.floor((cur-1)/ng)+1);save.done={};save.best={};save.early={};
   WK.forEach((W,k)=>{if(W.b.every(b=>bd.has(b)))save.done[k+1]=1;if(W.b.every(b=>bb[b]!=null))save.best[k+1]=Math.min(...W.b.map(b=>bb[b]))});
   if(save.done[save.week]&&save.week<NW){save.week++;save.start=today()}
+  if(ab!=null)save.best[AU]=ab;
   persist()}
 if(!save.first){const d=new Date(Date.now()-(save.week-1)*7*864e5),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');save.first=save.week===1?save.start:(k<save.start?k:save.start);persist()}
 /* passage demandé à 10 mots par semaine pour une sauvegarde faite avec 5 mots */
 if(old5)setPer(10);
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
 const P=en=>save.p[en]||(save.p[en]={});
-function mark(en,k){const x=ALL.find(y=>y.en===en);if(!x)return;if(k==='l'&&x.wk<=save.week)logA('l',en);const p=P(en);if(!p[k]){p[k]=1;persist()}}
+function mark(en,k){const x=ALL.find(y=>y.en===en);if(!x)return;if(k==='l'&&(x.wk<=save.week||x.wk===AU))logA('l',en);const p=P(en);if(!p[k]){p[k]=1;persist()}}
 const daysIn=()=>Math.max(0,dnum(today())-dnum(save.start));
 /* ---------- compteur de progrès : un journal par jour (120 jours gardés) ---------- */
 const dayKey=i=>{const d=new Date(),x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
@@ -209,11 +214,13 @@ const sentences=()=>{const r=[];WK.forEach((w,i)=>{if(i+1<=save.week){w.w.forEac
 const TTS='speechSynthesis' in window;let VOICES=[];
 function loadV(){if(TTS)VOICES=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}
 if(TTS){loadV();speechSynthesis.onvoiceschanged=loadV}
-function voice(){const re=save.accent==='us'?/en[-_]US/i:/en[-_]GB/i;return VOICES.find(v=>re.test(v.lang)&&v.localService)||VOICES.find(v=>re.test(v.lang))||VOICES.find(v=>v.localService)||VOICES[0]||null}
+const LANG=()=>save.accent==='us'?'en-US':save.accent==='au'?'en-AU':'en-GB';
+const hasV=l=>VOICES.some(v=>new RegExp(l.replace('-','[-_]'),'i').test(v.lang));
+function voice(){for(const l of save.accent==='au'?['en-AU','en-GB']:[LANG()]){const re=new RegExp(l.replace('-','[-_]'),'i'),v=VOICES.find(v=>re.test(v.lang)&&v.localService)||VOICES.find(v=>re.test(v.lang));if(v)return v}return VOICES.find(v=>v.localService)||VOICES[0]||null}
 function say(t,slow,onend){
   if(!TTS){toast('Ce téléphone ne sait pas lire à voix haute');return}
   speechSynthesis.cancel();
-  setTimeout(()=>{const u=new SpeechSynthesisUtterance(t),v=voice();if(v){u.voice=v;u.lang=v.lang}else u.lang=save.accent==='us'?'en-US':'en-GB';
+  setTimeout(()=>{const u=new SpeechSynthesisUtterance(t),v=voice();if(v){u.voice=v;u.lang=v.lang}else u.lang=LANG();
     u.rate=slow?Math.max(.45,save.rate-.35):save.rate;if(onend)u.onend=onend;speechSynthesis.speak(u)},60)}
 
 /* ---------- écoute de ta prononciation (reconnaissance vocale du téléphone) ---------- */
@@ -222,7 +229,7 @@ function hear(lang){return new Promise(res=>{
   if(!SR){res({err:'none'});return}
   if(TTS)speechSynthesis.cancel();
   let got=null,r;try{r=new SR()}catch(e){res({err:'none'});return}
-  r.lang=lang||(save.accent==='us'?'en-US':'en-GB');r.maxAlternatives=lang?1:5;r.interimResults=false;r.continuous=false;
+  r.lang=lang||LANG();r.maxAlternatives=lang?1:5;r.interimResults=false;r.continuous=false;
   r.onresult=e=>{got=[...e.results[0]].map(a=>a.transcript)};
   r.onerror=e=>{listening=null;res({err:e.error})};
   r.onend=()=>{listening=null;res(got?{alts:got}:{err:'no-speech'})};
@@ -302,23 +309,24 @@ TAB.week=()=>{
   if(!save.done[n]){h+=ready()?`<button class="btn yel" data-a="bilan" data-i="${n}">⭐ Faire le bilan de la semaine</button>`
     :`<button class="btn sec" data-a="early">Je suis prêt : faire le bilan maintenant</button>`}
   h+=`<div class="note">Chaque jour : écoute et répète tes ${PER} mots, puis fais une révision et une dictée. Au bout de 7 jours, le bilan te propose des phrases avec ces mots ; réussis-le pour recevoir ${PER} nouveaux mots.</div>`;
+  h+=`<button class="wrow" data-a="oldwk" data-i="${AU}"><span class="t"><b style="font-size:16px">🇦🇺 Semaine bonus : Australie</b><span>G'day, mate, no worries, arvo, brekkie…${save.best[AU]!=null?' · bilan '+save.best[AU]+' %':''}</span></span></button>`;
   if(n>1)h+=`<h3>Semaines précédentes</h3>`+WK.slice(0,n-1).map((w,i)=>`<button class="wrow" data-a="oldwk" data-i="${i+1}"><span class="t"><b style="font-size:16px">Semaine ${i+1} · ${esc(w.t)}</b><span>${w.w.map(x=>esc(x[0])).join(', ')}</span></span><span>${save.best[i+1]!=null?'✅':''}</span></button>`).reverse().join('');
   return h};
 ACT.prog=()=>open({type:'prog',title:'Mes progrès'});
 ACT.early=()=>modal(`<h2>Bilan en avance ?</h2><p>Tu peux faire le bilan maintenant si tu connais bien tes ${PER} mots. Une fois réussi, tu recevras les ${PER} mots de la semaine suivante.</p><div class="acts"><button class="btn yel" data-m="y">Oui, faire le bilan</button><button class="btn sec" data-m="n">Pas encore</button></div>`,{y(){save.early[save.week]=1;persist();closeM();startBilan(save.week)},n:closeM});
-ACT.oldwk=(b,i)=>open({type:'wk',title:'Semaine '+i,wk:+i});
+ACT.oldwk=(b,i)=>open({type:'wk',title:+i===AU?'Semaine bonus':'Semaine '+i,wk:+i});
 ACT.word=(b,i)=>open({type:'word',title:'Mot',i:+i,from:sub});
 ACT.bilan=(b,i)=>startBilan(+i);
 
 const SUB={};
-SUB.wk=()=>{const n=sub.wk,W=WK[n-1];return`<div class="card"><span class="mut small">${kindTxt(W)}</span><h2>${esc(W.t)}</h2>${save.best[n]!=null?`<p class="small mut">Meilleur bilan : ${save.best[n]} %</p>`:''}</div>
+SUB.wk=()=>{const n=sub.wk,W=WKO(n);return`${n===AU?'<div class="note">🇦🇺 Expressions de tous les jours en Australie. Pour entendre l’accent australien, choisis « Australien » dans ⚙ Réglages.</div>':''}<div class="card"><span class="mut small">${kindTxt(W)}</span><h2>${esc(W.t)}</h2>${save.best[n]!=null?`<p class="small mut">Meilleur bilan : ${save.best[n]} %</p>`:''}</div>
   ${ALL.filter(x=>x.wk===n).map(wrow).join('')}<h3>Phrases du bilan</h3><div class="card">${W.s.map((s,k)=>`<div class="res"><button class="say" data-a="sayS" data-i="${n}" data-k="${k}" aria-label="Écouter">🔊</button><span class="t"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></span></div>`).join('')}</div>
-  <button class="btn yel" data-a="bilan" data-i="${n}">Refaire le bilan</button>`};
-ACT.sayS=(b,i,k)=>say(WK[i-1].s[k][0]);
+  <button class="btn yel" data-a="bilan" data-i="${n}">${save.best[n]!=null?'Refaire':'Faire'} le bilan</button>`};
+ACT.sayS=(b,i,k)=>say(WKO(+i).s[k][0]);
 
 /* ---------- écran d'un mot ---------- */
-SUB.word=()=>{const x=ALL[sub.i],fut=x.wk>save.week;
-  return`${fut?`<div class="note">Ce mot arrivera en semaine ${x.wk}. Tu peux déjà l’écouter.</div>`:''}<div class="card word"><div class="en">${esc(x.en)}</div><div class="fr">${esc(x.fr)}</div>
+SUB.word=()=>{const x=ALL[sub.i],fut=x.wk>save.week&&x.wk!==AU;
+  return`${fut?`<div class="note">Ce mot arrivera en semaine ${x.wk}. Tu peux déjà l’écouter.</div>`:''}${x.wk===AU?'<div class="note">🇦🇺 Expression australienne (semaine bonus).</div>':''}<div class="card word"><div class="en">${esc(x.en)}</div><div class="fr">${esc(x.fr)}</div>
     <div class="hint">Se prononce à peu près : <b>${esc(x.h)}</b><br><span class="small mut">la partie en MAJUSCULES se dit plus fort</span></div>
     <div class="row"><button class="btn" data-a="say" data-k="w">🔊 Écouter</button><button class="btn sec" data-a="slow" data-k="w">🐢 Lentement</button></div>
     <div class="row"><button class="btn ok" data-a="chk" data-k="w">🎤 À moi de dire</button><button class="btn sec" data-a="rec" data-k="w">⏺ M’enregistrer</button></div>
@@ -436,7 +444,7 @@ async function translate(fr){
   const l=lessonEn(fr);if(l)return{en:l,src:'phrase de tes leçons'};
     if(TRN)try{return{en:await withTimeout(TRN.translate(fr),5000),src:'traduction du téléphone'}}catch(e){}
   if(navigator.onLine===false)throw new Error('offline');
-  const r=await withTimeout(fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=fr&tl='+(save.accent==='us'?'en-US':'en-GB')+'&dt=t&q='+encodeURIComponent(fr)),10000);
+  const r=await withTimeout(fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=fr&tl='+LANG()+'&dt=t&q='+encodeURIComponent(fr)),10000);
   if(!r.ok)throw new Error('http');const j=await r.json(),en=(j[0]||[]).map(x=>x[0]).join('').trim();if(!en)throw new Error('vide');
   return{en,src:'traduction en ligne'}}
 ACT.trdic=async b=>{if(listening){try{listening.abort()}catch(e){}return}
@@ -463,7 +471,7 @@ TAB.dico.after=()=>{const q=$('dq');q.addEventListener('input',()=>{DQ=q.value;d
 function dres(){const q=fold(DQ.trim()),R=$('dres');let list;
   if(!q)list=learned().slice().reverse();else{const sc=x=>{const e=fold(x.en),f=fold(x.fr);return e===q?0:f.split(/[,(]/).some(p=>p.trim()===q)?0:e.startsWith(q)?1:f.startsWith(q)?2:(e.includes(q)||f.includes(q))?3:9};list=ALL.map(x=>[sc(x),x]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]).map(a=>a[1])}
   let h=!q?`<p class="small mut">${list.length} mot${list.length>1?'s':''} appris. Les ${ALL.length} mots du programme sont dans le dictionnaire.</p>`:'';
-  h+=list.slice(0,60).map(x=>`<div class="res"><button class="say" data-a="dico1" data-i="${ALL.indexOf(x)}" aria-label="Écouter">🔊</button><button class="t" style="text-align:left" data-a="word" data-i="${ALL.indexOf(x)}"><b>${esc(x.en)}</b><span>${esc(x.fr)}</span></button><em>${x.wk<=save.week?'sem. '+x.wk:'🔒 sem. '+x.wk}</em></div>`).join('');
+  h+=list.slice(0,60).map(x=>`<div class="res"><button class="say" data-a="dico1" data-i="${ALL.indexOf(x)}" aria-label="Écouter">🔊</button><button class="t" style="text-align:left" data-a="word" data-i="${ALL.indexOf(x)}"><b>${esc(x.en)}</b><span>${esc(x.fr)}</span></button><em>${x.wk===AU?'🇦🇺 bonus':x.wk<=save.week?'sem. '+x.wk:'🔒 sem. '+x.wk}</em></div>`).join('');
   if(q&&!list.length)h+=`<p class="mut">Ce mot n’est pas dans le programme.</p>`;
   if(q&&/[a-z]/i.test(DQ))h+=`<div class="row"><button class="btn sec" data-a="dsayq">🔊 Écouter « ${esc(DQ.trim())} » en anglais</button></div>`;
   R.innerHTML=h}
@@ -472,10 +480,10 @@ ACT.dico1=(b,i)=>say(ALL[i].en);ACT.dsayq=()=>say(DQ.trim());
 /* ---------- bilan de fin de semaine ---------- */
 /* étapes : chaque phrase à remettre dans l'ordre (puis à dire), 2 dictées de phrases, puis une phrase à créer */
 let BL=null;
-function startBilan(n){const W=WK[n-1],steps=(G>1?shuf(W.s).slice(0,8):W.s).map(s=>({t:'order',s,tk:shuf(s[0].split(' ').map((w,k)=>({w,k})))}));
+function startBilan(n){const W=WKO(n),steps=(G>1?shuf(W.s).slice(0,8):W.s).map(s=>({t:'order',s,tk:shuf(s[0].split(' ').map((w,k)=>({w,k})))}));
   shuf(W.s).slice(0,G>1?3:2).forEach(s=>steps.push({t:'dict',s}));steps.push({t:'create'});
-  BL={n,steps,i:0,ok:0,tot:steps.length-1,built:[],tries:0,done:false};open({type:'bilan',title:'Bilan · semaine '+n})}
-SUB.bilan=()=>{const st=BL.steps[BL.i],W=WK[BL.n-1];
+  BL={n,steps,i:0,ok:0,tot:steps.length-1,built:[],tries:0,done:false};open({type:'bilan',title:n===AU?'Bilan · Australie':'Bilan · semaine '+n})}
+SUB.bilan=()=>{const st=BL.steps[BL.i],W=WKO(BL.n);
   if(!st)return bilanEnd();
   let h=`<div class="step">Étape ${BL.i+1} sur ${BL.steps.length}</div><div class="bar cbar"><i style="width:${BL.i/BL.steps.length*100}%"></i></div><div class="card">`;
   if(st.t==='order'){const used=new Set(BL.built);
@@ -509,7 +517,7 @@ ACT.blnext=()=>bilanNext();
 function bilanNext(){BL.i++;BL.built=[];BL.done=false;BL.tries=0;BL.dd=false;render()}
 function bilanDict(){if(BL.dd)return;const g=dictCheck();if(g==null)return;BL.dd=true;if(g)BL.ok++}
 ACT.clw=(b,i,k)=>{const t=$('free');t.value=(t.value.trim()+' '+k).trim();t.focus()};
-ACT.blfin=()=>{const v=$('free').value.trim(),ws=WK[BL.n-1].w.map(x=>words(x[0]).join(' ')),u=' '+words(v).join(' ')+' ';
+ACT.blfin=()=>{const v=$('free').value.trim(),ws=WKO(BL.n).w.map(x=>words(x[0]).join(' ')),u=' '+words(v).join(' ')+' ';
   if(!v){toast('Écris d’abord ta phrase');return}
   if(!ws.some(w=>u.includes(' '+w+' ')||u.includes(' '+w+'s ')||u.includes(' '+w+'es '))){toast('Utilise au moins un mot de la semaine');return}
   BL.i++;render()};
@@ -588,11 +596,11 @@ function modal(html,acts){M.innerHTML='<div class="mcard" role="dialog" aria-mod
 function closeM(){M.hidden=true;M.innerHTML=''}
 function settings(){const v=voice();
   modal(`<h2>Réglages</h2>
-  <div class="set"><span>Accent</span><span class="seg"><button data-m="gb" class="${save.accent==='gb'?'on':''}">Britannique</button><button data-m="us" class="${save.accent==='us'?'on':''}">Américain</button></span></div>
+  <div class="set acc"><span>Accent</span><span class="seg"><button data-m="gb" class="${save.accent==='gb'?'on':''}">Britannique</button><button data-m="us" class="${save.accent==='us'?'on':''}">Américain</button><button data-m="au" class="${save.accent==='au'?'on':''}">Australien</button></span></div>
   <div class="set"><span>Mots par semaine</span><span class="seg"><button data-m="p5" class="${PER===5?'on':''}">5</button><button data-m="p10" class="${PER===10?'on':''}">10</button></span></div>
   <div class="set"><span>Vitesse de la voix</span><input type="range" id="rt" min=".6" max="1.1" step=".05" value="${save.rate}"></div>
   <div class="row"><button class="btn sec" data-m="test">🔊 Tester la voix</button></div>
-  <p class="small mut">Voix : ${v?esc(v.name+' ('+v.lang+')'):TTS?'aucune voix anglaise trouvée : installe une voix anglaise dans les réglages du téléphone (synthèse vocale)':'lecture à voix haute impossible sur ce navigateur'}.<br>Écoute de ta prononciation : ${SR?'disponible (demande internet sur la plupart des téléphones)':'non disponible sur ce navigateur ; « M’enregistrer » fonctionne'}.</p>
+  ${save.accent==='au'&&TTS&&!hasV('en-AU')?'<div class="note">Pas de voix australienne sur ce téléphone : la voix britannique la remplace. Pour l’ajouter (Android) : Paramètres › Synthèse vocale › moteur Google › Installer les données vocales › Anglais (Australie). iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Anglais › Australie.</div>':''}<p class="small mut">Voix : ${v?esc(v.name+' ('+v.lang+')'):TTS?'aucune voix anglaise trouvée : installe une voix anglaise dans les réglages du téléphone (synthèse vocale)':'lecture à voix haute impossible sur ce navigateur'}.<br>Écoute de ta prononciation : ${SR?'disponible (demande internet sur la plupart des téléphones)':'non disponible sur ce navigateur ; « M’enregistrer » fonctionne'}.</p>
   <details><summary><b>Comment ça marche</b></summary><ul class="g">
   <li><b>Semaine</b> : ${PER} nouveaux mots. Touche un mot : écoute-le (🔊, 🐢 lentement), dis-le (🎤) et l’appli te montre les mots bien ou mal prononcés. « ⏺ M’enregistrer » te fait réécouter ta voix puis le modèle, même sans internet.</li>
   <li><b>Bilan</b> : au bout de 7 jours (ou plus tôt si tu es prêt), des phrases avec tes mots : remets-les dans l’ordre, dis-les, fais des dictées et crée ta propre phrase. Ensuite, ${PER} nouveaux mots arrivent.</li>
@@ -601,7 +609,7 @@ function settings(){const v=voice();
   <li><b>Dictée</b> : écoute et écris des mots ou des phrases.</li>
   <li><b>Dico</b> : cherche un mot en français ou en anglais et écoute-le.</li></ul></details>
   <div class="acts"><button class="btn red" data-m="rz">Tout recommencer à la semaine 1</button><button class="btn sec" data-m="x">Fermer</button></div><p class="small mut center">Version ${VER}</p>`,
-  {gb(){save.accent='gb';persist();settings();say('Hello! Welcome to your English lessons.')},us(){save.accent='us';persist();settings();say('Hello! Welcome to your English lessons.')},
+  {gb(){save.accent='gb';persist();settings();say('Hello! Welcome to your English lessons.')},us(){save.accent='us';persist();settings();say('Hello! Welcome to your English lessons.')},au(){save.accent='au';persist();settings();say('G\'day mate! Welcome to your English lessons.')},
    test(){say('Hello! Welcome to your English lessons.')},
    p5(){perAsk(5)},p10(){perAsk(10)},x(){closeM();render()},
    rz(){modal('<h2>Tout effacer ?</h2><p>Tu reviens à la semaine 1 et tes progrès sont effacés.</p><div class="acts"><button class="btn red" data-m="y">Oui, tout effacer</button><button class="btn sec" data-m="n">Annuler</button></div>',{y(){const k={accent:save.accent,rate:save.rate,seen:true};save=Object.assign(JSON.parse(JSON.stringify(DEF)),k,{start:today(),first:today(),per:save.per});persist();QZ=null;DC=null;BUILT=[];closeM();go('week')},n:settings})}});

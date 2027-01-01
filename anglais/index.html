@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Anglais Facile</title>
-<meta name="description" content="Anglais Facile : 5 mots d'anglais par semaine avec la prononciation, ta voix corrigée, des phrases, des dictées et un dictionnaire. Fonctionne hors connexion.">
+<meta name="description" content="Anglais Facile : 10 mots d'anglais par semaine avec la prononciation, ta voix corrigée, des phrases, des dictées et un dictionnaire. Fonctionne hors connexion.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f4fc2">
 <meta name="mobile-web-app-capable" content="yes">
@@ -119,31 +119,50 @@ ul.g{padding-left:20px;margin:6px 0}ul.g li{margin:5px 0}
 <script>
 (()=>{'use strict';
 /* numéro de version affiché dans les réglages (même numéro que le cache hors ligne) */
-const VER='1';
+const VER='2';
 const $=i=>document.getElementById(i),V=$('view'),KEY='anglais.v1';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.random()*a.length|0];
 /* tous les mots : {en, fr, h (prononciation approchée), xe/xf (exemple), wk (semaine)} */
-const ALL=[];WEEKS.forEach((w,i)=>w.w.forEach(x=>ALL.push({en:x[0],fr:x[1],h:x[2],xe:x[3],xf:x[4],wk:i+1})));
-const NW=WEEKS.length;
+/* data.js donne 52 blocs de 5 mots ; avec 10 mots par semaine, une semaine réunit 2 blocs (un thème de vie quotidienne + un thème de voyage) */
+const BLK=WEEKS;
+const ALL=[];BLK.forEach((w,i)=>w.w.forEach(x=>ALL.push({en:x[0],fr:x[1],h:x[2],xe:x[3],xf:x[4],blk:i+1,wk:i+1})));
+let G=1,WK=[],NW=0,PER=5;
+function group(){PER=save.per===5?5:10;G=PER/5;WK=[];
+  for(let i=0;i<BLK.length;i+=G){const bs=BLK.slice(i,i+G);WK.push({t:bs.map(b=>b.t).join(' · '),k:bs.map(b=>b.k).join(''),w:[].concat(...bs.map(b=>b.w)),s:[].concat(...bs.map(b=>b.s)),b:bs.map((_,j)=>i+j+1)})}
+  NW=WK.length;ALL.forEach(x=>x.wk=Math.floor((x.blk-1)/G)+1)}
+const kindTxt=W=>W.k==='q'?'🏠 Vie de tous les jours':W.k==='v'?'✈️ Voyage':'🏠 Vie de tous les jours + ✈️ Voyage';
 
 /* ---------- date du jour (jours comptés en heure locale) ---------- */
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dnum=s=>{const[y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
 
 /* ---------- sauvegarde ---------- */
-const DEF={week:1,start:today(),early:{},done:{},p:{},accent:'gb',rate:.85,seen:false,best:{}};
+const DEF={week:1,start:today(),early:{},done:{},p:{},accent:'gb',rate:.85,seen:false,best:{},per:10};
 let save=JSON.parse(JSON.stringify(DEF));
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)save=Object.assign(save,s)}catch(e){}
+let old5=false;try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){old5=!s.per;save=Object.assign(save,s);if(old5)save.per=5}}catch(e){}
+group();
 if(!(save.week>=1))save.week=1;save.week=Math.min(save.week,NW);
+/* change le nombre de mots par semaine en gardant les progrès : les bilans réussis sont comptés par bloc de 5 mots */
+function setPer(np){const og=G,ng=np===5?1:2;if(og===ng){save.per=np;persist();return}
+  const bd=new Set(),bb={};
+  for(const w in save.done)if(save.done[w])for(let j=0;j<og;j++)bd.add((w-1)*og+j+1);
+  for(const w in save.best)for(let j=0;j<og;j++)bb[(w-1)*og+j+1]=save.best[w];
+  const cur=(save.week-1)*og+1;save.per=np;group();
+  save.week=Math.min(NW,Math.floor((cur-1)/ng)+1);save.done={};save.best={};save.early={};
+  WK.forEach((W,k)=>{if(W.b.every(b=>bd.has(b)))save.done[k+1]=1;if(W.b.every(b=>bb[b]!=null))save.best[k+1]=Math.min(...W.b.map(b=>bb[b]))});
+  if(save.done[save.week]&&save.week<NW){save.week++;save.start=today()}
+  persist()}
+/* passage demandé à 10 mots par semaine pour une sauvegarde faite avec 5 mots */
+if(old5)setPer(10);
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
 const P=en=>save.p[en]||(save.p[en]={});
 function mark(en,k){if(!ALL.some(x=>x.en===en))return;const p=P(en);if(!p[k]){p[k]=1;persist()}}
 const daysIn=()=>Math.max(0,dnum(today())-dnum(save.start));
 const ready=()=>!save.done[save.week]&&(daysIn()>=7||!!save.early[save.week]);
 const learned=()=>ALL.filter(x=>x.wk<=save.week);
-const sentences=()=>{const r=[];WEEKS.forEach((w,i)=>{if(i+1<=save.week){w.w.forEach(x=>r.push([x[3],x[4]]));if(save.done[i+1]||i+1<save.week)w.s.forEach(s=>r.push(s))}});return r};
+const sentences=()=>{const r=[];WK.forEach((w,i)=>{if(i+1<=save.week){w.w.forEach(x=>r.push([x[3],x[4]]));if(save.done[i+1]||i+1<save.week)w.s.forEach(s=>r.push(s))}});return r};
 
 /* ---------- voix anglaise (synthèse du téléphone) ---------- */
 const TTS='speechSynthesis' in window;let VOICES=[];
@@ -231,28 +250,28 @@ const wrow=x=>`<button class="wrow" data-a="word" data-i="${ALL.indexOf(x)}"><sp
 /* ---------- onglet Semaine ---------- */
 const TAB={};
 TAB.week=()=>{
-  const n=save.week,W=WEEKS[n-1],d=daysIn(),all=!!save.done[NW];
+  const n=save.week,W=WK[n-1],d=daysIn(),all=!!save.done[NW];
   const ws=ALL.filter(x=>x.wk===n),nd=ws.filter(x=>{const p=save.p[x.en]||{};return p.l&&p.s}).length;
-  let h=`<div class="card hero"><span class="kind">${W.k==='v'?'✈️ Voyage':'🏠 Vie de tous les jours'} · semaine ${n} sur ${NW}</span><h2>${esc(W.t)}</h2>
+  let h=`<div class="card hero"><span class="kind">${kindTxt(W)} · semaine ${n} sur ${NW}</span><h2>${esc(W.t)}</h2>
     <div class="bar"><i style="width:${all||save.done[n]?100:Math.min(100,d/7*100)}%"></i></div>
-    <p class="small">${all?'Bravo, tu as terminé les 52 semaines ! Continue à réviser.':save.done[n]?'Bilan réussi.':ready()?'⭐ Le bilan de la semaine est prêt !':`Jour ${d+1} sur 7 · bilan dans ${7-d} jour${7-d>1?'s':''}`}</p></div>
-  <h3>Tes 5 mots de la semaine · ${nd}/5 écoutés et dits</h3>${ws.map(wrow).join('')}
+    <p class="small">${all?`Bravo, tu as terminé les ${NW} semaines ! Continue à réviser.`:save.done[n]?'Bilan réussi.':ready()?'⭐ Le bilan de la semaine est prêt !':`Jour ${d+1} sur 7 · bilan dans ${7-d} jour${7-d>1?'s':''}`}</p></div>
+  <h3>Tes ${ws.length} mots de la semaine · ${nd}/${ws.length} écoutés et dits</h3>${ws.map(wrow).join('')}
   <p class="small mut">🔊 écouté · 🎤 bien prononcé · ✍️ réussi en dictée. Touche un mot pour l’apprendre.</p>`;
   if(!save.done[n]){h+=ready()?`<button class="btn yel" data-a="bilan" data-i="${n}">⭐ Faire le bilan de la semaine</button>`
     :`<button class="btn sec" data-a="early">Je suis prêt : faire le bilan maintenant</button>`}
-  h+=`<div class="note">Chaque jour : écoute et répète tes 5 mots, puis fais une révision et une dictée. Au bout de 7 jours, le bilan te propose des phrases avec ces mots ; réussis-le pour recevoir 5 nouveaux mots.</div>`;
-  if(n>1)h+=`<h3>Semaines précédentes</h3>`+WEEKS.slice(0,n-1).map((w,i)=>`<button class="wrow" data-a="oldwk" data-i="${i+1}"><span class="t"><b style="font-size:16px">Semaine ${i+1} · ${esc(w.t)}</b><span>${w.w.map(x=>esc(x[0])).join(', ')}</span></span><span>${save.best[i+1]!=null?'✅':''}</span></button>`).reverse().join('');
+  h+=`<div class="note">Chaque jour : écoute et répète tes ${PER} mots, puis fais une révision et une dictée. Au bout de 7 jours, le bilan te propose des phrases avec ces mots ; réussis-le pour recevoir ${PER} nouveaux mots.</div>`;
+  if(n>1)h+=`<h3>Semaines précédentes</h3>`+WK.slice(0,n-1).map((w,i)=>`<button class="wrow" data-a="oldwk" data-i="${i+1}"><span class="t"><b style="font-size:16px">Semaine ${i+1} · ${esc(w.t)}</b><span>${w.w.map(x=>esc(x[0])).join(', ')}</span></span><span>${save.best[i+1]!=null?'✅':''}</span></button>`).reverse().join('');
   return h};
-ACT.early=()=>modal(`<h2>Bilan en avance ?</h2><p>Tu peux faire le bilan maintenant si tu connais bien tes 5 mots. Une fois réussi, tu recevras les 5 mots de la semaine suivante.</p><div class="acts"><button class="btn yel" data-m="y">Oui, faire le bilan</button><button class="btn sec" data-m="n">Pas encore</button></div>`,{y(){save.early[save.week]=1;persist();closeM();startBilan(save.week)},n:closeM});
+ACT.early=()=>modal(`<h2>Bilan en avance ?</h2><p>Tu peux faire le bilan maintenant si tu connais bien tes ${PER} mots. Une fois réussi, tu recevras les ${PER} mots de la semaine suivante.</p><div class="acts"><button class="btn yel" data-m="y">Oui, faire le bilan</button><button class="btn sec" data-m="n">Pas encore</button></div>`,{y(){save.early[save.week]=1;persist();closeM();startBilan(save.week)},n:closeM});
 ACT.oldwk=(b,i)=>open({type:'wk',title:'Semaine '+i,wk:+i});
 ACT.word=(b,i)=>open({type:'word',title:'Mot',i:+i,from:sub});
 ACT.bilan=(b,i)=>startBilan(+i);
 
 const SUB={};
-SUB.wk=()=>{const n=sub.wk,W=WEEKS[n-1];return`<div class="card"><span class="mut small">${W.k==='v'?'✈️ Voyage':'🏠 Vie de tous les jours'}</span><h2>${esc(W.t)}</h2>${save.best[n]!=null?`<p class="small mut">Meilleur bilan : ${save.best[n]} %</p>`:''}</div>
+SUB.wk=()=>{const n=sub.wk,W=WK[n-1];return`<div class="card"><span class="mut small">${kindTxt(W)}</span><h2>${esc(W.t)}</h2>${save.best[n]!=null?`<p class="small mut">Meilleur bilan : ${save.best[n]} %</p>`:''}</div>
   ${ALL.filter(x=>x.wk===n).map(wrow).join('')}<h3>Phrases du bilan</h3><div class="card">${W.s.map((s,k)=>`<div class="res"><button class="say" data-a="sayS" data-i="${n}" data-k="${k}" aria-label="Écouter">🔊</button><span class="t"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></span></div>`).join('')}</div>
   <button class="btn yel" data-a="bilan" data-i="${n}">Refaire le bilan</button>`};
-ACT.sayS=(b,i,k)=>say(WEEKS[i-1].s[k][0]);
+ACT.sayS=(b,i,k)=>say(WK[i-1].s[k][0]);
 
 /* ---------- écran d'un mot ---------- */
 SUB.word=()=>{const x=ALL[sub.i],fut=x.wk>save.week;
@@ -335,7 +354,7 @@ ACT.dnext=()=>{if(sub&&sub.type==='bilan')return bilanNext();DC.i++;DC.done=fals
 /* ---------- onglet Phrases : construire ou écrire ta propre phrase ---------- */
 const SMALL=['I','you','he','she','we','they','it','my','your','his','her','the','a','an','is','am','are','and','or','but','not',"don't",'do','can','this','that','in','on','at','to','for','of','?','.','!'];
 let BUILT=[];
-function known(s){const n=words(s).join(' ');if(!n)return null;for(const w of WEEKS)for(const x of w.s)if(words(x[0]).join(' ')===n)return x;for(const x of ALL)if(words(x.xe).join(' ')===n)return[x.xe,x.xf];return null}
+function known(s){const n=words(s).join(' ');if(!n)return null;for(const w of WK)for(const x of w.s)if(words(x[0]).join(' ')===n)return x;for(const x of ALL)if(words(x.xe).join(' ')===n)return[x.xe,x.xf];return null}
 const builtText=()=>{let s=BUILT.join(' ').replace(/\s+([?.!,])/g,'$1');s=s.charAt(0).toUpperCase()+s.slice(1);return s};
 TAB.make=()=>{const wk=ALL.filter(x=>x.wk===save.week),old=learned().filter(x=>x.wk<save.week);
   const tl=(a,c)=>a.map(t=>`<button class="tile ${c}" data-a="tadd" data-k="${esc(t)}">${esc(t)}</button>`).join('');
@@ -372,10 +391,10 @@ ACT.dico1=(b,i)=>say(ALL[i].en);ACT.dsayq=()=>say(DQ.trim());
 /* ---------- bilan de fin de semaine ---------- */
 /* étapes : chaque phrase à remettre dans l'ordre (puis à dire), 2 dictées de phrases, puis une phrase à créer */
 let BL=null;
-function startBilan(n){const W=WEEKS[n-1],steps=W.s.map(s=>({t:'order',s,tk:shuf(s[0].split(' ').map((w,k)=>({w,k})))}));
-  shuf(W.s).slice(0,2).forEach(s=>steps.push({t:'dict',s}));steps.push({t:'create'});
+function startBilan(n){const W=WK[n-1],steps=(G>1?shuf(W.s).slice(0,8):W.s).map(s=>({t:'order',s,tk:shuf(s[0].split(' ').map((w,k)=>({w,k})))}));
+  shuf(W.s).slice(0,G>1?3:2).forEach(s=>steps.push({t:'dict',s}));steps.push({t:'create'});
   BL={n,steps,i:0,ok:0,tot:steps.length-1,built:[],tries:0,done:false};open({type:'bilan',title:'Bilan · semaine '+n})}
-SUB.bilan=()=>{const st=BL.steps[BL.i],W=WEEKS[BL.n-1];
+SUB.bilan=()=>{const st=BL.steps[BL.i],W=WK[BL.n-1];
   if(!st)return bilanEnd();
   let h=`<div class="step">Étape ${BL.i+1} sur ${BL.steps.length}</div><div class="bar cbar"><i style="width:${BL.i/BL.steps.length*100}%"></i></div><div class="card">`;
   if(st.t==='order'){const used=new Set(BL.built);
@@ -409,7 +428,7 @@ ACT.blnext=()=>bilanNext();
 function bilanNext(){BL.i++;BL.built=[];BL.done=false;BL.tries=0;BL.dd=false;render()}
 function bilanDict(){if(BL.dd)return;const g=dictCheck();if(g==null)return;BL.dd=true;if(g)BL.ok++}
 ACT.clw=(b,i,k)=>{const t=$('free');t.value=(t.value.trim()+' '+k).trim();t.focus()};
-ACT.blfin=()=>{const v=$('free').value.trim(),ws=WEEKS[BL.n-1].w.map(x=>words(x[0]).join(' ')),u=' '+words(v).join(' ')+' ';
+ACT.blfin=()=>{const v=$('free').value.trim(),ws=WK[BL.n-1].w.map(x=>words(x[0]).join(' ')),u=' '+words(v).join(' ')+' ';
   if(!v){toast('Écris d’abord ta phrase');return}
   if(!ws.some(w=>u.includes(' '+w+' ')||u.includes(' '+w+'s ')||u.includes(' '+w+'es '))){toast('Utilise au moins un mot de la semaine');return}
   BL.i++;render()};
@@ -418,7 +437,7 @@ function bilanEnd(){const pc=Math.round(100*BL.ok/BL.tot),n=BL.n,cur=n===save.we
   if(cur){save.done[n]=1;delete save.early[n];if(n<NW){save.week=n+1;save.start=today()}}
   persist();beep(true);
   return`<div class="card center"><div class="trophy">🏆</div><h2>Bilan terminé !</h2><p>${BL.ok} sur ${BL.tot} réussis du premier coup (${pc} %).</p>
-    ${cur&&n<NW?`<p><b>5 nouveaux mots t’attendent pour la semaine ${n+1} : « ${esc(WEEKS[n].t)} ».</b></p>`:cur?'<p><b>Tu as terminé les 52 semaines. Bravo !</b></p>':''}</div>
+    ${cur&&n<NW?`<p><b>${PER} nouveaux mots t’attendent pour la semaine ${n+1} : « ${esc(WK[n].t)} ».</b></p>`:cur?`<p><b>Tu as terminé les ${NW} semaines. Bravo !</b></p>`:''}</div>
     <button class="btn yel" data-a="home">${cur&&n<NW?'Voir mes nouveaux mots':'Retour'}</button>`}
 ACT.home=()=>go('week');
 
@@ -429,23 +448,26 @@ function closeM(){M.hidden=true;M.innerHTML=''}
 function settings(){const v=voice();
   modal(`<h2>Réglages</h2>
   <div class="set"><span>Accent</span><span class="seg"><button data-m="gb" class="${save.accent==='gb'?'on':''}">Britannique</button><button data-m="us" class="${save.accent==='us'?'on':''}">Américain</button></span></div>
+  <div class="set"><span>Mots par semaine</span><span class="seg"><button data-m="p5" class="${PER===5?'on':''}">5</button><button data-m="p10" class="${PER===10?'on':''}">10</button></span></div>
   <div class="set"><span>Vitesse de la voix</span><input type="range" id="rt" min=".6" max="1.1" step=".05" value="${save.rate}"></div>
   <div class="row"><button class="btn sec" data-m="test">🔊 Tester la voix</button></div>
   <p class="small mut">Voix : ${v?esc(v.name+' ('+v.lang+')'):TTS?'aucune voix anglaise trouvée : installe une voix anglaise dans les réglages du téléphone (synthèse vocale)':'lecture à voix haute impossible sur ce navigateur'}.<br>Écoute de ta prononciation : ${SR?'disponible (demande internet sur la plupart des téléphones)':'non disponible sur ce navigateur ; « M’enregistrer » fonctionne'}.</p>
   <details><summary><b>Comment ça marche</b></summary><ul class="g">
-  <li><b>Semaine</b> : 5 nouveaux mots. Touche un mot : écoute-le (🔊, 🐢 lentement), dis-le (🎤) et l’appli te montre les mots bien ou mal prononcés. « ⏺ M’enregistrer » te fait réécouter ta voix puis le modèle, même sans internet.</li>
-  <li><b>Bilan</b> : au bout de 7 jours (ou plus tôt si tu es prêt), des phrases avec tes mots : remets-les dans l’ordre, dis-les, fais 2 dictées et crée ta propre phrase. Ensuite, 5 nouveaux mots arrivent.</li>
+  <li><b>Semaine</b> : ${PER} nouveaux mots. Touche un mot : écoute-le (🔊, 🐢 lentement), dis-le (🎤) et l’appli te montre les mots bien ou mal prononcés. « ⏺ M’enregistrer » te fait réécouter ta voix puis le modèle, même sans internet.</li>
+  <li><b>Bilan</b> : au bout de 7 jours (ou plus tôt si tu es prêt), des phrases avec tes mots : remets-les dans l’ordre, dis-les, fais des dictées et crée ta propre phrase. Ensuite, ${PER} nouveaux mots arrivent.</li>
   <li><b>Réviser</b> : 10 questions sur tous tes mots appris.</li>
   <li><b>Phrases</b> : construis ou écris tes phrases, écoute-les et dis-les.</li>
   <li><b>Dictée</b> : écoute et écris des mots ou des phrases.</li>
   <li><b>Dico</b> : cherche un mot en français ou en anglais et écoute-le.</li></ul></details>
   <div class="acts"><button class="btn red" data-m="rz">Tout recommencer à la semaine 1</button><button class="btn sec" data-m="x">Fermer</button></div><p class="small mut center">Version ${VER}</p>`,
   {gb(){save.accent='gb';persist();settings();say('Hello! Welcome to your English lessons.')},us(){save.accent='us';persist();settings();say('Hello! Welcome to your English lessons.')},
-   test(){say('Hello! Welcome to your English lessons.')},x(){closeM();render()},
+   test(){say('Hello! Welcome to your English lessons.')},
+   p5(){perAsk(5)},p10(){perAsk(10)},x(){closeM();render()},
    rz(){modal('<h2>Tout effacer ?</h2><p>Tu reviens à la semaine 1 et tes progrès sont effacés.</p><div class="acts"><button class="btn red" data-m="y">Oui, tout effacer</button><button class="btn sec" data-m="n">Annuler</button></div>',{y(){const k={accent:save.accent,rate:save.rate,seen:true};save=Object.assign(JSON.parse(JSON.stringify(DEF)),k,{start:today()});persist();QZ=null;DC=null;BUILT=[];closeM();go('week')},n:settings})}});
   $('rt').oninput=e=>{save.rate=+e.target.value;persist()};$('rt').onchange=()=>say('Good morning!')}
+function perAsk(np){if(np===PER)return;modal(`<h2>${np} mots par semaine ?</h2><p>Le programme passe à ${np===10?26:52} semaines de ${np} mots. Tes mots déjà appris et tes bilans réussis sont gardés.</p><div class="acts"><button class="btn yel" data-m="y">Oui, passer à ${np} mots</button><button class="btn sec" data-m="n">Annuler</button></div>`,{y(){setPer(np);QZ=null;DC=null;toast(`${np} mots par semaine : semaine ${save.week} sur ${NW}`);settings()},n:settings})}
 $('gear').onclick=settings;
-function welcome(){modal(`<h2>Bienvenue ! 👋</h2><p>Chaque semaine, tu apprends <b>5 mots d’anglais</b> : tu les écoutes, tu les dis et l’appli écoute ta prononciation.</p><p>Au bout de 7 jours, le <b>bilan</b> te propose des phrases avec ces mots. Tu peux aussi réviser, faire des dictées, créer tes phrases et chercher des mots dans le dictionnaire.</p><p class="small mut">Pour que l’appli écoute ta voix, autorise le micro quand le téléphone le demande.</p><div class="acts"><button class="btn yel" data-m="ok">C’est parti !</button></div>`,{ok(){save.seen=true;persist();closeM();say('Hello!')}})}
+function welcome(){modal(`<h2>Bienvenue ! 👋</h2><p>Chaque semaine, tu apprends <b>${PER} mots d’anglais</b> : tu les écoutes, tu les dis et l’appli écoute ta prononciation.</p><p>Au bout de 7 jours, le <b>bilan</b> te propose des phrases avec ces mots. Tu peux aussi réviser, faire des dictées, créer tes phrases et chercher des mots dans le dictionnaire.</p><p class="small mut">Pour que l’appli écoute ta voix, autorise le micro quand le téléphone le demande.</p><div class="acts"><button class="btn yel" data-m="ok">C’est parti !</button></div>`,{ok(){save.seen=true;persist();closeM();say('Hello!')}})}
 /* bouton Installer */
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').classList.add('on')});
 $('inst').onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('inst').classList.remove('on')};
@@ -454,7 +476,7 @@ addEventListener('appinstalled',()=>$('inst').classList.remove('on'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tab==='week'&&!sub)render()});
 
 render();if(!save.seen)welcome();
-window.__en={get save(){return save},ALL,WEEKS,score,words,known,go,open,render,startBilan,get BL(){return BL},get QZ(){return QZ},setSave(o){Object.assign(save,o);persist()}};
+window.__en={get save(){return save},get WK(){return WK},get NW(){return NW},setPer,ALL,BLK,score,words,known,go,open,render,startBilan,get BL(){return BL},get QZ(){return QZ},setSave(o){Object.assign(save,o);persist()}};
 })();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>

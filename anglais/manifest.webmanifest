@@ -1,7 +1,7 @@
 {
   "name": "Anglais Facile",
   "short_name": "Anglais",
-  "description": "5 mots d'anglais par semaine, prononciation, phrases, dictées et dictionnaire.",
+  "description": "10 mots d'anglais par semaine, prononciation, phrases, dictées et dictionnaire.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

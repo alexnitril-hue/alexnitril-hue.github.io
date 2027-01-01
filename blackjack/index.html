@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Blackjack d'Or</title>
+<meta name="description" content="Blackjack d'Or : jouez seul contre la banque et gagnez des pièces d'or. Fonctionne hors connexion.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b3d24">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fredoka;font-style:normal;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format('woff2')}
+:root{--felt:#0f6b3e;--felt2:#0b4f2e;--gold:#ffc93c;--ink:#f4f7f2;--mut:#b9d8c4;--cw:min(17vw,78px);--ch:calc(var(--cw)*1.42)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#0b3d24;color:var(--ink);font:600 16px/1.25 Fredoka,system-ui,sans-serif;overflow:hidden;height:100vh;height:100dvh;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
+button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:#082e1b;box-shadow:0 2px 8px rgba(0,0,0,.35);z-index:3}
+.coins{display:flex;align-items:center;gap:7px;background:#04170d;border-radius:999px;padding:4px 14px 4px 5px;font-size:20px;color:var(--gold);min-width:120px}
+.coin{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8 0 12%,#ffd54a 30%,#d99a0b 72%,#8a5a00 100%);box-shadow:inset 0 0 0 2px #b27a05;flex:none;display:grid;place-items:center;color:#8a5a00;font-size:14px;font-weight:700}
+header h1{flex:1;margin:0;font-size:18px;text-align:center;color:#e8f3ea;letter-spacing:.3px}
+.ib{width:40px;height:40px;border-radius:12px;background:#124d2f;display:grid;place-items:center;font-size:22px;box-shadow:0 3px 0 #05251a}
+.ib:active{transform:translateY(2px);box-shadow:0 1px 0 #05251a}
+#inst{display:none;width:auto;padding:0 12px;font-size:14px;background:#d99a0b;color:#2a1b00;box-shadow:0 3px 0 #7a5300}
+#inst.on{display:grid}
+main{flex:1;position:relative;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 50% 38%,#168a51 0,var(--felt) 45%,var(--felt2) 100%);overflow:hidden;padding:10px 8px 6px}
+main::before{content:'';position:absolute;left:-10%;right:-10%;top:47%;height:60%;border-top:3px solid rgba(255,214,102,.35);border-radius:50% 50% 0 0;pointer-events:none}
+.zone{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:1}
+.lab{font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.tot{display:inline-block;min-width:34px;padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:15px;text-align:center}
+.tot:empty{display:none}
+.tot.bust{background:#c62828}.tot.bj{background:#d99a0b;color:#2a1b00}
+#dealer .cards{min-height:var(--ch)}
+.cards{position:relative;height:var(--ch);transition:width .25s}
+.card{position:absolute;top:0;width:var(--cw);height:var(--ch);perspective:600px;transition:transform .3s cubic-bezier(.2,.7,.3,1),left .25s}
+.card .in{position:absolute;inset:0;transition:transform .4s;transform-style:preserve-3d}
+.card.down .in{transform:rotateY(180deg)}
+.face,.back{position:absolute;inset:0;border-radius:calc(var(--cw)*.1);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.face{background:#fffdf7;color:#1d1f24;border:1px solid #d8d2c2}
+.card.red .face{color:#d11f2a}
+.face .c1,.face .c2{position:absolute;display:flex;flex-direction:column;align-items:center;line-height:.95;font-weight:700;font-size:calc(var(--cw)*.27)}
+.face .c1{left:5%;top:4%}.face .c2{right:5%;bottom:4%;transform:rotate(180deg)}
+.face .c1 i,.face .c2 i{font-style:normal;font-size:.8em}
+.face .big{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--cw)*.6)}
+.face .big.fig{font-size:calc(var(--cw)*.5);font-weight:700}
+.face .big.fig span{display:grid;place-items:center;width:46%;height:44%;font-size:.8em;border:2px solid currentColor;border-radius:8px;background:rgba(255,201,60,.18)}
+.back{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#b3202a 0 6px,#8e1620 6px 12px);border:4px solid #fffdf7}
+.back::after{content:'';position:absolute;inset:5px;border:2px solid rgba(255,214,102,.7);border-radius:6px}
+#msg{position:relative;z-index:2;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#msg b{font-size:26px;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+#msg small{font-size:13px;color:var(--mut);max-width:330px}
+#msg.win b{color:var(--gold)}#msg.lose b{color:#ffb4b4}
+#hands{display:flex;justify-content:center;gap:10px;flex-wrap:nowrap;width:100%}
+#hands.n2{--cw:min(14vw,66px)}#hands.n3,#hands.n4{--cw:min(11vw,52px)}
+.hand{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 6px 4px;border-radius:14px;border:2px solid transparent;transition:border-color .2s,background .2s}
+.hand.act{border-color:var(--gold);background:rgba(255,201,60,.1)}
+.hand .res{font-size:13px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.45);min-height:21px}
+.hand .res:empty{visibility:hidden}
+.hand .res.w{background:#d99a0b;color:#2a1b00}.hand .res.l{background:#8e1c1c}.hand .res.p{background:#476b57}
+.betchip{display:flex;align-items:center;gap:5px;font-size:15px;color:var(--gold)}
+.betchip:empty{display:none}
+#shoe{position:absolute;right:10px;top:8px;width:calc(var(--cw)*.78);height:calc(var(--cw)*1.05);border-radius:8px;background:repeating-linear-gradient(45deg,#b3202a 0 5px,#8e1620 5px 10px);border:3px solid #fffdf7;box-shadow:3px 3px 0 #d8d2c2,6px 6px 0 #c4bda9,0 8px 14px rgba(0,0,0,.35);z-index:1}
+#shoe span{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);font-size:11px;color:var(--mut);white-space:nowrap}
+#rules{position:relative;text-align:center;font-size:11px;color:rgba(255,226,140,.6);letter-spacing:.4px;pointer-events:none;z-index:1;padding:0 8px}
+.pop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:28px;color:var(--gold);text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none;animation:pop 1.3s ease-out forwards;z-index:5}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-160%) scale(1)}}
+footer{background:#082e1b;padding:10px 10px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 8px rgba(0,0,0,.35);z-index:3}
+.row{display:flex;gap:8px;justify-content:center;align-items:center}
+.row+.row{margin-top:9px}
+.chip{width:60px;height:60px;border-radius:50%;font-size:17px;font-weight:700;color:#fff;position:relative;box-shadow:0 4px 0 rgba(0,0,0,.35);background:var(--c);border:5px dashed rgba(255,255,255,.75)}
+.chip::after{content:'';position:absolute;inset:4px;border-radius:50%;border:2px solid rgba(255,255,255,.4)}
+.chip:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.chip[data-v="10"]{--c:#2f7de1}.chip[data-v="25"]{--c:#2e9e57}.chip[data-v="100"]{--c:#1d1f24}.chip[data-v="500"]{--c:#8e3bd1}
+.btn{flex:1;max-width:190px;height:50px;border-radius:14px;font-size:18px;background:#1f6b45;box-shadow:0 4px 0 #0a3520}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #0a3520}
+.btn.gold{background:#ffc93c;color:#2a1b00;box-shadow:0 4px 0 #a87a00}
+.btn.red{background:#c9363b;box-shadow:0 4px 0 #7f1c20}
+.btn.blue{background:#2f6fd8;box-shadow:0 4px 0 #1b4591}
+.btn small{display:block;font-size:12px;font-weight:500;opacity:.85;margin-top:-2px}
+#bet{font-size:18px;color:var(--gold);min-width:92px;text-align:center}
+.pane{display:none}.pane.on{display:block}
+.modal{position:fixed;inset:0;background:rgba(0,10,5,.7);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal[hidden]{display:none}
+.mcard{background:#fffdf7;color:#1d2a22;border-radius:22px;padding:20px 18px;width:min(380px,100%);max-height:100%;overflow:auto;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.mcard h2{margin:0 0 10px;font-size:24px}
+.mcard p{margin:8px 0}
+.mcard .acts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.mcard .acts .btn{max-width:none;flex:none;color:#fff}
+.mcard .acts .btn.gold{color:#2a1b00}
+.mcard .acts .btn.gray{background:#8d958f;box-shadow:0 4px 0 #5c635e}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0;text-align:left;font-size:14px}
+.stats span{background:#eef3ee;border-radius:10px;padding:6px 9px}.stats b{display:block;font-size:17px;color:#0f6b3e}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:9px 4px;border-bottom:1px solid #e3e8e3;font-size:16px;text-align:left}
+.opt input{width:22px;height:22px;accent-color:#0f6b3e}
+details{text-align:left;margin-top:10px;font-size:14px;font-weight:500}
+details summary{font-weight:700;font-size:16px;cursor:pointer}
+details li{margin:5px 0}
+#toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(4,23,13,.92);color:#fff;padding:9px 16px;border-radius:14px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+@media (max-height:640px){:root{--cw:min(14vw,62px)}.chip{width:52px;height:52px;font-size:15px}.btn{height:44px;font-size:16px}#msg{min-height:48px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="coins" aria-label="Pièces d'or"><span class="coin">★</span><span id="coins">1 000</span></div>
+  <h1>Blackjack d'Or</h1>
+  <button class="ib" id="inst" aria-label="Installer l'application">Installer</button>
+  <button class="ib" id="gear" aria-label="Réglages et statistiques">⚙</button>
+</header>
+<main>
+  <div id="shoe" aria-hidden="true"><span id="shoeN"></span></div>
+  <section class="zone" id="dealer" aria-label="Banque">
+    <div class="lab">Banque <span class="tot" id="dtot"></span></div>
+    <div class="cards" id="dcards"></div>
+  </section>
+  <div id="msg" role="status" aria-live="polite"><b id="mt">Placez votre mise</b><small id="ms">Touchez les jetons, puis « Distribuer ».</small></div>
+  <div id="rules" aria-hidden="true">LA BANQUE TIRE À 16 ET RESTE À 17 · BLACKJACK PAYÉ 3 POUR 2</div>
+  <section class="zone" aria-label="Vos mains"><div id="hands"></div></section>
+</main>
+<footer>
+  <div class="pane on" id="pBet">
+    <div class="row">
+      <button class="chip" data-v="10" aria-label="Miser 10">10</button>
+      <button class="chip" data-v="25" aria-label="Miser 25">25</button>
+      <button class="chip" data-v="100" aria-label="Miser 100">100</button>
+      <button class="chip" data-v="500" aria-label="Miser 500">500</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="bClear">Effacer</button>
+      <div id="bet" aria-live="polite">Mise : 0</div>
+      <button class="btn gold" id="bDeal">Distribuer</button>
+    </div>
+  </div>
+  <div class="pane" id="pPlay">
+    <div class="row"><button class="btn blue" id="bHit">Carte</button><button class="btn red" id="bStand">Rester</button></div>
+    <div class="row"><button class="btn" id="bDbl">Doubler</button><button class="btn" id="bSplit">Séparer</button></div>
+  </div>
+  <div class="pane" id="pIns">
+    <div class="row" style="font-size:15px;color:var(--mut);margin-bottom:2px">La banque montre un As : prendre l'assurance ?</div>
+    <div class="row"><button class="btn gold" id="bInsY">Assurance</button><button class="btn" id="bInsN">Non merci</button></div>
+  </div>
+  <div class="pane" id="pEnd">
+    <div class="row"><button class="btn gold" id="bAgain">Rejouer</button><button class="btn" id="bChange">Changer la mise</button></div>
+  </div>
+  <div class="pane" id="pWait"><div class="row" style="height:109px;color:var(--mut)">…</div></div>
+</footer>
+<div class="modal" id="modal" hidden></div>
+<div id="toast"></div>
+<script>
+(()=>{'use strict';
+/* numéro de version affiché dans les réglages (même numéro que le cache hors ligne) */
+const VER='1';
+const KEY='blackjack.v1',$=i=>document.getElementById(i);
+/* règles : sabot de 6 jeux rebattu quand il reste moins d'un quart, la banque reste sur tous les 17, blackjack payé 3 pour 2,
+   doubler sur les 2 premières cartes (aussi après séparation), séparer jusqu'à 4 mains (As séparés : une seule carte chacun), assurance payée 2 pour 1 */
+const DECKS=6,MINBET=10,START=1000,GIFT=500,MAXH=4;
+const DEF={coins:START,last:0,sound:true,vib:true,fast:false,st:{hands:0,win:0,lose:0,push:0,bj:0,best:START,big:0,gift:0}};
+let save=JSON.parse(JSON.stringify(DEF));
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)save=Object.assign({},save,s,{st:Object.assign({},DEF.st,s.st)})}catch(e){}
+if(!(save.coins>=0))save.coins=START;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
+const fmt=n=>Math.floor(n).toLocaleString('fr-FR');
+
+/* ---------- sabot ---------- */
+const RK=['A','2','3','4','5','6','7','8','9','10','V','D','R'],SU=['♠','♥','♦','♣'];
+let shoe=[],cut=0;
+function shuffle(){shoe=[];for(let d=0;d<DECKS;d++)for(let s=0;s<4;s++)for(let r=0;r<13;r++)shoe.push({r,s});
+  for(let i=shoe.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shoe[i],shoe[j]]=[shoe[j],shoe[i]]}
+  cut=Math.floor(shoe.length*.25);shoeUI()}
+function draw(){if(!shoe.length)shuffle();const c=shoe.pop();shoeUI();return c}
+function shoeUI(){$('shoeN').textContent=shoe.length+' cartes'}
+const val=c=>c.r===0?11:c.r>=9?10:c.r+1;
+function total(cs){let t=0,a=0;for(const c of cs){t+=val(c);if(c.r===0)a++}while(t>21&&a){t-=10;a--}return{t,soft:a>0}}
+const isBJ=h=>h.cards.length===2&&!h.split&&total(h.cards).t===21;
+
+/* ---------- état ---------- */
+/* phases : bet (mise), ins (assurance), play (joueur), busy (animations), end (résultat) */
+let phase='bet',bet=0,hands=[],act=0,dealer=[],hole=true,ins=0,busy=false;
+const speed=()=>save.fast?.45:1,sleep=ms=>new Promise(r=>setTimeout(r,ms*speed()));
+
+/* ---------- affichage ---------- */
+function coinsUI(){$('coins').textContent=fmt(save.coins)}
+function cardEl(c,down){
+  const e=document.createElement('div'),red=c.s===1||c.s===2,r=RK[c.r],s=SU[c.s],fig=c.r>=10;
+  e.className='card'+(down?' down':'')+(red?' red':'');
+  e.setAttribute('aria-label',down?'carte cachée':r+' '+s);
+  e.innerHTML=`<div class="in"><div class="face"><div class="c1">${r}<i>${s}</i></div><div class="big${fig?' fig':''}">${fig?`<span>${r}${s}</span>`:s}</div><div class="c2">${r}<i>${s}</i></div></div><div class="back"></div></div>`;
+  return e}
+/* écart entre les cartes d'une main : elles se chevauchent davantage quand il y en a beaucoup */
+function lay(box){const cs=[...box.children],cw=box.children[0]?box.children[0].offsetWidth:60,n=cs.length,off=n>5?.24:.32;
+  cs.forEach((e,i)=>e.style.left=i*cw*off+'px');box.style.width=(n?cw+(n-1)*cw*off:cw)+'px'}
+async function give(box,c,down){
+  const e=cardEl(c,down);box.appendChild(e);lay(box);
+  const sr=$('shoe').getBoundingClientRect(),er=e.getBoundingClientRect();
+  e.style.transition='none';e.style.transform=`translate(${sr.left-er.left}px,${sr.top-er.top}px) rotate(-25deg) scale(.8)`;e.getBoundingClientRect();
+  e.style.transition='';e.style.transform='';snd(700,.03,'triangle',.05);await sleep(300);return e}
+function handEls(){
+  const H=$('hands');H.className='n'+hands.length;H.innerHTML='';
+  hands.forEach((h,i)=>{const d=document.createElement('div');d.className='hand'+(phase==='play'&&i===act&&hands.length>1?' act':'');d.id='h'+i;
+    d.innerHTML=`<span class="tot" id="t${i}"></span><div class="cards" id="c${i}"></div><div class="betchip" id="b${i}"></div><div class="res" id="r${i}"></div>`;H.appendChild(d)});
+  hands.forEach((h,i)=>{const box=$('c'+i);for(const c of h.cards)box.appendChild(cardEl(c,false));lay(box);handUI(i)})}
+function handUI(i){const h=hands[i],T=$('t'+i);if(!T)return;const v=total(h.cards);
+  T.textContent=h.cards.length?(isBJ(h)?'Blackjack':v.soft&&v.t<21?`${v.t-10}/${v.t}`:v.t):'';
+  T.className='tot'+(v.t>21?' bust':isBJ(h)?' bj':'');
+  $('b'+i).innerHTML=`<span class="coin">★</span>${fmt(h.bet)}${h.dbl?' (doublé)':''}`;
+  document.querySelectorAll('.hand').forEach((e,k)=>e.classList.toggle('act',phase==='play'&&k===act&&hands.length>1))}
+function dealerUI(){const T=$('dtot');if(!dealer.length){T.textContent='';return}const v=total(hole?dealer.slice(0,1):dealer);
+  T.textContent=!hole&&dealer.length===2&&v.t===21?'Blackjack':v.soft&&v.t<21&&!hole?`${v.t-10}/${v.t}`:v.t;T.className='tot'+(v.t>21?' bust':!hole&&dealer.length===2&&v.t===21?' bj':'')}
+function msg(t,s,k){$('mt').textContent=t;$('ms').textContent=s||'';$('msg').className=k||''}
+function pane(p){for(const id of ['pBet','pPlay','pIns','pEnd','pWait'])$(id).classList.toggle('on',id===p)}
+function popUp(t){const e=document.createElement('div');e.className='pop';e.textContent=t;$('msg').appendChild(e);setTimeout(()=>e.remove(),1400)}
+let toastT=0;function toast(m,ms){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms||2000)}
+function betUI(){$('bet').textContent='Mise : '+fmt(bet);$('bDeal').disabled=bet<MINBET;$('bClear').disabled=!bet;
+  document.querySelectorAll('.chip').forEach(c=>c.disabled=bet+ +c.dataset.v>save.coins)}
+function playUI(){const h=hands[act];if(!h)return;const two=h.cards.length===2;
+  $('bDbl').disabled=!(two&&save.coins>=h.bet&&!h.sa);
+  $('bSplit').disabled=!(two&&val(h.cards[0])===val(h.cards[1])&&hands.length<MAXH&&save.coins>=h.bet&&!h.sa);
+  $('bHit').disabled=$('bStand').disabled=false}
+
+/* ---------- son, vibration ---------- */
+let AC=null;
+function snd(f,d,type,vol){if(!save.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(vol||.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+(d||.08));o.connect(g).connect(AC.destination);o.start(t);o.stop(t+(d||.08))}catch(e){}}
+function arp(fs){fs.forEach((f,i)=>setTimeout(()=>snd(f,.16,'triangle',.06),i*90))}
+function vib(ms){if(!save.vib)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+
+/* ---------- mise ---------- */
+function toBet(){
+  phase='bet';hands=[];dealer=[];hole=true;ins=0;$('dcards').innerHTML='';$('dcards').style.width='';dealerUI();handEls();
+  bet=save.last&&save.last<=save.coins?save.last:0;
+  if(save.coins<MINBET){bet=0;broke()}
+  msg('Placez votre mise','Touchez les jetons, puis « Distribuer ». Mise minimum : '+MINBET+'.');pane('pBet');betUI();coinsUI()}
+function broke(){modal(`<h2>Plus de pièces d'or</h2><p>La banque vous offre <b>${GIFT} pièces</b> pour continuer à jouer.</p><div class="acts"><button class="btn gold" data-a="ok">Recevoir ${GIFT} pièces</button></div>`,{ok(){save.coins+=GIFT;save.st.gift++;persist();closeM();coinsUI();betUI();arp([660,880,990])}})}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(phase!=='bet')return;const v=+c.dataset.v;if(bet+v>save.coins){toast('Pas assez de pièces');return}bet+=v;snd(520+v/2,.05,'square',.04);betUI()});
+$('bClear').onclick=()=>{bet=0;betUI();snd(300,.06)};
+
+/* ---------- donne ---------- */
+async function deal(){
+  if(phase!=='bet'||busy||bet<MINBET||bet>save.coins)return;
+  busy=true;phase='busy';pane('pWait');save.last=bet;save.coins-=bet;coinsUI();persist();
+  if(shoe.length<cut){shuffle();toast('Nouveau sabot : les cartes sont rebattues');await sleep(500)}
+  hands=[{cards:[],bet,dbl:false,split:false,sa:false,res:''}];act=0;dealer=[];hole=true;ins=0;$('dcards').innerHTML='';handEls();
+  msg('Distribution…','');
+  hands[0].cards.push(draw());await give($('c0'),hands[0].cards[0]);handUI(0);
+  dealer.push(draw());await give($('dcards'),dealer[0]);dealerUI();
+  hands[0].cards.push(draw());await give($('c0'),hands[0].cards[1]);handUI(0);
+  dealer.push(draw());await give($('dcards'),dealer[1],true);dealerUI();
+  busy=false;
+  if(dealer[0].r===0&&save.coins>=Math.floor(bet/2)&&!isBJ(hands[0])){phase='ins';$('bInsY').innerHTML=`Assurance<small>${fmt(Math.floor(bet/2))} pièces</small>`;msg('Assurance ?','Si la banque a un blackjack, l’assurance est payée 2 pour 1.');pane('pIns');return}
+  await peek();
+}
+/* la banque regarde sa carte cachée quand elle montre un As ou une figure/10 */
+async function peek(){
+  busy=true;phase='busy';pane('pWait');
+  const up=val(dealer[0]),dbj=total(dealer).t===21;
+  if((up===11||up===10)&&dbj){await reveal();await settle();return}
+  if(ins){msg('Pas de blackjack pour la banque','L’assurance est perdue.');await sleep(900)}
+  if(isBJ(hands[0])){await reveal();await settle();return}
+  busy=false;startHand();
+}
+function startHand(){phase='play';const h=hands[act];handUI(act);
+  const v=total(h.cards).t;msg(hands.length>1?`Main ${act+1} sur ${hands.length}`:'À vous de jouer',v===21?'21 !':'Carte, Rester, Doubler ou Séparer.');pane('pPlay');playUI()}
+async function hit(){if(phase!=='play'||busy)return;busy=true;pane('pWait');const h=hands[act];h.cards.push(draw());await give($('c'+act),h.cards[h.cards.length-1]);handUI(act);busy=false;
+  const t=total(h.cards).t;if(t>21){h.res='bust';snd(160,.25,'sawtooth',.05);vib(60);msg('Perdu : plus de 21','');await sleep(700);return next()}
+  if(t===21)return next();startHand()}
+async function stand(){if(phase!=='play'||busy)return;next()}
+async function dbl(){if(phase!=='play'||busy)return;const h=hands[act];if(h.cards.length!==2||save.coins<h.bet||h.sa)return;
+  busy=true;pane('pWait');save.coins-=h.bet;h.bet*=2;h.dbl=true;coinsUI();persist();handUI(act);h.cards.push(draw());await give($('c'+act),h.cards[2]);handUI(act);busy=false;
+  if(total(h.cards).t>21){h.res='bust';snd(160,.25,'sawtooth',.05);vib(60);msg('Perdu : plus de 21','');await sleep(700)}else await sleep(350);
+  next()}
+async function split(){if(phase!=='play'||busy)return;const h=hands[act];
+  if(!(h.cards.length===2&&val(h.cards[0])===val(h.cards[1])&&hands.length<MAXH&&save.coins>=h.bet&&!h.sa))return;
+  busy=true;pane('pWait');save.coins-=h.bet;coinsUI();persist();
+  const aces=h.cards[0].r===0,n={cards:[h.cards.pop()],bet:h.bet,dbl:false,split:true,sa:aces,res:''};h.split=true;h.sa=aces;
+  hands.splice(act+1,0,n);handEls();await sleep(250);
+  h.cards.push(draw());await give($('c'+act),h.cards[1]);handUI(act);
+  if(aces){n.cards.push(draw());await give($('c'+(act+1)),n.cards[1]);handUI(act+1);busy=false;await sleep(400);return next()}
+  busy=false;if(total(h.cards).t===21)return next();startHand()}
+/* main suivante : une main séparée reçoit sa 2e carte quand vient son tour */
+async function next(){
+  act++;
+  while(act<hands.length){const h=hands[act];handUI(act);
+    /* As séparés : une seule carte chacun, la main est finie */
+    if(h.sa&&h.cards.length===2){act++;continue}
+    if(h.cards.length===1){busy=true;pane('pWait');h.cards.push(draw());await give($('c'+act),h.cards[1]);handUI(act);busy=false}
+    if(total(h.cards).t===21){await sleep(350);act++;continue}
+    return startHand()}
+  dealerTurn()}
+async function reveal(){if(!hole)return;hole=false;const e=$('dcards').children[1];if(e){e.classList.remove('down');e.setAttribute('aria-label',RK[dealer[1].r]+' '+SU[dealer[1].s])}snd(600,.05,'triangle',.05);await sleep(450);dealerUI()}
+async function dealerTurn(){
+  busy=true;phase='busy';pane('pWait');document.querySelectorAll('.hand').forEach(e=>e.classList.remove('act'));
+  msg('La banque joue','');await reveal();
+  const alive=hands.some(h=>h.res!=='bust');
+  if(alive)while(total(dealer).t<17){dealer.push(draw());await give($('dcards'),dealer[dealer.length-1]);dealerUI();await sleep(150)}
+  await settle()}
+/* ---------- résultat ---------- */
+async function settle(){
+  const dv=total(dealer).t,dbj=dealer.length===2&&dv===21;let gain=0,back=0,w=0,l=0,p=0;
+  if(ins){if(dbj){back+=ins*3;gain+=ins*2}else gain-=ins}
+  hands.forEach((h,i)=>{const v=total(h.cards).t,bj=isBJ(h);let r,t,k;
+    if(h.res==='bust'){r=-h.bet;t='Perdu';k='l'}
+    else if(bj&&!dbj){const g=Math.ceil(h.bet*1.5);r=g;back+=h.bet+g;t='Blackjack +'+fmt(g);k='w';save.st.bj++}
+    else if(dbj&&!bj){r=-h.bet;t='Perdu';k='l'}
+    else if(dv>21||v>dv){r=h.bet;back+=h.bet*2;t='Gagné +'+fmt(h.bet);k='w'}
+    else if(v===dv){r=0;back+=h.bet;t='Égalité';k='p'}
+    else{r=-h.bet;t='Perdu';k='l'}
+    gain+=r;if(k==='w')w++;else if(k==='l')l++;else p++;
+    const R=$('r'+i);if(R){R.textContent=t;R.className='res '+k}});
+  save.coins+=back;save.st.hands+=hands.length;save.st.win+=w;save.st.lose+=l;save.st.push+=p;
+  if(save.coins>save.st.best)save.st.best=save.coins;if(gain>save.st.big)save.st.big=gain;persist();coinsUI();
+  const dtxt=dbj?'La banque a un blackjack.':dv>21?'La banque dépasse 21.':'La banque a '+dv+'.';
+  if(gain>0){msg(hands.length===1&&isBJ(hands[0])&&!dbj?'Blackjack !':'Gagné !',dtxt+' Vous gagnez '+fmt(gain)+' pièces d’or.','win');popUp('+'+fmt(gain));arp([523,659,784,1046]);vib([30,40,30])}
+  else if(gain<0){msg('Perdu',dtxt+' Vous perdez '+fmt(-gain)+' pièces.','lose');snd(180,.3,'sawtooth',.045)}
+  else msg('Égalité',dtxt+' Votre mise vous est rendue.','');
+  phase='end';busy=false;
+  const lb=save.last;$('bAgain').innerHTML=save.coins>=lb?`Rejouer<small>mise ${fmt(lb)}</small>`:'Nouvelle mise';pane('pEnd')}
+async function again(){if(phase!=='end')return;const lb=save.last;toBet();if(save.coins>=lb&&lb>=MINBET&&$('modal').hidden){bet=lb;betUI();deal()}}
+
+$('bDeal').onclick=deal;$('bHit').onclick=hit;$('bStand').onclick=stand;$('bDbl').onclick=dbl;$('bSplit').onclick=split;
+$('bInsY').onclick=()=>{if(phase!=='ins')return;ins=Math.floor(hands[0].bet/2);save.coins-=ins;coinsUI();persist();snd(500,.05);peek()};
+$('bInsN').onclick=()=>{if(phase!=='ins')return;peek()};
+$('bAgain').onclick=again;$('bChange').onclick=()=>{if(phase==='end')toBet()};
+
+/* ---------- fenêtres ---------- */
+const M=$('modal');
+function modal(html,acts){M.innerHTML='<div class="mcard" role="dialog" aria-modal="true">'+html+'</div>';M.hidden=false;M.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{snd(500,.04);acts[b.dataset.a]()})}
+function closeM(){M.hidden=true;M.innerHTML=''}
+function settings(){
+  const s=save.st,pc=s.hands?Math.round(100*s.win/s.hands):0;
+  modal(`<h2>Réglages</h2><div class="stats"><span>Pièces d'or<b>${fmt(save.coins)}</b></span><span>Record<b>${fmt(s.best)}</b></span><span>Mains jouées<b>${fmt(s.hands)}</b></span><span>Gagnées<b>${fmt(s.win)} (${pc} %)</b></span><span>Blackjacks<b>${fmt(s.bj)}</b></span><span>Plus gros gain<b>${fmt(s.big)}</b></span></div>
+  <label class="opt"><span>Son</span><input type="checkbox" id="oS"${save.sound?' checked':''}></label><label class="opt"><span>Vibrations</span><input type="checkbox" id="oV"${save.vib?' checked':''}></label><label class="opt"><span>Distribution rapide</span><input type="checkbox" id="oF"${save.fast?' checked':''}></label>
+  <details><summary>Comment jouer</summary><ul>
+  <li>But : avoir un total plus proche de 21 que la banque, sans dépasser 21.</li>
+  <li>Valeurs : les cartes de 2 à 10 valent leur chiffre, le Valet (V), la Dame (D) et le Roi (R) valent 10, l’As vaut 1 ou 11 (le total « 7/17 » montre les deux possibilités).</li>
+  <li>Misez avec les jetons (minimum ${MINBET}), puis « Distribuer ». Vous recevez 2 cartes, la banque une visible et une cachée.</li>
+  <li>Carte : recevoir une carte de plus. Rester : garder votre total. Doubler : doubler la mise et recevoir une seule carte. Séparer : avec deux cartes de même valeur, jouer deux mains (jusqu’à 4 ; deux As séparés ne reçoivent qu’une carte chacun).</li>
+  <li>La banque tire jusqu’à 16 et reste à partir de 17. Si elle montre un As, vous pouvez prendre l’assurance (moitié de la mise), payée 2 pour 1 si elle a un blackjack.</li>
+  <li>Gains : une main gagnante rapporte sa mise, un blackjack (As + carte de valeur 10 dès le départ) rapporte 1,5 fois la mise. Égalité : la mise est rendue.</li>
+  <li>Le sabot contient ${DECKS} jeux de 52 cartes ; il est rebattu quand il en reste moins d’un quart. Sans pièces, la banque vous en offre ${GIFT}.</li></ul></details>
+  <div class="acts"><button class="btn red" data-a="rz">Tout recommencer (${fmt(START)} pièces)</button><button class="btn gray" data-a="x">Fermer</button></div><p style="margin:10px 0 0;font-size:13px;color:#7d867f">Version ${VER}</p>`,
+  {x:closeM,rz(){modal(`<h2>Tout effacer ?</h2><p>Retour à ${fmt(START)} pièces d'or, statistiques remises à zéro.</p><div class="acts"><button class="btn red" data-a="y">Oui, tout effacer</button><button class="btn gray" data-a="n">Annuler</button></div>`,{y(){const k={sound:save.sound,vib:save.vib,fast:save.fast};save=Object.assign(JSON.parse(JSON.stringify(DEF)),k);persist();closeM();shuffle();toBet()},n:closeM})}});
+  $('oS').onchange=e=>{save.sound=e.target.checked;persist()};$('oV').onchange=e=>{save.vib=e.target.checked;persist()};$('oF').onchange=e=>{save.fast=e.target.checked;persist()};
+}
+$('gear').onclick=()=>{if(busy)return;settings()};
+/* bouton Installer : proposé par le navigateur quand l'appli n'est pas encore installée */
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').classList.add('on')});
+$('inst').onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('inst').classList.remove('on')};
+addEventListener('appinstalled',()=>$('inst').classList.remove('on'));
+addEventListener('resize',()=>{document.querySelectorAll('.cards').forEach(lay)});
+
+shuffle();toBet();
+window.__bj={get phase(){return phase},get hands(){return hands},get dealer(){return dealer},get save(){return save},total,setShoe(a){shoe=a.slice();cut=0;shoeUI()},deal,hit,stand,dbl,split,again,toBet,setBet(v){bet=v;betUI()}};
+})();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>

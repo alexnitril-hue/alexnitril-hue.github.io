@@ -137,7 +137,7 @@ table.tv{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table
 <script>
 (()=>{'use strict';
 /* numéro de version affiché dans les réglages (même numéro que le cache hors ligne) */
-const VER='3';
+const VER='4';
 const $=i=>document.getElementById(i),V=$('view'),KEY='anglais.v1';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -157,7 +157,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const dnum=s=>{const[y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
 
 /* ---------- sauvegarde ---------- */
-const DEF={week:1,start:today(),early:{},done:{},p:{},accent:'gb',rate:.85,seen:false,best:{},per:10};
+const DEF={week:1,start:today(),early:{},done:{},p:{},accent:'gb',rate:.85,seen:false,best:{},per:10,tr:[]};
 let save=JSON.parse(JSON.stringify(DEF));
 let old5=false;try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){old5=!s.per;save=Object.assign(save,s);if(old5)save.per=5}}catch(e){}
 group();
@@ -217,11 +217,11 @@ function say(t,slow,onend){
 
 /* ---------- écoute de ta prononciation (reconnaissance vocale du téléphone) ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let listening=null;
-function hear(){return new Promise(res=>{
+function hear(lang){return new Promise(res=>{
   if(!SR){res({err:'none'});return}
   if(TTS)speechSynthesis.cancel();
   let got=null,r;try{r=new SR()}catch(e){res({err:'none'});return}
-  r.lang=save.accent==='us'?'en-US':'en-GB';r.maxAlternatives=5;r.interimResults=false;r.continuous=false;
+  r.lang=lang||(save.accent==='us'?'en-US':'en-GB');r.maxAlternatives=lang?1:5;r.interimResults=false;r.continuous=false;
   r.onresult=e=>{got=[...e.results[0]].map(a=>a.transcript)};
   r.onerror=e=>{listening=null;res({err:e.error})};
   r.onend=()=>{listening=null;res(got?{alts:got}:{err:'no-speech'})};
@@ -398,9 +398,14 @@ const SMALL=['I','you','he','she','we','they','it','my','your','his','her','the'
 let BUILT=[];
 function known(s){const n=words(s).join(' ');if(!n)return null;for(const w of WK)for(const x of w.s)if(words(x[0]).join(' ')===n)return x;for(const x of ALL)if(words(x.xe).join(' ')===n)return[x.xe,x.xf];return null}
 const builtText=()=>{let s=BUILT.join(' ').replace(/\s+([?.!,])/g,'$1');s=s.charAt(0).toUpperCase()+s.slice(1);return s};
-TAB.make=()=>{const wk=ALL.filter(x=>x.wk===save.week),old=learned().filter(x=>x.wk<save.week);
+TAB.make=()=>{const tf=$('trfr');if(tf)TR.fr=tf.value;const wk=ALL.filter(x=>x.wk===save.week),old=learned().filter(x=>x.wk<save.week);
   const tl=(a,c)=>a.map(t=>`<button class="tile ${c}" data-a="tadd" data-k="${esc(t)}">${esc(t)}</button>`).join('');
-  return`<div class="card"><h2>Construis ta phrase</h2><p class="small mut">Touche les mots pour former une phrase en anglais. Touche un mot de ta phrase pour l’enlever.</p>
+  return`<div class="card"><h2>🇫🇷 → 🇬🇧 Traduire ma phrase</h2><p class="small mut">Dicte ou écris une phrase en français : l’appli te la montre et te la lit en anglais.</p>
+    <textarea id="trfr" placeholder="Par exemple : Je voudrais un café, s’il vous plaît." spellcheck="true" autocapitalize="sentences">${esc(TR.fr)}</textarea>
+    <div class="row"><button class="btn ok" data-a="trdic">🎤 Dicter en français</button><button class="btn" data-a="trgo">Traduire ›</button></div>
+    <div id="trout">${trOut()}</div>
+    ${(save.tr||[]).length?`<details><summary class="small"><b>Mes dernières traductions (${save.tr.length})</b></summary>${save.tr.map((t,k)=>`<div class="res"><button class="say" data-a="trsayh" data-i="${k}" aria-label="Écouter">🔊</button><button class="t" style="text-align:left" data-a="trpick" data-i="${k}"><b>${esc(t.en)}</b><span>${esc(t.fr)}</span></button></div>`).join('')}</details>`:''}</div>
+  <div class="card"><h2>Construis ta phrase</h2><p class="small mut">Touche les mots pour former une phrase en anglais. Touche un mot de ta phrase pour l’enlever.</p>
     <div class="line" id="bline" data-ph="Ta phrase apparaîtra ici…">${BUILT.map((t,k)=>`<button class="tile" data-a="tdel" data-i="${k}">${esc(t)}</button>`).join('')}</div>
     <div class="row"><button class="btn" data-a="bsay" ${BUILT.length?'':'disabled'}>🔊 Écouter</button><button class="btn ok" data-a="bhear" ${BUILT.length?'':'disabled'}>🎤 La dire</button><button class="btn sec" data-a="bclr" ${BUILT.length?'':'disabled'}>Effacer</button></div><div class="fb" id="fb-b"></div>
     <h3>Mots de la semaine</h3><div class="tiles">${tl(wk.map(x=>x.en),'w')}</div>
@@ -414,6 +419,39 @@ function sentInfo(s,box){logA('ph',s);const k=known(s),ws=words(s),ls=learned().
 ACT.tadd=(b,i,k)=>{BUILT.push(k);render();say(k)};ACT.tdel=(b,i)=>{BUILT.splice(+i,1);render()};ACT.bclr=()=>{BUILT=[];render()};
 ACT.bsay=()=>{const s=builtText();say(s);sentInfo(s,$('fb-b'))};ACT.bhear=b=>check(builtText(),$('fb-b'),b);
 const freeT=()=>{const v=$('free').value.trim();if(!v)toast('Écris une phrase en anglais');return v};
+/* ---------- traduire une phrase française : phrases des leçons, sinon traduction du téléphone, sinon service en ligne ---------- */
+let TR={fr:'',en:'',src:'',err:''};
+function trOut(){if(TR.err)return`<div class="fb bad">${TR.err}</div>`;if(!TR.en)return'';
+  return`<div class="card" style="background:#eef3ff;box-shadow:none;margin:10px 0 0"><span class="small mut">En anglais${TR.src?' · '+TR.src:''}</span><div style="font-size:24px;font-weight:700;color:var(--pri);margin:4px 0">${esc(TR.en)}</div>
+    <div class="row"><button class="btn" data-a="trsay">🔊 Écouter</button><button class="btn sec" data-a="trslow">🐢 Lentement</button></div>
+    <div class="row"><button class="btn ok" data-a="trhear">🎤 À moi de dire</button><button class="btn sec" data-a="trrec">⏺ M’enregistrer</button></div><div class="fb" id="fb-tr"></div></div>`}
+function lessonEn(fr){const f=fold(fr).replace(/[^a-z0-9]+/g,' ').trim();if(!f)return null;
+  for(const w of BLK)for(const x of w.s)if(fold(x[1]).replace(/[^a-z0-9]+/g,' ').trim()===f)return x[0];
+  for(const x of ALL){if(fold(x.xf).replace(/[^a-z0-9]+/g,' ').trim()===f)return x.xe;if(fold(x.fr).split(/[,(]/).some(p=>p.replace(/[^a-z0-9]+/g,' ').trim()===f))return x.en}return null}
+/* traduction intégrée au navigateur (sans internet) : testée une fois au démarrage, utilisée seulement si elle est prête */
+let TRN=null;try{if(self.Translator){const o={sourceLanguage:'fr',targetLanguage:'en'};withTimeout(Translator.availability(o),4000).then(a=>a==='available'?withTimeout(Translator.create(o),4000):null).then(t=>{TRN=t}).catch(()=>{})}}catch(e){}
+async function withTimeout(pr,ms){let t;return Promise.race([pr,new Promise((_,rj)=>t=setTimeout(()=>rj(new Error('délai')),ms))]).finally(()=>clearTimeout(t))}
+async function translate(fr){
+  const l=lessonEn(fr);if(l)return{en:l,src:'phrase de tes leçons'};
+    if(TRN)try{return{en:await withTimeout(TRN.translate(fr),5000),src:'traduction du téléphone'}}catch(e){}
+  if(navigator.onLine===false)throw new Error('offline');
+  const r=await withTimeout(fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=fr&tl='+(save.accent==='us'?'en-US':'en-GB')+'&dt=t&q='+encodeURIComponent(fr)),10000);
+  if(!r.ok)throw new Error('http');const j=await r.json(),en=(j[0]||[]).map(x=>x[0]).join('').trim();if(!en)throw new Error('vide');
+  return{en,src:'traduction en ligne'}}
+ACT.trdic=async b=>{if(listening){try{listening.abort()}catch(e){}return}
+  if(!SR){toast('Ce téléphone ne sait pas écouter la voix : écris ta phrase');return}
+  const old=b.innerHTML;b.classList.add('rec');b.innerHTML='🎙 Parle en français…';const r=await hear('fr-FR');b.classList.remove('rec');b.innerHTML=old;
+  if(r.err){toast(r.err==='network'?'Pour dicter, le téléphone a besoin d’internet':ERR[r.err]||'Je n’ai pas compris, réessaie');return}
+  const t=r.alts[0].trim();$('trfr').value=t.charAt(0).toUpperCase()+t.slice(1);ACT.trgo()};
+ACT.trgo=async()=>{const fr=$('trfr').value.trim();if(!fr){toast('Dicte ou écris une phrase en français');return}
+  TR={fr,en:'',src:'',err:''};$('trout').innerHTML='<p class="mut center">Traduction…</p>';
+  try{const r=await translate(fr);TR.en=r.en;TR.src=r.src;save.tr=[{fr,en:r.en}].concat((save.tr||[]).filter(t=>t.fr!==fr)).slice(0,15);persist();logA('ph',r.en)}
+  catch(e){const kn=learned().filter(x=>fold(fr).split(/[^a-z0-9œ]+/).some(w=>w.length>2&&fold(x.fr).split(/[^a-z0-9œ]+/).includes(w)));
+    TR.err=(e.message==='offline'?'Pas de connexion : la traduction d’une phrase libre demande internet.':'La traduction n’a pas marché. Vérifie ta connexion et réessaie.')+
+      (kn.length?`<br>Mots que tu connais déjà : ${kn.slice(0,8).map(x=>`<b>${esc(x.en)}</b> = ${esc(x.fr)}`).join(' · ')}`:'')}
+  if(tab==='make'&&!sub){$('trout').innerHTML=trOut();if(TR.en)say(TR.en)}};
+ACT.trsay=()=>say(TR.en);ACT.trslow=()=>say(TR.en,1);ACT.trhear=b=>check(TR.en,$('fb-tr'),b);ACT.trrec=b=>record(b,TR.en);
+ACT.trsayh=(b,i)=>say(save.tr[i].en);ACT.trpick=(b,i)=>{const t=save.tr[i];TR={fr:t.fr,en:t.en,src:'',err:''};render();say(t.en)};
 ACT.fsay=()=>{const v=freeT();if(v){say(v);sentInfo(v,$('fb-f'))}};ACT.fslow=()=>{const v=freeT();if(v)say(v,1)};ACT.fhear=b=>{const v=freeT();if(v)check(v,$('fb-f'),b)};
 
 /* ---------- onglet Dictionnaire ---------- */
@@ -558,7 +596,7 @@ function settings(){const v=voice();
   <li><b>Semaine</b> : ${PER} nouveaux mots. Touche un mot : écoute-le (🔊, 🐢 lentement), dis-le (🎤) et l’appli te montre les mots bien ou mal prononcés. « ⏺ M’enregistrer » te fait réécouter ta voix puis le modèle, même sans internet.</li>
   <li><b>Bilan</b> : au bout de 7 jours (ou plus tôt si tu es prêt), des phrases avec tes mots : remets-les dans l’ordre, dis-les, fais des dictées et crée ta propre phrase. Ensuite, ${PER} nouveaux mots arrivent.</li>
   <li><b>Réviser</b> : 10 questions sur tous tes mots appris.</li>
-  <li><b>Phrases</b> : construis ou écris tes phrases, écoute-les et dis-les.</li>
+  <li><b>Phrases</b> : dicte une phrase en français pour l’avoir en anglais (internet nécessaire pour une phrase libre), ou construis et écris tes phrases, écoute-les et dis-les.</li>
   <li><b>Dictée</b> : écoute et écris des mots ou des phrases.</li>
   <li><b>Dico</b> : cherche un mot en français ou en anglais et écoute-le.</li></ul></details>
   <div class="acts"><button class="btn red" data-m="rz">Tout recommencer à la semaine 1</button><button class="btn sec" data-m="x">Fermer</button></div><p class="small mut center">Version ${VER}</p>`,

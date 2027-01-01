@@ -1,5 +1,5 @@
 /* Blackjack d'Or : tout est gardé sur le téléphone pour jouer sans connexion */
-const V='blackjack-v1';
+const V='blackjack-v2';
 const FILES=['./','index.html','manifest.webmanifest','fredoka.woff2','icon-192.png','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 /* n'efface que les anciennes copies de ce jeu : les autres jeux du même site gardent les leurs */

@@ -23,7 +23,16 @@ button:disabled{opacity:.38;cursor:default}
 header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:#082e1b;box-shadow:0 2px 8px rgba(0,0,0,.35);z-index:3}
 .coins{display:flex;align-items:center;gap:7px;background:#04170d;border-radius:999px;padding:4px 14px 4px 5px;font-size:20px;color:var(--gold);min-width:120px}
 .coin{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8 0 12%,#ffd54a 30%,#d99a0b 72%,#8a5a00 100%);box-shadow:inset 0 0 0 2px #b27a05;flex:none;display:grid;place-items:center;color:#8a5a00;font-size:14px;font-weight:700}
-header h1{flex:1;margin:0;font-size:18px;text-align:center;color:#e8f3ea;letter-spacing:.3px}
+header h1{flex:1;min-width:0;margin:0;font-size:17px;text-align:center;color:#e8f3ea;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#help{font-size:22px;font-weight:700;background:#d99a0b;color:#2a1b00;box-shadow:0 3px 0 #7a5300}
+/* bouton conseillé : entouré et clignotant doucement */
+.btn.tip{outline:3px solid #fff;outline-offset:2px;animation:tipp .9s ease-in-out infinite alternate}
+@keyframes tipp{from{outline-color:rgba(255,255,255,.35)}to{outline-color:#fff}}
+.adv{background:#eef3ee;border-radius:14px;padding:10px 12px;margin:8px 0;text-align:left;font-size:15px;font-weight:500}
+.adv b.go{display:block;font-size:22px;color:#0f6b3e;margin-bottom:4px;font-weight:700}
+.mcard ol,.mcard ul{padding-left:20px;margin:6px 0}
+.mcard .g{text-align:left;font-size:14.5px;font-weight:500}
+.mcard .g h3{font-size:16px;margin:12px 0 4px;color:#0f6b3e}
 .ib{width:40px;height:40px;border-radius:12px;background:#124d2f;display:grid;place-items:center;font-size:22px;box-shadow:0 3px 0 #05251a}
 .ib:active{transform:translateY(2px);box-shadow:0 1px 0 #05251a}
 #inst{display:none;width:auto;padding:0 12px;font-size:14px;background:#d99a0b;color:#2a1b00;box-shadow:0 3px 0 #7a5300}
@@ -102,6 +111,7 @@ details summary{font-weight:700;font-size:16px;cursor:pointer}
 details li{margin:5px 0}
 #toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(4,23,13,.92);color:#fff;padding:9px 16px;border-radius:14px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
+@media (max-width:380px){header h1{font-size:14px}.coins{min-width:0;font-size:18px}}
 @media (max-height:640px){:root{--cw:min(14vw,62px)}.chip{width:52px;height:52px;font-size:15px}.btn{height:44px;font-size:16px}#msg{min-height:48px}}
 </style>
 </head>
@@ -110,6 +120,7 @@ details li{margin:5px 0}
   <div class="coins" aria-label="Pièces d'or"><span class="coin">★</span><span id="coins">1 000</span></div>
   <h1>Blackjack d'Or</h1>
   <button class="ib" id="inst" aria-label="Installer l'application">Installer</button>
+  <button class="ib" id="help" aria-label="Aide et conseils de jeu">?</button>
   <button class="ib" id="gear" aria-label="Réglages et statistiques">⚙</button>
 </header>
 <main>
@@ -154,12 +165,12 @@ details li{margin:5px 0}
 <script>
 (()=>{'use strict';
 /* numéro de version affiché dans les réglages (même numéro que le cache hors ligne) */
-const VER='1';
+const VER='2';
 const KEY='blackjack.v1',$=i=>document.getElementById(i);
 /* règles : sabot de 6 jeux rebattu quand il reste moins d'un quart, la banque reste sur tous les 17, blackjack payé 3 pour 2,
    doubler sur les 2 premières cartes (aussi après séparation), séparer jusqu'à 4 mains (As séparés : une seule carte chacun), assurance payée 2 pour 1 */
 const DECKS=6,MINBET=10,START=1000,GIFT=500,MAXH=4;
-const DEF={coins:START,last:0,sound:true,vib:true,fast:false,st:{hands:0,win:0,lose:0,push:0,bj:0,best:START,big:0,gift:0}};
+const DEF={coins:START,last:0,sound:true,vib:true,fast:false,tip:false,st:{hands:0,win:0,lose:0,push:0,bj:0,best:START,big:0,gift:0}};
 let save=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)save=Object.assign({},save,s,{st:Object.assign({},DEF.st,s.st)})}catch(e){}
 if(!(save.coins>=0))save.coins=START;
@@ -212,15 +223,67 @@ function handUI(i){const h=hands[i],T=$('t'+i);if(!T)return;const v=total(h.card
 function dealerUI(){const T=$('dtot');if(!dealer.length){T.textContent='';return}const v=total(hole?dealer.slice(0,1):dealer);
   T.textContent=!hole&&dealer.length===2&&v.t===21?'Blackjack':v.soft&&v.t<21&&!hole?`${v.t-10}/${v.t}`:v.t;T.className='tot'+(v.t>21?' bust':!hole&&dealer.length===2&&v.t===21?' bj':'')}
 function msg(t,s,k){$('mt').textContent=t;$('ms').textContent=s||'';$('msg').className=k||''}
-function pane(p){for(const id of ['pBet','pPlay','pIns','pEnd','pWait'])$(id).classList.toggle('on',id===p)}
+function pane(p){for(const id of ['pBet','pPlay','pIns','pEnd','pWait'])$(id).classList.toggle('on',id===p);document.querySelectorAll('.btn.tip').forEach(b=>b.classList.remove('tip'))}
 function popUp(t){const e=document.createElement('div');e.className='pop';e.textContent=t;$('msg').appendChild(e);setTimeout(()=>e.remove(),1400)}
 let toastT=0;function toast(m,ms){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms||2000)}
 function betUI(){$('bet').textContent='Mise : '+fmt(bet);$('bDeal').disabled=bet<MINBET;$('bClear').disabled=!bet;
   document.querySelectorAll('.chip').forEach(c=>c.disabled=bet+ +c.dataset.v>save.coins)}
-function playUI(){const h=hands[act];if(!h)return;const two=h.cards.length===2;
-  $('bDbl').disabled=!(two&&save.coins>=h.bet&&!h.sa);
-  $('bSplit').disabled=!(two&&val(h.cards[0])===val(h.cards[1])&&hands.length<MAXH&&save.coins>=h.bet&&!h.sa);
-  $('bHit').disabled=$('bStand').disabled=false}
+const canDbl=h=>h.cards.length===2&&save.coins>=h.bet&&!h.sa,
+  canSplit=h=>canDbl(h)&&val(h.cards[0])===val(h.cards[1])&&hands.length<MAXH;
+function playUI(){const h=hands[act];if(!h)return;
+  $('bDbl').disabled=!canDbl(h);
+  $('bSplit').disabled=!canSplit(h);
+  $('bHit').disabled=$('bStand').disabled=false;showTip()}
+
+/* ---------- conseils (stratégie de base : 6 jeux, la banque reste sur 17, doubler permis après séparation) ---------- */
+const BTN={hit:'bHit',stand:'bStand',dbl:'bDbl',split:'bSplit',noins:'bInsN'},NAME={hit:'Carte',stand:'Rester',dbl:'Doubler',split:'Séparer',noins:'Non merci'};
+function advise(){
+  if(phase==='ins')return{a:'noins',t:'Refuse l’assurance',w:'L’assurance fait perdre des pièces à la longue : quand la banque montre un As, elle n’a un blackjack qu’environ 1 fois sur 3. Touche « Non merci ».'};
+  const h=hands[act];if(phase!=='play'||!h)return null;
+  const cs=h.cards,v=total(cs),t=v.t,up=val(dealer[0]),U=up===11?'un As':up===10?'une carte de valeur 10':'un '+up,weak=up<=6,canD=canDbl(h),canS=canSplit(h);
+  /* paires */
+  if(canS){const p=val(cs[0]);
+    const sp=p===11||p===8||(p===9&&up<=9&&up!==7)||(p===7&&up<=7)||(p===6&&up<=6)||(p===4&&(up===5||up===6))||((p===2||p===3)&&up<=7);
+    if(sp)return{a:'split',t:'Sépare tes deux cartes',w:p===11?'Sépare toujours deux As : chaque main repart de 11 et a de bonnes chances de faire 21.':p===8?'Deux 8 font 16, le pire total du jeu. Séparés, chaque main repart de 8 : c’est bien meilleur.':'Séparés, chaque '+p+' est un bon départ, et la banque montre '+U+' : elle risque de se tromper. Tu joues deux mains au lieu d’une.'}}
+  let a,w;
+  if(v.soft&&t<21){const lo=t-10,A=`Ta main contient un As qui compte 11 : tu as ${lo} ou ${t}. Une carte de plus ne peut pas te faire dépasser 21. `;
+    if(t>=20){a='stand';w=`${t} est un excellent total. Reste.`}
+    else if(t===19){a=up===6?'dblS':'stand';w=a==='stand'?'19 est un très bon total. Reste.':'19 est déjà bon et la banque montre un 6, sa pire carte : double ta mise pour gagner plus.'}
+    else if(t===18){a=up>=3&&up<=6?'dblS':up<=8?'stand':'hit';w=a==='stand'?`18 suffit contre ${U}. Reste.`:a==='hit'?A+`18 risque de ne pas suffire contre ${U} : prends une carte, sans risque.`:A+`La banque montre ${U}, une carte faible : double ta mise.`}
+    else{const d=(t===17&&up>=3&&up<=6)||((t===15||t===16)&&up>=4&&up<=6)||(t<=14&&up>=5&&up<=6);a=d?'dbl':'hit';w=A+(d?`La banque montre ${U}, une carte faible : double ta mise.`:`${t} ne suffit pas pour gagner : prends une carte.`)}}
+  else if(t>=17){a='stand';w=`Avec ${t}, une carte de plus te ferait très souvent dépasser 21. Reste.`}
+  else if(t>=12){const st=t>=13?weak:up>=4&&up<=6;a=st?'stand':'hit';
+    w=st?`La banque montre ${U} : c’est une carte faible, elle va souvent dépasser 21 en tirant ses cartes. Ne prends pas de risque : reste et laisse-la se tromper.`
+        :`La banque montre ${U} : elle finira souvent avec 17 ou plus. Avec ${t} tu perdrais presque sûrement en restant, il faut tenter une carte.`}
+  else if((t===11&&up<=10)||(t===10&&up<=9)||(t===9&&up>=3&&up<=6)){a='dbl';w=`Avec ${t}, tu as de bonnes chances de recevoir une carte forte (beaucoup de cartes valent 10) et la banque montre ${U}. C’est le bon moment pour doubler ta mise : tu recevras une seule carte.`}
+  else{a='hit';w=`Avec ${t}, aucune carte ne peut te faire dépasser 21. Prends une carte sans crainte.`}
+  if(a==='dblS')a=canD?'dbl':'stand';
+  if(a==='dbl'&&!canD){a='hit';w=(v.soft?`Ta main contient un As qui compte 11 : tu as ${t-10} ou ${t}. `:`Avec ${t}, aucune carte ne peut te faire dépasser 21. `)+'Prends une carte. (Doubler serait encore mieux, mais ce n’est possible qu’avec tes 2 premières cartes et assez de pièces.)'}
+  return{a,t:{hit:'Prends une carte',stand:'Reste',dbl:'Double ta mise'}[a],w}}
+/* conseil montré à chaque coup si la case est cochée */
+function showTip(){if(!save.tip)return;const r=advise();if(!r)return;$(BTN[r.a]).classList.add('tip');$('ms').textContent='Conseil : '+r.t+' (touchez « ? » pour savoir pourquoi)'}
+function guide(){return `<div class="g">
+  <h3>Le but</h3><p>Avoir un total plus proche de 21 que la banque, <b>sans dépasser 21</b>. Si tu dépasses 21, tu perds tout de suite.</p>
+  <h3>Ce que valent les cartes</h3><ul><li>2 à 10 : leur chiffre.</li><li>Valet (V), Dame (D), Roi (R) : 10.</li><li>As : 1 ou 11, au mieux pour toi. « 7/17 » veut dire que ta main vaut 7 ou 17.</li></ul>
+  <h3>Une main, pas à pas</h3><ol><li>Choisis ta mise avec les jetons, puis « Distribuer ».</li><li>Tu reçois 2 cartes ; la banque en montre une et cache l’autre.</li><li>Tu décides : <b>Carte</b> (une de plus), <b>Rester</b> (tu gardes ton total), <b>Doubler</b> (mise ×2, une seule carte), <b>Séparer</b> (deux cartes pareilles → deux mains).</li><li>La banque retourne sa carte et tire jusqu’à 17 au moins.</li></ol>
+  <h3>Les bons réflexes du débutant</h3><ul>
+  <li><b>Regarde la carte visible de la banque.</b> De 2 à 6 : elle est faible et dépasse souvent 21. De 7 à l’As : elle est forte.</li>
+  <li>Banque faible (2 à 6) : <b>reste dès 13</b> (dès 12 contre 4, 5, 6).</li>
+  <li>Banque forte (7 à As) : <b>prends des cartes jusqu’à 17</b>.</li>
+  <li>Toujours <b>rester à 17 ou plus</b>.</li>
+  <li><b>Double avec 10 ou 11</b> quand la banque ne montre pas plus fort que toi.</li>
+  <li><b>Sépare toujours deux As et deux 8</b>, jamais deux 10 ni deux 5.</li>
+  <li><b>Refuse toujours l’assurance.</b></li>
+  <li><b>Mise petit</b> : environ 1 pièce sur 40 de ton trésor (25 si tu as 1 000). Tu pourras jouer longtemps même en perdant quelques mains.</li>
+  <li>Même en jouant parfaitement, la banque garde un petit avantage : c’est normal de perdre des mains. Ne double pas ta mise pour « te refaire ».</li></ul>
+  <h3>Pendant une main</h3><p>Touche <b>?</b> : je te dis quoi jouer et pourquoi.</p></div>`}
+function help(){
+  const r=advise(),ck=`<label class="opt"><span>Montrer le conseil à chaque coup</span><input type="checkbox" id="oT"${save.tip?' checked':''}></label>`;
+  if(r)modal(`<h2>Conseil</h2><div class="adv"><b class="go">${r.t}</b>${r.w}</div>${ck}<div class="acts"><button class="btn gold" data-a="do">Jouer « ${NAME[r.a]} »</button><button class="btn" data-a="g">Comment jouer (débutant)</button><button class="btn gray" data-a="x">Fermer</button></div>`,
+    {do(){closeM();$(BTN[r.a]).click()},g(){modal('<h2>Comment jouer</h2>'+guide()+'<div class="acts"><button class="btn gray" data-a="x">Retour à la partie</button></div>',{x(){closeM();playUI()}})},x(){closeM();if(phase==='play')playUI();else showTipIns()}});
+  else modal('<h2>Comment jouer</h2>'+guide()+ck+'<div class="acts"><button class="btn gold" data-a="x">C’est parti !</button></div>',{x:closeM});
+  const o=$('oT');if(o)o.onchange=e=>{save.tip=e.target.checked;persist()}}
+function showTipIns(){if(phase==='ins')showTip()}
 
 /* ---------- son, vibration ---------- */
 let AC=null;
@@ -250,7 +313,7 @@ async function deal(){
   hands[0].cards.push(draw());await give($('c0'),hands[0].cards[1]);handUI(0);
   dealer.push(draw());await give($('dcards'),dealer[1],true);dealerUI();
   busy=false;
-  if(dealer[0].r===0&&save.coins>=Math.floor(bet/2)&&!isBJ(hands[0])){phase='ins';$('bInsY').innerHTML=`Assurance<small>${fmt(Math.floor(bet/2))} pièces</small>`;msg('Assurance ?','Si la banque a un blackjack, l’assurance est payée 2 pour 1.');pane('pIns');return}
+  if(dealer[0].r===0&&save.coins>=Math.floor(bet/2)&&!isBJ(hands[0])){phase='ins';$('bInsY').innerHTML=`Assurance<small>${fmt(Math.floor(bet/2))} pièces</small>`;msg('Assurance ?','Si la banque a un blackjack, l’assurance est payée 2 pour 1.');pane('pIns');showTip();return}
   await peek();
 }
 /* la banque regarde sa carte cachée quand elle montre un As ou une figure/10 */
@@ -340,12 +403,14 @@ function settings(){
   <li>Carte : recevoir une carte de plus. Rester : garder votre total. Doubler : doubler la mise et recevoir une seule carte. Séparer : avec deux cartes de même valeur, jouer deux mains (jusqu’à 4 ; deux As séparés ne reçoivent qu’une carte chacun).</li>
   <li>La banque tire jusqu’à 16 et reste à partir de 17. Si elle montre un As, vous pouvez prendre l’assurance (moitié de la mise), payée 2 pour 1 si elle a un blackjack.</li>
   <li>Gains : une main gagnante rapporte sa mise, un blackjack (As + carte de valeur 10 dès le départ) rapporte 1,5 fois la mise. Égalité : la mise est rendue.</li>
+  <li>Touchez « ? » en haut pour un conseil sur le coup à jouer et le guide du débutant.</li>
   <li>Le sabot contient ${DECKS} jeux de 52 cartes ; il est rebattu quand il en reste moins d’un quart. Sans pièces, la banque vous en offre ${GIFT}.</li></ul></details>
   <div class="acts"><button class="btn red" data-a="rz">Tout recommencer (${fmt(START)} pièces)</button><button class="btn gray" data-a="x">Fermer</button></div><p style="margin:10px 0 0;font-size:13px;color:#7d867f">Version ${VER}</p>`,
   {x:closeM,rz(){modal(`<h2>Tout effacer ?</h2><p>Retour à ${fmt(START)} pièces d'or, statistiques remises à zéro.</p><div class="acts"><button class="btn red" data-a="y">Oui, tout effacer</button><button class="btn gray" data-a="n">Annuler</button></div>`,{y(){const k={sound:save.sound,vib:save.vib,fast:save.fast};save=Object.assign(JSON.parse(JSON.stringify(DEF)),k);persist();closeM();shuffle();toBet()},n:closeM})}});
   $('oS').onchange=e=>{save.sound=e.target.checked;persist()};$('oV').onchange=e=>{save.vib=e.target.checked;persist()};$('oF').onchange=e=>{save.fast=e.target.checked;persist()};
 }
 $('gear').onclick=()=>{if(busy)return;settings()};
+$('help').onclick=()=>{if(busy||!M.hidden)return;help()};
 /* bouton Installer : proposé par le navigateur quand l'appli n'est pas encore installée */
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').classList.add('on')});
 $('inst').onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('inst').classList.remove('on')};
@@ -353,7 +418,7 @@ addEventListener('appinstalled',()=>$('inst').classList.remove('on'));
 addEventListener('resize',()=>{document.querySelectorAll('.cards').forEach(lay)});
 
 shuffle();toBet();
-window.__bj={get phase(){return phase},get hands(){return hands},get dealer(){return dealer},get save(){return save},total,setShoe(a){shoe=a.slice();cut=0;shoeUI()},deal,hit,stand,dbl,split,again,toBet,setBet(v){bet=v;betUI()}};
+window.__bj={advise,get phase(){return phase},get hands(){return hands},get dealer(){return dealer},get save(){return save},total,setShoe(a){shoe=a.slice();cut=0;shoeUI()},deal,hit,stand,dbl,split,again,toBet,setBet(v){bet=v;betUI()}};
 })();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>

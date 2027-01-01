@@ -95,6 +95,24 @@ ul.g{padding-left:20px;margin:6px 0}ul.g li{margin:5px 0}
 .res{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 4px;border-bottom:1px solid var(--line)}
 .res .t{flex:1;min-width:0}.res b{font-size:18px}.res span{display:block;color:var(--mut);font-size:14px}
 .res em{font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap}
+.today{display:block;width:100%;text-align:left}
+.today .top{display:flex;align-items:center;gap:8px;font-size:17px}.today .top b{font-size:22px;color:var(--pri)}
+.today .fire{margin-left:auto;font-size:15px;background:#fff1d6;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.today .more{display:block;text-align:right;color:var(--pri);font-size:14px;font-weight:600;margin-top:4px}
+.verdict{display:flex;gap:12px;align-items:flex-start}.verdict .em{font-size:44px;line-height:1}
+.verdict h2{margin:0 0 4px}.vl{margin:7px 0;padding-left:22px;position:relative;font-size:15px}.vl::before{content:attr(data-i);position:absolute;left:0}
+.tip{background:#fff7dc;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
+.chart{position:relative;height:140px;display:flex;align-items:flex-end;gap:2px;margin:26px 0 4px;border-bottom:1px solid #c9d2ea}
+.chart .goal{position:absolute;left:0;right:0;border-top:2px dashed #9aa6c8;pointer-events:none}
+.chart .goal span{position:absolute;right:0;top:-17px;font-size:11px;color:var(--mut);background:#fff;padding:0 3px}
+.chart button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0;position:relative}
+.chart button i{display:block;width:74%;max-width:22px;background:var(--pri);border-radius:4px 4px 0 0;min-height:0}
+.chart button.sel i{background:#173c96}.chart button.z i{height:2px!important;background:#d5dcee;border-radius:2px}
+.chart button em{font-style:normal;font-size:11px;line-height:14px}
+.cx{display:flex;gap:2px}.cx span{flex:1;text-align:center;font-size:11px;color:var(--mut);line-height:1.15}.cx span.t{color:var(--pri);font-weight:700}
+#cinfo{min-height:22px;font-size:14px;text-align:center;margin-top:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stats div{background:#f1f4fb;border-radius:12px;padding:8px 10px;font-size:13px;color:var(--mut)}.stats b{display:block;font-size:20px;color:var(--ink)}
+table.tv{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table.tv td,table.tv th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right}table.tv td:first-child,table.tv th:first-child{text-align:left}
 .say{width:42px;height:42px;border-radius:50%;background:#e8eefc;font-size:19px;flex:none;display:grid;place-items:center}
 </style>
 </head>
@@ -119,7 +137,7 @@ ul.g{padding-left:20px;margin:6px 0}ul.g li{margin:5px 0}
 <script>
 (()=>{'use strict';
 /* numéro de version affiché dans les réglages (même numéro que le cache hors ligne) */
-const VER='2';
+const VER='3';
 const $=i=>document.getElementById(i),V=$('view'),KEY='anglais.v1';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -154,12 +172,34 @@ function setPer(np){const og=G,ng=np===5?1:2;if(og===ng){save.per=np;persist();r
   WK.forEach((W,k)=>{if(W.b.every(b=>bd.has(b)))save.done[k+1]=1;if(W.b.every(b=>bb[b]!=null))save.best[k+1]=Math.min(...W.b.map(b=>bb[b]))});
   if(save.done[save.week]&&save.week<NW){save.week++;save.start=today()}
   persist()}
+if(!save.first){const d=new Date(Date.now()-(save.week-1)*7*864e5),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');save.first=save.week===1?save.start:(k<save.start?k:save.start);persist()}
 /* passage demandé à 10 mots par semaine pour une sauvegarde faite avec 5 mots */
 if(old5)setPer(10);
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
 const P=en=>save.p[en]||(save.p[en]={});
-function mark(en,k){if(!ALL.some(x=>x.en===en))return;const p=P(en);if(!p[k]){p[k]=1;persist()}}
+function mark(en,k){const x=ALL.find(y=>y.en===en);if(!x)return;if(k==='l'&&x.wk<=save.week)logA('l',en);const p=P(en);if(!p[k]){p[k]=1;persist()}}
 const daysIn=()=>Math.max(0,dnum(today())-dnum(save.start));
+/* ---------- compteur de progrès : un journal par jour (120 jours gardés) ---------- */
+const dayKey=i=>{const d=new Date(),x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const GOAL=()=>PER*4;
+const EMPTY=()=>({p:0,l:[],ok:[],s:0,sa:0,qok:0,qn:0,dok:0,dn:0,b:0,ph:[]});
+const dayOf=i=>(save.log&&save.log[dayKey(i)])||EMPTY();
+function DAY(){const k=today();if(!save.log)save.log={};let d=save.log[k];
+  if(!d){d=save.log[k]=EMPTY();const ks=Object.keys(save.log).sort();while(ks.length>120)delete save.log[ks.shift()]}return d}
+/* points : mot appris écouté 1 (une fois par jour), bien prononcé 3, révision juste 2, dictée juste 3, phrase créée 2, bilan 20 */
+function logA(k,v){const d=DAY(),g0=d.p>=GOAL();
+  if(k==='l'){if(d.l.includes(v))return;d.l.push(v);d.p+=1}
+  else if(k==='try')d.sa++;
+  else if(k==='ok'){d.s++;const n=words(v).join(' ');if(!d.ok.includes(n)){d.ok.push(n);d.p+=3}}
+  else if(k==='q'){d.qn++;if(v){d.qok++;d.p+=2}}
+  else if(k==='d'){d.dn++;if(v){d.dok++;d.p+=3}}
+  else if(k==='b'){d.b++;d.p+=20}
+  else if(k==='ph'){const n=words(v).join(' ');if(!n||d.ph.includes(n))return;d.ph.push(n);d.p+=2}
+  const st=streak();if(st>(save.bestStreak||0))save.bestStreak=st;persist();
+  if(!g0&&d.p>=GOAL())setTimeout(()=>toast('⭐ Objectif du jour atteint : '+d.p+' points !'),400)}
+/* série : jours d'affilée avec au moins 1 point (aujourd'hui pas encore fait ne casse pas la série) */
+function streak(){let n=0,i=dayOf(0).p>0?0:1;while(dayOf(i).p>0){n++;i++}return n}
+const mastered=x=>{const p=save.p[x.en]||{};return p.l&&((p.s?1:0)+(p.d?1:0)+((p.q||0)>=2?1:0))>=2};
 const ready=()=>!save.done[save.week]&&(daysIn()>=7||!!save.early[save.week]);
 const learned=()=>ALL.filter(x=>x.wk<=save.week);
 const sentences=()=>{const r=[];WK.forEach((w,i)=>{if(i+1<=save.week){w.w.forEach(x=>r.push([x[3],x[4]]));if(save.done[i+1]||i+1<save.week)w.s.forEach(s=>r.push(s))}});return r};
@@ -207,7 +247,7 @@ async function check(target,box,btn,en){
   box.className='fb '+k;
   box.innerHTML=`<span class="big">${k==='good'?'Parfait ! 🎉':k==='mid'?'Presque ! 👍':'Essaie encore 💪'}</span>J’ai entendu : « ${esc(bh)} »<br>${shown}`+
     (k==='good'?'':`<br><span class="small">Les mots en rouge ne sont pas bien passés. Écoute le modèle (🐢 lentement) et recommence.</span>`);
-  if(k==='good'){beep(true);if(en)mark(en,'s')}else beep(false);
+  logA('try');if(k==='good'){beep(true);logA('ok',target);if(en)mark(en,'s')}else beep(false);
   return best.r}
 
 /* ---------- t'enregistrer et te réécouter (marche sans internet) ---------- */
@@ -252,7 +292,8 @@ const TAB={};
 TAB.week=()=>{
   const n=save.week,W=WK[n-1],d=daysIn(),all=!!save.done[NW];
   const ws=ALL.filter(x=>x.wk===n),nd=ws.filter(x=>{const p=save.p[x.en]||{};return p.l&&p.s}).length;
-  let h=`<div class="card hero"><span class="kind">${kindTxt(W)} · semaine ${n} sur ${NW}</span><h2>${esc(W.t)}</h2>
+  const td=dayOf(0),st=streak();
+  let h=`<button class="card today" data-a="prog"><span class="top">⭐ Aujourd’hui : <b>${td.p}</b> / ${GOAL()} points<span class="fire">🔥 ${st} jour${st>1?'s':''}</span></span><span class="bar cbar"><i style="width:${Math.min(100,td.p/GOAL()*100)}%"></i></span><span class="more">📈 Mes progrès et mon rythme ›</span></button><div class="card hero"><span class="kind">${kindTxt(W)} · semaine ${n} sur ${NW}</span><h2>${esc(W.t)}</h2>
     <div class="bar"><i style="width:${all||save.done[n]?100:Math.min(100,d/7*100)}%"></i></div>
     <p class="small">${all?`Bravo, tu as terminé les ${NW} semaines ! Continue à réviser.`:save.done[n]?'Bilan réussi.':ready()?'⭐ Le bilan de la semaine est prêt !':`Jour ${d+1} sur 7 · bilan dans ${7-d} jour${7-d>1?'s':''}`}</p></div>
   <h3>Tes ${ws.length} mots de la semaine · ${nd}/${ws.length} écoutés et dits</h3>${ws.map(wrow).join('')}
@@ -262,6 +303,7 @@ TAB.week=()=>{
   h+=`<div class="note">Chaque jour : écoute et répète tes ${PER} mots, puis fais une révision et une dictée. Au bout de 7 jours, le bilan te propose des phrases avec ces mots ; réussis-le pour recevoir ${PER} nouveaux mots.</div>`;
   if(n>1)h+=`<h3>Semaines précédentes</h3>`+WK.slice(0,n-1).map((w,i)=>`<button class="wrow" data-a="oldwk" data-i="${i+1}"><span class="t"><b style="font-size:16px">Semaine ${i+1} · ${esc(w.t)}</b><span>${w.w.map(x=>esc(x[0])).join(', ')}</span></span><span>${save.best[i+1]!=null?'✅':''}</span></button>`).reverse().join('');
   return h};
+ACT.prog=()=>open({type:'prog',title:'Mes progrès'});
 ACT.early=()=>modal(`<h2>Bilan en avance ?</h2><p>Tu peux faire le bilan maintenant si tu connais bien tes ${PER} mots. Une fois réussi, tu recevras les ${PER} mots de la semaine suivante.</p><div class="acts"><button class="btn yel" data-m="y">Oui, faire le bilan</button><button class="btn sec" data-m="n">Pas encore</button></div>`,{y(){save.early[save.week]=1;persist();closeM();startBilan(save.week)},n:closeM});
 ACT.oldwk=(b,i)=>open({type:'wk',title:'Semaine '+i,wk:+i});
 ACT.word=(b,i)=>open({type:'word',title:'Mot',i:+i,from:sub});
@@ -311,7 +353,7 @@ TAB.rev=()=>{if(!QZ)newQuiz();const q=QZ.qs[QZ.i];
   if(q.t==='dire')h+=`<p class="mut">Dis ce mot en anglais :</p><h2>${esc(x.en)}</h2><p class="mut">${esc(x.fr)}</p><div class="row"><button class="btn sec" data-a="qsay">🔊 Modèle</button><button class="btn ok" data-a="qhear">🎤 À moi</button></div>`;
   return h+`<div class="fb" id="qfb"></div><div class="row" id="qnext" hidden><button class="btn yel" data-a="qnext">Suivant ›</button></div></div>`};
 TAB.rev.after=()=>{const q=QZ.qs[QZ.i];if(!q)return;if(q.t==='ecoute')setTimeout(()=>{if(tab==='rev'&&!sub&&QZ&&QZ.qs[QZ.i]===q)say(q.x.en)},250);const i=$('qin');if(i)i.addEventListener('keydown',e=>{if(e.key==='Enter')ACT.qchk()})};
-function qDone(good,msg){const q=QZ.qs[QZ.i],f=$('qfb');if(QZ.done)return;QZ.done=true;if(good){QZ.ok++;const p=P(q.x.en);p.q=Math.min(3,(p.q||0)+1);persist()}
+function qDone(good,msg){const q=QZ.qs[QZ.i],f=$('qfb');if(QZ.done)return;QZ.done=true;logA('q',good);if(good){QZ.ok++;const p=P(q.x.en);p.q=Math.min(3,(p.q||0)+1);persist()}
   beep(good);f.className='fb '+(good?'good':'bad');f.innerHTML=`<span class="big">${good?'Bravo !':'Pas tout à fait'}</span>${msg||''}<b>${esc(q.x.en)}</b> = ${esc(q.x.fr)}`;
   $('qnext').hidden=false;say(q.x.en)}
 ACT.qopt=(b,i)=>{if(QZ.done)return;const q=QZ.qs[QZ.i],good=q.o[i]===q.x;b.classList.add(good?'good':'bad');
@@ -347,7 +389,7 @@ function dictCheck(){const it=curDict(),v=$('din').value;if(!v.trim()){toast('É
   const t=words(it[0]),u=words(v),good=t.join(' ')===u.join(' ');
   const shown=it[0].split(/\s+/).map((w,k)=>{const n=words(w).join(' ');return`<span class="${u[k]===n||(!n)?'w-ok':'w-no'}">${esc(w)}</span>`}).join(' ');
   const f=$('dfb');f.className='fb '+(good?'good':'bad');f.innerHTML=`<span class="big">${good?'Parfait ! 🎉':'Presque…'}</span>${good?'':`Tu as écrit : « ${esc(v)} »<br>La bonne réponse : `}${shown}<br><span class="mut">${esc(it[1])}</span>`;
-  beep(good);$('dnext').hidden=false;if(good&&it===it&&ALL.some(x=>x.en===it[0]))mark(it[0],'d');return good}
+  beep(good);logA('d',good);$('dnext').hidden=false;if(good&&ALL.some(x=>x.en===it[0]))mark(it[0],'d');return good}
 ACT.dchk=()=>{if(sub&&sub.type==='bilan')return bilanDict();if(DC.done)return;const g=dictCheck();if(g==null)return;DC.done=true;if(g)DC.ok++};
 ACT.dnext=()=>{if(sub&&sub.type==='bilan')return bilanNext();DC.i++;DC.done=false;render()};
 
@@ -367,7 +409,7 @@ TAB.make=()=>{const wk=ALL.filter(x=>x.wk===save.week),old=learned().filter(x=>x
   <div class="card"><h2>Ou écris ta phrase</h2><textarea id="free" placeholder="Par exemple : I like coffee." autocapitalize="sentences" spellcheck="false"></textarea>
     <div class="row"><button class="btn" data-a="fsay">🔊 Écouter</button><button class="btn sec" data-a="fslow">🐢</button><button class="btn ok" data-a="fhear">🎤 La dire</button></div><div class="fb" id="fb-f"></div></div>
   <div class="note">L’appli lit ta phrase avec une voix anglaise et écoute ta prononciation. Elle ne peut pas corriger la grammaire d’une phrase que tu inventes, mais elle te dit quand ta phrase est une phrase de tes leçons et quels mots appris elle contient.</div>`};
-function sentInfo(s,box){const k=known(s),ws=words(s),ls=learned().filter(x=>{const e=words(x.en).join(' ');return(' '+ws.join(' ')+' ').includes(' '+e+' ')});
+function sentInfo(s,box){logA('ph',s);const k=known(s),ws=words(s),ls=learned().filter(x=>{const e=words(x.en).join(' ');return(' '+ws.join(' ')+' ').includes(' '+e+' ')});
   box.className='fb '+(k?'good':'');box.innerHTML=(k?`<span class="big">✅ Phrase correcte de tes leçons</span>« ${esc(k[1])} »<br>`:'')+(ls.length?`Mots appris utilisés : ${ls.map(x=>`<b>${esc(x.en)}</b>`).join(', ')}`:'<span class="mut">Aucun mot appris dans cette phrase.</span>')}
 ACT.tadd=(b,i,k)=>{BUILT.push(k);render();say(k)};ACT.tdel=(b,i)=>{BUILT.splice(+i,1);render()};ACT.bclr=()=>{BUILT=[];render()};
 ACT.bsay=()=>{const s=builtText();say(s);sentInfo(s,$('fb-b'))};ACT.bhear=b=>check(builtText(),$('fb-b'),b);
@@ -432,7 +474,7 @@ ACT.blfin=()=>{const v=$('free').value.trim(),ws=WK[BL.n-1].w.map(x=>words(x[0])
   if(!v){toast('Écris d’abord ta phrase');return}
   if(!ws.some(w=>u.includes(' '+w+' ')||u.includes(' '+w+'s ')||u.includes(' '+w+'es '))){toast('Utilise au moins un mot de la semaine');return}
   BL.i++;render()};
-function bilanEnd(){const pc=Math.round(100*BL.ok/BL.tot),n=BL.n,cur=n===save.week&&!save.done[n];
+function bilanEnd(){const pc=Math.round(100*BL.ok/BL.tot),n=BL.n,cur=n===save.week&&!save.done[n];if(!BL.logged){BL.logged=1;logA('b')}
   save.best[n]=Math.max(save.best[n]||0,pc);
   if(cur){save.done[n]=1;delete save.early[n];if(n<NW){save.week=n+1;save.start=today()}}
   persist();beep(true);
@@ -441,6 +483,66 @@ function bilanEnd(){const pc=Math.round(100*BL.ok/BL.tot),n=BL.n,cur=n===save.we
     <button class="btn yel" data-a="home">${cur&&n<NW?'Voir mes nouveaux mots':'Retour'}</button>`}
 ACT.home=()=>go('week');
 
+
+/* ---------- écran Mes progrès : jour, appréciation du rythme, 14 jours, chiffres ---------- */
+const JR=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],JL=['D','L','M','M','J','V','S'];
+const dOf=i=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()-i)};
+const sum=(a,b,f)=>{let t=0;for(let i=a;i<=b;i++)t+=f(dayOf(i));return t};
+const pct=(a,b)=>b?Math.round(100*a/b):null;
+function rhythm(){
+  const first=save.first||today(),since=Math.max(0,dnum(today())-dnum(first)),act7=sum(0,6,d=>d.p>0?1:0),goal7=sum(0,6,d=>d.p>=GOAL()?1:0),
+    p7=sum(0,6,d=>d.p),pP=sum(7,13,d=>d.p),s7=sum(0,6,d=>d.s),a7=sum(0,6,d=>d.sa),sP=sum(7,13,d=>d.s),aP=sum(7,13,d=>d.sa),
+    win=Math.min(7,since+1);
+  let em,ti;
+  if(since<2&&act7>0){em='🌱';ti='Tu commences, très bien !'}
+  else if(act7>=Math.min(6,win)){em='🚀';ti='Rythme excellent'}
+  else if(act7>=Math.min(4,win)){em='👍';ti='Bon rythme'}
+  else if(act7>=2){em='🙂';ti='Rythme irrégulier'}
+  else{em='😴';ti='En pause'}
+  const L=[];
+  L.push(['📅',`Tu as travaillé <b>${act7} jour${act7>1?'s':''} sur les ${win} dernier${win>1?'s':''}</b>`+(goal7?` et atteint l’objectif ${goal7} fois.`:'.')]);
+  if(pP>0){const t=Math.round(100*(p7-pP)/pP);L.push([t>=10?'📈':t<=-10?'📉':'➡️',t>=10?`Tes points sont <b>en hausse de ${t} %</b> par rapport à la semaine d’avant (${p7} contre ${pP}).`:t<=-10?`Tes points sont <b>en baisse de ${-t} %</b> par rapport à la semaine d’avant (${p7} contre ${pP}).`:`Tes points sont <b>stables</b> par rapport à la semaine d’avant (${p7} contre ${pP}).`])}
+  else if(p7>0)L.push(['📈',`<b>${p7} points</b> sur 7 jours. Dès la semaine prochaine, je comparerai avec celle-ci.`]);
+  if(a7>=3){const r=pct(s7,a7),rP=aP>=3?pct(sP,aP):null;L.push(['🎤',`Prononciation : <b>${r} % de réussite</b> cette semaine`+(rP==null?'.':r>rP+4?` contre ${rP} % avant : <b>tu progresses</b> !`:r<rP-4?` contre ${rP} % avant : réécoute les modèles en 🐢 lentement.`:` (${rP} % avant) : c’est régulier.`)])}
+  const exp=Math.floor(since/7)+1,ah=save.week-exp;
+  if(save.done[NW])L.push(['🏁','Programme terminé ! Continue les révisions et les dictées pour ne pas oublier.']);
+  else if(ready()&&daysIn()>=9)L.push(['⏰',`Ton bilan est prêt depuis ${daysIn()-7} jours : fais-le pour recevoir tes ${PER} nouveaux mots.`]);
+  else L.push(['🗓️',ah>0?`Tu es <b>en avance</b> de ${ah} semaine${ah>1?'s':''} sur le programme.`:ah<0?`Tu as <b>${-ah} semaine${ah<-1?'s':''} de retard</b> sur le programme : pas grave, avance à ton rythme.`:'Tu es <b>dans les temps</b> sur le programme.']);
+  if(since>=14&&!save.done[NW]){const done=save.week-1,per=done/(since/7);
+    if(per>0){const left=(NW-done)/per,d=new Date(Date.now()+left*7*864e5);L.push(['🎯',`À ce rythme, tu finiras les ${NW} semaines vers <b>${d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</b>.`])}}
+  /* conseil du jour selon ce qui manque aujourd'hui */
+  const t=dayOf(0);let tip;
+  if(!t.p)tip='Commence par écouter et dire tes mots de la semaine (onglet Semaine).';
+  else if(!t.s&&SR)tip='Dis tes mots à voix haute avec 🎤 : c’est ce qui rapporte le plus de points.';
+  else if(!t.dn)tip='Fais une petite dictée (onglet Dictée).';
+  else if(!t.qn)tip='Fais une révision de 10 questions (onglet Réviser).';
+  else if(!t.ph.length)tip='Crée une phrase avec tes mots (onglet Phrases).';
+  else if(t.p<GOAL())tip=`Encore ${GOAL()-t.p} points pour atteindre l’objectif du jour.`;
+  else tip='Objectif atteint, bravo ! Reviens demain pour garder ta série.';
+  return{em,ti,L,tip}}
+SUB.prog=()=>{const t=dayOf(0),st=streak(),R=rhythm(),n14=[...Array(14)].map((_,k)=>13-k),ds=n14.map(i=>dayOf(i)),mx=Math.max(GOAL(),...ds.map(d=>d.p)),gh=GOAL()/mx*100;
+  const lrn=learned(),ma=lrn.filter(mastered).length,tot=k=>Object.values(save.log||{}).reduce((a,d)=>a+(d[k]||0),0);
+  const sr=pct(tot('s'),tot('sa')),qr=pct(tot('qok'),tot('qn')),dr=pct(tot('dok'),tot('dn')),nb=Object.keys(save.done).length;
+  const lab=i=>{const d=dOf(i),x=dayOf(i);return`${i===0?'aujourd’hui':JR[d.getDay()]+' '+d.getDate()} : ${x.p} point${x.p>1?'s':''}${x.p>=GOAL()?' · objectif atteint ⭐':''}`};
+  return`<div class="card"><h2>Aujourd’hui</h2><p style="font-size:18px">⭐ <b style="font-size:26px;color:var(--pri)">${t.p}</b> / ${GOAL()} points · 🔥 série de ${st} jour${st>1?'s':''}</p>
+    <div class="bar cbar"><i style="width:${Math.min(100,t.p/GOAL()*100)}%"></i></div>
+    <p class="small mut">${t.l.length} mot${t.l.length>1?'s':''} écouté${t.l.length>1?'s':''} · ${t.ok.length} bien prononcé${t.ok.length>1?'s':''} · ${t.qok}/${t.qn} en révision · ${t.dok}/${t.dn} en dictée${t.b?' · bilan fait':''}</p></div>
+  <div class="card"><div class="verdict"><span class="em">${R.em}</span><div><h2>${R.ti}</h2><span class="small mut">Appréciation de ton rythme</span></div></div>
+    ${R.L.map(l=>`<div class="vl" data-i="${l[0]}">${l[1]}</div>`).join('')}<div class="tip">💡 <b>Conseil du jour :</b> ${R.tip}</div></div>
+  <div class="card"><h2>Mes 14 derniers jours</h2><p class="small mut">Points gagnés chaque jour · pointillés : objectif de ${GOAL()} points · ⭐ objectif atteint. Touche une barre pour voir le détail.</p>
+    <div class="chart" role="img" aria-label="Points des 14 derniers jours"><div class="goal" style="bottom:${gh}%"></div>
+    ${n14.map((i,k)=>{const x=ds[k];return`<button data-a="cbar" data-i="${i}" class="${x.p?'':'z'}${i===0?' sel':''}" aria-label="${lab(i)}">${x.p>=GOAL()?'<em>⭐</em>':''}<i style="height:${x.p/mx*100}%"></i></button>`}).join('')}</div>
+    <div class="cx">${n14.map(i=>`<span class="${i===0?'t':''}">${JL[dOf(i).getDay()]}<br>${dOf(i).getDate()}</span>`).join('')}</div>
+    <div id="cinfo">${lab(0)}</div>
+    <details><summary class="small">Voir en tableau</summary><table class="tv"><tr><th>Jour</th><th>Points</th><th>Prononcé</th><th>Révision</th><th>Dictée</th></tr>
+    ${n14.slice().reverse().map(i=>{const x=dayOf(i),d=dOf(i);return`<tr><td>${JR[d.getDay()]} ${d.getDate()}</td><td>${x.p}</td><td>${x.s}/${x.sa}</td><td>${x.qok}/${x.qn}</td><td>${x.dok}/${x.dn}</td></tr>`}).join('')}</table></details></div>
+  <div class="card"><h2>Mes chiffres</h2><div class="stats">
+    <div><b>${ma} / ${lrn.length}</b>mots maîtrisés</div><div><b>${lrn.length} / ${ALL.length}</b>mots découverts</div>
+    <div><b>${nb}</b>bilan${nb>1?'s':''} réussi${nb>1?'s':''}</div><div><b>${Math.max(save.bestStreak||0,st)} j</b>meilleure série</div>
+    <div><b>${sr==null?'–':sr+' %'}</b>prononciation réussie</div><div><b>${qr==null?'–':qr+' %'}</b>révisions justes</div>
+    <div><b>${dr==null?'–':dr+' %'}</b>dictées justes</div><div><b>${Object.values(save.log||{}).filter(d=>d.p>0).length} j</b>jours de travail</div></div>
+    <p class="small mut">Un mot est « maîtrisé » quand tu l’as écouté et réussi au moins 2 fois parmi : bien prononcé, juste en dictée, juste 2 fois en révision.</p></div>`};
+ACT.cbar=(b,i)=>{V.querySelectorAll('.chart button').forEach(x=>x.classList.toggle('sel',x===b));$('cinfo').textContent=b.getAttribute('aria-label')};
 /* ---------- fenêtres ---------- */
 const M=$('modal');
 function modal(html,acts){M.innerHTML='<div class="mcard" role="dialog" aria-modal="true">'+html+'</div>';M.hidden=false;M.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>acts[b.dataset.m](b))}
@@ -463,7 +565,7 @@ function settings(){const v=voice();
   {gb(){save.accent='gb';persist();settings();say('Hello! Welcome to your English lessons.')},us(){save.accent='us';persist();settings();say('Hello! Welcome to your English lessons.')},
    test(){say('Hello! Welcome to your English lessons.')},
    p5(){perAsk(5)},p10(){perAsk(10)},x(){closeM();render()},
-   rz(){modal('<h2>Tout effacer ?</h2><p>Tu reviens à la semaine 1 et tes progrès sont effacés.</p><div class="acts"><button class="btn red" data-m="y">Oui, tout effacer</button><button class="btn sec" data-m="n">Annuler</button></div>',{y(){const k={accent:save.accent,rate:save.rate,seen:true};save=Object.assign(JSON.parse(JSON.stringify(DEF)),k,{start:today()});persist();QZ=null;DC=null;BUILT=[];closeM();go('week')},n:settings})}});
+   rz(){modal('<h2>Tout effacer ?</h2><p>Tu reviens à la semaine 1 et tes progrès sont effacés.</p><div class="acts"><button class="btn red" data-m="y">Oui, tout effacer</button><button class="btn sec" data-m="n">Annuler</button></div>',{y(){const k={accent:save.accent,rate:save.rate,seen:true};save=Object.assign(JSON.parse(JSON.stringify(DEF)),k,{start:today(),first:today(),per:save.per});persist();QZ=null;DC=null;BUILT=[];closeM();go('week')},n:settings})}});
   $('rt').oninput=e=>{save.rate=+e.target.value;persist()};$('rt').onchange=()=>say('Good morning!')}
 function perAsk(np){if(np===PER)return;modal(`<h2>${np} mots par semaine ?</h2><p>Le programme passe à ${np===10?26:52} semaines de ${np} mots. Tes mots déjà appris et tes bilans réussis sont gardés.</p><div class="acts"><button class="btn yel" data-m="y">Oui, passer à ${np} mots</button><button class="btn sec" data-m="n">Annuler</button></div>`,{y(){setPer(np);QZ=null;DC=null;toast(`${np} mots par semaine : semaine ${save.week} sur ${NW}`);settings()},n:settings})}
 $('gear').onclick=settings;

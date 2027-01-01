@@ -49,6 +49,7 @@ main{position:relative;height:100%;display:flex;justify-content:center;align-ite
 .card{background:var(--card);border-radius:22px;padding:18px 16px;width:min(400px,100%);max-height:100%;overflow:auto;box-shadow:0 14px 40px rgba(0,0,0,.5);text-align:center}
 h1{margin:2px 0 2px;font-size:34px;letter-spacing:.5px;color:#fff}
 h1 .d{color:var(--acc)}
+.by{font-size:12px;font-weight:600;color:var(--acc);letter-spacing:.6px;margin:-2px 0 4px}
 h2{margin:4px 0 8px;font-size:26px}
 .sub{color:var(--mut);font-size:14px;margin:0 0 12px}
 .lvn{color:var(--acc);font-size:16px;margin:-4px 0 6px}
@@ -333,7 +334,7 @@ function startChr(seed,bonus){const G=[];for(let i=0;i<ROWS;i++)G.push(new Array
 /*ENDENGINE*/
 
 /* ---------- interface ---------- */
-const VER='4';
+const VER='5';
 const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),M=$('M'),MC=$('MC');
 const KEY='pluie-de-billes';
 let save;try{save=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){save={}}
@@ -623,7 +624,7 @@ function finish(){const m=S.mode,gc=S.coins,gl=gc?` · briques or : +${gc}`:'';l
   countUp()}
 function menu(){S=null;paused=false;
   const tot=Object.values(save.camp.st).reduce((a,b)=>a+b,0),chips=Object.entries(BALLS).map(([k,c])=>`<button class="chip" data-a="ball" data-b="${k}" aria-label="Billes ${k}" aria-pressed="${save.ball===k}" style="background:${c==='arc'?'conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)':c}"></button>`).join('');
-  modal(`<h1>Pluie <span class="d">de</span> Billes</h1><p class="sub">Visez, lâchez la rafale, cassez tout.</p>
+  modal(`<h1>Pluie <span class="d">de</span> Billes</h1><div class="by">By Eg</div><p class="sub">Visez, lâchez la rafale, cassez tout.</p>
   <div class="mtop"><span class="wallet" aria-label="${save.coins} pièces"><i class="coin"></i>${fmt(save.coins)}</span><button class="btn gold" data-a="shop">Boutique</button></div>
   <div class="modes">
    <button class="mode" data-a="camp"><span class="ic" style="background:#4f7cff">▦</span><span><b>Campagne</b><small>Des formes variées, 3 tirs pour tout casser</small></span><span class="rec">Niv. ${save.camp.lv}<br>★ ${tot}</span></button>

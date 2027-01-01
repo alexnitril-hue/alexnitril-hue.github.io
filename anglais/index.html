@@ -22,7 +22,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-
 button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:var(--pri);color:#fff;box-shadow:0 2px 8px rgba(20,40,100,.25);z-index:3}
-header h1{flex:1;min-width:0;margin:0;font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1 .by{display:block;font-size:11px;font-weight:600;color:#ffd23f;letter-spacing:.5px;margin-top:1px}
+header h1{flex:1;min-width:0;margin:0;line-height:1.1;font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib{min-width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:21px;padding:0 8px}
 #inst{display:none;font-size:14px;background:#ffd23f;color:#3a2a00}#inst.on{display:grid}
 #back[hidden]{display:none}
@@ -119,7 +120,7 @@ table.tv{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table
 <body>
 <header>
   <button class="ib" id="back" aria-label="Retour" hidden>‹</button>
-  <h1 id="title">Anglais Facile</h1>
+  <h1 id="title">Anglais Facile<small class="by">By Eg</small></h1>
   <button class="ib" id="inst" aria-label="Installer l'application">Installer</button>
   <button class="ib" id="gear" aria-label="Réglages et aide">⚙</button>
 </header>
@@ -137,7 +138,7 @@ table.tv{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table
 <script>
 (()=>{'use strict';
 /* numéro de version affiché dans les réglages (même numéro que le cache hors ligne) */
-const VER='4';
+const VER='5';
 const $=i=>document.getElementById(i),V=$('view'),KEY='anglais.v1';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -276,7 +277,7 @@ function go(t){tab=t;sub=null;document.querySelectorAll('nav button').forEach(b=
 function open(s){sub=s;render()}
 function render(){
   if(TTS)speechSynthesis.cancel();if(listening)try{listening.abort()}catch(e){}
-  $('back').hidden=!sub;$('title').textContent=sub?sub.title:TITLES[tab];
+  $('back').hidden=!sub;$('title').innerHTML=esc(sub?sub.title:TITLES[tab])+'<small class="by">By Eg</small>';
   const f=sub?SUB[sub.type]:TAB[tab];V.innerHTML='<div class="wrap">'+f()+'</div>';V.scrollTop=0;if(f.after)f.after()}
 $('back').onclick=()=>{if(sub&&sub.from){const f=sub.from;sub=f}else sub=null;render()};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.tab));

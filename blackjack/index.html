@@ -23,7 +23,8 @@ button:disabled{opacity:.38;cursor:default}
 header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:#082e1b;box-shadow:0 2px 8px rgba(0,0,0,.35);z-index:3}
 .coins{display:flex;align-items:center;gap:7px;background:#04170d;border-radius:999px;padding:4px 14px 4px 5px;font-size:20px;color:var(--gold);min-width:120px}
 .coin{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8 0 12%,#ffd54a 30%,#d99a0b 72%,#8a5a00 100%);box-shadow:inset 0 0 0 2px #b27a05;flex:none;display:grid;place-items:center;color:#8a5a00;font-size:14px;font-weight:700}
-header h1{flex:1;min-width:0;margin:0;font-size:17px;text-align:center;color:#e8f3ea;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1 .by{display:block;font-size:11px;font-weight:600;color:#ffd36b;opacity:.9;letter-spacing:.5px;margin-top:1px}
+header h1{flex:1;min-width:0;margin:0;line-height:1.1;font-size:17px;text-align:center;color:#e8f3ea;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #help{font-size:22px;font-weight:700;background:#d99a0b;color:#2a1b00;box-shadow:0 3px 0 #7a5300}
 /* bouton conseillé : entouré et clignotant doucement */
 .btn.tip{outline:3px solid #fff;outline-offset:2px;animation:tipp .9s ease-in-out infinite alternate}
@@ -118,7 +119,7 @@ details li{margin:5px 0}
 <body>
 <header>
   <div class="coins" aria-label="Pièces d'or"><span class="coin">★</span><span id="coins">1 000</span></div>
-  <h1>Blackjack d'Or</h1>
+  <h1>Blackjack d'Or<small class="by">By Eg</small></h1>
   <button class="ib" id="inst" aria-label="Installer l'application">Installer</button>
   <button class="ib" id="help" aria-label="Aide et conseils de jeu">?</button>
   <button class="ib" id="gear" aria-label="Réglages et statistiques">⚙</button>
@@ -165,7 +166,7 @@ details li{margin:5px 0}
 <script>
 (()=>{'use strict';
 /* numéro de version affiché dans les réglages (même numéro que le cache hors ligne) */
-const VER='2';
+const VER='3';
 const KEY='blackjack.v1',$=i=>document.getElementById(i);
 /* règles : sabot de 6 jeux rebattu quand il reste moins d'un quart, la banque reste sur tous les 17, blackjack payé 3 pour 2,
    doubler sur les 2 premières cartes (aussi après séparation), séparer jusqu'à 4 mains (As séparés : une seule carte chacun), assurance payée 2 pour 1 */

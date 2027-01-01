@@ -13,6 +13,7 @@
 <link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Fredoka;font-style:normal;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format('woff2')}
+.by{font-size:12px;font-weight:600;letter-spacing:.5px;color:#8a93a8;text-align:center;margin:-4px 0 2px}.by b{color:#f58a1f}
 :root{--ink:#22252c;--y:#ffd23f;--blue:#3d6fd8;--green:#34b56a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -96,7 +97,7 @@ const W=420;let H=860,HY=150,PY=720,VAN=-300,sc=1,dpr=1;
 /* perspective : profondeur z devant l'escouade (0 = escouade), x de -1 à 1 sur la largeur de la piste */
 /* caméra haute : le point de fuite est au-dessus de l'écran, la piste reste large jusqu'à l'horizon (z = ZF) */
 const DP=46,XS=190,VS=4.8,ZF=55;
-const VER='42';
+const VER='43';
 const $=i=>document.getElementById(i);
 const cv=$('cv'),ctx=cv.getContext('2d'),M=$('modal'),stage=$('stage');
 const KEY='grafale.v1';
@@ -2387,7 +2388,7 @@ function closeM(){M.hidden=true;M.innerHTML=''}
 function shopHTML(){return'<div class="shop">'+UP.map(u=>{const c=cost(u),mx=u.mx&&save.up[u.k]>=u.mx;return`<button class="up" data-a="buy" data-u="${u.k}"${mx||save.coins<c?' disabled':''}><b>${u.n}</b><small>niveau ${save.up[u.k]}<br>${typeof u.d==='function'?u.d(u):u.d}</small><span class="pr">${mx?'max':`<i class="coin s"></i>${fmt(c)}`}</span></button>`}).join('')+'</div>'}
 function lobby(){
   startLevel();const th=S.th;
-  modal(`<h2>Niveau ${save.level}</h2><p class="sub">${th.n} · ${th.e} · boss : ${th.boss}</p><div class="dif" role="group" aria-label="Difficulté">${DIF.map((d,i)=>d.off?'':`<button data-a="dif" data-d="${i}" aria-pressed="${DIF.indexOf(dif())===i}">${d.n}</button>`).join('')}</div><div class="wallet"><i class="coin"></i>${fmt(save.coins)}</div>${shopHTML()}<div class="acts"><button class="big" data-a="go">Jouer</button></div>`,
+  modal(`<div class="by">La Grande Rafale · <b>By Eg</b></div><h2>Niveau ${save.level}</h2><p class="sub">${th.n} · ${th.e} · boss : ${th.boss}</p><div class="dif" role="group" aria-label="Difficulté">${DIF.map((d,i)=>d.off?'':`<button data-a="dif" data-d="${i}" aria-pressed="${DIF.indexOf(dif())===i}">${d.n}</button>`).join('')}</div><div class="wallet"><i class="coin"></i>${fmt(save.coins)}</div>${shopHTML()}<div class="acts"><button class="big" data-a="go">Jouer</button></div>`,
   {dif(b){save.diff=+b.dataset.d;persist();lobby()},
    buy(b){const u=UP.find(x=>x.k===b.dataset.u),c=cost(u);if(save.coins<c)return;save.coins-=c;save.up[u.k]++;persist();lobby()},
    go(){closeM();S.arm=1;$('tap').classList.add('on')}});

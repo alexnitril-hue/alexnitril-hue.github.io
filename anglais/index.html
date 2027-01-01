@@ -59,6 +59,7 @@ p{margin:6px 0}.mut{color:var(--mut)}.small{font-size:13.5px}
 .hint{margin:12px auto 4px;background:#fff7dc;border-radius:12px;padding:8px 10px;font-size:15px;max-width:360px}
 .hint b{font-size:18px;letter-spacing:.5px}
 .ex b{display:block;font-size:19px;color:var(--ink)}.ex span{color:var(--mut)}
+.ex .xp{margin:8px 0 8px;max-width:none}.ex .xp b{display:inline;font-size:17px;color:var(--ink);letter-spacing:.3px}
 .fb{margin-top:10px;border-radius:12px;padding:0;font-size:15px}
 .fb:not(:empty){padding:10px 12px;background:#f1f4fb}
 .fb.good{background:#dff5ea}.fb.mid{background:#fff1d6}.fb.bad{background:#fde3e6}
@@ -139,7 +140,7 @@ table.tv{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table
 <script>
 (()=>{'use strict';
 /* numéro de version affiché dans les réglages (même numéro que le cache hors ligne) */
-const VER='6';
+const VER='7';
 const $=i=>document.getElementById(i),V=$('view'),KEY='anglais.v1';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -147,9 +148,9 @@ const pick=a=>a[Math.random()*a.length|0];
 /* tous les mots : {en, fr, h (prononciation approchée), xe/xf (exemple), wk (semaine)} */
 /* data.js donne 52 blocs de 5 mots ; avec 10 mots par semaine, une semaine réunit 2 blocs (un thème de vie quotidienne + un thème de voyage) */
 const BLK=WEEKS;
-const ALL=[];BLK.forEach((w,i)=>w.w.forEach(x=>ALL.push({en:x[0],fr:x[1],h:x[2],xe:x[3],xf:x[4],blk:i+1,wk:i+1})));
+const ALL=[];BLK.forEach((w,i)=>w.w.forEach(x=>ALL.push({en:x[0],fr:x[1],h:x[2],xe:x[3],xf:x[4],xp:x[5],blk:i+1,wk:i+1})));
 /* semaine bonus Australie : numéro spécial AU, hors programme, ouverte à tout moment */
-const AU=99;BONUS.w.forEach(x=>ALL.push({en:x[0],fr:x[1],h:x[2],xe:x[3],xf:x[4],blk:0,wk:AU}));
+const AU=99;BONUS.w.forEach(x=>ALL.push({en:x[0],fr:x[1],h:x[2],xe:x[3],xf:x[4],xp:x[5],blk:0,wk:AU}));
 const WKO=n=>+n===AU?BONUS:WK[n-1];
 let G=1,WK=[],NW=0,PER=5;
 function group(){PER=save.per===5?5:10;G=PER/5;WK=[];
@@ -331,7 +332,7 @@ SUB.word=()=>{const x=ALL[sub.i],fut=x.wk>save.week&&x.wk!==AU;
     <div class="row"><button class="btn" data-a="say" data-k="w">🔊 Écouter</button><button class="btn sec" data-a="slow" data-k="w">🐢 Lentement</button></div>
     <div class="row"><button class="btn ok" data-a="chk" data-k="w">🎤 À moi de dire</button><button class="btn sec" data-a="rec" data-k="w">⏺ M’enregistrer</button></div>
     <div class="fb" id="fb-w"></div></div>
-  <div class="card ex"><span class="small mut">Dans une phrase</span><b>${esc(x.xe)}</b><span>${esc(x.xf)}</span>
+  <div class="card ex"><span class="small mut">Dans une phrase</span><b>${esc(x.xe)}</b>${x.xp?`<div class="hint xp">Se prononce à peu près : <b>${esc(x.xp)}</b>${/th/i.test(x.xe)?'<br><span class="small mut">th : langue entre les dents</span>':''}</div>`:''}<span>${esc(x.xf)}</span>
     <div class="row"><button class="btn" data-a="say" data-k="x">🔊</button><button class="btn sec" data-a="slow" data-k="x">🐢</button><button class="btn ok" data-a="chk" data-k="x">🎤</button><button class="btn sec" data-a="rec" data-k="x">⏺</button></div>
     <div class="fb" id="fb-x"></div></div>
   <div class="row"><button class="btn sec" data-a="wnav" data-i="-1" ${sameWk(-1)?'':'disabled'}>‹ Précédent</button><button class="btn sec" data-a="wnav" data-i="1" ${sameWk(1)?'':'disabled'}>Suivant ›</button></div>
